@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="projection"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-claude/npc-claude.glb" id="model_1"]
+[ext_resource type="PackedScene" path="res://generated/bosses/final_bs/skeletons/npc-general/npc-general.glb" id="model_2"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-security/npc-security.glb" id="model_3"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0104" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 108.759224, 0.93163306, 377.67883)
+script = ExtResource("story_actor")
+placement_id = &"apos_0104"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-claude/npc-claude.json"
+
+[node name="Model" parent="Npc_apos_0104" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0414" type="Marker3D" parent="."]
+transform = Transform3D(-0.17342205, 0, 0.9848476, 0, 1, 0, -0.9848476, 0, -0.17342205, 90.906204, 0.7547093, 163.5156)
+visible = false
+script = ExtResource("projection")
+source_id = &"apos_0414"
+model_data_path = "res://generated/bosses/final_bs/skeletons/npc-general/npc-general.json"
+
+[node name="Model" parent="Npc_apos_0414" instance=ExtResource("model_2")]
+
+[node name="Npc_apos_0629" type="Marker3D" parent="."]
+transform = Transform3D(0.99991655, 0, 0.012918004, 0, 1, 0, -0.012918004, 0, 0.99991655, 307.2513, -80.18638, 132.91022)
+script = ExtResource("story_actor")
+placement_id = &"apos_0629"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+
+[node name="Model" parent="Npc_apos_0629" instance=ExtResource("model_3")]

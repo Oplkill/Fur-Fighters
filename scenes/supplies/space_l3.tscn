@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/supply_generators.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pickup.gd" id="item"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammobig/pickups-ammobig.glb" id="pickups-ammobig"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-cartbig/pickups-cartbig.glb" id="pickups-cartbig"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-pyumreg/pickups-pyumreg.glb" id="pickups-pyumreg"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-plasbig/pickups-plasbig.glb" id="pickups-plasbig"]
+
+[node name="SupplyGenerators" type="Node3D"]
+script = ExtResource("supply")
+level_key = &"space_l3"
+source_sha256 = "68806980f01c0031302bf768f771fcfbb960ef2d559a13a2fb47517dcf4d91af"
+start_y_offset = 0.200000003
+cast_distance = 100
+ground_offset = 0.800000012
+bob_spring = 0.00999999978
+collection_range = 2
+
+[node name="Supply_apos_0614" type="Node3D" parent="."]
+position = Vector3(118.341118, 0.923398435, -88.8495102)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0614"
+actor_type = 59228
+pool_ordinal = 614
+pickup_id = 29
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0614" instance=ExtResource("pickups-ammobig")]
+
+[node name="Supply_apos_0616" type="Node3D" parent="."]
+position = Vector3(67.1411285, 0.923398435, -88.449501)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0616"
+actor_type = 59228
+pool_ordinal = 616
+pickup_id = 30
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0616" instance=ExtResource("pickups-cartbig")]
+
+[node name="Supply_apos_0619" type="Node3D" parent="."]
+position = Vector3(113.341125, 0.923398435, -152.0495)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0619"
+actor_type = 59228
+pool_ordinal = 619
+pickup_id = 2
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0619" instance=ExtResource("pickups-pyumreg")]
+
+[node name="Supply_apos_0620" type="Node3D" parent="."]
+position = Vector3(68.9411316, 0.923398435, -149.249496)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0620"
+actor_type = 59228
+pool_ordinal = 620
+pickup_id = 33
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0620" instance=ExtResource("pickups-plasbig")]

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/fish_shoals.gd" id="group"]
+[ext_resource type="Script" path="res://scripts/environment/fish_shoal.gd" id="shoal"]
+[ext_resource type="PackedScene" path="res://generated/models/fish/fish.glb" id="fish"]
+[ext_resource type="PackedScene" path="res://generated/models/fishmed/fishmed.glb" id="fishmed"]
+[ext_resource type="PackedScene" path="res://generated/models/fishbig/fishbig.glb" id="fishbig"]
+
+[node name="FishShoals" type="Node3D"]
+script = ExtResource("group")
+
+[node name="Shoal_apos_0555" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0555"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0556" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0556"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0557" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0557"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0558" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0558"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0559" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0559"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0607" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0607"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0608" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0608"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0609" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0609"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0610" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0610"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0611" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0611"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])

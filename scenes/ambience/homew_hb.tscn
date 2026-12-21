@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/level_ambience.gd" id="zones"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_homeworld.ogg" id="track_0"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_jungle.ogg" id="track_1"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_lavapool.ogg" id="track_2"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_outatsea.ogg" id="track_3"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_waterfall.ogg" id="track_4"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/bpgodmachines.ogg" id="track_5"]
+
+[node name="Ambience" type="Node3D"]
+script = ExtResource("zones")
+streams = Dictionary[StringName, AudioStreamOggVorbis]({&"apos_0154": ExtResource("track_3"), &"apos_0155": ExtResource("track_3"), &"apos_0156": ExtResource("track_5"), &"apos_0157": ExtResource("track_0"), &"apos_0319": ExtResource("track_1"), &"apos_0320": ExtResource("track_4"), &"apos_0321": ExtResource("track_2"), &"apos_0338": ExtResource("track_4")})

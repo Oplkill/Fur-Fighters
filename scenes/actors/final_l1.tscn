@@ -1,0 +1,2775 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_krtp2"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/4.tres" id="2_7122c"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-rico/overlays-rico.glb" id="3_8y1x8"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_2kaef"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_tpx0o"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_smgg8"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/3.tres" id="7_80gbc"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-tweek/overlays-tweek.glb" id="8_5xhr0"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/0.tres" id="9_osrp2"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-roofus/overlays-roofus.glb" id="10_taf15"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/1.tres" id="11_nm4x5"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-juliette/overlays-juliette.glb" id="12_bb5fh"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/2.tres" id="13_5lbyt"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-bungalow/overlays-bungalow.glb" id="14_w5p6f"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/5.tres" id="15_k60mp"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-chang/overlays-chang.glb" id="16_qcsor"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="17_0y1c8"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="18_3haju"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb" id="19_m8blb"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="20_u2wom"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-sailor/bearitems-sailor.glb" id="21_1x2fr"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-submach/weapons-submach.glb" id="22_hst1t"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-pilot_helm/bearitems-pilot_helm.glb" id="23_c20u6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lvpl"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0f2py"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxh0o"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oq17x"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v3wg1"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s32cr"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jd0nn"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mn8cl"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0bwi7"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_to2d0"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l32j0"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6pfpy"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xek51"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cyuq3"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryoab"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bnk7r"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1k5ir"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6yoqk"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_niqi8"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jn3fy"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ssi1"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o10g4"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xtbk7"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eheso"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1njm"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbvfy"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_es8kj"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gh10f"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvst5"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_70spg"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1ryf"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1ukt"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c8fd2"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mla3s"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axafc"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fgr5a"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_866q5"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16gwi"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4obax"]
+size = Vector3(2, 4, 1.8)
+
+[node name="GameplayActors" type="Node3D" unique_id=391976580]
+
+[node name="Changers" type="Node3D" parent="." unique_id=1302535068]
+
+[node name="Change_apos_0016" type="Node3D" parent="Changers" unique_id=977010843]
+transform = Transform3D(0.09024426, 0, 0.99591964, 0, 1, 0, -0.99591964, 0, 0.09024426, -265.34668, 87.17055, 40.674892)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0016"
+target = ExtResource("2_7122c")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0016" unique_id=1372656516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0016/Face" unique_id=1193691543 instance=ExtResource("3_8y1x8")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0016/Face" unique_id=93512213 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0016" unique_id=203645586 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0016" unique_id=1832335369 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0278" type="Node3D" parent="Changers" unique_id=661029751]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -44.526367, 87.170555, 13.033222)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0278"
+target = ExtResource("7_80gbc")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0278" unique_id=1551056533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0278/Face" unique_id=124246581 instance=ExtResource("8_5xhr0")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0278/Face" unique_id=716032176 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0278" unique_id=399076037 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0278" unique_id=1295071878 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0279" type="Node3D" parent="Changers" unique_id=964755898]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -66.52637, 69.17055, -54.966778)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0279"
+target = ExtResource("9_osrp2")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0279" unique_id=1077901905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0279/Face" unique_id=1749381033 instance=ExtResource("10_taf15")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0279/Face" unique_id=971781623 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0279" unique_id=1865107640 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0279" unique_id=1936212593 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0545" type="Node3D" parent="Changers" unique_id=1819388558]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6439.3223, 213.17262, -2246.8213)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0545"
+target = ExtResource("11_nm4x5")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0545" unique_id=2058832933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0545/Face" unique_id=31321256 instance=ExtResource("12_bb5fh")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0545/Face" unique_id=616583675 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0545" unique_id=424537765 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0545" unique_id=1171964799 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0685" type="Node3D" parent="Changers" unique_id=178375638]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -381.23682, 133.17053, 143.6926)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0685"
+target = ExtResource("13_5lbyt")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0685" unique_id=690004290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0685/Face" unique_id=1828538086 instance=ExtResource("14_w5p6f")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0685/Face" unique_id=1324820723 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0685" unique_id=1389651009 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0685" unique_id=1261098083 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0742" type="Node3D" parent="Changers" unique_id=722791144]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -548.49023, 91.17055, -23.714302)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0742"
+target = ExtResource("15_k60mp")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0742" unique_id=297681763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0742/Face" unique_id=1006225587 instance=ExtResource("16_qcsor")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0742/Face" unique_id=285531647 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0742" unique_id=814079086 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0742" unique_id=614018586 instance=ExtResource("6_smgg8")]
+
+[node name="Change_apos_0825" type="Node3D" parent="Changers" unique_id=1678264195]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -182.48877, 133.17053, -156.37401)
+script = ExtResource("1_krtp2")
+source_id = &"apos_0825"
+target = ExtResource("15_k60mp")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0825" unique_id=1897286064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0825/Face" unique_id=1831773938 instance=ExtResource("16_qcsor")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0825/Face" unique_id=376707256 instance=ExtResource("4_2kaef")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0825" unique_id=1775393749 instance=ExtResource("5_tpx0o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0825" unique_id=1657144289 instance=ExtResource("6_smgg8")]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=693560894]
+script = ExtResource("17_0y1c8")
+level_key = &"final_l1"
+source_sha256 = "33e76c83bb4d3d0bc6d7d4f100beff54c757ac267e186798ef077b52a0c48dfd"
+
+[node name="apos_0002_c258" type="CharacterBody3D" parent="Enemies" unique_id=619698045]
+transform = Transform3D(-0.058153797, 0, 0.99830765, 0, 1, 0, -0.99830765, 0, -0.058153797, -233.03271, 130.76054, 92.70804)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0002"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0002_c258" unique_id=950989682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_5lvpl")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0002_c258" unique_id=1105010744 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0002_c258" unique_id=658751222 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0002_c258" unique_id=310264314 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0004_c258" type="CharacterBody3D" parent="Enemies" unique_id=1214737221]
+transform = Transform3D(0.96524125, 0, 0.26136044, 0, 1, 0, -0.26136044, 0, 0.96524125, -550.5801, 130.76054, -111.56662)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0004"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0004_c258" unique_id=623893752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_0f2py")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0004_c258" unique_id=80545442 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0004_c258" unique_id=1566750837 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0004_c258" unique_id=2120829289 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0005_c258" type="CharacterBody3D" parent="Enemies" unique_id=1972374749]
+transform = Transform3D(-0.46391165, 0, 0.8858815, 0, 1, 0, -0.8858815, 0, -0.46391165, -124.481445, 66.760544, 19.476154)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0005"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0005_c258" unique_id=747462116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_pxh0o")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0005_c258" unique_id=1902430936 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0005_c258" unique_id=1213486507 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0005_c258" unique_id=74990154 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0006_c258" type="CharacterBody3D" parent="Enemies" unique_id=2014976721]
+transform = Transform3D(0.80499864, 0, 0.5932766, 0, 1, 0, -0.5932766, 0, 0.80499864, -147.85498, 66.760544, -42.499393)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0006"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0006_c258" unique_id=267383782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_oq17x")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0006_c258" unique_id=1926877765 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0006_c258" unique_id=1220344193 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0006_c258" unique_id=1365329842 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0007_c258" type="CharacterBody3D" parent="Enemies" unique_id=1862408532]
+transform = Transform3D(0.16809121, 0, 0.9857714, 0, 1, 0, -0.9857714, 0, 0.16809121, -258.3003, 130.760544, -48.823666)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0007"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0007_c258" unique_id=2136982790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_v3wg1")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0007_c258" unique_id=884309393 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0007_c258" unique_id=6827821 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0007_c258" unique_id=1191603236 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0008_c258" type="CharacterBody3D" parent="Enemies" unique_id=1817850433]
+transform = Transform3D(0.93267995, 0, 0.36070496, 0, 1, 0, -0.36070496, 0, 0.93267995, -500.542, 70.760544, -18.996983)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0008"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0008_c258" unique_id=696944597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_s32cr")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0008_c258" unique_id=212793292 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0008_c258" unique_id=1733246835 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0008_c258" unique_id=690578806 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0009_c258" type="CharacterBody3D" parent="Enemies" unique_id=1399084203]
+transform = Transform3D(0.44056952, 0, 0.8977185, 0, 1, 0, -0.8977185, 0, 0.44056952, -484.29492, 70.760544, -41.49412)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0009"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0009_c258" unique_id=1371425487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_jd0nn")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0009_c258" unique_id=1506698644 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0009_c258" unique_id=1310763172 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0009_c258" unique_id=918810802 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0010_c258" type="CharacterBody3D" parent="Enemies" unique_id=189233841]
+transform = Transform3D(0.93267995, 0, 0.36070496, 0, 1, 0, -0.36070496, 0, 0.93267995, -352.50635, 66.760544, -37.683643)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0010"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0010_c258" unique_id=217329550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_mn8cl")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0010_c258" unique_id=1331320267 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0010_c258" unique_id=475991608 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0010_c258" unique_id=37148633 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0011_c258" type="CharacterBody3D" parent="Enemies" unique_id=1556072738]
+transform = Transform3D(-0.37433633, 0, 0.927293, 0, 1, 0, -0.927293, 0, -0.37433633, -263.4131, 130.76054, -23.024769)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0011"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0011_c258" unique_id=1052858384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_0bwi7")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0011_c258" unique_id=558428220 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0011_c258" unique_id=1141431615 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0011_c258" unique_id=227419943 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0446_c258" type="CharacterBody3D" parent="Enemies" unique_id=1610061434]
+transform = Transform3D(-0.5601499, 0, 0.82839125, 0, 1, 0, -0.82839125, 0, -0.5601499, -91.52637, 144.76056, 185.03322)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0446"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0446_c258" unique_id=717895866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_to2d0")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0446_c258" unique_id=1125641408 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0446_c258" unique_id=1720104490 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0446_c258" unique_id=82508750 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0447_c258" type="CharacterBody3D" parent="Enemies" unique_id=1715287640]
+transform = Transform3D(-0.98935914, 0, -0.14549388, 0, 1, 0, 0.14549388, 0, -0.98935914, -37.526367, 138.76056, 162.03322)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0447"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0447_c258" unique_id=841637357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_l32j0")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0447_c258" unique_id=593454304 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0447_c258" unique_id=464374535 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0447_c258" unique_id=588171059 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0448_c258" type="CharacterBody3D" parent="Enemies" unique_id=345997346]
+transform = Transform3D(0.99996996, 0, -0.007751942, 0, 1, 0, 0.007751942, 0, 0.99996996, -141.52637, 138.76056, 72.03322)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0448"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0448_c258" unique_id=1197242306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_6pfpy")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0448_c258" unique_id=231312462 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0448_c258" unique_id=379588987 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0448_c258" unique_id=975503049 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0449_c258" type="CharacterBody3D" parent="Enemies" unique_id=961674932]
+transform = Transform3D(0.84440833, 0, -0.5357001, 0, 1, 0, 0.5357001, 0, 0.84440833, -101.52637, 130.760544, 73.03322)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0449"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0449_c258" unique_id=1625729614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_xek51")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0449_c258" unique_id=1518859128 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0449_c258" unique_id=220929814 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0449_c258" unique_id=714860468 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0509_c258" type="CharacterBody3D" parent="Enemies" unique_id=811126766]
+transform = Transform3D(0.74803215, 0, 0.6636625, 0, 1, 0, -0.6636625, 0, 0.74803215, 6254.079, 210.76132, -2242.7227)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0509"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0509_c258" unique_id=913280082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_cyuq3")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0509_c258" unique_id=1775797818 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0509_c258" unique_id=478894480 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0509_c258" unique_id=1337757482 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0510_e11d" type="CharacterBody3D" parent="Enemies" unique_id=993014400]
+transform = Transform3D(0.9293784, 0, -0.36912838, 0, 1, 0, 0.36912838, 0, 0.9293784, 6418.287, 210.747787, -2241.7664)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0510"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": "bearitems/pilot_helm.r2",
+"hat_scene": "res://generated/models/bearitems-pilot_helm/bearitems-pilot_helm.glb",
+"health": 20.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/finbear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0510_e11d" unique_id=139056250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_ryoab")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0510_e11d" unique_id=933059275 instance=ExtResource("19_m8blb")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0510_e11d" unique_id=505208802 instance=ExtResource("22_hst1t")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0510_e11d" unique_id=691672505 instance=ExtResource("23_c20u6")]
+top_level = true
+
+[node name="apos_0514_c258" type="CharacterBody3D" parent="Enemies" unique_id=1100809590]
+transform = Transform3D(0.9397934, 0, -0.34174305, 0, 1, 0, 0.34174305, 0, 0.9397934, 23.689941, 130.76054, 27.004036)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0514"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0514_c258" unique_id=143212627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_bnk7r")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0514_c258" unique_id=1197407994 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0514_c258" unique_id=534343921 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0514_c258" unique_id=259312347 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0515_c258" type="CharacterBody3D" parent="Enemies" unique_id=1669946531]
+transform = Transform3D(0.3958295, 0, -0.91832405, 0, 1, 0, 0.91832405, 0, 0.3958295, 6.871582, 130.76054, -38.789883)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0515"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0515_c258" unique_id=1686410943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_1k5ir")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0515_c258" unique_id=1450320777 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0515_c258" unique_id=1516827511 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0515_c258" unique_id=1763067014 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0516_c258" type="CharacterBody3D" parent="Enemies" unique_id=439321776]
+transform = Transform3D(0.96185625, 0, -0.27355546, 0, 1, 0, 0.27355546, 0, 0.96185625, 36.15918, 130.76054, -142.74138)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0516"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0516_c258" unique_id=2027758673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_6yoqk")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0516_c258" unique_id=1775281262 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0516_c258" unique_id=2023952199 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0516_c258" unique_id=2140937649 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0517_c258" type="CharacterBody3D" parent="Enemies" unique_id=1451305422]
+transform = Transform3D(-0.9985157, 0, -0.0544645, 0, 1, 0, 0.0544645, 0, -0.9985157, -7.1376953, 130.76054, 36.41767)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0517"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0517_c258" unique_id=1980277223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_niqi8")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0517_c258" unique_id=137203844 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0517_c258" unique_id=673134551 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0517_c258" unique_id=606602685 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0524_c258" type="CharacterBody3D" parent="Enemies" unique_id=1710389026]
+transform = Transform3D(0.9840771, 0, -0.17774199, 0, 1, 0, 0.17774199, 0, 0.9840771, -325.10107, 139.28773, -132.16046)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0524"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0524_c258" unique_id=1105747808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_jn3fy")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0524_c258" unique_id=2027134166 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0524_c258" unique_id=813813548 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0524_c258" unique_id=1706116526 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0525_c258" type="CharacterBody3D" parent="Enemies" unique_id=736730191]
+transform = Transform3D(0.9999945, 0, 0.0033203627, 0, 1, 0, -0.0033203627, 0, 0.9999945, -287.08203, 135.398972, -136.30765)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0525"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0525_c258" unique_id=1872591894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_5ssi1")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0525_c258" unique_id=997910562 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0525_c258" unique_id=997583250 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0525_c258" unique_id=637895141 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0526_c258" type="CharacterBody3D" parent="Enemies" unique_id=336528258]
+transform = Transform3D(-0.99617356, 0, -0.08739723, 0, 1, 0, 0.08739723, 0, -0.99617356, -278.91504, 130.76054, -83.14099)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0526"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0526_c258" unique_id=1717408269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_o10g4")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0526_c258" unique_id=392410605 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0526_c258" unique_id=1442479716 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0526_c258" unique_id=1453344879 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0527_c258" type="CharacterBody3D" parent="Enemies" unique_id=1546920958]
+transform = Transform3D(-0.97956437, 0, -0.20113084, 0, 1, 0, 0.20113084, 0, -0.97956437, -227.81836, 130.760544, 16.89485)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0527"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0527_c258" unique_id=1341447932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_xtbk7")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0527_c258" unique_id=341114377 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0527_c258" unique_id=1383608250 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0527_c258" unique_id=1860309673 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0528_c258" type="CharacterBody3D" parent="Enemies" unique_id=1466474971]
+transform = Transform3D(-0.5839292, 0, -0.8118046, 0, 1, 0, 0.8118046, 0, -0.5839292, -212.93799, 130.76054, 72.09485)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0528"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0528_c258" unique_id=1135257349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_eheso")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0528_c258" unique_id=18580150 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0528_c258" unique_id=1338310608 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0528_c258" unique_id=505468907 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0529_c258" type="CharacterBody3D" parent="Enemies" unique_id=1330171525]
+transform = Transform3D(-0.901716, 0, 0.4323289, 0, 1, 0, -0.4323289, 0, -0.901716, -232.8584, 130.76054, 108.33484)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0529"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0529_c258" unique_id=498452580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_a1njm")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0529_c258" unique_id=1874832675 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0529_c258" unique_id=1999397333 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0529_c258" unique_id=821479867 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0530_c258" type="CharacterBody3D" parent="Enemies" unique_id=738398385]
+transform = Transform3D(0.9888986, 0, -0.14859208, 0, 1, 0, 0.14859208, 0, 0.9888986, -333.58154, 66.7605438, -5.1396446)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0530"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0530_c258" unique_id=2092483781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_sbvfy")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0530_c258" unique_id=313168996 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0530_c258" unique_id=2079997257 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0530_c258" unique_id=394636841 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0531_c258" type="CharacterBody3D" parent="Enemies" unique_id=1034864191]
+transform = Transform3D(-0.21970862, 0, 0.97556555, 0, 1, 0, -0.97556555, 0, -0.21970862, -408.66602, 66.7605438, -30.195644)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0531"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0531_c258" unique_id=887089940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_es8kj")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0531_c258" unique_id=427820308 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0531_c258" unique_id=1742378738 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0531_c258" unique_id=95311111 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0537_c258" type="CharacterBody3D" parent="Enemies" unique_id=1979324936]
+transform = Transform3D(0.93267995, 0, 0.36070496, 0, 1, 0, -0.36070496, 0, 0.93267995, -407.9463, 67.1586456, 4.5563545)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0537"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0537_c258" unique_id=1174978344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_gh10f")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0537_c258" unique_id=1064503071 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0537_c258" unique_id=869687253 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0537_c258" unique_id=852407551 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0682_c258" type="CharacterBody3D" parent="Enemies" unique_id=1691378744]
+transform = Transform3D(-0.01668148, 0, 0.9998609, 0, 1, 0, -0.9998609, 0, -0.01668148, -366.90332, 146.76056, -80.36044)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0682"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0682_c258" unique_id=435409319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_bvst5")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0682_c258" unique_id=2083736166 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0682_c258" unique_id=1078471635 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0682_c258" unique_id=1126377614 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0683_c258" type="CharacterBody3D" parent="Enemies" unique_id=1920097039]
+transform = Transform3D(0.057817046, 0, -0.9983272, 0, 1, 0, 0.9983272, 0, 0.057817046, -304.30127, 130.76054, -98.960464)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0683"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0683_c258" unique_id=897989279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_70spg")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0683_c258" unique_id=474080317 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0683_c258" unique_id=498700023 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0683_c258" unique_id=1375320687 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0684_c258" type="CharacterBody3D" parent="Enemies" unique_id=901180064]
+transform = Transform3D(-0.12107383, 0, -0.9926435, 0, 1, 0, 0.9926435, 0, -0.12107383, -324.90332, 146.76056, -80.560455)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0684"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0684_c258" unique_id=306759300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_s1ryf")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0684_c258" unique_id=372030595 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0684_c258" unique_id=1787804126 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0684_c258" unique_id=394060826 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0791_c258" type="CharacterBody3D" parent="Enemies" unique_id=1022052161]
+transform = Transform3D(0.31457174, 0, 0.9492337, 0, 1, 0, -0.9492337, 0, 0.31457174, -9.319336, 66.760544, 3.0355911)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0791"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0791_c258" unique_id=1037722297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_a1ukt")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0791_c258" unique_id=1004209449 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0791_c258" unique_id=1821316436 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0791_c258" unique_id=593008586 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0792_c258" type="CharacterBody3D" parent="Enemies" unique_id=1911060364]
+transform = Transform3D(0.9996193, 0, -0.027590305, 0, 1, 0, 0.027590305, 0, 0.9996193, 4.8408203, 66.760544, -19.284409)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0792"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0792_c258" unique_id=1681423631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_c8fd2")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0792_c258" unique_id=1130652770 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0792_c258" unique_id=1545986288 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0792_c258" unique_id=1321354701 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0801_c258" type="CharacterBody3D" parent="Enemies" unique_id=859610060]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -466.82227, 70.760544, -14.228245)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0801"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0801_c258" unique_id=1506537360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_mla3s")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0801_c258" unique_id=1304148954 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0801_c258" unique_id=217281445 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0801_c258" unique_id=206837334 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0802_c258" type="CharacterBody3D" parent="Enemies" unique_id=1050823233]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -472.48877, 82.76055, -0.39491272)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0802"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0802_c258" unique_id=533681129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_axafc")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0802_c258" unique_id=419009199 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0802_c258" unique_id=421166289 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0802_c258" unique_id=1760520209 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0805_c258" type="CharacterBody3D" parent="Enemies" unique_id=1977955413]
+transform = Transform3D(-0.6343381, 0, -0.77305573, 0, 1, 0, 0.77305573, 0, -0.6343381, -345.8369, 130.760544, -83.77646)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0805"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0805_c258" unique_id=850772939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_fgr5a")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0805_c258" unique_id=1490589526 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0805_c258" unique_id=1423306636 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0805_c258" unique_id=1035992699 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0806_e11d" type="CharacterBody3D" parent="Enemies" unique_id=1370966748]
+transform = Transform3D(0.87261075, 0, 0.48841628, 0, 1, 0, -0.48841628, 0, 0.87261075, -464.03223, 130.76054, -144.60207)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0806"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": "bearitems/pilot_helm.r2",
+"hat_scene": "res://generated/models/bearitems-pilot_helm/bearitems-pilot_helm.glb",
+"health": 20.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/finbear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0806_e11d" unique_id=1852470602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_866q5")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0806_e11d" unique_id=1400985796 instance=ExtResource("19_m8blb")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0806_e11d" unique_id=1108404833 instance=ExtResource("22_hst1t")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0806_e11d" unique_id=601270533 instance=ExtResource("23_c20u6")]
+top_level = true
+
+[node name="apos_0807_c258" type="CharacterBody3D" parent="Enemies" unique_id=625636663]
+transform = Transform3D(0.8070316, 0, -0.5905083, 0, 1, 0, 0.5905083, 0, 0.8070316, -515.18115, 130.760544, -129.39566)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0807"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0807_c258" unique_id=611910750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_16gwi")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0807_c258" unique_id=79746247 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0807_c258" unique_id=154247191 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0807_c258" unique_id=949044819 instance=ExtResource("21_1x2fr")]
+top_level = true
+
+[node name="apos_0811_c258" type="CharacterBody3D" parent="Enemies" unique_id=1193864842]
+transform = Transform3D(0.881465, 0, -0.4722493, 0, 1, 0, 0.4722493, 0, 0.881465, -212.44922, 130.76054, -142.09993)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_3haju")
+source_id = &"apos_0811"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0811_c258" unique_id=205022455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_4obax")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0811_c258" unique_id=973707454 instance=ExtResource("19_m8blb")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0811_c258" unique_id=1043564311 instance=ExtResource("20_u2wom")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0811_c258" unique_id=33443734 instance=ExtResource("21_1x2fr")]
+top_level = true

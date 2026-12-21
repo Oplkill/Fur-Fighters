@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_j3wgy"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_d6gm4"]
+[ext_resource type="PackedScene" path="res://generated/models/items-polaroid/items-polaroid.glb" id="3_6vu28"]
+[ext_resource type="PackedScene" path="res://generated/models/items-weapskey/items-weapskey.glb" id="4_t23ol"]
+
+[node name="Quests" type="Node3D" unique_id=476386940]
+script = ExtResource("1_j3wgy")
+
+[node name="Quest_apos_0132" type="Node3D" parent="." unique_id=323865397]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -528.9136, 132.67055, -107.14995)
+script = ExtResource("2_d6gm4")
+source_id = &"apos_0132"
+parent_id = &"apos_0719"
+actor_type = 2754
+item_id = 50
+flags = 8
+parameters = PackedInt32Array(50, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0132" unique_id=400195277 instance=ExtResource("3_6vu28")]
+
+[node name="Quest_apos_0351" type="Node3D" parent="." unique_id=86599162]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6297.9556, 299.67056, -2276.9985)
+script = ExtResource("2_d6gm4")
+source_id = &"apos_0351"
+parent_id = &"apos_0348"
+actor_type = 2754
+item_id = 29
+persistent_id = 43
+parameters = PackedInt32Array(29, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0351" unique_id=411064452 instance=ExtResource("4_t23ol")]
+
+[node name="Quest_apos_0388" type="Node3D" parent="." unique_id=1063239846]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -558.12256, 132.3875, -72.9818)
+script = ExtResource("2_d6gm4")
+source_id = &"apos_0388"
+actor_type = 17430
+item_id = 29
+persistent_id = 46
+flags = 3527
+parameters = PackedInt32Array(384, 29, 91, 90)
+
+[node name="Quest_apos_0395" type="Node3D" parent="." unique_id=1208610752]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6298.8403, 247.11346, -2256.9124)
+script = ExtResource("2_d6gm4")
+source_id = &"apos_0395"
+actor_type = 17430
+item_id = 50
+persistent_id = 49
+flags = 719
+parameters = PackedInt32Array(384, 50, 93, 94)

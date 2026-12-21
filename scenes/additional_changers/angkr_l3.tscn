@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_bstef"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/variant_1/1.tres" id="2_0u2q2"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/variant_1/3.tres" id="3_rkskm"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/variant_1/5.tres" id="4_gm2mc"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/variant_1/0.tres" id="5_gbeys"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/variant_1/4.tres" id="6_hddsv"]
+
+[node name="AdditionalChangers" type="Node3D" unique_id=1366905111]
+
+[node name="Change_apos_0034" type="Node3D" parent="." unique_id=1935185571]
+transform = Transform3D(0.7277334, 0, -0.68586016, 0, 1, 0, 0.68586016, 0, 0.7277334, 109.27808, -15.360676, -863.5955)
+script = ExtResource("1_bstef")
+source_id = &"apos_0034"
+target = ExtResource("2_0u2q2")
+immediate = true
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Change_apos_0035" type="Node3D" parent="." unique_id=1197225020]
+transform = Transform3D(0.99566007, 0, -0.09306462, 0, 1, 0, 0.09306462, 0, 0.99566007, 296.4169, 8.647866, -1180.9474)
+script = ExtResource("1_bstef")
+source_id = &"apos_0035"
+target = ExtResource("3_rkskm")
+immediate = true
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Change_apos_0036" type="Node3D" parent="." unique_id=139734807]
+transform = Transform3D(0.048163492, 0, -0.99883944, 0, 1, 0, 0.99883944, 0, 0.048163492, -61.33068, -21.49, -853.3217)
+script = ExtResource("1_bstef")
+source_id = &"apos_0036"
+target = ExtResource("4_gm2mc")
+immediate = true
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Change_apos_0239" type="Node3D" parent="." unique_id=1215420152]
+transform = Transform3D(0.6454348, 0, -0.76381534, 0, 1, 0, 0.76381534, 0, 0.6454348, -442.05954, 11.136013, -484.42224)
+script = ExtResource("1_bstef")
+source_id = &"apos_0239"
+target = ExtResource("5_gbeys")
+immediate = true
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Change_apos_0240" type="Node3D" parent="." unique_id=9419274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 847.9485, 2.584766, -140.07274)
+script = ExtResource("1_bstef")
+source_id = &"apos_0240"
+target = ExtResource("6_hddsv")
+immediate = true
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/ground_vehicle.gd" id="vehicle"]
+[ext_resource type="PackedScene" path="res://scenes/vehicle_queries/angkr_l1.tscn" id="queries"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/angkr_l1/sample_0012.wav" id="engine"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/furfighters/sample_0106.wav" id="traction"]
+
+[node name="GroundVehicle" type="Node3D"]
+script = ExtResource("vehicle")
+vehicle_id = &"apos_0175"
+camera_id = &"apos_0462"
+wheel_section_ids = Array[StringName]([&"apos_0176", &"apos_0177", &"apos_0178", &"apos_0179"])
+
+[node name="VehicleQueries" parent="." instance=ExtResource("queries")]
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("engine")
+bus = &"Effects"
+unit_size = 20.0
+
+[node name="Traction" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("traction")
+bus = &"Effects"
+unit_size = 20.0

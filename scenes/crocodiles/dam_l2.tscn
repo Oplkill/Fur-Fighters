@@ -1,0 +1,872 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_tiygf"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/crocodile.gd" id="2_b0d22"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb" id="3_opjic"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_waah4"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n4mpq"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8xj0t"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l0hl6"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f264b"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ax0ya"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y21el"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pnym7"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2sj3"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3shod"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w8aj0"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b8ynt"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8vmm"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7s1lu"]
+size = Vector3(1.5, 4, 1.5)
+
+[node name="Crocodiles" type="Node3D" unique_id=665858817]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1071744297]
+script = ExtResource("1_tiygf")
+level_key = &"dam_l2"
+source_sha256 = "1976c7d30caf96eb2e7fd157ea50d9cb6f1f8124457e1108a299463ea6e31479"
+
+[node name="apos_0156_a957" type="CharacterBody3D" parent="Enemies" unique_id=2090889]
+transform = Transform3D(-0.5735761, 0, 0.8191523, 0, 1, 0, -0.8191523, 0, -0.5735761, -3.5414457, 105.97732, 292.42566)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_flags = 4
+source_id = &"apos_0156"
+parent_id = &"apos_0468"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0156_a957" unique_id=1406727308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_waah4")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0156_a957" unique_id=606400058 instance=ExtResource("3_opjic")]
+
+[node name="apos_0157_a957" type="CharacterBody3D" parent="Enemies" unique_id=2127230396]
+transform = Transform3D(0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, 0.9396926, -4.5794115, 105.37412, 262.45883)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_flags = 4
+source_id = &"apos_0157"
+parent_id = &"apos_0469"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0157_a957" unique_id=1158330722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_n4mpq")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0157_a957" unique_id=1636908871 instance=ExtResource("3_opjic")]
+
+[node name="apos_0209_a957" type="CharacterBody3D" parent="Enemies" unique_id=1484497011]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 76.20236, 32.29782, -238.82343)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0209"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0209_a957" unique_id=1172955261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_8xj0t")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0209_a957" unique_id=1678647810 instance=ExtResource("3_opjic")]
+
+[node name="apos_0210_a957" type="CharacterBody3D" parent="Enemies" unique_id=1776615720]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 43.8542, 32.29782, -217.92151)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0210"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0210_a957" unique_id=1744876158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_l0hl6")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0210_a957" unique_id=255948674 instance=ExtResource("3_opjic")]
+
+[node name="apos_0285_a957" type="CharacterBody3D" parent="Enemies" unique_id=1356171988]
+transform = Transform3D(0.17364874, 0, -0.98480767, 0, 1, 0, 0.98480767, 0, 0.17364874, 270.84167, 49.914635, -224.28972)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0285"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0285_a957" unique_id=1192281572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_f264b")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0285_a957" unique_id=443213321 instance=ExtResource("3_opjic")]
+
+[node name="apos_0286_a957" type="CharacterBody3D" parent="Enemies" unique_id=814929672]
+transform = Transform3D(-0.9848077, 0, -0.17364825, 0, 1, 0, 0.17364825, 0, -0.9848077, 302.52164, 66.7887878, -186.27374)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0286"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0286_a957" unique_id=2107285217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_ax0ya")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0286_a957" unique_id=1416811000 instance=ExtResource("3_opjic")]
+
+[node name="apos_0685_a957" type="CharacterBody3D" parent="Enemies" unique_id=1013629956]
+transform = Transform3D(0.90917426, 0, -0.41641584, 0, 1, 0, 0.41641584, 0, 0.90917426, 44.82155, 32.29782, -157.713)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0685"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0685_a957" unique_id=935215977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_y21el")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0685_a957" unique_id=87537983 instance=ExtResource("3_opjic")]
+
+[node name="apos_0686_a957" type="CharacterBody3D" parent="Enemies" unique_id=602999026]
+transform = Transform3D(0.90917426, 0, -0.41641584, 0, 1, 0, 0.41641584, 0, 0.90917426, 53.82155, 32.29782, -152.91298)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0686"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0686_a957" unique_id=1785293069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_pnym7")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0686_a957" unique_id=1684224252 instance=ExtResource("3_opjic")]
+
+[node name="apos_0691_a957" type="CharacterBody3D" parent="Enemies" unique_id=1890789222]
+transform = Transform3D(0.50171757, 0, -0.8650315, 0, 1, 0, 0.8650315, 0, 0.50171757, 300.86575, 77.99102, -326.08524)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0691"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0691_a957" unique_id=1559676532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_x2sj3")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0691_a957" unique_id=128335576 instance=ExtResource("3_opjic")]
+
+[node name="apos_0692_a957" type="CharacterBody3D" parent="Enemies" unique_id=347141114]
+transform = Transform3D(0.50171757, 0, -0.8650315, 0, 1, 0, 0.8650315, 0, 0.50171757, 304.61575, 77.99102, -322.05746)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0692"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0692_a957" unique_id=385641620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_3shod")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0692_a957" unique_id=1795597294 instance=ExtResource("3_opjic")]
+
+[node name="apos_0693_a957" type="CharacterBody3D" parent="Enemies" unique_id=1937654741]
+transform = Transform3D(0.50171757, 0, -0.8650315, 0, 1, 0, 0.8650315, 0, 0.50171757, 296.97684, 77.99102, -330.25192)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0693"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0693_a957" unique_id=1190105412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_w8aj0")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0693_a957" unique_id=1275380127 instance=ExtResource("3_opjic")]
+
+[node name="apos_0756_a957" type="CharacterBody3D" parent="Enemies" unique_id=1208673169]
+transform = Transform3D(-0.7918209, 0, 0.61075336, 0, 1, 0, -0.61075336, 0, -0.7918209, 1026.7964, -43.855797, -360.82724)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0756"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0756_a957" unique_id=212393371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_b8ynt")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0756_a957" unique_id=481269138 instance=ExtResource("3_opjic")]
+
+[node name="apos_0757_a957" type="CharacterBody3D" parent="Enemies" unique_id=1460038339]
+transform = Transform3D(0.94686925, 0, -0.32161874, 0, 1, 0, 0.32161874, 0, 0.94686925, 1064.4764, -43.855797, -351.46725)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0757"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0757_a957" unique_id=522884760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_j8vmm")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0757_a957" unique_id=1799728610 instance=ExtResource("3_opjic")]
+
+[node name="apos_0758_a957" type="CharacterBody3D" parent="Enemies" unique_id=1402708204]
+transform = Transform3D(0.9990648, 0, -0.043237723, 0, 1, 0, 0.043237723, 0, 0.9990648, 1049.8364, -39.34225, -374.50723)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_b0d22")
+source_id = &"apos_0758"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/croc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.json",
+"scene": "res://generated/combat/enemies/models/enemies-croc/enemies-croc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0758_a957" unique_id=918629487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7s1lu")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0758_a957" unique_id=127799228 instance=ExtResource("3_opjic")]

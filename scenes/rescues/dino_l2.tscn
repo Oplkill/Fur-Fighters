@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="rescue_child"]
+
+[node name="Rescues" type="Node3D" unique_id=1358173331]
+
+[node name="Child_apos_0045" parent="." unique_id=93158491 instance=ExtResource("rescue_child")]
+transform = Transform3D(0.9817269, 0, 0.19029546, 0, 1, 0, -0.19029546, 0, 0.9817269, 167.72113, 11.172823, -607.652)
+source_id = &"apos_0045"
+persistent_id = 4
+species = 2
+
+[node name="Child_apos_0047" parent="." unique_id=2053244537 instance=ExtResource("rescue_child")]
+transform = Transform3D(0.44417617, 0, 0.89593947, 0, 1, 0, -0.89593947, 0, 0.44417617, 189.1611, -0.24617577, -398.6056)
+source_id = &"apos_0047"
+persistent_id = 5
+

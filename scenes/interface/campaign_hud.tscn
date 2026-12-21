@@ -1,0 +1,260 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/interface/campaign_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/interface/hud_text.gd" id="text"]
+[ext_resource type="Script" path="res://scripts/interface/hud_weapon_selector.gd" id="selector"]
+[ext_resource type="PackedScene" path="res://scenes/interface/hud_model.tscn" id="model"]
+[ext_resource type="Texture2D" path="res://generated/hud/health.png" id="health"]
+[ext_resource type="Texture2D" path="res://generated/hud/progress.png" id="progress"]
+[ext_resource type="Texture2D" path="res://generated/hud/ammo.png" id="ammo"]
+[ext_resource type="Texture2D" path="res://generated/hud/slot-next-weapon.png" id="slot-next-weapon"]
+[ext_resource type="Texture2D" path="res://generated/hud/slot-prev-weapon.png" id="slot-prev-weapon"]
+[ext_resource type="Texture2D" path="res://generated/hud/slot-next-group.png" id="slot-next-group"]
+[ext_resource type="Texture2D" path="res://generated/hud/slot-prev-group.png" id="slot-prev-group"]
+
+
+[node name="CampaignHud" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+clip_contents = true
+script = ExtResource("hud")
+
+[node name="Player" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Player"]
+offset_left = 30.0
+offset_top = -80.0
+offset_right = 154.0
+offset_bottom = -12.0
+expand_mode = 1
+texture = ExtResource("health")
+mouse_filter = 2
+
+[node name="Portrait" instance=ExtResource("model") parent="Player"]
+offset_left = 17.0
+offset_top = -129.0
+offset_right = 143.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Name" type="Control" parent="Player"]
+offset_left = 116.0
+offset_top = -71.0
+offset_right = 250.0
+offset_bottom = -49.0
+script = ExtResource("text")
+alignment = 0
+large = false
+mouse_filter = 2
+
+[node name="Health" type="Control" parent="Player"]
+offset_left = 40.0
+offset_top = -40.0
+offset_right = 120.0
+offset_bottom = -18.0
+script = ExtResource("text")
+alignment = 1
+large = false
+mouse_filter = 2
+
+[node name="Supplies" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Supplies"]
+offset_left = -144.0
+offset_top = -75.0
+offset_right = -20.0
+offset_bottom = -7.0
+expand_mode = 1
+texture = ExtResource("ammo")
+mouse_filter = 2
+
+[node name="OldAmmo" instance=ExtResource("model") parent="Supplies"]
+offset_left = -113.0
+offset_top = -99.0
+offset_right = -18.0
+offset_bottom = -7.0
+mouse_filter = 2
+
+[node name="Ammo" instance=ExtResource("model") parent="Supplies"]
+offset_left = -113.0
+offset_top = -99.0
+offset_right = -18.0
+offset_bottom = -7.0
+mouse_filter = 2
+
+[node name="Family" type="Control" parent="Supplies"]
+offset_left = -207.0
+offset_top = -66.0
+offset_right = -113.0
+offset_bottom = -44.0
+script = ExtResource("text")
+alignment = 2
+large = false
+mouse_filter = 2
+
+[node name="Rounds" type="Control" parent="Supplies"]
+offset_left = -104.0
+offset_top = -35.0
+offset_right = -24.0
+offset_bottom = -13.0
+script = ExtResource("text")
+alignment = 1
+large = false
+mouse_filter = 2
+
+[node name="Objectives" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Rescues" type="Control" parent="Objectives"]
+visible = false
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Objectives/Rescues"]
+offset_left = -110.0
+offset_top = 14.0
+offset_right = -22.0
+offset_bottom = 32.0
+expand_mode = 1
+texture = ExtResource("progress")
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.753)
+
+[node name="Count" type="Control" parent="Objectives/Rescues"]
+offset_left = -156.0
+offset_top = 12.0
+offset_right = -90.0
+offset_bottom = 34.0
+script = ExtResource("text")
+alignment = 2
+large = false
+mouse_filter = 2
+
+[node name="Name" type="Control" parent="Objectives/Rescues"]
+offset_left = -80.0
+offset_top = 12.0
+offset_right = -3.0
+offset_bottom = 34.0
+script = ExtResource("text")
+alignment = 0
+large = false
+mouse_filter = 2
+
+[node name="Tokens" type="Control" parent="Objectives"]
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Objectives/Tokens"]
+offset_left = -110.0
+offset_top = 54.0
+offset_right = -22.0
+offset_bottom = 72.0
+expand_mode = 1
+texture = ExtResource("progress")
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.753)
+
+[node name="Icon" instance=ExtResource("model") parent="Objectives/Tokens"]
+offset_left = -62.5
+offset_top = 41.0
+offset_right = -18.5
+offset_bottom = 85.0
+mouse_filter = 2
+
+[node name="Count" type="Control" parent="Objectives/Tokens"]
+offset_left = -105.0
+offset_top = 52.0
+offset_right = -56.0
+offset_bottom = 74.0
+script = ExtResource("text")
+alignment = 0
+large = false
+mouse_filter = 2
+
+[node name="Selector" type="SubViewportContainer" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 288.0
+offset_bottom = 84.0
+script = ExtResource("selector")
+stretch = true
+mouse_filter = 2
+
+[node name="World" type="SubViewport" parent="Selector"]
+size = Vector2i(288, 84)
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+msaa_3d = 1
+
+[node name="Camera" type="Camera3D" parent="Selector/World"]
+position = Vector3(0, 0, 110)
+projection = 1
+size = 84.0
+current = true
+near = 0.1
+far = 300.0
+
+[node name="Models" type="Node3D" parent="Selector/World"]
+
+[node name="NextWeapon" type="TextureRect" parent="Selector"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 12.0
+expand_mode = 1
+texture = ExtResource("slot-next-weapon")
+mouse_filter = 2
+visible = false
+
+[node name="PreviousWeapon" type="TextureRect" parent="Selector"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 12.0
+expand_mode = 1
+texture = ExtResource("slot-prev-weapon")
+mouse_filter = 2
+visible = false
+
+[node name="NextGroup" type="TextureRect" parent="Selector"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 12.0
+offset_bottom = 19.0
+expand_mode = 1
+texture = ExtResource("slot-next-group")
+mouse_filter = 2
+visible = false
+
+[node name="PreviousGroup" type="TextureRect" parent="Selector"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 12.0
+offset_bottom = 19.0
+expand_mode = 1
+texture = ExtResource("slot-prev-group")
+mouse_filter = 2
+visible = false
+
+[node name="Celebration" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="Icon" instance=ExtResource("model") parent="Celebration"]
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="Message" type="Control" parent="Celebration"]
+offset_left = -260.0
+offset_top = 0.0
+offset_right = 260.0
+offset_bottom = 34.0
+script = ExtResource("text")
+alignment = 1
+large = true
+mouse_filter = 2

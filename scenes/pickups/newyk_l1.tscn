@@ -1,0 +1,1068 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/pyramid_pickup.tscn" id="pyramid_pickup"]
+
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pool.gd" id="1_g7ofo"]
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pickup.gd" id="2_brgjd"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="3_jog8h"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-cartbig/pickups-cartbig.glb" id="4_oj62b"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-pyumjnr/pickups-pyumjnr.glb" id="5_ktawi"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-cartridge/pickups-cartridge.glb" id="6_28exs"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-pyumreg/pickups-pyumreg.glb" id="7_1fnvf"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammobig/pickups-ammobig.glb" id="8_cbluv"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-submach/weapons-submach.glb" id="9_fas8y"]
+[node name="Pickups" type="Node3D" unique_id=1913394556]
+
+[node name="Equipment" type="Node3D" parent="." unique_id=124103074]
+script = ExtResource("1_g7ofo")
+level_key = &"newyk_l1"
+source_sha256 = "73ca9beb0f292c3bbfcfbf92c2759e050bb053674abe9a0e7e2ddf207f25c75d"
+
+[node name="apos_0303_item_06" type="Node3D" parent="Equipment" unique_id=1713832747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.7913, -4.502791, 7.0897365)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0303"
+actor_type = 2229
+pool_ordinal = 100
+pickup_id = 6
+authored_position = Vector3(-176.75034, 0, 7.1307087)
+source_ground = "pickup-positions.json"
+weapon_id = 4
+weapon_grant_slot = 1
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0303_item_06" unique_id=658751222 instance=ExtResource("3_jog8h")]
+
+[node name="apos_0304_item_30" type="Node3D" parent="Equipment" unique_id=1639644390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.13474, -4.3394923, -69.03844)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0304"
+actor_type = 13808
+pool_ordinal = 101
+pickup_id = 30
+authored_position = Vector3(-179.09213, 0, -68.995834)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0304_item_30" unique_id=1399958477 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0305_item_30" type="Node3D" parent="Equipment" unique_id=1684247841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175.18025, -4.3394923, -69.03844)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0305"
+actor_type = 13808
+pool_ordinal = 102
+pickup_id = 30
+authored_position = Vector3(-175.13765, 0, -68.995834)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0305_item_30" unique_id=536819898 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0507_item_01" type="Node3D" parent="Equipment" unique_id=1020075750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.329422, 2.331375, 146.1066)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0507"
+actor_type = 34963
+pool_ordinal = 103
+pickup_id = 1
+authored_position = Vector3(-20.247272, 2.7165442, 146.18875)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0507_item_01" unique_id=603211821 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0508_item_01" type="Node3D" parent="Equipment" unique_id=503021812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4098, 2.331375, 153.82265)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0508"
+actor_type = 34963
+pool_ordinal = 104
+pickup_id = 1
+authored_position = Vector3(-20.32765, 2.7165442, 153.9048)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0508_item_01" unique_id=1659498998 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0509_item_01" type="Node3D" parent="Equipment" unique_id=1541441709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.245823, 2.331375, 139.81804)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0509"
+actor_type = 34963
+pool_ordinal = 105
+pickup_id = 1
+authored_position = Vector3(-20.163673, 2.7165442, 139.90019)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0509_item_01" unique_id=370474634 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0510_item_30" type="Node3D" parent="Equipment" unique_id=974813093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.3049, -4.3390317, -203.07289)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0510"
+actor_type = 13808
+pool_ordinal = 106
+pickup_id = 30
+authored_position = Vector3(-163.24187, -2.0422049, -203.00986)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0510_item_30" unique_id=273390672 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0511_item_01" type="Node3D" parent="Equipment" unique_id=844440926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.12822, -1.9672347, -211.94063)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0511"
+actor_type = 34963
+pool_ordinal = 107
+pickup_id = 1
+authored_position = Vector3(121.214966, -2.0422049, -211.85387)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0511_item_01" unique_id=1850396362 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0512_item_01" type="Node3D" parent="Equipment" unique_id=1472807551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.57265, -1.9672347, -211.82489)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0512"
+actor_type = 34963
+pool_ordinal = 108
+pickup_id = 1
+authored_position = Vector3(140.65941, -2.0422049, -211.73813)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0512_item_01" unique_id=179888444 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0517_item_01" type="Node3D" parent="Equipment" unique_id=4417761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.860004, 156.87001, -134.7761)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0517"
+actor_type = 34963
+pool_ordinal = 109
+pickup_id = 1
+authored_position = Vector3(-62.79363, 158.8324, -134.70972)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0517_item_01" unique_id=1342471396 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0518_item_01" type="Node3D" parent="Equipment" unique_id=1505108070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.779625, 156.87001, -137.4393)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0518"
+actor_type = 34963
+pool_ordinal = 110
+pickup_id = 1
+authored_position = Vector3(-62.71325, 158.8324, -137.37292)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0518_item_01" unique_id=1445944427 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0519_item_01" type="Node3D" parent="Equipment" unique_id=569844238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.618877, 156.87001, -140.48276)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0519"
+actor_type = 34963
+pool_ordinal = 111
+pickup_id = 1
+authored_position = Vector3(-62.5525, 158.8324, -140.41638)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0519_item_01" unique_id=1793022248 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0520_item_01" type="Node3D" parent="Equipment" unique_id=1536316907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.482635, -2.857256, -201.46468)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0520"
+actor_type = 34963
+pool_ordinal = 112
+pickup_id = 1
+authored_position = Vector3(107.54006, 0, -201.40724)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0520_item_01" unique_id=1904118947 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0521_item_01" type="Node3D" parent="Equipment" unique_id=1883531674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.51895, -2.8572564, -201.5205)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0521"
+actor_type = 34963
+pool_ordinal = 113
+pickup_id = 1
+authored_position = Vector3(96.57638, 0, -201.46306)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0521_item_01" unique_id=357631725 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0522_item_01" type="Node3D" parent="Equipment" unique_id=1861224491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.09704, -2.857256, -201.5205)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0522"
+actor_type = 34963
+pool_ordinal = 114
+pickup_id = 1
+authored_position = Vector3(86.154465, 0, -201.46306)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0522_item_01" unique_id=367516167 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0523_item_23" type="Node3D" parent="Equipment" unique_id=436336038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.50255, -0.21254086, -209.20908)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0523"
+actor_type = 51409
+pool_ordinal = 115
+pickup_id = 23
+authored_position = Vector3(-183.41867, 0, -209.1252)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0523_item_23" unique_id=1462671167 instance=ExtResource("6_28exs")]
+
+[node name="apos_0524_item_23" type="Node3D" parent="Equipment" unique_id=1734063419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.98613, -0.21254086, -209.20908)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0524"
+actor_type = 51409
+pool_ordinal = 116
+pickup_id = 23
+authored_position = Vector3(-179.90225, 0, -209.1252)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0524_item_23" unique_id=1187734319 instance=ExtResource("6_28exs")]
+
+[node name="apos_0525_item_23" type="Node3D" parent="Equipment" unique_id=316569809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.46968, -0.21254086, -209.20908)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0525"
+actor_type = 51409
+pool_ordinal = 117
+pickup_id = 23
+authored_position = Vector3(-176.3858, 0, -209.1252)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0525_item_23" unique_id=222552603 instance=ExtResource("6_28exs")]
+
+[node name="apos_0542_item_01" type="Node3D" parent="Equipment" unique_id=1942811280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.406578, 2.331375, 132.10199)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0542"
+actor_type = 34963
+pool_ordinal = 118
+pickup_id = 1
+authored_position = Vector3(-20.324429, 2.7165442, 132.18414)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0542_item_01" unique_id=110427702 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0721_item_02" type="Node3D" parent="Equipment" unique_id=977083437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.14755, 7.878151, 151.78447)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0721"
+actor_type = 7459
+pool_ordinal = 119
+pickup_id = 2
+authored_position = Vector3(-181.08044, 9.76733, 151.85158)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0721_item_02" unique_id=1960187604 instance=ExtResource("7_1fnvf")]
+
+[node name="apos_0722_item_01" type="Node3D" parent="Equipment" unique_id=1645014877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.965242, 158.57954, 25.589941)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0722"
+actor_type = 34963
+pool_ordinal = 120
+pickup_id = 1
+authored_position = Vector3(18.04622, 159.08183, 25.67092)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0722_item_01" unique_id=985227410 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0723_item_01" type="Node3D" parent="Equipment" unique_id=200076418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7961164, 158.57954, 25.589941)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0723"
+actor_type = 34963
+pool_ordinal = 121
+pickup_id = 1
+authored_position = Vector3(-6.7151394, 159.08183, 25.67092)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0723_item_01" unique_id=454138523 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0724_item_01" type="Node3D" parent="Equipment" unique_id=743306396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.167152, 158.57954, 25.589941)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0724"
+actor_type = 34963
+pool_ordinal = 122
+pickup_id = 1
+authored_position = Vector3(-32.086178, 159.08183, 25.67092)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0724_item_01" unique_id=1807923849 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0725_item_01" type="Node3D" parent="Equipment" unique_id=1985548613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.81629, 158.57954, 25.589941)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0725"
+actor_type = 34963
+pool_ordinal = 123
+pickup_id = 1
+authored_position = Vector3(-54.735317, 159.08183, 25.67092)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0725_item_01" unique_id=609183440 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0726_item_06" type="Node3D" parent="Equipment" unique_id=1307703762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.72585, 157.21783, 16.883669)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0726"
+actor_type = 2229
+pool_ordinal = 124
+pickup_id = 6
+authored_position = Vector3(-135.64653, 157.88756, 16.962973)
+source_ground = "pickup-positions.json"
+weapon_id = 4
+weapon_grant_slot = 1
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0726_item_06" unique_id=465076089 instance=ExtResource("3_jog8h")]
+
+[node name="apos_0727_item_29" type="Node3D" parent="Equipment" unique_id=1768229850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197.55501, 10.683467, 167.46968)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0727"
+actor_type = 32970
+pool_ordinal = 125
+pickup_id = 29
+authored_position = Vector3(-197.4612, 9.902428, 167.56349)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0727_item_29" unique_id=505919453 instance=ExtResource("8_cbluv")]
+
+[node name="apos_0728_item_29" type="Node3D" parent="Equipment" unique_id=1190943401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.04128, 9.311997, 167.96951)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0728"
+actor_type = 32970
+pool_ordinal = 126
+pickup_id = 29
+authored_position = Vector3(-192.96118, 9.902428, 168.0496)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0728_item_29" unique_id=1707767407 instance=ExtResource("8_cbluv")]
+
+[node name="apos_0729_item_29" type="Node3D" parent="Equipment" unique_id=147293861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188.88846, 10.696207, 168.54361)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0729"
+actor_type = 32970
+pool_ordinal = 127
+pickup_id = 29
+authored_position = Vector3(-188.79451, 9.902428, 168.63756)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0729_item_29" unique_id=516984225 instance=ExtResource("8_cbluv")]
+
+[node name="apos_0730_item_29" type="Node3D" parent="Equipment" unique_id=1484437275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184.72243, 10.75764, 169.29764)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0730"
+actor_type = 32970
+pool_ordinal = 128
+pickup_id = 29
+authored_position = Vector3(-184.62787, 9.902428, 169.3922)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0730_item_29" unique_id=779296690 instance=ExtResource("8_cbluv")]
+
+[node name="apos_0731_item_08" type="Node3D" parent="Equipment" unique_id=594687321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.34827, -1.2411922, 122.33103)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0731"
+actor_type = 37503
+pool_ordinal = 129
+pickup_id = 8
+authored_position = Vector3(135.43185, -1, 122.41462)
+source_ground = "pickup-positions.json"
+weapon_id = 2
+weapon_grant_slot = 2
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0731_item_08" unique_id=505208802 instance=ExtResource("9_fas8y")]
+
+[node name="apos_0732_item_30" type="Node3D" parent="Equipment" unique_id=1178352305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2318115, -4.3352623, 81.30853)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0732"
+actor_type = 13808
+pool_ordinal = 130
+pickup_id = 30
+authored_position = Vector3(5.3034835, -2.9024484, 81.3802)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0732_item_30" unique_id=2049544489 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0733_item_30" type="Node3D" parent="Equipment" unique_id=560302749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4363114, -4.3361645, 81.30854)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0733"
+actor_type = 13808
+pool_ordinal = 131
+pickup_id = 30
+authored_position = Vector3(1.5079743, -2.9024484, 81.3802)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0733_item_30" unique_id=945986063 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0734_item_30" type="Node3D" parent="Equipment" unique_id=1422550699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.580784, -4.334467, 81.308525)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0734"
+actor_type = 13808
+pool_ordinal = 132
+pickup_id = 30
+authored_position = Vector3(8.652464, -2.9024484, 81.3802)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0734_item_30" unique_id=1468412576 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0735_item_02" type="Node3D" parent="Equipment" unique_id=1588032869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.5966, 7.878151, 152.24744)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0735"
+actor_type = 7459
+pool_ordinal = 133
+pickup_id = 2
+authored_position = Vector3(-154.5295, 9.76733, 152.31454)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0735_item_02" unique_id=1652238350 instance=ExtResource("7_1fnvf")]
+
+[node name="apos_0737_item_02" type="Node3D" parent="Equipment" unique_id=1030408061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.34822, -1.2364513, 119.54017)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0737"
+actor_type = 7459
+pool_ordinal = 134
+pickup_id = 2
+authored_position = Vector3(135.43185, -1, 119.6238)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0737_item_02" unique_id=1353888330 instance=ExtResource("7_1fnvf")]
+
+[node name="apos_0738_item_30" type="Node3D" parent="Equipment" unique_id=441374389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.34831, -1.2461966, 125.27695)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0738"
+actor_type = 13808
+pool_ordinal = 135
+pickup_id = 30
+authored_position = Vector3(135.43185, -1, 125.36048)
+source_ground = "pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0738_item_30" unique_id=2076217073 instance=ExtResource("4_oj62b")]
+
+[node name="apos_0744_item_02" type="Node3D" parent="Equipment" unique_id=1577275371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131.0973, 7.4815216, 141.719)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0744"
+actor_type = 7459
+pool_ordinal = 136
+pickup_id = 2
+authored_position = Vector3(-131.03416, 9.76733, 141.78214)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0744_item_02" unique_id=1161516082 instance=ExtResource("7_1fnvf")]
+
+[node name="apos_0745_item_02" type="Node3D" parent="Equipment" unique_id=229551685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -203.91603, 7.878151, 142.29373)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0745"
+actor_type = 7459
+pool_ordinal = 137
+pickup_id = 2
+authored_position = Vector3(-203.84892, 9.76733, 142.36084)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0745_item_02" unique_id=1807029406 instance=ExtResource("7_1fnvf")]
+
+[node name="apos_0746_item_01" type="Node3D" parent="Equipment" unique_id=1216105518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.73363, 6.9796023, -33.44328)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0746"
+actor_type = 34963
+pool_ordinal = 138
+pickup_id = 1
+authored_position = Vector3(114.832436, 5.698958, -33.344475)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0746_item_01" unique_id=813149973 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0747_item_01" type="Node3D" parent="Equipment" unique_id=689949934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.4309, 6.9796023, -33.437492)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0747"
+actor_type = 34963
+pool_ordinal = 139
+pickup_id = 1
+authored_position = Vector3(118.52971, 5.698958, -33.338688)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0747_item_01" unique_id=1511560922 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0748_item_01" type="Node3D" parent="Equipment" unique_id=100714582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.88705, 6.979602, -33.307606)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0748"
+actor_type = 34963
+pool_ordinal = 140
+pickup_id = 1
+authored_position = Vector3(121.985855, 5.698958, -33.2088)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0748_item_01" unique_id=906592587 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0752_item_01" type="Node3D" parent="Equipment" unique_id=1632261744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.708233, -3.7628937, -186.15619)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0752"
+actor_type = 34963
+pool_ordinal = 141
+pickup_id = 1
+authored_position = Vector3(-35.61918, -4.0685387, -186.06712)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0752_item_01" unique_id=1081556874 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0753_item_01" type="Node3D" parent="Equipment" unique_id=181378371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.569344, -3.7628937, -186.15619)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0753"
+actor_type = 34963
+pool_ordinal = 142
+pickup_id = 1
+authored_position = Vector3(-30.480288, -4.0685387, -186.06712)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0753_item_01" unique_id=2083212894 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0754_item_01" type="Node3D" parent="Equipment" unique_id=2135292805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.708235, -3.7628937, -186.15619)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0754"
+actor_type = 34963
+pool_ordinal = 143
+pickup_id = 1
+authored_position = Vector3(-25.619179, -4.0685387, -186.06712)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0754_item_01" unique_id=1645245670 instance=ExtResource("5_ktawi")]
+
+[node name="apos_0755_item_01" type="Node3D" parent="Equipment" unique_id=1088529926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.26379, -3.7628937, -186.15619)
+script = ExtResource("2_brgjd")
+source_id = &"apos_0755"
+actor_type = 34963
+pool_ordinal = 144
+pickup_id = 1
+authored_position = Vector3(-21.174734, -4.0685387, -186.06712)
+source_ground = "traced_e700"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0755_item_01" unique_id=196999407 instance=ExtResource("5_ktawi")]
+
+[node name="Tokens" type="Node3D" parent="." unique_id=665146631]
+
+[node name="Token_apos_0203" parent="Tokens" unique_id=1490012229 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.07748, -4.378479, -95.96589)
+source_id = &"apos_0203"
+persistent_id = 11
+
+[node name="Token_apos_0204" parent="Tokens" unique_id=159572791 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.82944, -4.3339996, 68.57452)
+source_id = &"apos_0204"
+persistent_id = 12
+
+[node name="Token_apos_0205" parent="Tokens" unique_id=1356488949 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236.13057, -4.188689, 91.255486)
+source_id = &"apos_0205"
+persistent_id = 13
+
+[node name="Token_apos_0206" parent="Tokens" unique_id=1431139890 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.8462, -4.172391, 78.27937)
+source_id = &"apos_0206"
+persistent_id = 14
+
+[node name="Token_apos_0207" parent="Tokens" unique_id=197970841 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236.05957, -4.158439, 65.83751)
+source_id = &"apos_0207"
+persistent_id = 15
+
+[node name="Token_apos_0208" parent="Tokens" unique_id=1295580906 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.11479, -3.2842312, -75.635635)
+source_id = &"apos_0208"
+persistent_id = 16
+
+[node name="Token_apos_0209" parent="Tokens" unique_id=1097074359 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.18623, -4.101846, -63.627167)
+source_id = &"apos_0209"
+persistent_id = 17
+
+[node name="Token_apos_0210" parent="Tokens" unique_id=257155154 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.97404, -4.383375, -88.78657)
+source_id = &"apos_0210"
+persistent_id = 18
+
+[node name="Token_apos_0211" parent="Tokens" unique_id=1473670145 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.81197, -4.293063, -29.333952)
+source_id = &"apos_0211"
+persistent_id = 19
+
+[node name="Token_apos_0212" parent="Tokens" unique_id=1509701402 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.81805, -4.260244, -22.999922)
+source_id = &"apos_0212"
+persistent_id = 20
+
+[node name="Token_apos_0213" parent="Tokens" unique_id=1254796066 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.11638, -3.7832894, -135.32796)
+source_id = &"apos_0213"
+persistent_id = 21
+
+[node name="Token_apos_0214" parent="Tokens" unique_id=621313010 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.97548, -3.723249, -130.92953)
+source_id = &"apos_0214"
+persistent_id = 22
+
+[node name="Token_apos_0215" parent="Tokens" unique_id=1031918947 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.17027, -3.664875, -125.833374)
+source_id = &"apos_0215"
+persistent_id = 23
+
+[node name="Token_apos_0216" parent="Tokens" unique_id=2025827063 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.02199, -1.2427379, 123.240875)
+source_id = &"apos_0216"
+persistent_id = 24
+
+[node name="Token_apos_0217" parent="Tokens" unique_id=2002724877 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.47937, -4.3339996, 68.802704)
+source_id = &"apos_0217"
+persistent_id = 25
+
+[node name="Token_apos_0218" parent="Tokens" unique_id=1876518086 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.26338, -4.3893776, 45.752796)
+source_id = &"apos_0218"
+persistent_id = 26
+
+[node name="Token_apos_0219" parent="Tokens" unique_id=688394992 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.10252, -4.370515, 38.240425)
+source_id = &"apos_0219"
+persistent_id = 27
+
+[node name="Token_apos_0220" parent="Tokens" unique_id=783726210 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.11241, -4.352539, 30.66724)
+source_id = &"apos_0220"
+persistent_id = 28
+
+[node name="Token_apos_0221" parent="Tokens" unique_id=1647092728 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.15692, -4.4694753, -48.969055)
+source_id = &"apos_0221"
+persistent_id = 29
+
+[node name="Token_apos_0222" parent="Tokens" unique_id=502042348 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.62267, -4.417447, -49.005463)
+source_id = &"apos_0222"
+persistent_id = 30
+
+[node name="Token_apos_0223" parent="Tokens" unique_id=1057694634 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.17654, 5.745087, 76.435616)
+source_id = &"apos_0223"
+persistent_id = 31
+
+[node name="Token_apos_0224" parent="Tokens" unique_id=2031522233 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42218933, -3.8479576, 148.87956)
+source_id = &"apos_0224"
+persistent_id = 32
+
+[node name="Token_apos_0225" parent="Tokens" unique_id=2130333820 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.64272, 9.252661, 148.73198)
+source_id = &"apos_0225"
+persistent_id = 33
+
+[node name="Token_apos_0226" parent="Tokens" unique_id=1522667064 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.1843, 9.252661, 148.89578)
+source_id = &"apos_0226"
+persistent_id = 34
+
+[node name="Token_apos_0227" parent="Tokens" unique_id=1268085680 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.01355, 9.252661, 153.5626)
+source_id = &"apos_0227"
+persistent_id = 35
+
+[node name="Token_apos_0228" parent="Tokens" unique_id=1937593413 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.63954, 9.252661, 154.17021)
+source_id = &"apos_0228"
+persistent_id = 36
+
+[node name="Token_apos_0229" parent="Tokens" unique_id=2040638647 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195.74037, 9.382935, 148.4621)
+source_id = &"apos_0229"
+persistent_id = 37
+
+[node name="Token_apos_0230" parent="Tokens" unique_id=249215872 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.67508, -2.9010425, -276.2582)
+source_id = &"apos_0230"
+persistent_id = 38
+
+[node name="Token_apos_0231" parent="Tokens" unique_id=597319824 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.15166, -1.668554, -290.7106)
+source_id = &"apos_0231"
+persistent_id = 39
+
+[node name="Token_apos_0232" parent="Tokens" unique_id=884299238 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.29137, 9.382935, 149.63974)
+source_id = &"apos_0232"
+persistent_id = 40
+
+[node name="Token_apos_0233" parent="Tokens" unique_id=2131902661 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.125543, -3.8479576, 132.96371)
+source_id = &"apos_0233"
+persistent_id = 41
+
+[node name="Token_apos_0234" parent="Tokens" unique_id=1990913965 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2331357, -3.8479576, 140.85828)
+source_id = &"apos_0234"
+persistent_id = 42
+
+[node name="Token_apos_0235" parent="Tokens" unique_id=1927586928 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.276564, -3.8479576, 148.87752)
+source_id = &"apos_0235"
+persistent_id = 43
+
+[node name="Token_apos_0236" parent="Tokens" unique_id=229833007 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40903625, -3.8479576, 132.93681)
+source_id = &"apos_0236"
+persistent_id = 44
+
+[node name="Token_apos_0237" parent="Tokens" unique_id=821476215 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.05113, -3.760787, -202.80559)
+source_id = &"apos_0237"
+persistent_id = 45
+
+[node name="Token_apos_0238" parent="Tokens" unique_id=1255504756 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4213592, -3.8479576, 141.00656)
+source_id = &"apos_0238"
+persistent_id = 46
+
+[node name="Token_apos_0239" parent="Tokens" unique_id=213882197 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.03918, -3.6763453, -69.78934)
+source_id = &"apos_0239"
+persistent_id = 47
+
+[node name="Token_apos_0240" parent="Tokens" unique_id=92328814 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.63205, -4.398906, -49.006397)
+source_id = &"apos_0240"
+persistent_id = 48
+
+[node name="Token_apos_0241" parent="Tokens" unique_id=470866655 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.01505, -4.4544363, -49.04738)
+source_id = &"apos_0241"
+persistent_id = 49
+
+[node name="Token_apos_0242" parent="Tokens" unique_id=1915026055 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.13785, -4.3445606, -57.842976)
+source_id = &"apos_0242"
+persistent_id = 50
+
+[node name="Token_apos_0243" parent="Tokens" unique_id=226037151 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.89058, 156.87001, 52.189877)
+source_id = &"apos_0243"
+persistent_id = 51
+
+[node name="Token_apos_0244" parent="Tokens" unique_id=43947915 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.1325, 156.87001, 48.28535)
+source_id = &"apos_0244"
+persistent_id = 52
+
+[node name="Token_apos_0245" parent="Tokens" unique_id=650197927 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.96533, 156.87001, 43.70765)
+source_id = &"apos_0245"
+persistent_id = 53
+
+[node name="Token_apos_0246" parent="Tokens" unique_id=994525751 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0467894, 168.9398, -38.348705)
+source_id = &"apos_0246"
+persistent_id = 54
+
+[node name="Token_apos_0247" parent="Tokens" unique_id=1396794912 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.385875, 168.95396, -31.188631)
+source_id = &"apos_0247"
+persistent_id = 55
+
+[node name="Token_apos_0248" parent="Tokens" unique_id=337214355 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.795187, 156.87001, -138.66328)
+source_id = &"apos_0248"
+persistent_id = 56
+
+[node name="Token_apos_0249" parent="Tokens" unique_id=151807784 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.41307, -4.502791, -26.927876)
+source_id = &"apos_0249"
+persistent_id = 57
+
+[node name="Token_apos_0250" parent="Tokens" unique_id=652076765 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.04446, -1.2359337, 119.23547)
+source_id = &"apos_0250"
+persistent_id = 58
+
+[node name="Token_apos_0251" parent="Tokens" unique_id=518063653 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.25932, -3.7607865, -189.9598)
+source_id = &"apos_0251"
+persistent_id = 59
+
+[node name="Token_apos_0252" parent="Tokens" unique_id=1326138509 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.16278, -4.339492, -117.908966)
+source_id = &"apos_0252"
+persistent_id = 60
+
+[node name="Token_apos_0253" parent="Tokens" unique_id=1155471397 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.6305, 172.28574, -49.163208)
+source_id = &"apos_0253"
+persistent_id = 61
+
+[node name="Token_apos_0254" parent="Tokens" unique_id=223191818 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.270325, 156.87001, -141.38542)
+source_id = &"apos_0254"
+persistent_id = 62
+
+[node name="Token_apos_0255" parent="Tokens" unique_id=1010308823 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.49454, 156.87001, -145.63121)
+source_id = &"apos_0255"
+persistent_id = 63
+
+[node name="Token_apos_0256" parent="Tokens" unique_id=2139391557 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.349888, 156.87001, -149.93665)
+source_id = &"apos_0256"
+persistent_id = 64
+
+[node name="Token_apos_0257" parent="Tokens" unique_id=166156979 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.269164, 168.95396, -34.83584)
+source_id = &"apos_0257"
+persistent_id = 65
+
+[node name="Token_apos_0258" parent="Tokens" unique_id=1358880215 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.906137, 156.87001, -142.49281)
+source_id = &"apos_0258"
+persistent_id = 66
+
+[node name="Token_apos_0259" parent="Tokens" unique_id=2009917284 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.02202, -1.2461354, 125.240906)
+source_id = &"apos_0259"
+persistent_id = 67
+
+[node name="Token_apos_0260" parent="Tokens" unique_id=1962634572 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.592674, -4.3325872, 85.5007)
+source_id = &"apos_0260"
+persistent_id = 68
+
+[node name="Token_apos_0261" parent="Tokens" unique_id=1606750366 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.107561, -3.8479576, 125.1766)
+source_id = &"apos_0261"
+persistent_id = 69
+
+[node name="Token_apos_0262" parent="Tokens" unique_id=643147303 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -162.07051, -4.339492, -118.133804)
+source_id = &"apos_0262"
+persistent_id = 70
+
+[node name="Token_apos_0263" parent="Tokens" unique_id=478115064 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.238, 156.87001, -147.04318)
+source_id = &"apos_0263"
+persistent_id = 71
+
+[node name="Token_apos_0264" parent="Tokens" unique_id=978434918 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.8407, 171.7799, -49.41865)
+source_id = &"apos_0264"
+persistent_id = 72
+
+[node name="Token_apos_0265" parent="Tokens" unique_id=567233111 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.63847, 156.87001, 34.5302)
+source_id = &"apos_0265"
+persistent_id = 73
+
+[node name="Token_apos_0266" parent="Tokens" unique_id=1304163038 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.05228, 156.87001, 34.493008)
+source_id = &"apos_0266"
+persistent_id = 74
+
+[node name="Token_apos_0267" parent="Tokens" unique_id=1622108028 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.25574, 156.87001, 34.567963)
+source_id = &"apos_0267"
+persistent_id = 75
+
+[node name="Token_apos_0268" parent="Tokens" unique_id=1968440670 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.935196, 156.87001, -146.09238)
+source_id = &"apos_0268"
+persistent_id = 76
+
+[node name="Token_apos_0269" parent="Tokens" unique_id=1386322754 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.46783, -4.502791, -29.90027)
+source_id = &"apos_0269"
+persistent_id = 77
+
+[node name="Token_apos_0270" parent="Tokens" unique_id=1216191153 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5667487, -3.8479576, 125.10202)
+source_id = &"apos_0270"
+persistent_id = 78
+
+[node name="Token_apos_0271" parent="Tokens" unique_id=1761211824 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.77839, -4.332686, 159.97409)
+source_id = &"apos_0271"
+persistent_id = 79
+
+[node name="Token_apos_0272" parent="Tokens" unique_id=645168033 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.86354, -4.339492, -118.02762)
+source_id = &"apos_0272"
+persistent_id = 80
+
+[node name="Token_apos_0273" parent="Tokens" unique_id=2009830892 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288.9491, 5.802373, 4.8659325)
+source_id = &"apos_0273"
+persistent_id = 81
+
+[node name="Token_apos_0274" parent="Tokens" unique_id=1685011408 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.59794, 156.87001, 55.193317)
+source_id = &"apos_0274"
+persistent_id = 82
+
+[node name="Token_apos_0275" parent="Tokens" unique_id=898219379 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.663994, 156.87001, 60.301144)
+source_id = &"apos_0275"
+persistent_id = 83
+
+[node name="Token_apos_0276" parent="Tokens" unique_id=553205543 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312.46362, -3.27534, 45.893578)
+source_id = &"apos_0276"
+persistent_id = 84
+
+[node name="Token_apos_0277" parent="Tokens" unique_id=142775668 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.9836, -3.3929095, 45.894737)
+source_id = &"apos_0277"
+persistent_id = 85
+
+[node name="Token_apos_0278" parent="Tokens" unique_id=368684946 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.78481, 156.87001, 46.631664)
+source_id = &"apos_0278"
+persistent_id = 86
+
+[node name="Token_apos_0279" parent="Tokens" unique_id=1657926280 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.46413, -4.502791, -32.975117)
+source_id = &"apos_0279"
+persistent_id = 87
+
+[node name="Token_apos_0280" parent="Tokens" unique_id=541398634 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.0445, -1.2393314, 121.235504)
+source_id = &"apos_0280"
+persistent_id = 88
+
+[node name="Token_apos_0281" parent="Tokens" unique_id=1730751607 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.56156, 6.97969, -63.070972)
+source_id = &"apos_0281"
+persistent_id = 89
+
+[node name="Token_apos_0282" parent="Tokens" unique_id=1055225407 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -179.33354, -3.7607865, -189.94188)
+source_id = &"apos_0282"
+persistent_id = 90
+
+[node name="Token_apos_0283" parent="Tokens" unique_id=1325733201 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.71951, 159.38435, -71.00341)
+source_id = &"apos_0283"
+persistent_id = 91
+
+[node name="Token_apos_0284" parent="Tokens" unique_id=559017252 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299.15717, -3.515883, 45.83321)
+source_id = &"apos_0284"
+persistent_id = 92
+
+[node name="Token_apos_0285" parent="Tokens" unique_id=384422384 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.560455, 156.87001, 47.0073)
+source_id = &"apos_0285"
+persistent_id = 93
+
+[node name="Token_apos_0286" parent="Tokens" unique_id=845122761 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.11396, 156.87001, 55.64712)
+source_id = &"apos_0286"
+persistent_id = 94
+
+[node name="Token_apos_0287" parent="Tokens" unique_id=135067002 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.24138, 156.87001, 38.844223)
+source_id = &"apos_0287"
+persistent_id = 95
+
+[node name="Token_apos_0288" parent="Tokens" unique_id=1453254449 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.573906, 156.87001, 32.426956)
+source_id = &"apos_0288"
+persistent_id = 96
+
+[node name="Token_apos_0289" parent="Tokens" unique_id=1452460756 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.63906, 156.87001, 32.858116)
+source_id = &"apos_0289"
+persistent_id = 97
+
+[node name="Token_apos_0290" parent="Tokens" unique_id=124680700 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -169.39648, -4.502791, -36.8297)
+source_id = &"apos_0290"
+persistent_id = 98
+
+[node name="Token_apos_0291" parent="Tokens" unique_id=356117658 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.69681, 6.979604, -63.464367)
+source_id = &"apos_0291"
+persistent_id = 99
+
+[node name="Token_apos_0292" parent="Tokens" unique_id=982989060 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.16477, 6.979647, -63.314568)
+source_id = &"apos_0292"
+persistent_id = 100
+
+[node name="Token_apos_0293" parent="Tokens" unique_id=1428399387 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.71661, -3.760787, -202.7713)
+source_id = &"apos_0293"
+persistent_id = 101
+
+[node name="Token_apos_0294" parent="Tokens" unique_id=1012843634 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.829956, 159.38307, -24.305552)
+source_id = &"apos_0294"
+persistent_id = 102
+
+[node name="Token_apos_0295" parent="Tokens" unique_id=1791447671 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.74643, 156.87001, 60.144802)
+source_id = &"apos_0295"
+persistent_id = 103
+
+[node name="Token_apos_0296" parent="Tokens" unique_id=1186106619 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.37074, 156.87001, 38.91071)
+source_id = &"apos_0296"
+persistent_id = 104
+
+[node name="Token_apos_0297" parent="Tokens" unique_id=1316464672 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.966763, -2.600957, -292.55942)
+source_id = &"apos_0297"
+persistent_id = 105
+
+[node name="Token_apos_0298" parent="Tokens" unique_id=1650892202 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.788662, -2.9010425, -287.6723)
+source_id = &"apos_0298"
+persistent_id = 106
+
+[node name="Token_apos_0299" parent="Tokens" unique_id=1996959252 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.9037, -2.9010425, -279.39682)
+source_id = &"apos_0299"
+persistent_id = 107
+
+[node name="Token_apos_0300" parent="Tokens" unique_id=1053877897 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.683002, -4.3251147, -214.0111)
+source_id = &"apos_0300"
+persistent_id = 108
+
+[node name="Token_apos_0301" parent="Tokens" unique_id=790663095 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.693115, -4.325468, -214.00896)
+source_id = &"apos_0301"
+persistent_id = 109
+
+[node name="Token_apos_0302" parent="Tokens" unique_id=146563398 instance=ExtResource("pyramid_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.06341, -4.325795, -214.00981)
+source_id = &"apos_0302"
+persistent_id = 110
+

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="rescue_child"]
+
+[node name="Rescues" type="Node3D" unique_id=1855662016]
+
+[node name="Child_apos_0061" parent="." unique_id=947832549 instance=ExtResource("rescue_child")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.49626, 0.009251671, 443.03107)
+source_id = &"apos_0061"
+species = 4
+
+[node name="Child_apos_0092" parent="." unique_id=565744435 instance=ExtResource("rescue_child")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 332.30106, 44.768787, 8.539185)
+source_id = &"apos_0092"
+persistent_id = 7
+species = 1
+
+[node name="Child_apos_0551" parent="." unique_id=878801845 instance=ExtResource("rescue_child")]
+transform = Transform3D(0.99992657, 0, -0.012116177, 0, 1, 0, 0.012116177, 0, 0.99992657, 355.59045, 5.1946173, -98.374146)
+source_id = &"apos_0551"
+persistent_id = 104
+
+[node name="Child_apos_0781" parent="." unique_id=1301902000 instance=ExtResource("rescue_child")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 119.303024, 3.01, 145.93172)
+source_id = &"apos_0781"
+persistent_id = 113
+species = 3
+

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_th3gu"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_s34vx"]
+[ext_resource type="PackedScene" path="res://generated/models/items-unionpass/items-unionpass.glb" id="3_ge6rt"]
+
+[node name="Quests" type="Node3D" unique_id=1304393166]
+script = ExtResource("1_th3gu")
+
+[node name="Quest_apos_0288" type="Node3D" parent="." unique_id=1523037749]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 60.7163, 115.151566, 137.1655)
+script = ExtResource("2_s34vx")
+source_id = &"apos_0288"
+actor_type = 17430
+item_id = 5
+persistent_id = 4
+flags = 159
+parameters = PackedInt32Array(384, 5, 81, 82)
+
+[node name="Quest_apos_0290" type="Node3D" parent="." unique_id=1042799961]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -81.2796, 100.89694, 87.682175)
+script = ExtResource("2_s34vx")
+source_id = &"apos_0290"
+actor_type = 18927
+item_id = 5
+persistent_id = 5
+flags = 1
+parameters = PackedInt32Array(5, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0290" unique_id=1125454337 instance=ExtResource("3_ge6rt")]

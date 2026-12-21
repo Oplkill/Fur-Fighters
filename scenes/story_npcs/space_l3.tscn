@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="Script" path="res://scripts/world_quack/security_actor.gd" id="route_actor"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-meercatnpc/npc-meercatnpc.glb" id="model_1"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/babies/babies.glb" id="model_2"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-alien/npc-alien.glb" id="model_3"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-spbear/enemies-spbear.glb" id="model_4"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0076" type="Marker3D" parent="."]
+transform = Transform3D(0.9897512, 0, 0.1428026, 0, 1, 0, -0.1428026, 0, 0.9897512, -12.704368, 0.96033907, 47.660522)
+script = ExtResource("story_actor")
+placement_id = &"apos_0076"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-meercatnpc/npc-meercatnpc.json"
+
+[node name="Model" parent="Npc_apos_0076" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0401" type="Marker3D" parent="."]
+transform = Transform3D(-0.8149199, 0, 0.5795736, 0, 1, 0, -0.5795736, 0, -0.8149199, -67.2, 1.4, -78.4)
+script = ExtResource("route_actor")
+placement_id = &"apos_0401"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-meercatnpc/npc-meercatnpc.json"
+
+[node name="Model" parent="Npc_apos_0401" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0438" type="Marker3D" parent="."]
+transform = Transform3D(1.6919391e-07, 0.999973, -0.0073523885, -1, 1.679786e-07, -1.6591332e-07, -1.6467379e-07, 0.0073523885, 0.999973, 634.63007, -119, -580.36414)
+script = ExtResource("story_actor")
+placement_id = &"apos_0438"
+use_scene_pose = true
+model_data_path = "res://generated/skeletons/babies/babies.json"
+
+[node name="Model" parent="Npc_apos_0438" instance=ExtResource("model_2")]
+
+[node name="Npc_apos_0440" type="Marker3D" parent="."]
+transform = Transform3D(-0.99980474, 0, 0.019759651, 0, 1, 0, -0.019759651, 0, -0.99980474, 86.787224, 32.13591, -74.744736)
+script = ExtResource("story_actor")
+placement_id = &"apos_0440"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-alien/npc-alien.json"
+
+[node name="Model" parent="Npc_apos_0440" instance=ExtResource("model_3")]
+
+[node name="Npc_apos_0471" type="Marker3D" parent="."]
+transform = Transform3D(-0.9395254, 0.34202012, 0.017726876, -0.34195927, -0.9396926, 0.0064520547, 0.018864546, 4.6159368e-10, 0.999822, 485.745, 126.10182, 149.91452)
+script = ExtResource("story_actor")
+placement_id = &"apos_0471"
+use_scene_pose = true
+model_data_path = "res://generated/combat/enemies/models/enemies-spbear/enemies-spbear.json"
+
+[node name="Model" parent="Npc_apos_0471" instance=ExtResource("model_4")]

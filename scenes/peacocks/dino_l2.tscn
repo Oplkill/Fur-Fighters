@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_1o8gj"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/peacock.gd" id="2_jkioo"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.glb" id="3_tkxi2"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-rlauncher/weapons-rlauncher.glb" id="4_wiijg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v24cn"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tw6ck"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vqje2"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s040k"]
+size = Vector3(1.8, 4, 1.8)
+
+[node name="Peacocks" type="Node3D" unique_id=1740763672]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=937468192]
+script = ExtResource("1_1o8gj")
+level_key = &"dino_l2"
+source_sha256 = "2bdb9f6d78e6af6d6f9e35f03d3817d7873b18adbda4fd19b7d07ef5740079ac"
+
+[node name="apos_0261_fc52" type="CharacterBody3D" parent="Enemies" unique_id=915430014]
+transform = Transform3D(0.122032106, 0, 0.9925262, 0, 1, 0, -0.9925262, 0, 0.122032106, 62.530304, 12.85, -231.90465)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_jkioo")
+source_id = &"apos_0261"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": false,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/dinopcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0261_fc52" unique_id=1206172461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_v24cn")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0261_fc52" unique_id=1922437850 instance=ExtResource("3_tkxi2")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0261_fc52" unique_id=1126461989 instance=ExtResource("4_wiijg")]
+top_level = true
+
+[node name="apos_0418_fc52" type="CharacterBody3D" parent="Enemies" unique_id=1121397875]
+transform = Transform3D(0.110431924, 0, -0.99388367, 0, 1, 0, 0.99388367, 0, 0.110431924, 153.56746, 13.057678, -331.51498)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_jkioo")
+source_id = &"apos_0418"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": false,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/dinopcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0418_fc52" unique_id=1681686966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_tw6ck")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0418_fc52" unique_id=1130557157 instance=ExtResource("3_tkxi2")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0418_fc52" unique_id=752623704 instance=ExtResource("4_wiijg")]
+top_level = true
+
+[node name="apos_0419_fc52" type="CharacterBody3D" parent="Enemies" unique_id=1258289146]
+transform = Transform3D(-0.16284661, 0, -0.9866514, 0, 1, 0, 0.9866514, 0, -0.16284661, 153.24446, 13.057678, -315.62283)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_jkioo")
+source_id = &"apos_0419"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": false,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/dinopcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0419_fc52" unique_id=1527023415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_vqje2")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0419_fc52" unique_id=1970688125 instance=ExtResource("3_tkxi2")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0419_fc52" unique_id=1204066305 instance=ExtResource("4_wiijg")]
+top_level = true
+
+[node name="apos_0434_fc52" type="CharacterBody3D" parent="Enemies" unique_id=1156369209]
+transform = Transform3D(-0.4177118, 0, -0.9085796, 0, 1, 0, 0.9085796, 0, -0.4177118, 296.58307, 6.317119, -312.61444)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_jkioo")
+source_id = &"apos_0434"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": false,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/dinopcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinopcock/enemies-dinopcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0434_fc52" unique_id=1569477727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_s040k")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0434_fc52" unique_id=153136817 instance=ExtResource("3_tkxi2")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0434_fc52" unique_id=1608070747 instance=ExtResource("4_wiijg")]
+top_level = true

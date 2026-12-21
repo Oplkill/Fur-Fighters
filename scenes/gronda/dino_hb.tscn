@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_lfmce"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/gronda.gd" id="2_jiyk3"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/gronda_part.gd" id="3_groof"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-gronda/enemies-gronda.glb" id="4_7mnes"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yre6f"]
+size = Vector3(8, 16, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ybbei"]
+size = Vector3(8, 4, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3d35s"]
+size = Vector3(5, 7, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73gh5"]
+size = Vector3(8, 16, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_srb2i"]
+size = Vector3(8, 4, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r40ni"]
+size = Vector3(5, 7, 5)
+
+[node name="Gronda" type="Node3D" unique_id=1697356674]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1767956515]
+script = ExtResource("1_lfmce")
+level_key = &"dino_hb"
+source_sha256 = "57a2e1f78488b6cd3c6a0c45ece40dc3b84f9995885a562edd09f2523a4892ea"
+
+[node name="apos_0000_698a" type="CharacterBody3D" parent="Enemies" unique_id=334033048]
+transform = Transform3D(0.5432993, 0, 0.8395391, 0, 1, 0, -0.8395391, 0, 0.5432993, -65.89261, 1.3494959, -8.682989)
+collision_layer = 0
+collision_mask = 0
+floor_snap_length = 0.15
+script = ExtResource("2_jiyk3")
+source_id = &"apos_0000"
+actor_type = 27018
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 0.0,
+"melee": 2.0,
+"melee_damage": 4.0,
+"melee_range": 25.0,
+"shot_damage": 0.0,
+"speed": 0.3,
+"taunt": 1.0,
+"walk": 0.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"base_bounds": [-4.0, 4.0, 0.0, 4.0, -4.0, 4.0],
+"base_flags": 14.0,
+"bounds": [-4.0, 4.0, 0.0, 16.0, -4.0, 16.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.6, 0.4, 0.4, 0.4],
+"constructor": 4593496.0,
+"damage_category": 5.0,
+"damage_state": 8.0,
+"death_back": 3.0,
+"death_front": 3.0,
+"grip": [0.0, 0.5, 0.1],
+"ground_query_bounds": [-0.5, 0.5],
+"hat": null,
+"hat_scene": "",
+"health": 200.0,
+"hidden_bones": [17.0, 18.0, 19.0, 20.0],
+"hit_back": 4.0,
+"hit_front": 4.0,
+"initializer": 4593286.0,
+"limb_bone": 17.0,
+"limb_bounds": [-2.5, 2.5, -2.5, 4.5, -2.5, 2.5],
+"limb_flags": 270664791.0,
+"model": "enemies/gronda.skl",
+"name": "Gronda",
+"native_actor_flags": 32768.0,
+"native_config_flags": 329.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-gronda/enemies-gronda.json",
+"scene": "res://generated/combat/enemies/models/enemies-gronda/enemies-gronda.glb"
+},
+"scale": 2.0,
+"shot_period": 0.0,
+"type": 27018.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 17.0,
+"weapon_scene": "",
+"world_aligned_bones": [10.0, 11.0, 12.0, 7.0, 8.0, 9.0, 4.0, 5.0, 6.0, 1.0, 2.0, 3.0]
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0000_698a" unique_id=1688097539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 6)
+shape = SubResource("BoxShape3D_yre6f")
+disabled = true
+
+[node name="Base" type="AnimatableBody3D" parent="Enemies/apos_0000_698a" unique_id=701553217]
+collision_layer = 0
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("3_groof")
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0000_698a/Base" unique_id=1147611202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_ybbei")
+
+[node name="Limb" type="AnimatableBody3D" parent="Enemies/apos_0000_698a" unique_id=1517185086]
+collision_layer = 0
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("3_groof")
+radial_receiver = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0000_698a/Limb" unique_id=215523795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_3d35s")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0000_698a" unique_id=1431827286 instance=ExtResource("4_7mnes")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="apos_0066_698a" type="CharacterBody3D" parent="Enemies" unique_id=7832246]
+transform = Transform3D(0.5432993, 0, 0.8395391, 0, 1, 0, -0.8395391, 0, 0.5432993, -215.1918, 1.3494959, -8.185325)
+collision_layer = 0
+collision_mask = 0
+floor_snap_length = 0.15
+script = ExtResource("2_jiyk3")
+source_id = &"apos_0066"
+actor_type = 27018
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 0.0,
+"melee": 2.0,
+"melee_damage": 4.0,
+"melee_range": 25.0,
+"shot_damage": 0.0,
+"speed": 0.3,
+"taunt": 1.0,
+"walk": 0.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"base_bounds": [-4.0, 4.0, 0.0, 4.0, -4.0, 4.0],
+"base_flags": 14.0,
+"bounds": [-4.0, 4.0, 0.0, 16.0, -4.0, 16.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.6, 0.4, 0.4, 0.4],
+"constructor": 4593496.0,
+"damage_category": 5.0,
+"damage_state": 8.0,
+"death_back": 3.0,
+"death_front": 3.0,
+"grip": [0.0, 0.5, 0.1],
+"ground_query_bounds": [-0.5, 0.5],
+"hat": null,
+"hat_scene": "",
+"health": 200.0,
+"hidden_bones": [17.0, 18.0, 19.0, 20.0],
+"hit_back": 4.0,
+"hit_front": 4.0,
+"initializer": 4593286.0,
+"limb_bone": 17.0,
+"limb_bounds": [-2.5, 2.5, -2.5, 4.5, -2.5, 2.5],
+"limb_flags": 270664791.0,
+"model": "enemies/gronda.skl",
+"name": "Gronda",
+"native_actor_flags": 32768.0,
+"native_config_flags": 329.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-gronda/enemies-gronda.json",
+"scene": "res://generated/combat/enemies/models/enemies-gronda/enemies-gronda.glb"
+},
+"scale": 2.0,
+"shot_period": 0.0,
+"type": 27018.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 17.0,
+"weapon_scene": "",
+"world_aligned_bones": [10.0, 11.0, 12.0, 7.0, 8.0, 9.0, 4.0, 5.0, 6.0, 1.0, 2.0, 3.0]
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0066_698a" unique_id=656221682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 6)
+shape = SubResource("BoxShape3D_73gh5")
+disabled = true
+
+[node name="Base" type="AnimatableBody3D" parent="Enemies/apos_0066_698a" unique_id=124173486]
+collision_layer = 0
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("3_groof")
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0066_698a/Base" unique_id=70189782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_srb2i")
+
+[node name="Limb" type="AnimatableBody3D" parent="Enemies/apos_0066_698a" unique_id=163414724]
+collision_layer = 0
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("3_groof")
+radial_receiver = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0066_698a/Limb" unique_id=1836157869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_r40ni")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0066_698a" unique_id=1419808213 instance=ExtResource("4_7mnes")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

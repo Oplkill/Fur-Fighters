@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interface/performance_overlay.gd" id="1_performance"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_performance"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02, 0.02, 0.02, 1)
+
+[node name="PerformanceOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+script = ExtResource("1_performance")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(0, 85)
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -446.0
+offset_top = 108.0
+offset_right = -8.0
+offset_bottom = 193.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_performance")
+
+[node name="Lines" type="Label" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 14

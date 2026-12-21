@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bad_place/imps.tscn" id="imps"]
+[ext_resource type="PackedScene" path="res://scenes/bad_place/flight_queries.tscn" id="flight_queries"]
+
+[ext_resource type="Script" path="res://scripts/bad_place/bad_place.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story"]
+[ext_resource type="PackedScene" path="res://scenes/bad_place/fox_body.tscn" id="fox"]
+[ext_resource type="PackedScene" path="res://generated/bad_place_story/npc-bad_beaver/npc-bad_beaver.glb" id="npc_357"]
+[ext_resource type="PackedScene" path="res://generated/bad_place_story/npc-bear_on_rack/npc-bear_on_rack.glb" id="npc_721"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-roofus_mask/bearitems-roofus_mask.glb" id="mask_10"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-bungalow_mask/bearitems-bungalow_mask.glb" id="mask_378"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-rico_mask/bearitems-rico_mask.glb" id="mask_379"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-tweek_mask/bearitems-tweek_mask.glb" id="mask_380"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-chang_mask/bearitems-chang_mask.glb" id="mask_381"]
+
+[node name="BadPlace" type="Node3D"]
+script = ExtResource("room")
+memory_ids = Dictionary[StringName, int]({&"apos_0767": 107, &"apos_0768": 108, &"apos_0769": 109, &"apos_0770": 110, &"apos_0828": 111, &"apos_0835": 112})
+
+[node name="Imps" parent="." instance=ExtResource("imps")]
+
+[node name="FlightQueries" parent="." instance=ExtResource("flight_queries")]
+
+[node name="Foxes" type="Node3D" parent="."]
+
+[node name="apos_0010" parent="Foxes" instance=ExtResource("fox")]
+max_health = 100
+constructed_height_offset = -2.13506413
+mask_model = ExtResource("mask_10")
+mask_bone = 3
+mask_scale = 1.5
+
+[node name="apos_0378" parent="Foxes" instance=ExtResource("fox")]
+max_health = 100
+constructed_height_offset = -2.13506413
+mask_model = ExtResource("mask_378")
+mask_bone = 3
+mask_scale = 1.5
+
+[node name="apos_0379" parent="Foxes" instance=ExtResource("fox")]
+max_health = 100
+constructed_height_offset = -2.13506413
+mask_model = ExtResource("mask_379")
+mask_bone = 3
+mask_scale = 1.5
+
+[node name="apos_0380" parent="Foxes" instance=ExtResource("fox")]
+max_health = 100
+constructed_height_offset = -2.13506413
+mask_model = ExtResource("mask_380")
+mask_bone = 3
+mask_scale = 1.5
+
+[node name="apos_0381" parent="Foxes" instance=ExtResource("fox")]
+max_health = 100
+constructed_height_offset = -2.13506413
+mask_model = ExtResource("mask_381")
+mask_bone = 3
+mask_scale = 1.5
+
+[node name="StoryActors" type="Node3D" parent="."]
+
+[node name="apos_0357" type="Marker3D" parent="StoryActors"]
+script = ExtResource("story")
+placement_id = &"apos_0357"
+construction_shift = Vector3(0, 0.0141742229, 0)
+model_data_path = "res://generated/bad_place_story/npc-bad_beaver/npc-bad_beaver.json"
+
+[node name="Model" parent="StoryActors/apos_0357" instance=ExtResource("npc_357")]
+
+[node name="apos_0721" type="Marker3D" parent="StoryActors"]
+script = ExtResource("story")
+placement_id = &"apos_0721"
+construction_shift = Vector3(0, 0, 0)
+model_data_path = "res://generated/bad_place_story/npc-bear_on_rack/npc-bear_on_rack.json"
+
+[node name="Model" parent="StoryActors/apos_0721" instance=ExtResource("npc_721")]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Cinematic"
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.08
+anchor_top = 0.80
+anchor_right = 0.92
+anchor_bottom = 0.95
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

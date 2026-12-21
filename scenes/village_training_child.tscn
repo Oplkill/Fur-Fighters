@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/training_child.gd" id="child"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/babies/babies.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="SourceBounds"]
+size = Vector3(1.5, 1.25, 1.5)
+
+[node name="VillageTrainingChild" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 75
+script = ExtResource("child")
+
+[node name="Bounds" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.625, 0)
+shape = SubResource("SourceBounds")
+
+[node name="Model" parent="." instance=ExtResource("model")]

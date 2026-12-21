@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dig_passages.gd" id="1_fed20"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/furfighters/sample_0026.wav" id="2_uv6a3"]
+[ext_resource type="Script" path="res://scripts/dig_passage.gd" id="3_m42eo"]
+[ext_resource type="PackedScene" path="res://generated/models/rubble/rubble.glb" id="4_ohyv1"]
+
+[node name="DigPassages" type="Node3D" unique_id=1325540131]
+script = ExtResource("1_fed20")
+effect = ExtResource("2_uv6a3")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=331761353]
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1702831594]
+layer = 4
+
+[node name="Fade" type="ColorRect" parent="Overlay" unique_id=1333545398]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Rubble_apos_0000" type="Marker3D" parent="." unique_id=1266642984]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -44.52099, 293.70172, 155.22516)
+script = ExtResource("3_m42eo")
+source_id = &"apos_0000"
+destination_id = &"apos_0001"
+
+[node name="Rubble" type="Node3D" parent="Rubble_apos_0000" unique_id=1683715711 instance=ExtResource("4_ohyv1")]
+
+[node name="Rubble_apos_0001" type="Marker3D" parent="." unique_id=677437069]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -30.816708, 293.70172, 150.18956)
+script = ExtResource("3_m42eo")
+source_id = &"apos_0001"
+destination_id = &"apos_0000"
+
+[node name="Rubble" type="Node3D" parent="Rubble_apos_0001" unique_id=1795747461 instance=ExtResource("4_ohyv1")]
+
+[node name="Rubble_apos_0062" type="Marker3D" parent="." unique_id=56137459]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -73.84588, 294.96613, -91.49133)
+script = ExtResource("3_m42eo")
+source_id = &"apos_0062"
+destination_id = &"apos_0063"
+
+[node name="Rubble" type="Node3D" parent="Rubble_apos_0062" unique_id=893230143 instance=ExtResource("4_ohyv1")]
+
+[node name="Rubble_apos_0063" type="Marker3D" parent="." unique_id=2041380874]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 98.63786, 277.94498, -254.62895)
+script = ExtResource("3_m42eo")
+source_id = &"apos_0063"
+destination_id = &"apos_0062"
+
+[node name="Rubble" type="Node3D" parent="Rubble_apos_0063" unique_id=402066100 instance=ExtResource("4_ohyv1")]

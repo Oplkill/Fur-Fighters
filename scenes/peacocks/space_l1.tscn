@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_1aadu"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/peacock.gd" id="2_7clts"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-sppcock/enemies-sppcock.glb" id="3_8yfkm"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-rlauncher/weapons-rlauncher.glb" id="4_ww5x1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nuy7m"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qdpvx"]
+size = Vector3(1.8, 4, 1.8)
+
+[node name="Peacocks" type="Node3D" unique_id=1548433908]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1778667336]
+script = ExtResource("1_1aadu")
+level_key = &"space_l1"
+source_sha256 = "2ceeeec5f9cdd835fea26478a84155a011d0a872fc7d51e0217f8beb35517f78"
+
+[node name="apos_0585_fc52" type="CharacterBody3D" parent="Enemies" unique_id=1739480289]
+transform = Transform3D(-0.43440843, 0, -0.900716, 0, 1, 0, 0.900716, 0, -0.43440843, 111.07115, 0.1707882, -191.2979)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_7clts")
+source_id = &"apos_0585"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": true,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/sppcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-sppcock/enemies-sppcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-sppcock/enemies-sppcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0585_fc52" unique_id=1880868724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_nuy7m")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0585_fc52" unique_id=383987835 instance=ExtResource("3_8yfkm")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0585_fc52" unique_id=1126461989 instance=ExtResource("4_ww5x1")]
+top_level = true
+
+[node name="apos_0586_fc52" type="CharacterBody3D" parent="Enemies" unique_id=277769908]
+transform = Transform3D(-0.43440843, 0, -0.900716, 0, 1, 0, 0.900716, 0, -0.43440843, 163.82355, 0.17079741, -209.2138)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_7clts")
+source_id = &"apos_0586"
+actor_type = 64594
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 4.0,
+"melee": 9.0,
+"melee_damage": 15.0,
+"melee_range": 6.0,
+"shot_damage": 15.0,
+"speed": 0.29999998,
+"taunt": 11.0,
+"walk": 6.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.6, 0.4, 0.6, 0.4, 0.8, 0.4, 0.8, 0.4, 0.4, 0.4, 0.8, 0.8],
+"constructor": 4773250.0,
+"death_back": 8.0,
+"death_front": 3.0,
+"grip": [0.0, 0.0, -0.5],
+"hat": null,
+"hat_scene": "",
+"head_chain": [2.0, 3.0, 5.0],
+"head_pivot": 2.0,
+"head_tracking": true,
+"health": 20.0,
+"hit_back": 1.0,
+"hit_front": 1.0,
+"initializer": 4773150.0,
+"model": "enemies/sppcock.skl",
+"name": "Peacock",
+"native_actor_flags": 18.0,
+"native_config_flags": 261.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-sppcock/enemies-sppcock.json",
+"scene": "res://generated/combat/enemies/models/enemies-sppcock/enemies-sppcock.glb"
+},
+"rocket_radius": 9.0,
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 64594.0,
+"unused_rocket_speed_setting": 180.0,
+"variant": 0.0,
+"weapon": "Weapons/rlauncher.r2",
+"weapon_angles": [1.5, 0.0, -0.5],
+"weapon_bone": 12.0,
+"weapon_scene": "res://generated/models/weapons-rlauncher/weapons-rlauncher.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0586_fc52" unique_id=1956097438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_qdpvx")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0586_fc52" unique_id=1133484453 instance=ExtResource("3_8yfkm")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0586_fc52" unique_id=930731841 instance=ExtResource("4_ww5x1")]
+top_level = true

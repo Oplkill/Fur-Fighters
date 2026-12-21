@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jungle/jungle.gd" id="jungle"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="actor"]
+[ext_resource type="PackedScene" path="res://generated/jungle_story/npc-bear_npc/npc-bear_npc.glb" id="npc-bear_npc"]
+[ext_resource type="PackedScene" path="res://generated/jungle_story/npc-beetleold/npc-beetleold.glb" id="npc-beetleold"]
+[ext_resource type="PackedScene" path="res://generated/jungle_story/npc-beetleyn/npc-beetleyn.glb" id="npc-beetleyn"]
+[ext_resource type="PackedScene" path="res://generated/jungle_story/npc-elle/npc-elle.glb" id="npc-elle"]
+
+[node name="JungleStory" type="Node3D"]
+script = ExtResource("jungle")
+memory_ids = Dictionary[StringName, int]({&"apos_0615": 120, &"apos_0632": 121, &"apos_0647": 122})
+retired_callbacks = Array[StringName]([&"apos_0612", &"apos_0613", &"apos_0614"])
+
+[node name="StoryActors" type="Node3D" parent="."]
+
+[node name="Story_apos_0321" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0321"
+construction_shift = Vector3(0, -5.61317223, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0321" instance=ExtResource("npc-beetleyn")]
+
+[node name="Story_apos_0322" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0322"
+construction_shift = Vector3(0, -5.61317223, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0322" instance=ExtResource("npc-beetleyn")]
+
+[node name="Story_apos_0323" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0323"
+construction_shift = Vector3(0, -5.61317223, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0323" instance=ExtResource("npc-beetleyn")]
+
+[node name="Story_apos_0324" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0324"
+construction_shift = Vector3(0, -5.61317226, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0324" instance=ExtResource("npc-beetleyn")]
+
+[node name="Story_apos_0325" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0325"
+construction_shift = Vector3(0, -5.61317226, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0325" instance=ExtResource("npc-beetleyn")]
+
+[node name="Story_apos_0326" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0326"
+construction_shift = Vector3(0.00120544434, 0.374693394, -0.00032043457)
+model_data_path = "res://generated/jungle_story/npc-bear_npc/npc-bear_npc.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0326" instance=ExtResource("npc-bear_npc")]
+
+[node name="Story_apos_0356" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0356"
+construction_shift = Vector3(0, 0, 0)
+model_data_path = "res://generated/jungle_story/npc-beetleold/npc-beetleold.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0356" instance=ExtResource("npc-beetleold")]
+
+[node name="Story_apos_0464" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0464"
+construction_shift = Vector3(0, 0, 0)
+model_data_path = "res://generated/jungle_story/npc-elle/npc-elle.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0464" instance=ExtResource("npc-elle")]
+
+[node name="Story_apos_0627" type="Marker3D" parent="StoryActors"]
+script = ExtResource("actor")
+placement_id = &"apos_0627"
+construction_shift = Vector3(-0.00405883789, -0.00766158104, 0.00273132324)
+model_data_path = "res://generated/jungle_story/npc-bear_npc/npc-bear_npc.json"
+
+[node name="Model" parent="StoryActors/Story_apos_0627" instance=ExtResource("npc-bear_npc")]
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="MuzzleSource" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false

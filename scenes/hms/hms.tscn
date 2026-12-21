@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hms/hms.gd" id="ship"]
+[ext_resource type="Script" path="res://scripts/hms/mounted_inputs.gd" id="controls"]
+[ext_resource type="Script" path="res://scripts/dinos_downstairs/story_rig.gd" id="pilot"]
+[ext_resource type="PackedScene" path="res://generated/final_l1_story/npc-flying_bear/npc-flying_bear.glb" id="flying_bear"]
+
+[ext_resource type="Script" path="res://scripts/hms/hornet.gd" id="hornet_script"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb" id="finbear"]
+[ext_resource type="PackedScene" path="res://generated/models/hornet/hornet.glb" id="hornet"]
+[ext_resource type="PackedScene" path="res://generated/models/hornetgear/hornetgear.glb" id="hornetgear"]
+[ext_resource type="PackedScene" path="res://generated/models/hornet_glass/hornet_glass.glb" id="hornet_glass"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0017.wav" id="hornet_engine"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0015.wav" id="hornet_impact"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0023.wav" id="hornet_hit"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0024.wav" id="hornet_fall"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0000.wav" id="hornet_canopy"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l1/sample_0022.wav" id="hornet_pilot_rise"]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="viggo_actor"]
+[ext_resource type="PackedScene" path="res://generated/final_l2_story/viggonpc/viggonpc.glb" id="viggo_model"]
+
+[sub_resource type="BoxShape3D" id="hornet_bounds"]
+size = Vector3(1.5, 2.29, 1.76)
+
+[node name="HmsViggolina" type="Node3D"]
+script = ExtResource("ship")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0620": 106,
+&"apos_0621": 107,
+&"apos_0622": 108,
+&"apos_0623": 109,
+&"apos_0624": 110,
+&"apos_0625": 111,
+&"apos_0626": 112,
+&"apos_0627": 113,
+&"apos_0628": 114,
+&"apos_0629": 115,
+&"apos_0630": 116,
+&"apos_0631": 117,
+&"apos_0632": 118,
+&"apos_0633": 119,
+&"apos_0634": 120,
+&"apos_0635": 121,
+&"apos_0636": 122,
+&"apos_0637": 123,
+&"apos_0638": 124,
+&"apos_0639": 125,
+&"apos_0640": 126,
+&"apos_0641": 127,
+&"apos_0642": 128,
+&"apos_0643": 129,
+&"apos_0644": 130,
+&"apos_0646": 131,
+&"apos_0647": 132,
+&"apos_0648": 133,
+&"apos_0686": 134,
+&"apos_0761": 135,
+&"apos_0765": 136
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="AircraftLeft" type="Label" parent="Captions"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -290.0
+offset_right = -24.0
+offset_top = 57.0
+offset_bottom = 90.0
+grow_horizontal = 0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 19
+
+[node name="MountedInput" type="Node3D" parent="."]
+script = ExtResource("controls")
+
+[node name="DeckRocketOwner" type="StaticBody3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pilots" type="Node3D" parent="."]
+
+[node name="Pilot_0842" type="Marker3D" parent="Pilots"]
+script = ExtResource("pilot")
+placement_id = &"apos_0842"
+model_data_path = "res://generated/final_l1_story/npc-flying_bear/npc-flying_bear.json"
+
+[node name="Model" parent="Pilots/Pilot_0842" instance=ExtResource("flying_bear")]
+
+[node name="Pilot_0846" type="Marker3D" parent="Pilots"]
+script = ExtResource("pilot")
+placement_id = &"apos_0846"
+model_data_path = "res://generated/final_l1_story/npc-flying_bear/npc-flying_bear.json"
+
+[node name="Model" parent="Pilots/Pilot_0846" instance=ExtResource("flying_bear")]
+
+[node name="Pilot_0858" type="Marker3D" parent="Pilots"]
+script = ExtResource("pilot")
+placement_id = &"apos_0858"
+model_data_path = "res://generated/final_l1_story/npc-flying_bear/npc-flying_bear.json"
+
+[node name="Model" parent="Pilots/Pilot_0858" instance=ExtResource("flying_bear")]
+
+[node name="Pilot_0861" type="Marker3D" parent="Pilots"]
+script = ExtResource("pilot")
+placement_id = &"apos_0861"
+model_data_path = "res://generated/final_l1_story/npc-flying_bear/npc-flying_bear.json"
+
+[node name="Model" parent="Pilots/Pilot_0861" instance=ExtResource("flying_bear")]
+
+[node name="Hornet" type="Node3D" parent="."]
+script = ExtResource("hornet_script")
+thrust_sample = ExtResource("hornet_engine")
+impact_sample = ExtResource("hornet_impact")
+hit_sample = ExtResource("hornet_hit")
+fall_sample = ExtResource("hornet_fall")
+canopy_sample = ExtResource("hornet_canopy")
+pilot_sample = ExtResource("hornet_pilot_rise")
+pilot_clip_data = "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json"
+
+[node name="Hull" parent="Hornet" instance=ExtResource("hornet")]
+
+[node name="Gear" parent="Hornet" instance=ExtResource("hornetgear")]
+
+[node name="Pilot" parent="Hornet" instance=ExtResource("finbear")]
+
+[node name="Canopy" parent="Hornet" instance=ExtResource("hornet_glass")]
+
+[node name="Eject" type="Node3D" parent="Hornet"]
+
+[node name="DamageZone" type="Area3D" parent="Hornet"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Hornet/DamageZone"]
+position = Vector3(0, 0.645, 0.17)
+shape = SubResource("hornet_bounds")
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="Hornet"]
+bus = &"Effects"
+unit_size = 32.0
+max_distance = 360.0
+
+[node name="Rolling" type="AudioStreamPlayer3D" parent="Hornet"]
+bus = &"Effects"
+unit_size = 32.0
+max_distance = 360.0
+
+[node name="Event" type="AudioStreamPlayer3D" parent="Hornet"]
+bus = &"Effects"
+unit_size = 32.0
+max_distance = 360.0
+
+[node name="Falling" type="AudioStreamPlayer3D" parent="Hornet"]
+bus = &"Effects"
+unit_size = 32.0
+max_distance = 360.0
+
+[node name="Viggo" type="Marker3D" parent="."]
+transform = Transform3D(-0.005366623401641846, 0, -0.9999855756759644, -0, 1, -0, 0.9999855756759644, 0, -0.005366623401641846, -537.92724609375, 128.1705474853516, -182.3058624267578)
+script = ExtResource("viggo_actor")
+model_data_path = "res://generated/final_l2_story/viggonpc/viggonpc.json"
+placement_id = &"apos_0557"
+construction_shift = Vector3(0, -0.1955718994140625, 0)
+
+[node name="Model" parent="Viggo" instance=ExtResource("viggo_model")]

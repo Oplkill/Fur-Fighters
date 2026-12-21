@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="Script" path="res://scripts/world_quack/security_actor.gd" id="route_actor"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-spaceduck/npc-spaceduck.glb" id="model_1"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0229" type="Marker3D" parent="."]
+transform = Transform3D(0.96555656, 0, 0.26019332, 0, 1, 0, -0.26019332, 0, 0.96555656, -267.38495, 8.246653, -299.054)
+script = ExtResource("route_actor")
+placement_id = &"apos_0229"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0229" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0230" type="Marker3D" parent="."]
+transform = Transform3D(0.9998436, 0, -0.017684072, 0, 1, 0, 0.017684072, 0, 0.9998436, -263.21008, 8.242306, -299.05896)
+script = ExtResource("story_actor")
+placement_id = &"apos_0230"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0230" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0231" type="Marker3D" parent="."]
+transform = Transform3D(0.8798393, 0, -0.47527128, 0, 1, 0, 0.47527128, 0, 0.8798393, -258.68063, 8.254269, -299.06516)
+script = ExtResource("route_actor")
+placement_id = &"apos_0231"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0231" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0247" type="Marker3D" parent="."]
+transform = Transform3D(0.5007695, 0, 0.8655807, 0, 1, 0, -0.8655807, 0, 0.5007695, -119.71998, -9.617591, -320.38486)
+script = ExtResource("story_actor")
+placement_id = &"apos_0247"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0247" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0279" type="Marker3D" parent="."]
+transform = Transform3D(-0.7545334, 0, -0.6562617, 0, 1, 0, 0.6562617, 0, -0.7545334, -91.709305, 0.55366766, -213.27007)
+script = ExtResource("route_actor")
+placement_id = &"apos_0279"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0279" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0295" type="Marker3D" parent="."]
+transform = Transform3D(0.30993086, 0, 0.9507591, 0, 1, 0, -0.9507591, 0, 0.30993086, -155.77322, 48.641296, -143.12996)
+script = ExtResource("story_actor")
+placement_id = &"apos_0295"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0295" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0338" type="Marker3D" parent="."]
+transform = Transform3D(-0.6066209, 0, 0.79499125, 0, 1, 0, -0.79499125, 0, -0.6066209, -390.28018, -11.185589, -260.6362)
+script = ExtResource("story_actor")
+placement_id = &"apos_0338"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0338" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0472" type="Marker3D" parent="."]
+transform = Transform3D(0.9998436, 0, -0.017684072, 0, 1, 0, 0.017684072, 0, 0.9998436, -269.07837, 6.168383, -275.91318)
+script = ExtResource("story_actor")
+placement_id = &"apos_0472"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0472" instance=ExtResource("model_1")]

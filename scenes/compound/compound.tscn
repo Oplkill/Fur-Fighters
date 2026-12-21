@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/compound/compound.gd" id="compound"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story"]
+[ext_resource type="PackedScene" path="res://generated/compound_story/enemies-dambear/enemies-dambear.glb" id="enemies-dambear"]
+[ext_resource type="PackedScene" path="res://generated/compound_story/npc-beaver/npc-beaver.glb" id="npc-beaver"]
+
+[node name="Compound" type="Node3D"]
+script = ExtResource("compound")
+memory_ids = Dictionary[StringName, int]({&"apos_0504": 113, &"apos_0505": 114, &"apos_0649": 115})
+
+[node name="StoryActors" type="Node3D" parent="."]
+
+[node name="apos_0252" type="Marker3D" parent="StoryActors"]
+script = ExtResource("story")
+placement_id = &"apos_0252"
+construction_shift = Vector3(0, -1.29943275, 0)
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="StoryActors/apos_0252" instance=ExtResource("npc-beaver")]
+
+[node name="apos_0253" type="Marker3D" parent="StoryActors"]
+script = ExtResource("story")
+placement_id = &"apos_0253"
+construction_shift = Vector3(0, -0.195652008, 0.000244140625)
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="StoryActors/apos_0253" instance=ExtResource("npc-beaver")]
+
+[node name="apos_0654" type="Marker3D" parent="StoryActors"]
+script = ExtResource("story")
+placement_id = &"apos_0654"
+construction_shift = Vector3(0, 0, 0)
+model_data_path = "res://generated/compound_story/enemies-dambear/enemies-dambear.json"
+
+[node name="Model" parent="StoryActors/apos_0654" instance=ExtResource("enemies-dambear")]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Cinematic"
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.08
+anchor_top = 0.80
+anchor_right = 0.92
+anchor_bottom = 0.95
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

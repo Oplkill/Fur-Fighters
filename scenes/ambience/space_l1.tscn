@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/level_ambience.gd" id="zones"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_computer.ogg" id="track_0"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_newquacksewer.ogg" id="track_1"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/amb_swamp.ogg" id="track_2"]
+
+[node name="Ambience" type="Node3D"]
+script = ExtResource("zones")
+streams = Dictionary[StringName, AudioStreamOggVorbis]({&"apos_0745": ExtResource("track_2"), &"apos_0746": ExtResource("track_1"), &"apos_0747": ExtResource("track_0")})

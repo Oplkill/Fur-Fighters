@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_30scc"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/2.tres" id="2_5e1i1"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-bungalow/overlays-bungalow.glb" id="3_vchts"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_t48l4"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_mpp0f"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_3pqnx"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/0.tres" id="7_wq754"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-roofus/overlays-roofus.glb" id="8_6wcmg"]
+
+[node name="AdditionalChangers" type="Node3D" unique_id=1677337592]
+
+[node name="Change_apos_0451" type="Node3D" parent="." unique_id=247769634]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -75, 1100.3525, -27)
+script = ExtResource("1_30scc")
+source_id = &"apos_0451"
+source_parent_id = &"apos_0751"
+target = ExtResource("2_5e1i1")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Change_apos_0451" unique_id=862328722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Change_apos_0451/Face" unique_id=1828538086 instance=ExtResource("3_vchts")]
+
+[node name="Frame" type="Node3D" parent="Change_apos_0451/Face" unique_id=93512213 instance=ExtResource("4_t48l4")]
+
+[node name="Shell" type="Node3D" parent="Change_apos_0451" unique_id=203645586 instance=ExtResource("5_mpp0f")]
+
+[node name="Expansion" type="Node3D" parent="Change_apos_0451" unique_id=1832335369 instance=ExtResource("6_3pqnx")]
+
+[node name="Change_apos_0621" type="Node3D" parent="." unique_id=1038420367]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.3854885, 1002.2737, -75.7912)
+script = ExtResource("1_30scc")
+source_id = &"apos_0621"
+source_parent_id = &"apos_0331"
+target = ExtResource("7_wq754")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Change_apos_0621" unique_id=317109944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Change_apos_0621/Face" unique_id=1749381033 instance=ExtResource("8_6wcmg")]
+
+[node name="Frame" type="Node3D" parent="Change_apos_0621/Face" unique_id=1893458592 instance=ExtResource("4_t48l4")]
+
+[node name="Shell" type="Node3D" parent="Change_apos_0621" unique_id=1275263878 instance=ExtResource("5_mpp0f")]
+
+[node name="Expansion" type="Node3D" parent="Change_apos_0621" unique_id=1022606481 instance=ExtResource("6_3pqnx")]

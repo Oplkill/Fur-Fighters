@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="water"]
+[ext_resource type="Script" path="res://scripts/current_volume.gd" id="current"]
+[ext_resource type="Shader" path="res://scripts/water_surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://generated/water/dam_l3/apos_0132.png" id="apos_0132_texture"]
+
+[sub_resource type="ShaderMaterial" id="apos_0132_material"]
+shader = ExtResource("surface_shader")
+shader_parameter/surface_texture = ExtResource("apos_0132_texture")
+shader_parameter/surface_opacity = 0.752941176
+
+[sub_resource type="PlaneMesh" id="apos_0132_plane"]
+material = SubResource("apos_0132_material")
+size = Vector2(44, 46)
+center_offset = Vector3(22, 0, 23)
+
+[node name="Hydraulics" type="Node3D"]
+
+[node name="Water_apos_0021" type="Node3D" parent="."]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -62.4303894, 129.112427, -215.890137)
+script = ExtResource("water")
+source_id = &"apos_0021"
+footprint = Vector2(62, 59)
+water_tag = 2951680
+
+[node name="Water_apos_0022" type="Node3D" parent="."]
+transform = Transform3D(1, -0, -0, 0, 1, 0, -0, -0, 1, 95.2022247, 79.9123688, -186.976288)
+script = ExtResource("water")
+source_id = &"apos_0022"
+footprint = Vector2(69, 240)
+water_tag = 2951680
+
+[node name="Water_apos_0132" type="Node3D" parent="."]
+transform = Transform3D(-0, -0, 1, 0, 1, 0, -1, -0, -0, -280.24826, 55.658844, 88.1927795)
+script = ExtResource("water")
+source_id = &"apos_0132"
+footprint = Vector2(44, 46)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0132"]
+mesh = SubResource("apos_0132_plane")
+
+[node name="Water_apos_0158" type="Node3D" parent="."]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -261.398438, 131.275177, -182.610138)
+script = ExtResource("water")
+source_id = &"apos_0158"
+footprint = Vector2(75, 75)
+water_tag = 2951680
+
+[node name="Current_apos_0568" type="Node3D" parent="."]
+transform = Transform3D(-0.9999779462814331, 0, 0.00664367713034153, 0, 1, -0, -0.00664367713034153, 0, -0.9999779462814331, -321.9364318847656, 108.6653900146484, -193.5027008056641)
+script = ExtResource("current")
+source_id = &"apos_0568"
+footprint = Vector3(46, 23, 59)
+strength = 0.0178125
+
+[node name="Current_apos_0573" type="Node3D" parent="."]
+transform = Transform3D(-0, 0, -1, -0, 1, -0, 1, 0, -0, -74.18634033203125, 108.6666641235352, -220.1852416992188)
+script = ExtResource("current")
+source_id = &"apos_0573"
+footprint = Vector3(47, 21, 55)
+strength = 0.02390625

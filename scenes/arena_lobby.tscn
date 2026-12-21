@@ -1,0 +1,164 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/arena_lobby.gd" id="1_lobby"]
+[ext_resource type="Script" path="res://scripts/arena/arena_session.gd" id="2_session"]
+[ext_resource type="PackedScene" path="res://scenes/interface/performance_overlay.tscn" id="3_performance"]
+
+[node name="ArenaLobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_lobby")
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("2_session")
+
+[node name="PerformanceOverlay" parent="." instance=ExtResource("3_performance")]
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.044, 0.063, 0.073, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(590, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Content"]
+theme_override_font_sizes/font_size = 28
+text = "PORT_ARENA"
+
+[node name="Options" type="GridContainer" parent="Center/Panel/Content"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_NAME"
+
+[node name="Name" type="LineEdit" parent="Center/Panel/Content/Options"]
+size_flags_horizontal = 3
+max_length = 24
+placeholder_text = "PORT_ARENA_PLAYER"
+
+[node name="AddressLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_ADDRESS"
+
+[node name="Address" type="LineEdit" parent="Center/Panel/Content/Options"]
+size_flags_horizontal = 3
+text = "127.0.0.1"
+max_length = 253
+
+[node name="PortLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_PORT"
+
+[node name="Port" type="SpinBox" parent="Center/Panel/Content/Options"]
+min_value = 1024.0
+max_value = 65535.0
+value = 31400.0
+rounded = true
+
+[node name="MapLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_MAP"
+
+[node name="Map" type="OptionButton" parent="Center/Panel/Content/Options"]
+
+[node name="CharacterLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_CHARACTER"
+
+[node name="Character" type="OptionButton" parent="Center/Panel/Content/Options"]
+
+[node name="DurationLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_DURATION"
+
+[node name="Duration" type="SpinBox" parent="Center/Panel/Content/Options"]
+min_value = 1.0
+max_value = 60.0
+value = 10.0
+rounded = true
+
+[node name="ScoreLimitLabel" type="Label" parent="Center/Panel/Content/Options"]
+text = "PORT_ARENA_SCORE_LIMIT"
+
+[node name="ScoreLimit" type="SpinBox" parent="Center/Panel/Content/Options"]
+min_value = 1.0
+max_value = 100.0
+value = 10.0
+rounded = true
+
+[node name="EquipmentRules" type="VBoxContainer" parent="Center/Panel/Content"]
+
+[node name="Ammo" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
+text = "PORT_ARENA_AMMO_X5"
+
+[node name="Keep" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
+text = "PORT_ARENA_KEEP_EQUIPMENT"
+
+[node name="Fast" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
+text = "PORT_ARENA_FAST_RETURN"
+
+[node name="Connection" type="HBoxContainer" parent="Center/Panel/Content"]
+theme_override_constants/separation = 8
+
+[node name="Host" type="Button" parent="Center/Panel/Content/Connection"]
+size_flags_horizontal = 3
+text = "PORT_ARENA_HOST"
+
+[node name="Join" type="Button" parent="Center/Panel/Content/Connection"]
+size_flags_horizontal = 3
+text = "PORT_ARENA_JOIN"
+
+[node name="Back" type="Button" parent="Center/Panel/Content/Connection"]
+size_flags_horizontal = 3
+text = "PORT_ARENA_BACK"
+
+[node name="Status" type="Label" parent="Center/Panel/Content"]
+
+[node name="Roster" type="ItemList" parent="Center/Panel/Content"]
+visible = false
+custom_minimum_size = Vector2(0, 200)
+
+[node name="Round" type="HBoxContainer" parent="Center/Panel/Content"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Ready" type="CheckButton" parent="Center/Panel/Content/Round"]
+text = "PORT_ARENA_READY"
+
+[node name="Start" type="Button" parent="Center/Panel/Content/Round"]
+size_flags_horizontal = 3
+theme_type_variation = &"ActionButton"
+text = "PORT_ARENA_START"
+
+[node name="Leave" type="Button" parent="Center/Panel/Content/Round"]
+text = "PORT_ARENA_LEAVE"
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Board" type="PanelContainer" parent="Overlay"]
+visible = false
+custom_minimum_size = Vector2(190, 0)
+offset_left = 24.0
+offset_top = 18.0
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+
+[node name="Score" type="Label" parent="Overlay/Board"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"

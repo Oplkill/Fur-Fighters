@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="1_a8m3x"]
+[ext_resource type="Shader" path="res://scripts/water_surface.gdshader" id="2_ncpnt"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0019.png" id="3_5u1k6"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0020.png" id="4_fdon4"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0021.png" id="5_jhdsa"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0022.png" id="6_siwqo"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0197.png" id="7_guriy"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0543.png" id="8_c6xk8"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0560.png" id="9_yjqr3"]
+[ext_resource type="Texture2D" path="res://generated/water/newyk_l1/apos_0012.png" id="pool_texture"]
+
+[ext_resource type="Script" path="res://scripts/current_volume.gd" id="tunnel_current"]
+
+[sub_resource type="ShaderMaterial" id="PoolMaterial"]
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("pool_texture")
+shader_parameter/surface_opacity = 0.4392156862745098
+
+[sub_resource type="PlaneMesh" id="PoolMesh"]
+material = SubResource("PoolMaterial")
+size = Vector2(60, 112)
+center_offset = Vector3(30, 0, 56)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghdjm"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("3_5u1k6")
+shader_parameter/surface_opacity = 0.4392156862745098
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bvnsf"]
+material = SubResource("ShaderMaterial_ghdjm")
+size = Vector2(14, 54)
+center_offset = Vector3(7, 0, 27)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3khfg"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("4_fdon4")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fhkt3"]
+material = SubResource("ShaderMaterial_3khfg")
+size = Vector2(13, 26)
+center_offset = Vector3(6.5, 0, 13)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_50cog"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("5_jhdsa")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tm6jq"]
+material = SubResource("ShaderMaterial_50cog")
+size = Vector2(12, 28)
+center_offset = Vector3(6, 0, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5tq6v"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("6_siwqo")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f0ild"]
+material = SubResource("ShaderMaterial_5tq6v")
+size = Vector2(14, 28)
+center_offset = Vector3(7, 0, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_une16"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("7_guriy")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oc63o"]
+material = SubResource("ShaderMaterial_une16")
+size = Vector2(30, 10)
+center_offset = Vector3(15, 0, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7h0yb"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("8_c6xk8")
+shader_parameter/surface_opacity = 0.4392156862745098
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xgp4a"]
+material = SubResource("ShaderMaterial_7h0yb")
+size = Vector2(10, 15)
+center_offset = Vector3(5, 0, 7.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1vyo"]
+render_priority = 0
+shader = ExtResource("2_ncpnt")
+shader_parameter/surface_texture = ExtResource("9_yjqr3")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xxwfe"]
+material = SubResource("ShaderMaterial_j1vyo")
+size = Vector2(9.796875, 4.8984375)
+center_offset = Vector3(4.8984375, 0, 2.4492188)
+
+[node name="Water" type="Node3D" unique_id=1577978880]
+
+[node name="Water_apos_0012" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -80.94261, 153.84897, 9.111633)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0012"
+source_parent_id = &"apos_0074"
+footprint = Vector2(60, 112)
+water_tag = 2951680
+source_flags = 288
+bottom_y = 143.0
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0012"]
+mesh = SubResource("PoolMesh")
+
+[node name="Water_apos_0019" type="Node3D" parent="." unique_id=770707669]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -162.9939, 8.868854, 93.90161)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0019"
+footprint = Vector2(14, 54)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0019" unique_id=1274244098]
+mesh = SubResource("PlaneMesh_bvnsf")
+
+[node name="Water_apos_0020" type="Node3D" parent="." unique_id=1769186345]
+transform = Transform3D(-0.93969256, 0, -0.3420203, 0, 1, 0, 0.3420203, 0, -0.93969256, -128.61485, 12.795142, 155.91304)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0020"
+footprint = Vector2(13, 26)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0020" unique_id=865302951]
+mesh = SubResource("PlaneMesh_fhkt3")
+
+[node name="Water_apos_0021" type="Node3D" parent="." unique_id=1716561327]
+transform = Transform3D(-0.9659258, 0, 0.2588192, 0, 1, 0, -0.2588192, 0, -0.9659258, -191.91347, 12.795142, 161.00212)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0021"
+footprint = Vector2(12, 28)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0021" unique_id=1478962519]
+mesh = SubResource("PlaneMesh_tm6jq")
+
+[node name="Water_apos_0022" type="Node3D" parent="." unique_id=366642337]
+transform = Transform3D(-1, 0, 4.461414e-09, 0, 1, 0, -4.461414e-09, 0, -1, -160.83533, 12.795142, 164.80782)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0022"
+footprint = Vector2(14, 28)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0022" unique_id=1083015101]
+mesh = SubResource("PlaneMesh_f0ild")
+
+[node name="Water_apos_0023" type="Node3D" parent="." unique_id=652331152]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -97.924835, -6.249863, 177.31357)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0023"
+footprint = Vector2(111, 110)
+water_tag = 2951680
+
+[node name="Water_apos_0197" type="Node3D" parent="." unique_id=1616128098]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -80.89866, 10.835339, 87.938034)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0197"
+footprint = Vector2(30, 10)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0197" unique_id=1270283178]
+mesh = SubResource("PlaneMesh_oc63o")
+
+[node name="Water_apos_0543" type="Node3D" parent="." unique_id=1095067983]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5869746, -4.3756504, 152.35237)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0543"
+footprint = Vector2(10, 15)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0543" unique_id=628947471]
+mesh = SubResource("PlaneMesh_xgp4a")
+
+[node name="Water_apos_0560" type="Node3D" parent="." unique_id=699607120]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -112.22676, 156.30496, 16.807428)
+script = ExtResource("1_a8m3x")
+source_id = &"apos_0560"
+footprint = Vector2(9.796875, 4.8984375)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0560" unique_id=516614881]
+mesh = SubResource("PlaneMesh_xxwfe")
+
+[node name="TunnelCurrents" type="Node3D" parent="."]
+
+[node name="CentralTunnel" type="Node3D" parent="TunnelCurrents"]
+transform = Transform3D(0.944631, 0, 0.328135, 0, 1, 0, -0.328135, 0, 0.944631, -165.282, -18.98, 62.1265)
+script = ExtResource("tunnel_current")
+footprint = Vector3(10.2, 9.5, 80.455)
+strength = 0.038
+bidirectional = true
+
+[node name="EastTunnel" type="Node3D" parent="TunnelCurrents"]
+transform = Transform3D(0.999771, 0, -0.0214057, 0, 1, 0, 0.0214057, 0, 0.999771, -103.351, -16.2, 80.7524)
+script = ExtResource("tunnel_current")
+footprint = Vector3(4.9, 7.5, 79.418)
+strength = 0.038
+bidirectional = true
+
+[node name="NorthTunnel" type="Node3D" parent="TunnelCurrents"]
+transform = Transform3D(0.0257979, 0, -0.999667, 0, 1, 0, 0.999667, 0, 0.0257979, -110.923, -16.2, 163.099)
+script = ExtResource("tunnel_current")
+footprint = Vector3(6.0, 7.5, 62.021)
+strength = 0.038
+bidirectional = true
+
+[node name="WestTunnel" type="Node3D" parent="TunnelCurrents"]
+transform = Transform3D(0.00177936, 0, 0.999998, 0, 1, 0, -0.999998, 0, 0.00177936, -198.994, -16, 150.45)
+script = ExtResource("tunnel_current")
+footprint = Vector3(6.3, 7.5, 56.2)
+strength = 0.038
+bidirectional = true
+
+[node name="WestCrossing" type="Node3D" parent="TunnelCurrents"]
+transform = Transform3D(0.101019, 0, 0.994884, 0, 1, 0, -0.994884, 0, 0.101019, -196.172, -16, 138.467)
+script = ExtResource("tunnel_current")
+footprint = Vector3(6.5, 7.5, 32.667)
+strength = 0.038
+bidirectional = true

@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world_quack/briefing.gd" id="briefing"]
+[ext_resource type="Script" path="res://scripts/undermill/lesson_actor.gd" id="general"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.glb" id="general_model"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-bikini/npc-bikini.glb" id="birdie_model"]
+[ext_resource type="Texture2D" path="res://generated/world_quack_briefing/atlas_103.png" id="mask"]
+
+[ext_resource type="Script" path="res://scripts/world_quack/security_actor.gd" id="security"]
+[ext_resource type="Script" path="res://scripts/world_quack/city_gorilla.gd" id="gorilla"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-security/npc-security.glb" id="security_model"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/enemies-nybear/enemies-nybear.glb" id="lift_bear_model"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-bear_npc/npc-bear_npc.glb" id="roof_bear_model"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/blow/blow.glb" id="gorilla_model"]
+[ext_resource type="Texture2D" path="res://generated/world_quack_briefing/gorilla_tether.png" id="gorilla_tether"]
+
+[node name="CityBriefing" type="Node3D"]
+script = ExtResource("briefing")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0704": 115,
+&"apos_0710": 116,
+&"apos_0715": 117,
+&"apos_0784": 120,
+&"apos_0793": 121,
+&"apos_0822": 122
+})
+general_rates = Array[float]([0.15000000596046448, 0.15000000596046448, 0.15000000596046448, 0.15000000596046448])
+
+[node name="General" type="Marker3D" parent="."]
+script = ExtResource("general")
+source_id = &"apos_0625"
+source_index = 625
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(-0.7071075439453125, 2.0, 0.7071075439453125)
+
+[node name="Model" parent="General" instance=ExtResource("general_model")]
+
+[node name="Birdie" type="Marker3D" parent="."]
+script = ExtResource("story")
+placement_id = &"apos_0443"
+model_data_path = "res://generated/world_quack_briefing/npc-bikini/npc-bikini.json"
+construction_shift = Vector3(0.0, -3.3129730224609375, 0.0)
+
+[node name="Model" parent="Birdie" instance=ExtResource("birdie_model")]
+
+[node name="StreetGuard" type="Marker3D" parent="."]
+script = ExtResource("security")
+placement_id = &"apos_0196"
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+construction_shift = Vector3(0, -1.855837345123291, 0)
+
+[node name="Model" parent="StreetGuard" instance=ExtResource("security_model")]
+
+[node name="UpperGuard" type="Marker3D" parent="."]
+script = ExtResource("security")
+placement_id = &"apos_0375"
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+construction_shift = Vector3(0, -1.8905792236328125, 0)
+
+[node name="Model" parent="UpperGuard" instance=ExtResource("security_model")]
+
+[node name="LiftBear" type="Marker3D" parent="."]
+script = ExtResource("story")
+placement_id = &"apos_0114"
+model_data_path = "res://generated/world_quack_briefing/enemies-nybear/enemies-nybear.json"
+
+[node name="Model" parent="LiftBear" instance=ExtResource("lift_bear_model")]
+
+[node name="RoofBear" type="Marker3D" parent="."]
+script = ExtResource("story")
+placement_id = &"apos_0453"
+model_data_path = "res://generated/world_quack_briefing/npc-bear_npc/npc-bear_npc.json"
+
+[node name="Model" parent="RoofBear" instance=ExtResource("roof_bear_model")]
+
+[node name="Inflatable" type="Marker3D" parent="."]
+script = ExtResource("gorilla")
+placement_id = &"apos_0407"
+tether_id = &"apos_0667"
+tether_texture = ExtResource("gorilla_tether")
+model_data_path = "res://generated/world_quack_briefing/blow/blow.json"
+
+[node name="Model" parent="Inflatable" instance=ExtResource("gorilla_model")]
+
+[node name="RestoredInflatable" type="Marker3D" parent="."]
+visible = false
+script = ExtResource("gorilla")
+placement_id = &"apos_0708"
+tether_id = &"apos_0712"
+tether_texture = ExtResource("gorilla_tether")
+model_data_path = "res://generated/world_quack_briefing/blow/blow.json"
+
+[node name="Model" parent="RestoredInflatable" instance=ExtResource("gorilla_model")]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Cinematic"
+
+[node name="Telescope" type="CanvasLayer" parent="."]
+layer = 7
+
+[node name="Mask" type="TextureRect" parent="Telescope"]
+visible = false
+texture_filter = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("mask")
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.08
+anchor_top = 0.80
+anchor_right = 0.92
+anchor_bottom = 0.95
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2

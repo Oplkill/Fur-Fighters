@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="projection"]
+[ext_resource type="PackedScene" path="res://generated/bosses/final_bs/skeletons/npc-general/npc-general.glb" id="model_1"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0041" type="Marker3D" parent="."]
+transform = Transform3D(0.98028946, 0, 0.19756666, 0, 1, 0, -0.19756666, 0, 0.98028946, 247.1372, 5.318432, -59.10031)
+visible = false
+script = ExtResource("projection")
+source_id = &"apos_0041"
+model_data_path = "res://generated/bosses/final_bs/skeletons/npc-general/npc-general.json"
+
+[node name="Model" parent="Npc_apos_0041" instance=ExtResource("model_1")]

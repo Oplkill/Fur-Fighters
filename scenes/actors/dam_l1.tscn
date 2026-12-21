@@ -1,0 +1,1247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_tt813"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/0.tres" id="2_sbtw6"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-roofus/overlays-roofus.glb" id="3_gdtbk"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_s8tte"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_j1biu"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_ptjfi"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/1.tres" id="7_x7qm6"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-juliette/overlays-juliette.glb" id="8_ers2p"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/2.tres" id="9_kwm26"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-bungalow/overlays-bungalow.glb" id="10_rk6ra"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/5.tres" id="11_b0dc8"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-chang/overlays-chang.glb" id="12_kfs4t"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="13_4i3q0"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="14_j2llw"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb" id="15_py7jr"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-submach/weapons-submach.glb" id="16_uvsbl"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-buildhat/bearitems-buildhat.glb" id="17_wvx65"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="18_20x1g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_07rd2"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7kwj6"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwv0e"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uw3lc"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lohpr"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bii56"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vem1w"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0hql1"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8mi7"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7178m"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qlm46"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eabdn"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_upoox"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bv711"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p1n1l"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17o5p"]
+size = Vector3(2, 5, 2)
+
+[node name="GameplayActors" type="Node3D" unique_id=382148531]
+
+[node name="Changers" type="Node3D" parent="." unique_id=370542541]
+
+[node name="Change_apos_0034" type="Node3D" parent="Changers" unique_id=1234643417]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 59.334457, 10.435003, -1.2511091)
+script = ExtResource("1_tt813")
+source_id = &"apos_0034"
+target = ExtResource("2_sbtw6")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0034" unique_id=593539256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0034/Face" unique_id=1749381033 instance=ExtResource("3_gdtbk")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0034/Face" unique_id=93512213 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0034" unique_id=203645586 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0034" unique_id=1832335369 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0035" type="Node3D" parent="Changers" unique_id=1220903535]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 135.67392, -21.565556, -259.1906)
+script = ExtResource("1_tt813")
+source_id = &"apos_0035"
+target = ExtResource("7_x7qm6")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0035" unique_id=2145452183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0035/Face" unique_id=31321256 instance=ExtResource("8_ers2p")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0035/Face" unique_id=2064645422 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0035" unique_id=777757767 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0035" unique_id=397043609 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0116" type="Node3D" parent="Changers" unique_id=796685640]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -28, -29.49, -308.0406)
+script = ExtResource("1_tt813")
+source_id = &"apos_0116"
+target = ExtResource("9_kwm26")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0116" unique_id=1491331349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0116/Face" unique_id=1828538086 instance=ExtResource("10_rk6ra")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0116/Face" unique_id=160133315 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0116" unique_id=499259073 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0116" unique_id=575743302 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0379" type="Node3D" parent="Changers" unique_id=1221804240]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 64.032585, 6.498412, -19.186138)
+script = ExtResource("1_tt813")
+source_id = &"apos_0379"
+target = ExtResource("7_x7qm6")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0379" unique_id=1389615631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0379/Face" unique_id=962946631 instance=ExtResource("8_ers2p")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0379/Face" unique_id=355783687 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0379" unique_id=1461832509 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0379" unique_id=1636529026 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0380" type="Node3D" parent="Changers" unique_id=268046011]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 276.75067, -33.866104, -364.4789)
+script = ExtResource("1_tt813")
+source_id = &"apos_0380"
+target = ExtResource("2_sbtw6")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0380" unique_id=1320063190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0380/Face" unique_id=644796166 instance=ExtResource("3_gdtbk")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0380/Face" unique_id=1236530079 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0380" unique_id=1843112603 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0380" unique_id=2133479580 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0387" type="Node3D" parent="Changers" unique_id=1227600362]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 61.6049, 2.5022695, -146.26834)
+script = ExtResource("1_tt813")
+source_id = &"apos_0387"
+target = ExtResource("11_b0dc8")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0387" unique_id=2102185068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0387/Face" unique_id=1006225587 instance=ExtResource("12_kfs4t")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0387/Face" unique_id=1184314110 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0387" unique_id=1087534631 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0387" unique_id=195941986 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0464" type="Node3D" parent="Changers" unique_id=1047064260]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27.600004, -29.405746, -515.8406)
+script = ExtResource("1_tt813")
+source_id = &"apos_0464"
+target = ExtResource("9_kwm26")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0464" unique_id=1704890310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0464/Face" unique_id=37681809 instance=ExtResource("10_rk6ra")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0464/Face" unique_id=234838450 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0464" unique_id=1220066074 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0464" unique_id=848946292 instance=ExtResource("6_ptjfi")]
+
+[node name="Change_apos_0702" type="Node3D" parent="Changers" unique_id=1054424238]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 109.145615, -13.594984, -598.46735)
+script = ExtResource("1_tt813")
+source_id = &"apos_0702"
+target = ExtResource("11_b0dc8")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0702" unique_id=522211229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0702/Face" unique_id=1378306971 instance=ExtResource("12_kfs4t")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0702/Face" unique_id=602772014 instance=ExtResource("4_s8tte")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0702" unique_id=1528609853 instance=ExtResource("5_j1biu")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0702" unique_id=1103406148 instance=ExtResource("6_ptjfi")]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1272239542]
+script = ExtResource("13_4i3q0")
+level_key = &"dam_l1"
+source_sha256 = "5afb59d9948a2219a9975800dfbfdb81885690120d7cc9c018d46ebf9afbe8b6"
+
+[node name="apos_0006_e11d" type="CharacterBody3D" parent="Enemies" unique_id=704442650]
+transform = Transform3D(0.38281226, 0, -0.92382616, 0, 1, 0, 0.92382616, 0, 0.38281226, 41.667393, 0.35733914, -125.62514)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0006"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 22.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/dambear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0006_e11d" unique_id=495367989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_07rd2")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0006_e11d" unique_id=812818841 instance=ExtResource("15_py7jr")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0006_e11d" unique_id=505208802 instance=ExtResource("16_uvsbl")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0006_e11d" unique_id=1029437508 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0096_c258" type="CharacterBody3D" parent="Enemies" unique_id=1232448849]
+transform = Transform3D(0.016342653, 0, 0.9998664, 0, 1, 0, -0.9998664, 0, 0.016342653, -29.864288, 0.0250111, 33.867546)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0096"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0096_c258" unique_id=424997672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7kwj6")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0096_c258" unique_id=130410856 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0096_c258" unique_id=658751222 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0096_c258" unique_id=137571930 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0097_c258" type="CharacterBody3D" parent="Enemies" unique_id=729562626]
+transform = Transform3D(0.016342653, 0, 0.9998664, 0, 1, 0, -0.9998664, 0, 0.016342653, -29.382034, 0.06419028, 12.069722)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0097"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0097_c258" unique_id=1369046909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_kwv0e")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0097_c258" unique_id=627502266 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0097_c258" unique_id=1060867352 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0097_c258" unique_id=575406400 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0154_c258" type="CharacterBody3D" parent="Enemies" unique_id=2114685736]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 84.13755, -25.449545, -372.1256)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0154"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0154_c258" unique_id=1540084600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_uw3lc")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0154_c258" unique_id=1601892350 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0154_c258" unique_id=1792502699 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0154_c258" unique_id=1352882894 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0155_c258" type="CharacterBody3D" parent="Enemies" unique_id=1727698955]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 116.08001, -23.448765, -368.4405)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0155"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0155_c258" unique_id=1538241295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_lohpr")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0155_c258" unique_id=433383198 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0155_c258" unique_id=1525492879 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0155_c258" unique_id=1234337848 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0157_c258" type="CharacterBody3D" parent="Enemies" unique_id=1773432886]
+transform = Transform3D(-0.90630776, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, -0.90630776, 52.104027, -131.899994, -372.64056)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0157"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0157_c258" unique_id=1891101403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_bii56")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0157_c258" unique_id=1967434967 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0157_c258" unique_id=1117709434 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0157_c258" unique_id=440026414 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0168_c258" type="CharacterBody3D" parent="Enemies" unique_id=377569672]
+transform = Transform3D(-0.25881815, 0, -0.96592605, 0, 1, 0, 0.96592605, 0, -0.25881815, 269.6997, -15.966612, -321.01236)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0168"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0168_c258" unique_id=198555281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_vem1w")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0168_c258" unique_id=203865229 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0168_c258" unique_id=22151594 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0168_c258" unique_id=997859671 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0169_c258" type="CharacterBody3D" parent="Enemies" unique_id=607969109]
+transform = Transform3D(-0.17364722, 0, -0.9848079, 0, 1, 0, 0.9848079, 0, -0.17364722, 290.6998, -15.976679, -328.81235)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0169"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0169_c258" unique_id=1615656596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_0hql1")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0169_c258" unique_id=1147194471 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0169_c258" unique_id=1845767335 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0169_c258" unique_id=1393520838 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0196_c258" type="CharacterBody3D" parent="Enemies" unique_id=715640504]
+transform = Transform3D(-0.58199495, 0, -0.8131924, 0, 1, 0, 0.8131924, 0, -0.58199495, 115.96994, -21.9631519, -154.68129)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0196"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0196_c258" unique_id=782136912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_r8mi7")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0196_c258" unique_id=350713673 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0196_c258" unique_id=1531227085 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0196_c258" unique_id=1666917517 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0200_c258" type="CharacterBody3D" parent="Enemies" unique_id=603896728]
+transform = Transform3D(0.087156445, 0, -0.99619466, 0, 1, 0, 0.99619466, 0, 0.087156445, 176.45541, -31.932951, -315.26938)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0200"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0200_c258" unique_id=388038261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7178m")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0200_c258" unique_id=1557479162 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0200_c258" unique_id=847927443 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0200_c258" unique_id=1448547192 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0203_c258" type="CharacterBody3D" parent="Enemies" unique_id=510305984]
+transform = Transform3D(0.49999982, 0, -0.8660255, 0, 1, 0, 0.8660255, 0, 0.49999982, 383.2798, 8.099993, -235.45119)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0203"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0203_c258" unique_id=1432375670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_qlm46")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0203_c258" unique_id=1072463700 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0203_c258" unique_id=1678947768 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0203_c258" unique_id=1876291626 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0204_c258" type="CharacterBody3D" parent="Enemies" unique_id=1134701604]
+transform = Transform3D(0.9961947, 0, -0.08715583, 0, 1, 0, 0.08715583, 0, 0.9961947, 107.72184, -31.900003, -499.22708)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0204"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0204_c258" unique_id=324857358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_eabdn")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0204_c258" unique_id=1586193728 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0204_c258" unique_id=2097007275 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0204_c258" unique_id=639741563 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0205_c258" type="CharacterBody3D" parent="Enemies" unique_id=161198992]
+transform = Transform3D(0.90630776, 0, 0.42261836, 0, 1, 0, -0.42261836, 0, 0.90630776, 121.12184, -31.899994, -498.6271)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0205"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0205_c258" unique_id=1357769385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_upoox")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0205_c258" unique_id=10966659 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0205_c258" unique_id=1825207098 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0205_c258" unique_id=40790207 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0423_c258" type="CharacterBody3D" parent="Enemies" unique_id=517110245]
+transform = Transform3D(0.087156765, 0, 0.9961946, 0, 1, 0, -0.9961946, 0, 0.087156765, 107.80846, -31.9, -547.51587)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0423"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0423_c258" unique_id=1265192600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_bv711")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0423_c258" unique_id=1584047016 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0423_c258" unique_id=2120468014 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0423_c258" unique_id=2035427328 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0424_c258" type="CharacterBody3D" parent="Enemies" unique_id=2061607817]
+transform = Transform3D(0.087156765, 0, 0.9961946, 0, 1, 0, -0.9961946, 0, 0.087156765, 108.048454, -31.9, -567.676)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0424"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 13.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/dambear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0424_c258" unique_id=208458612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_p1n1l")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0424_c258" unique_id=2022248414 instance=ExtResource("15_py7jr")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0424_c258" unique_id=367928598 instance=ExtResource("18_20x1g")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0424_c258" unique_id=871393276 instance=ExtResource("17_wvx65")]
+top_level = true
+
+[node name="apos_0619_e11d" type="CharacterBody3D" parent="Enemies" unique_id=136570413]
+transform = Transform3D(0.0905357, 0, -0.99589324, 0, 1, 0, 0.99589324, 0, 0.0905357, 20.351, 8.06578, -5.4039893)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("14_j2llw")
+source_id = &"apos_0619"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 26.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": "bearitems/buildhat.r2",
+"hat_scene": "res://generated/models/bearitems-buildhat/bearitems-buildhat.glb",
+"health": 22.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/dambear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.json",
+"scene": "res://generated/combat/enemies/models/enemies-dambear/enemies-dambear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0619_e11d" unique_id=601138319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_17o5p")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0619_e11d" unique_id=1136601395 instance=ExtResource("15_py7jr")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0619_e11d" unique_id=1086907927 instance=ExtResource("16_uvsbl")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Enemies/apos_0619_e11d" unique_id=1527748610 instance=ExtResource("17_wvx65")]
+top_level = true

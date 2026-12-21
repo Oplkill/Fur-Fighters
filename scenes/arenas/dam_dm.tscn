@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/static_collision/arenas/dam_dm.scn" id="binary_static_collision"]
+
+[ext_resource type="PackedScene" path="res://scenes/geometry_parts/dam_dm.scn" id="editable_geometry_parts"]
+
+[ext_resource type="PackedScene" path="res://scenes/water/dam_dm.tscn" id="source_arena_water"]
+
+[ext_resource type="PackedScene" path="res://scenes/arena_logic/dam_dm.tscn" id="90_arena_logic"]
+[ext_resource type="Script" path="res://scripts/arena/arena_map.gd" id="1_xq464"]
+[ext_resource type="PackedScene" path="res://generated/dam_dm/level.gltf" id="2_c0ay2"]
+[ext_resource type="PackedScene" path="res://scenes/arena_equipment/dam_dm.tscn" id="2_arena_equipment"]
+
+[sub_resource type="Environment" id="Environment_bc3xd"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="dam_dm" type="Node3D" unique_id=1785203508 node_paths=PackedStringArray("spawns")]
+script = ExtResource("1_xq464")
+arena_key = &"dam_dm"
+arena_title = "Dam Fluffers"
+spawns = [NodePath("Spawns/lpts_0000"), NodePath("Spawns/lpts_0001"), NodePath("Spawns/lpts_0002"), NodePath("Spawns/lpts_0003")]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1232878927 instance=ExtResource("2_c0ay2")]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1131136911]
+environment = SubResource("Environment_bc3xd")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=1538725549]
+
+[node name="lpts_0000" type="Marker3D" parent="Spawns" unique_id=508347674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.5, 28)
+
+[node name="lpts_0001" type="Marker3D" parent="Spawns" unique_id=505179020]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 7.5, -28)
+
+[node name="lpts_0002" type="Marker3D" parent="Spawns" unique_id=1647239990]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 68.07129, 7.8876376, -27.905422)
+
+[node name="lpts_0003" type="Marker3D" parent="Spawns" unique_id=444209915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.97608, 8.215269, 28.024828)
+
+[node name="Collision" parent="." unique_id=953945612 instance=ExtResource("binary_static_collision")]
+
+[node name="ArenaEquipment" parent="." instance=ExtResource("2_arena_equipment")]
+
+[node name="ArenaLogic" parent="." instance=ExtResource("90_arena_logic")]
+
+[node name="Water" parent="." instance=ExtResource("source_arena_water")]
+
+[node name="GeometryParts" parent="." instance=ExtResource("editable_geometry_parts")]
+
+[editable path="GeometryParts"]

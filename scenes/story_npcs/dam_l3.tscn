@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="Script" path="res://scripts/world_quack/security_actor.gd" id="route_actor"]
+[ext_resource type="PackedScene" path="res://generated/compound_story/npc-beaver/npc-beaver.glb" id="model_1"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0270" type="Marker3D" parent="."]
+transform = Transform3D(-0.010813459, 0, -0.9999415, 0, 1, 0, 0.9999415, 0, -0.010813459, -31.273363, 111.39445, -64.54187)
+script = ExtResource("route_actor")
+placement_id = &"apos_0270"
+use_scene_pose = true
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="Npc_apos_0270" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0271" type="Marker3D" parent="."]
+transform = Transform3D(-0.010813459, 0, -0.9999415, 0, 1, 0, 0.9999415, 0, -0.010813459, -30.820421, 111.39445, -71.99911)
+script = ExtResource("route_actor")
+placement_id = &"apos_0271"
+use_scene_pose = true
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="Npc_apos_0271" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0272" type="Marker3D" parent="."]
+transform = Transform3D(-0.010813459, 0, -0.9999415, 0, 1, 0, 0.9999415, 0, -0.010813459, -33.134544, 111.39445, -68.08862)
+script = ExtResource("story_actor")
+placement_id = &"apos_0272"
+use_scene_pose = true
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="Npc_apos_0272" instance=ExtResource("model_1")]

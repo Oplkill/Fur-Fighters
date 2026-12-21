@@ -1,0 +1,1271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_ipt72"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="2_awrae"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb" id="3_u6yn5"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-pistol/weapons-pistol.glb" id="4_y6jrs"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb" id="5_lp7td"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="6_lr4qg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3dv3"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lr3ab"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c758r"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4rdin"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_acpjd"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_txgsy"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6deqn"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1mybo"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8357p"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkxwb"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_olruw"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uea4j"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c75hl"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ltyvn"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hrdjy"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2go3p"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y3sjq"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_isajf"]
+size = Vector3(2, 4, 1.8)
+
+[node name="Patrols" type="Node3D" unique_id=1978721516]
+
+[node name="PatrolEnemies" type="Node3D" parent="." unique_id=2119381327]
+script = ExtResource("1_ipt72")
+level_key = &"newyk_l1"
+source_sha256 = "73ca9beb0f292c3bbfcfbf92c2759e050bb053674abe9a0e7e2ddf207f25c75d"
+
+[node name="apos_0055_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=2145343486]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -166.76744, -5.30279112, -7.097486)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0055"
+parent_id = &"apos_0056"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0055_7327" unique_id=1429275057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_b3dv3")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0055_7327" unique_id=1592852965 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0055_7327" unique_id=132318802 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0055_7327" unique_id=499918120 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0060_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=423995740]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -195.987, 7.0781574, 103.51118)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0060"
+parent_id = &"apos_0061"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0060_7327" unique_id=1476560308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_lr3ab")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0060_7327" unique_id=1707506088 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0060_7327" unique_id=1209623860 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0060_7327" unique_id=917268933 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0065_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=531851522]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -152.09737, 5.7557344, 103.36619)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0065"
+parent_id = &"apos_0063"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0065_7327" unique_id=883244611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_c758r")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0065_7327" unique_id=1689596848 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0065_7327" unique_id=480228149 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0065_7327" unique_id=1418452145 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0106_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=1794295586]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -121.231255, -5.120257, -194.85742)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0106"
+parent_id = &"apos_0107"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0106_7327" unique_id=1779645942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_4rdin")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0106_7327" unique_id=312080120 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0106_7327" unique_id=1708637774 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0106_7327" unique_id=4613091 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0116_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=435195456]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -79.94054, 5.776235, 151.63248)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0116"
+parent_id = &"apos_0117"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0116_7327" unique_id=265245826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_acpjd")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0116_7327" unique_id=1626307850 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0116_7327" unique_id=1657447920 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0116_7327" unique_id=1807438657 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0120_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=1300645700]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -43.40616, 5.759377, 120.64621)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0120"
+parent_id = &"apos_0123"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0120_7327" unique_id=946508374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_txgsy")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0120_7327" unique_id=1165459852 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0120_7327" unique_id=224592698 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0120_7327" unique_id=1868952316 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0127_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=1692571340]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -45.652554, 5.7559195, 103.711815)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0127"
+parent_id = &"apos_0128"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0127_7327" unique_id=82676757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_6deqn")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0127_7327" unique_id=1181639180 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0127_7327" unique_id=310292253 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0127_7327" unique_id=1021550157 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0136_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=190094515]
+transform = Transform3D(0.10067618, 0, 0.99491924, 0, 1, 0, -0.99491924, 0, 0.10067618, 103.652565, 5.7612367, -117.04749)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0136"
+parent_id = &"apos_0138"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0136_7327" unique_id=224531308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_1mybo")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0136_7327" unique_id=398880753 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0136_7327" unique_id=1990930707 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0136_7327" unique_id=259314292 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0153_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=972884305]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 55.66842, 156.07002, -12.245158)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0153"
+parent_id = &"apos_0154"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0153_7327" unique_id=2051230987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_8357p")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0153_7327" unique_id=2137714775 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0153_7327" unique_id=1459006126 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0153_7327" unique_id=150269865 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0162_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=630052457]
+transform = Transform3D(0.9984111, 0, 0.056349166, 0, 1, 0, -0.056349166, 0, 0.9984111, -126.92752, 156.07002, -149.90182)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0162"
+parent_id = &"apos_0164"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0162_7327" unique_id=1017970748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_jkxwb")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0162_7327" unique_id=1975256493 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0162_7327" unique_id=1725731246 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0162_7327" unique_id=2033926527 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0163_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=1008045749]
+transform = Transform3D(0.9984111, 0, 0.056349166, 0, 1, 0, -0.056349166, 0, 0.9984111, -65.943085, 156.07002, -141.58496)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0163"
+parent_id = &"apos_0165"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0163_7327" unique_id=1842641927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_olruw")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0163_7327" unique_id=524916871 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0163_7327" unique_id=570084491 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0163_7327" unique_id=645934859 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0170_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=1683342354]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -183.75024, -5.139491, 28.680271)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0170"
+parent_id = &"apos_0171"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0170_7327" unique_id=117194255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_uea4j")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0170_7327" unique_id=1057389659 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0170_7327" unique_id=2116035914 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0170_7327" unique_id=1968144896 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0173_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=756597147]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -181.16473, -4.5607843, -205.40219)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0173"
+parent_id = &"apos_0174"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0173_7327" unique_id=231841923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_c75hl")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0173_7327" unique_id=340455767 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0173_7327" unique_id=1049553956 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0173_7327" unique_id=853143482 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0179_c258" type="CharacterBody3D" parent="PatrolEnemies" unique_id=894344220]
+transform = Transform3D(-0.026431352, 0, -0.99965066, 0, 1, 0, 0.99965066, 0, -0.026431352, 3.6410594, 156.07002, 61.3044)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0179"
+parent_id = &"apos_0526"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/nybear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0179_c258" unique_id=1975780426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_ltyvn")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0179_c258" unique_id=910977103 instance=ExtResource("3_u6yn5")]
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0179_c258" unique_id=658751222 instance=ExtResource("6_lr4qg")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0179_c258" unique_id=1235165932 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0180_c258" type="CharacterBody3D" parent="PatrolEnemies" unique_id=359043353]
+transform = Transform3D(-0.0064008934, 0, -0.9999795, 0, 1, 0, 0.9999795, 0, -0.0064008934, -27.298735, 156.07002, 32.46833)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0180"
+parent_id = &"apos_0531"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/nybear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0180_c258" unique_id=1593774916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_hrdjy")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0180_c258" unique_id=960337535 instance=ExtResource("3_u6yn5")]
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0180_c258" unique_id=2065250460 instance=ExtResource("6_lr4qg")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0180_c258" unique_id=243499417 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0181_7327" type="CharacterBody3D" parent="PatrolEnemies" unique_id=868272010]
+transform = Transform3D(0.03382593, 0, -0.99942774, 0, 1, 0, 0.99942774, 0, 0.03382593, -35.735767, 156.07002, 32.33734)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0181"
+parent_id = &"apos_0531"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/nybear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0181_7327" unique_id=1627266938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_2go3p")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0181_7327" unique_id=1113401508 instance=ExtResource("3_u6yn5")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0181_7327" unique_id=243899732 instance=ExtResource("4_y6jrs")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0181_7327" unique_id=306178348 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0327_c258" type="CharacterBody3D" parent="PatrolEnemies" unique_id=583083171]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -138.06693, 156.07002, -36.951164)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0327"
+parent_id = &"apos_0329"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/nybear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0327_c258" unique_id=737988845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_y3sjq")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0327_c258" unique_id=988532726 instance=ExtResource("3_u6yn5")]
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0327_c258" unique_id=1093483882 instance=ExtResource("6_lr4qg")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0327_c258" unique_id=839858885 instance=ExtResource("5_lp7td")]
+top_level = true
+
+[node name="apos_0328_c258" type="CharacterBody3D" parent="PatrolEnemies" unique_id=864367879]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -96.639946, 156.07002, -60.510273)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_awrae")
+source_id = &"apos_0328"
+parent_id = &"apos_0330"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 22.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/mafia_hat.r2",
+"hat_scene": "res://generated/models/bearitems-mafia_hat/bearitems-mafia_hat.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/nybear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.json",
+"scene": "res://generated/combat/enemies/models/enemies-nybear/enemies-nybear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+authored_patrol = true
+
+[node name="SourceBounds" type="CollisionShape3D" parent="PatrolEnemies/apos_0328_c258" unique_id=1900063307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_isajf")
+
+[node name="Model" type="Node3D" parent="PatrolEnemies/apos_0328_c258" unique_id=1391019111 instance=ExtResource("3_u6yn5")]
+
+[node name="Weapon" type="Node3D" parent="PatrolEnemies/apos_0328_c258" unique_id=1881364597 instance=ExtResource("6_lr4qg")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="PatrolEnemies/apos_0328_c258" unique_id=50747174 instance=ExtResource("5_lp7td")]
+top_level = true

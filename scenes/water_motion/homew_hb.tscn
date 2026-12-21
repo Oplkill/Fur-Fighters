@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ocean_motion.gd" id="1_w5wq0"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="2_vvlk5"]
+[ext_resource type="Script" path="res://scripts/current_volume.gd" id="3_5qneh"]
+
+[node name="WaterMotion" type="Node3D" unique_id=866053157]
+
+[node name="Ocean" type="Node3D" parent="." unique_id=1680400935]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -366.42026, -20, 172.70448)
+script = ExtResource("1_w5wq0")
+orbit_pose = Transform3D(0, 0, 1, -1, 0, 0, 0, -1, 0, -365.90567, -35.999504, 183.91843)
+radius = 1.0
+period = 120
+axis_flags = 10
+geometry_sections = Array[NodePath]([NodePath("dynamic_0018"), NodePath("dynamic_0025"), NodePath("dynamic_0026"), NodePath("dynamic_0030")])
+
+[node name="Water_apos_0114" type="Node3D" parent="Ocean" unique_id=638915686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -808.14905, 1.0600967, -167.12383)
+script = ExtResource("2_vvlk5")
+source_id = &"apos_0114"
+footprint = Vector2(800, 470)
+water_tag = 2951680
+
+[node name="Currents" type="Node3D" parent="." unique_id=1685261530]
+
+[node name="Current_apos_0139" type="Node3D" parent="Currents" unique_id=1568876865]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -390.54016, -69.74148, 260.04382)
+script = ExtResource("3_5qneh")
+source_id = &"apos_0139"
+footprint = Vector3(800, 100, 40)
+strength = 0.035625
+
+[node name="Current_apos_0140" type="Node3D" parent="Currents" unique_id=1898028218]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -327.19458, -69.74148, -123.091125)
+script = ExtResource("3_5qneh")
+source_id = &"apos_0140"
+footprint = Vector3(400, 100, 40)
+strength = 0.035625
+
+[node name="Current_apos_0141" type="Node3D" parent="Currents" unique_id=1233899565]
+transform = Transform3D(0.9961947, 0, -0.08715579, 0, 1, 0, 0.08715579, 0, 0.9961947, -21.739128, -29.630981, -55.43625)
+script = ExtResource("3_5qneh")
+source_id = &"apos_0141"
+footprint = Vector3(40, 10, 100)
+strength = 0.035625
+
+[node name="Current_apos_0142" type="Node3D" parent="Currents" unique_id=824266433]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 219.48166, -69.74148, 266.18237)
+script = ExtResource("3_5qneh")
+source_id = &"apos_0142"
+footprint = Vector3(400, 100, 40)
+strength = 0.035625
+
+[node name="Current_apos_0143" type="Node3D" parent="Currents" unique_id=864523332]
+transform = Transform3D(0.17364906, 0, -0.9848076, 0, 1, 0, 0.9848076, 0, 0.17364906, 71.77739, -9.867747, -43.23312)
+script = ExtResource("3_5qneh")
+source_id = &"apos_0143"
+footprint = Vector3(40, 10, 100)
+strength = 0.02390625

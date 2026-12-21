@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/fox.gd" id="guardian"]
+[ext_resource type="PackedScene" path="res://generated/meer/enemies-20thdfox/enemies-20thdfox.glb" id="body"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-pistol/weapons-pistol.glb" id="pistol"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/furfighters/sample_0050.wav" id="shot"]
+
+[sub_resource type="SphereShape3D" id="movement"]
+radius = 0.9
+
+[sub_resource type="BoxShape3D" id="world_hit_target"]
+size = Vector3(1.8, 4, 1.8)
+
+[node name="Guardian" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("guardian")
+native_config_flags = 343
+native_actor_flags = 268451858
+pistol = ExtResource("pistol")
+pistol_audio = ExtResource("shot")
+shot_events = Dictionary[int, PackedInt32Array]({
+1: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+4: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+5: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+14: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
+})
+
+[node name="MovementLower" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("movement")
+
+[node name="MovementUpper" type="CollisionShape3D" parent="."]
+position = Vector3(0, 3.1, 0)
+shape = SubResource("movement")
+
+[node name="Model" parent="." instance=ExtResource("body")]
+
+[node name="ShotTarget" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="ShotTarget"]
+position = Vector3(0, 2, 0)
+shape = SubResource("world_hit_target")
+
+[node name="ShotSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("shot")
+bus = &"Effects"
+unit_size = 32.0
+max_distance = 500.0

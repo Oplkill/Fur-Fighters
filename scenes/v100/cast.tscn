@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_uk3l8"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="2_41b5q"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb" id="3_eq61j"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="4_4v465"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-sailor/bearitems-sailor.glb" id="5_qdat1"]
+[ext_resource type="Script" path="res://scripts/v100/source_beaver.gd" id="6_dattt"]
+[ext_resource type="PackedScene" path="res://generated/final_l2_story/beaver/beaver.glb" id="7_2tpti"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="8_70qij"]
+[ext_resource type="PackedScene" path="res://generated/final_l2_story/viggonpc/viggonpc.glb" id="9_xs6ma"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kcmu5"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p61um"]
+size = Vector3(2, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aoqw8"]
+size = Vector3(2, 4, 1.8)
+
+[node name="Cast" type="Node3D" unique_id=206324818]
+
+[node name="GateBears" type="Node3D" parent="." unique_id=622524828]
+script = ExtResource("1_uk3l8")
+level_key = &"final_l2"
+source_sha256 = "1e309114fcb0f3815076a9b2821ffb7e3f2ddd6114a5a1437f4c83a9cddc9057"
+
+[node name="apos_0092" type="CharacterBody3D" parent="GateBears" unique_id=1083063732]
+transform = Transform3D(0.37985006, 0, 0.92504805, 0, 1, 0, -0.92504805, 0, 0.37985006, -197.12497, -6.017213, -93.95609)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_41b5q")
+source_id = &"apos_0092"
+parent_id = &"apos_0095"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="GateBears/apos_0092" unique_id=1828230295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_kcmu5")
+
+[node name="Model" type="Node3D" parent="GateBears/apos_0092" unique_id=22808806 instance=ExtResource("3_eq61j")]
+
+[node name="Weapon" type="Node3D" parent="GateBears/apos_0092" unique_id=32456979 instance=ExtResource("4_4v465")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="GateBears/apos_0092" unique_id=804669901 instance=ExtResource("5_qdat1")]
+top_level = true
+
+[node name="apos_0093" type="CharacterBody3D" parent="GateBears" unique_id=141389646]
+transform = Transform3D(0.894401, 0, 0.44726595, 0, 1, 0, -0.44726595, 0, 0.894401, -187.85027, -6.017213, -102.06565)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_41b5q")
+source_id = &"apos_0093"
+parent_id = &"apos_0095"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="GateBears/apos_0093" unique_id=344666186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_p61um")
+
+[node name="Model" type="Node3D" parent="GateBears/apos_0093" unique_id=51347965 instance=ExtResource("3_eq61j")]
+
+[node name="Weapon" type="Node3D" parent="GateBears/apos_0093" unique_id=57919282 instance=ExtResource("4_4v465")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="GateBears/apos_0093" unique_id=394506224 instance=ExtResource("5_qdat1")]
+top_level = true
+
+[node name="apos_0094" type="CharacterBody3D" parent="GateBears" unique_id=198068849]
+transform = Transform3D(0.08088116, 0, 0.9967238, 0, 1, 0, -0.9967238, 0, 0.08088116, -207.29472, -6.017207, -88.454544)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_41b5q")
+source_id = &"apos_0094"
+parent_id = &"apos_0095"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": "bearitems/sailor.r2",
+"hat_scene": "res://generated/models/bearitems-sailor/bearitems-sailor.glb",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/finbear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.json",
+"scene": "res://generated/combat/enemies/models/enemies-finbear/enemies-finbear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="GateBears/apos_0094" unique_id=1004919662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_aoqw8")
+
+[node name="Model" type="Node3D" parent="GateBears/apos_0094" unique_id=691260949 instance=ExtResource("3_eq61j")]
+
+[node name="Weapon" type="Node3D" parent="GateBears/apos_0094" unique_id=1049959313 instance=ExtResource("4_4v465")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="GateBears/apos_0094" unique_id=1011316244 instance=ExtResource("5_qdat1")]
+top_level = true
+
+[node name="Beaver" type="Marker3D" parent="." unique_id=855564396]
+transform = Transform3D(0.9847127, 0, 0.17418617, 0, 1, 0, -0.17418617, 0, 0.9847127, -202.71243, -4.447529, -117.64504)
+script = ExtResource("6_dattt")
+placement_id = &"apos_0086"
+construction_shift = Vector3(0, -0.95989704, 0)
+model_data_path = "res://generated/final_l2_story/beaver/beaver.json"
+
+[node name="Model" type="Node3D" parent="Beaver" unique_id=1606511984 instance=ExtResource("7_2tpti")]
+
+[node name="Body" type="CharacterBody3D" parent="Beaver" unique_id=1508356517]
+transform = Transform3D(0.9847127, 0, 0.17418617, 0, 1, 0, -0.17418617, 0, 0.9847127, -202.71243, -4.447529, -117.64504)
+top_level = true
+collision_layer = 0
+
+[node name="Viggo" type="Marker3D" parent="." unique_id=1380959786]
+transform = Transform3D(0.071247436, 0, -0.9974587, 0, 1, 0, 0.9974587, 0, 0.071247436, 168.0286, 14.01, -79.67492)
+script = ExtResource("8_70qij")
+placement_id = &"apos_0361"
+construction_shift = Vector3(0, -0.48999977, 0)
+model_data_path = "res://generated/final_l2_story/viggonpc/viggonpc.json"
+
+[node name="Model" type="Node3D" parent="Viggo" unique_id=2113786183 instance=ExtResource("9_xs6ma")]

@@ -1,0 +1,1861 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/static_collision/levels/dam_bs.scn" id="binary_static_collision"]
+
+[ext_resource type="PackedScene" path="res://scenes/geometry_parts/dam_bs.scn" id="editable_geometry_parts"]
+
+[ext_resource type="PackedScene" path="res://scenes/water_contact_surfaces/dam_bs.scn" id="source_water_contact_surfaces"]
+
+[ext_resource type="Script" path="res://scripts/level_entry.gd" id="1_rlc82"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/bosses.ogg" id="2_ymuis"]
+[ext_resource type="Script" path="res://scripts/script_track.gd" id="3_ud8p0"]
+[ext_resource type="Script" path="res://scripts/script_command.gd" id="4_ghfme"]
+[ext_resource type="PackedScene" path="res://generated/dam_bs/level.gltf" id="5_kqw5y"]
+[ext_resource type="Script" path="res://scripts/placement.gd" id="6_d1y6x"]
+[ext_resource type="Script" path="res://scripts/campaign_exit.gd" id="7_ihbnb"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/dam_bs.tscn" id="11_pickups"]
+[ext_resource type="PackedScene" path="res://scenes/actors/dam_bs.tscn" id="12_gameplay_actors"]
+[ext_resource type="PackedScene" path="res://scenes/water/dam_bs.tscn" id="13_water"]
+[ext_resource type="PackedScene" path="res://scenes/movement_supplements/dam_bs.tscn" id="17_movement_supplements"]
+
+[ext_resource type="PackedScene" path="res://scenes/machinery/dam_bs.tscn" id="15_hub_machinery"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/dam_bs.tscn" id="16_juanita"]
+
+[sub_resource type="Resource" id="Resource_3byil"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 4
+target_id = &"apos_0004"
+
+[sub_resource type="Resource" id="Resource_cnset"]
+script = ExtResource("4_ghfme")
+frame = 90
+message = 6
+argument = 1
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_vfthy"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0000"
+last_frame = 90
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_3byil"), SubResource("Resource_cnset")])
+
+[sub_resource type="Resource" id="Resource_0flgr"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 17
+target_id = &"apos_0017"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_x1lo3"]
+script = ExtResource("4_ghfme")
+message = 7
+target_id = &"apos_0000"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_fhcev"]
+script = ExtResource("4_ghfme")
+message = 6
+target_id = &"apos_0000"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_2sogv"]
+script = ExtResource("4_ghfme")
+message = 7
+target_index = 17
+target_id = &"apos_0017"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_kfxmr"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 18
+target_id = &"apos_0018"
+selector = 2
+
+[sub_resource type="Resource" id="Resource_u4lo8"]
+script = ExtResource("4_ghfme")
+frame = 100
+message = 7
+target_index = 18
+target_id = &"apos_0018"
+selector = 3
+
+[sub_resource type="Resource" id="Resource_txkn7"]
+script = ExtResource("4_ghfme")
+message = 7
+target_index = 16
+target_id = &"apos_0016"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_csscn"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 16
+target_id = &"apos_0016"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_u0vu3"]
+script = ExtResource("4_ghfme")
+frame = 1
+message = 6
+target_index = 19
+target_id = &"apos_0019"
+selector = 2
+
+[sub_resource type="Resource" id="Resource_mhq62"]
+script = ExtResource("4_ghfme")
+message = 7
+target_index = 20
+target_id = &"apos_0020"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_tcx3x"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 20
+target_id = &"apos_0020"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_14nd0"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 45
+target_id = &"apos_0045"
+selector = 4
+
+[sub_resource type="Resource" id="Resource_1ya7t"]
+script = ExtResource("4_ghfme")
+frame = 2
+message = 6
+target_index = 27
+target_id = &"apos_0027"
+selector = 2
+
+[sub_resource type="Resource" id="Resource_8rv7x"]
+script = ExtResource("4_ghfme")
+frame = 100
+message = 7
+target_index = 27
+target_id = &"apos_0027"
+selector = 3
+
+[sub_resource type="Resource" id="Resource_i4c2r"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0001"
+last_frame = 100
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_0flgr"), SubResource("Resource_x1lo3"), SubResource("Resource_fhcev"), SubResource("Resource_2sogv"), SubResource("Resource_kfxmr"), SubResource("Resource_u4lo8"), SubResource("Resource_txkn7"), SubResource("Resource_csscn"), SubResource("Resource_u0vu3"), SubResource("Resource_mhq62"), SubResource("Resource_tcx3x"), SubResource("Resource_14nd0"), SubResource("Resource_1ya7t"), SubResource("Resource_8rv7x")])
+
+[sub_resource type="Resource" id="Resource_vuj6q"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 23
+target_id = &"apos_0023"
+
+[sub_resource type="Resource" id="Resource_at8un"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 5
+target_id = &"apos_0005"
+
+[sub_resource type="Resource" id="Resource_8kenl"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 16
+target_id = &"apos_0016"
+
+[sub_resource type="Resource" id="Resource_e53mb"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_jo8s5"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 91
+target_id = &"apos_0091"
+
+[sub_resource type="Resource" id="Resource_y6ku3"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0002"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_vuj6q"), SubResource("Resource_at8un"), SubResource("Resource_8kenl"), SubResource("Resource_e53mb"), SubResource("Resource_jo8s5")])
+
+[sub_resource type="Resource" id="Resource_fo35p"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 28
+target_id = &"apos_0028"
+
+[sub_resource type="Resource" id="Resource_igtaf"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 33
+target_id = &"apos_0033"
+
+[sub_resource type="Resource" id="Resource_ytpy2"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 32
+target_id = &"apos_0032"
+
+[sub_resource type="Resource" id="Resource_tkxq6"]
+script = ExtResource("4_ghfme")
+frame = 180
+message = 6
+target_index = 35
+target_id = &"apos_0035"
+
+[sub_resource type="Resource" id="Resource_gnb1x"]
+script = ExtResource("4_ghfme")
+frame = 180
+message = 6
+target_index = 4
+target_id = &"apos_0004"
+
+[sub_resource type="Resource" id="Resource_mfomm"]
+script = ExtResource("4_ghfme")
+frame = 230
+message = 6
+target_index = 36
+target_id = &"apos_0036"
+
+[sub_resource type="Resource" id="Resource_8ctkk"]
+script = ExtResource("4_ghfme")
+frame = 230
+message = 6
+target_index = 37
+target_id = &"apos_0037"
+
+[sub_resource type="Resource" id="Resource_02f2q"]
+script = ExtResource("4_ghfme")
+frame = 300
+message = 6
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_qspdh"]
+script = ExtResource("4_ghfme")
+frame = 360
+message = 6
+target_index = 39
+target_id = &"apos_0039"
+
+[sub_resource type="Resource" id="Resource_i32yv"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 28
+target_id = &"apos_0028"
+
+[sub_resource type="Resource" id="Resource_4ce8k"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 6
+argument = 1
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_c1ih2"]
+script = ExtResource("4_ghfme")
+frame = 300
+message = 17
+target_index = 31
+target_id = &"apos_0031"
+
+[sub_resource type="Resource" id="Resource_4i51x"]
+script = ExtResource("4_ghfme")
+frame = 300
+message = 6
+target_index = 31
+target_id = &"apos_0031"
+
+[sub_resource type="Resource" id="Resource_cfqpt"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 7
+target_index = 31
+target_id = &"apos_0031"
+
+[sub_resource type="Resource" id="Resource_dqpye"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 18
+target_index = 31
+target_id = &"apos_0031"
+
+[sub_resource type="Resource" id="Resource_afndf"]
+script = ExtResource("4_ghfme")
+frame = 300
+message = 6
+target_index = 30
+target_id = &"apos_0030"
+
+[sub_resource type="Resource" id="Resource_i11vh"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 6
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_i2mo6"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 17
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_i2bjc"]
+script = ExtResource("4_ghfme")
+frame = 615
+message = 7
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_225jb"]
+script = ExtResource("4_ghfme")
+frame = 615
+message = 18
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_3hnyt"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 6
+target_index = 41
+target_id = &"apos_0041"
+
+[sub_resource type="Resource" id="Resource_ag83i"]
+script = ExtResource("4_ghfme")
+frame = 615
+message = 6
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_2bkqk"]
+script = ExtResource("4_ghfme")
+frame = 615
+message = 6
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_4s44t"]
+script = ExtResource("4_ghfme")
+frame = 615
+message = 17
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_b55ur"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 7
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_tyl3e"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 18
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_bf2co"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 7
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_dub8h"]
+script = ExtResource("4_ghfme")
+frame = 500
+message = 6
+target_index = 29
+target_id = &"apos_0029"
+
+[sub_resource type="Resource" id="Resource_8m2qv"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 6
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_e0mng"]
+script = ExtResource("4_ghfme")
+frame = 610
+message = 6
+argument = 10
+target_index = 51
+target_id = &"apos_0051"
+
+[sub_resource type="Resource" id="Resource_ntl1v"]
+script = ExtResource("4_ghfme")
+frame = 618
+message = 6
+argument = 20
+target_index = 51
+target_id = &"apos_0051"
+
+[sub_resource type="Resource" id="Resource_7forb"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 6
+target_index = 52
+target_id = &"apos_0052"
+
+[sub_resource type="Resource" id="Resource_v4eal"]
+script = ExtResource("4_ghfme")
+frame = 180
+message = 7
+target_index = 52
+target_id = &"apos_0052"
+
+[sub_resource type="Resource" id="Resource_qgd2c"]
+script = ExtResource("4_ghfme")
+frame = 300
+message = 6
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_vd8k5"]
+script = ExtResource("4_ghfme")
+frame = 613
+message = 43
+target_index = 6
+target_id = &"apos_0006"
+
+[sub_resource type="Resource" id="Resource_e1loj"]
+script = ExtResource("4_ghfme")
+frame = 619
+message = 43
+target_index = 6
+target_id = &"apos_0006"
+
+[sub_resource type="Resource" id="Resource_yyc0c"]
+script = ExtResource("4_ghfme")
+frame = 620
+message = 6
+target_index = 93
+target_id = &"apos_0093"
+
+[sub_resource type="Resource" id="Resource_uix11"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0003"
+last_frame = 620
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_fo35p"), SubResource("Resource_igtaf"), SubResource("Resource_ytpy2"), SubResource("Resource_tkxq6"), SubResource("Resource_gnb1x"), SubResource("Resource_mfomm"), SubResource("Resource_8ctkk"), SubResource("Resource_02f2q"), SubResource("Resource_qspdh"), SubResource("Resource_i32yv"), SubResource("Resource_4ce8k"), SubResource("Resource_c1ih2"), SubResource("Resource_4i51x"), SubResource("Resource_cfqpt"), SubResource("Resource_dqpye"), SubResource("Resource_afndf"), SubResource("Resource_i11vh"), SubResource("Resource_i2mo6"), SubResource("Resource_i2bjc"), SubResource("Resource_225jb"), SubResource("Resource_3hnyt"), SubResource("Resource_ag83i"), SubResource("Resource_2bkqk"), SubResource("Resource_4s44t"), SubResource("Resource_b55ur"), SubResource("Resource_tyl3e"), SubResource("Resource_bf2co"), SubResource("Resource_dub8h"), SubResource("Resource_8m2qv"), SubResource("Resource_e0mng"), SubResource("Resource_ntl1v"), SubResource("Resource_7forb"), SubResource("Resource_v4eal"), SubResource("Resource_qgd2c"), SubResource("Resource_vd8k5"), SubResource("Resource_e1loj"), SubResource("Resource_yyc0c")])
+
+[sub_resource type="Resource" id="Resource_3xpwd"]
+script = ExtResource("4_ghfme")
+message = 29
+target_index = 32
+target_id = &"apos_0032"
+
+[sub_resource type="Resource" id="Resource_quxac"]
+script = ExtResource("4_ghfme")
+message = 27
+target_index = 34
+target_id = &"apos_0034"
+
+[sub_resource type="Resource" id="Resource_mf412"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0004"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_3xpwd"), SubResource("Resource_quxac")])
+
+[sub_resource type="Resource" id="Resource_deark"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 46
+target_id = &"apos_0046"
+
+[sub_resource type="Resource" id="Resource_rlqq1"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 47
+target_id = &"apos_0047"
+
+[sub_resource type="Resource" id="Resource_gjbgx"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 17
+target_index = 49
+target_id = &"apos_0049"
+
+[sub_resource type="Resource" id="Resource_wkvqp"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 7
+target_index = 47
+target_id = &"apos_0047"
+
+[sub_resource type="Resource" id="Resource_23e1w"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 7
+target_index = 46
+target_id = &"apos_0046"
+
+[sub_resource type="Resource" id="Resource_debu5"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 6
+target_index = 48
+target_id = &"apos_0048"
+
+[sub_resource type="Resource" id="Resource_fef3y"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 6
+target_index = 49
+target_id = &"apos_0049"
+
+[sub_resource type="Resource" id="Resource_luote"]
+script = ExtResource("4_ghfme")
+message = 17
+target_index = 47
+target_id = &"apos_0047"
+
+[sub_resource type="Resource" id="Resource_ctsdt"]
+script = ExtResource("4_ghfme")
+frame = 5
+message = 18
+target_index = 47
+target_id = &"apos_0047"
+
+[sub_resource type="Resource" id="Resource_x87so"]
+script = ExtResource("4_ghfme")
+frame = 30
+message = 6
+target_index = 26
+target_id = &"apos_0026"
+
+[sub_resource type="Resource" id="Resource_unq8l"]
+script = ExtResource("4_ghfme")
+message = 6
+argument = 30
+target_index = 51
+target_id = &"apos_0051"
+
+[sub_resource type="Resource" id="Resource_wyiiw"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 29
+target_id = &"apos_0029"
+
+[sub_resource type="Resource" id="Resource_al2my"]
+script = ExtResource("4_ghfme")
+message = 43
+target_index = 68
+target_id = &"apos_0068"
+
+[sub_resource type="Resource" id="Resource_tnb1s"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0005"
+last_frame = 30
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_deark"), SubResource("Resource_rlqq1"), SubResource("Resource_gjbgx"), SubResource("Resource_wkvqp"), SubResource("Resource_23e1w"), SubResource("Resource_debu5"), SubResource("Resource_fef3y"), SubResource("Resource_luote"), SubResource("Resource_ctsdt"), SubResource("Resource_x87so"), SubResource("Resource_unq8l"), SubResource("Resource_wyiiw"), SubResource("Resource_al2my")])
+
+[sub_resource type="Resource" id="Resource_fef4m"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 64
+target_id = &"apos_0064"
+
+[sub_resource type="Resource" id="Resource_r65pq"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_0aoxk"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 63
+target_id = &"apos_0063"
+
+[sub_resource type="Resource" id="Resource_noprc"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0006"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_fef4m"), SubResource("Resource_r65pq"), SubResource("Resource_0aoxk")])
+
+[sub_resource type="Resource" id="Resource_e7anm"]
+script = ExtResource("4_ghfme")
+message = 28
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_w8r0d"]
+script = ExtResource("4_ghfme")
+frame = 180
+message = 27
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_rsrba"]
+script = ExtResource("4_ghfme")
+frame = 100
+message = 29
+target_index = 63
+target_id = &"apos_0063"
+
+[sub_resource type="Resource" id="Resource_tpw1p"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0007"
+last_frame = 180
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_e7anm"), SubResource("Resource_w8r0d"), SubResource("Resource_rsrba")])
+
+[sub_resource type="Resource" id="Resource_upcky"]
+script = ExtResource("4_ghfme")
+frame = 60
+message = 7
+target_index = 64
+target_id = &"apos_0064"
+
+[sub_resource type="Resource" id="Resource_m3mvr"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_whier"]
+script = ExtResource("4_ghfme")
+message = 7
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_pgktt"]
+script = ExtResource("4_ghfme")
+message = 6
+argument = 1
+target_index = 63
+target_id = &"apos_0063"
+
+[sub_resource type="Resource" id="Resource_kr81g"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0008"
+last_frame = 60
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_upcky"), SubResource("Resource_m3mvr"), SubResource("Resource_whier"), SubResource("Resource_pgktt")])
+
+[sub_resource type="Resource" id="Resource_pa11y"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 57
+target_id = &"apos_0057"
+
+[sub_resource type="Resource" id="Resource_xspmb"]
+script = ExtResource("4_ghfme")
+frame = 40
+message = 6
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_aft46"]
+script = ExtResource("4_ghfme")
+message = 17
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_ee13r"]
+script = ExtResource("4_ghfme")
+frame = 150
+message = 6
+target_index = 59
+target_id = &"apos_0059"
+
+[sub_resource type="Resource" id="Resource_h5x45"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 18
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_qojg4"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 7
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_3m6y1"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 7
+target_index = 59
+target_id = &"apos_0059"
+
+[sub_resource type="Resource" id="Resource_n7meg"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 6
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_p5kq5"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 17
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_x345q"]
+script = ExtResource("4_ghfme")
+frame = 250
+message = 7
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_lh2wf"]
+script = ExtResource("4_ghfme")
+frame = 250
+message = 18
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_x6kak"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 69
+target_id = &"apos_0069"
+
+[sub_resource type="Resource" id="Resource_lhh5w"]
+script = ExtResource("4_ghfme")
+frame = 250
+message = 6
+target_index = 68
+target_id = &"apos_0068"
+
+[sub_resource type="Resource" id="Resource_c5330"]
+script = ExtResource("4_ghfme")
+frame = 150
+message = 6
+target_index = 70
+target_id = &"apos_0070"
+
+[sub_resource type="Resource" id="Resource_7e6lh"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 71
+target_id = &"apos_0071"
+
+[sub_resource type="Resource" id="Resource_5xbao"]
+script = ExtResource("4_ghfme")
+frame = 40
+message = 42
+argument = 18
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_85o48"]
+script = ExtResource("4_ghfme")
+frame = 160
+message = 42
+argument = 20
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_4crao"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0009"
+last_frame = 250
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_pa11y"), SubResource("Resource_xspmb"), SubResource("Resource_aft46"), SubResource("Resource_ee13r"), SubResource("Resource_h5x45"), SubResource("Resource_qojg4"), SubResource("Resource_3m6y1"), SubResource("Resource_n7meg"), SubResource("Resource_p5kq5"), SubResource("Resource_x345q"), SubResource("Resource_lh2wf"), SubResource("Resource_x6kak"), SubResource("Resource_lhh5w"), SubResource("Resource_c5330"), SubResource("Resource_7e6lh"), SubResource("Resource_5xbao"), SubResource("Resource_85o48")])
+
+[sub_resource type="Resource" id="Resource_if5h0"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0010"
+
+[sub_resource type="Resource" id="Resource_o1v3i"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 72
+target_id = &"apos_0072"
+
+[sub_resource type="Resource" id="Resource_1ruhe"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0011"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_o1v3i")])
+
+[sub_resource type="Resource" id="Resource_6iudm"]
+script = ExtResource("4_ghfme")
+message = 39
+argument = 14
+target_id = &"apos_0000"
+
+[sub_resource type="Resource" id="Resource_q8nf7"]
+script = ExtResource("4_ghfme")
+message = 40
+argument = 13
+target_id = &"apos_0000"
+
+[sub_resource type="Resource" id="Resource_3fy86"]
+script = ExtResource("4_ghfme")
+message = 41
+argument = 15
+target_id = &"apos_0000"
+
+[sub_resource type="Resource" id="Resource_va6se"]
+script = ExtResource("4_ghfme")
+message = 39
+argument = 17
+target_index = 77
+target_id = &"apos_0077"
+
+[sub_resource type="Resource" id="Resource_5kaac"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0012"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_6iudm"), SubResource("Resource_q8nf7"), SubResource("Resource_3fy86"), SubResource("Resource_va6se")])
+
+[sub_resource type="Resource" id="Resource_3jngp"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 35
+target_id = &"apos_0035"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_1splp"]
+script = ExtResource("4_ghfme")
+message = 6
+argument = 16
+target_index = 78
+target_id = &"apos_0078"
+selector = 3
+
+[sub_resource type="Resource" id="Resource_whkgl"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0013"
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_3jngp"), SubResource("Resource_1splp")])
+
+[sub_resource type="Resource" id="Resource_qmd6n"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_xnxr1"]
+script = ExtResource("4_ghfme")
+frame = 1
+message = 18
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_kqk0f"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 91
+target_id = &"apos_0091"
+
+[sub_resource type="Resource" id="Resource_3qihr"]
+script = ExtResource("4_ghfme")
+message = 6
+target_index = 4
+target_id = &"apos_0004"
+
+[sub_resource type="Resource" id="Resource_34cxd"]
+script = ExtResource("4_ghfme")
+message = 18
+target_index = 5
+target_id = &"apos_0005"
+
+[sub_resource type="Resource" id="Resource_so3po"]
+script = ExtResource("4_ghfme")
+message = 6
+argument = 1
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_2bre2"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0014"
+last_frame = 1
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_qmd6n"), SubResource("Resource_xnxr1"), SubResource("Resource_kqk0f"), SubResource("Resource_3qihr"), SubResource("Resource_34cxd"), SubResource("Resource_so3po")])
+
+[sub_resource type="Resource" id="Resource_40ygl"]
+script = ExtResource("4_ghfme")
+frame = 3
+message = 6
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_08otm"]
+script = ExtResource("3_ud8p0")
+source_id = &"scpt_0015"
+last_frame = 3
+commands = Array[ExtResource("4_ghfme")]([SubResource("Resource_40ygl")])
+
+[sub_resource type="Environment" id="Environment_du62y"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_44iob"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -34.1278, -5.3444815, 23.407696, 0, 0, 0, 0, 0, 0, -31.466532, -4.860735, 24.27355, 0, 0, 0, 0, 0, 0, -32.166344, -4.9705296, 24.029823, 0, 0, 0, 0, 0, 0, -32.74756, -5.0301046, 23.798279, 0, 0, 0, 0, 0, 0, -33.230656, -5.028778, 23.558987, 0, 0, 0, 0, 0, 0, -33.636112, -4.9558706, 23.292019, 0, 0, 0, 0, 0, 0, -33.984406, -4.800701, 22.977442, 0, 0, 0, 0, 0, 0, -34.296013, -4.5525875, 22.595325, 0, 0, 0, 0, 0, 0, -34.59141, -4.2008505, 22.125742, 0, 0, 0, 0, 0, 0, -34.89108, -3.7348099, 21.548761, 0, 0, 0, 0, 0, 0, -35.215492, -3.1437826, 20.844452, 0, 0, 0, 0, 0, 0, -35.58513, -2.4170895, 19.992882, 0, 0, 0, 0, 0, 0, -36.047653, -1.4885197, 18.909386, 0, 0, 0, 0, 0, 0, -36.612244, -0.35020256, 17.578133, 0, 0, 0, 0, 0, 0, -37.236588, 0.9199581, 16.084091, 0, 0, 0, 0, 0, 0, -37.89868, 2.2855244, 14.463879, 0, 0, 0, 0, 0, 0, -38.576527, 3.7100592, 12.75412, 0, 0, 0, 0, 0, 0, -39.248116, 5.1571255, 10.991432, 0, 0, 0, 0, 0, 0, -39.891453, 6.5902863, 9.212438, 0, 0, 0, 0, 0, 0, -40.484535, 7.9731035, 7.4537554, 0, 0, 0, 0, 0, 0, -41.005356, 9.26914, 5.7520075, 0, 0, 0, 0, 0, 0, -41.431915, 10.441959, 4.143813, 0, 0, 0, 0, 0, 0, -41.795547, 11.662901, 2.346202, 0, 0, 0, 0, 0, 0, -41.998314, 13.080129, -0.20872164, 0, 0, 0, 0, 0, 0, -41.813736, 13.726612, -2.4183311, 0, 0, 0, 0, 0, 0, -41.388607, 13.624768, -4.5522294, 0, 0, 0, 0, 0, 0, -40.869728, 12.797014, -6.8800197, 0, 0, 0, 0, 0, 0, -40.43945, 11.430665, -9.395942, 0, 0, 0, 0, 0, 0, -40.221733, 10.282504, -11.252493, 0, 0, 0, 0, 0, 0, -40.020966, 8.9694, -13.262187, 0, 0, 0, 0, 0, 0, -39.80458, 7.5444136, -15.364935, 0, 0, 0, 0, 0, 0, -39.540016, 6.060603, -17.500648, 0, 0, 0, 0, 0, 0, -39.19471, 4.5710273, -19.609238, 0, 0, 0, 0, 0, 0, -38.7361, 3.128746, -21.630615, 0, 0, 0, 0, 0, 0, -38.131615, 1.7868185, -23.504688, 0, 0, 0, 0, 0, 0, -37.348698, 0.59830475, -25.171373, 0, 0, 0, 0, 0, 0, -36.106655, -0.5725422, -26.847649, 0, 0, 0, 0, 0, 0, -34.30848, -1.4912434, -28.309116, 0, 0, 0, 0, 0, 0, -32.178608, -1.9529076, -29.410482, 0, 0, 0, 0, 0, 0, -29.788765, -1.9544172, -30.292187, 0, 0, 0, 0, 0, 0, -27.210674, -1.4926519, -31.094667, 0, 0, 0, 0, 0, 0, -24.516058, -0.56449413, -31.95836, 0, 0, 0, 0, 0, 0, -22.04882, 0.6724272, -32.903732, 0, 0, 0, 0, 0, 0, -20.033485, 1.9358253, -33.820004, 0, 0, 0, 0, 0, 0, -18.021114, 3.3566885, -34.811363, 0, 0, 0, 0, 0, 0, -16.013863, 4.8642936, -35.818726, 0, 0, 0, 0, 0, 0, -14.0138855, 6.3879156, -36.783005, 0, 0, 0, 0, 0, 0, -12.023339, 7.85683, -37.64512, 0, 0, 0, 0, 0, 0, -10.044379, 9.200313, -38.345985, 0, 0, 0, 0, 0, 0, -8.07916, 10.34764, -38.826508, 0, 0, 0, 0, 0, 0, -6.129836, 11.228087, -39.02761, 0, 0, 0, 0, 0, 0, -3.787181, 11.869498, -38.843937, 0, 0, 0, 0, 0, 0, -1.437892, 12.099882, -38.25549, 0, 0, 0, 0, 0, 0, 0.9276476, 12.006074, -37.365173, 0, 0, 0, 0, 0, 0, 3.3313284, 11.679491, -36.276146, 0, 0, 0, 0, 0, 0, 5.795041, 11.211552, -35.091587, 0, 0, 0, 0, 0, 0, 8.340678, 10.693674, -33.91466, 0, 0, 0, 0, 0, 0, 10.974978, 10.219651, -32.85399, 0, 0, 0, 0, 0, 0, 13.524585, 9.876577, -32.02594, 0, 0, 0, 0, 0, 0, 16.139713, 9.626335, -31.311975, 0, 0, 0, 0, 0, 0, 18.782558, 9.454943, -30.654049, 0, 0, 0, 0, 0, 0, 21.415329, 9.348419, -29.994116, 0, 0, 0, 0, 0, 0, 24.000229, 9.292785, -29.274134, 0, 0, 0, 0, 0, 0, 26.499462, 9.274058, -28.43606, 0, 0, 0, 0, 0, 0, 28.875233, 9.278259, -27.421846, 0, 0, 0, 0, 0, 0, 31.095245, 9.291932, -26.17316, 0, 0, 0, 0, 0, 0, 33.131054, 9.308456, -24.672682, 0, 0, 0, 0, 0, 0, 34.9622, 9.326238, -22.933132, 0, 0, 0, 0, 0, 0, 36.57158, 9.343814, -20.966362, 0, 0, 0, 0, 0, 0, 37.942066, 9.359723, -18.784225, 0, 0, 0, 0, 0, 0, 39.05656, 9.372503, -16.398571, 0, 0, 0, 0, 0, 0, 39.897938, 9.3806925, -13.821249, 0, 0, 0, 0, 0, 0, 40.434856, 9.382854, -11.163778, 0, 0, 0, 0, 0, 0, 40.668415, 9.374514, -8.806663, 0, 0, 0, 0, 0, 0, 40.700855, 9.339735, -6.348813, 0, 0, 0, 0, 0, 0, 40.53165, 9.260263, -3.7998798, 0, 0, 0, 0, 0, 0, 40.160282, 9.117842, -1.1695127, 0, 0, 0, 0, 0, 0, 39.58624, 8.894213, 1.5326385, 0, 0, 0, 0, 0, 0, 38.808987, 8.57112, 4.296924, 0, 0, 0, 0, 0, 0, 37.828003, 8.130307, 7.1136937, 0, 0, 0, 0, 0, 0, 36.642776, 7.5535173, 9.973297, 0, 0, 0, 0, 0, 0, 35.26351, 6.828348, 12.845173, 0, 0, 0, 0, 0, 0, 34.020653, 6.135286, 15.149042, 0, 0, 0, 0, 0, 0, 32.668068, 5.3638186, 17.429333, 0, 0, 0, 0, 0, 0, 31.22433, 4.54251, 19.648764, 0, 0, 0, 0, 0, 0, 29.708015, 3.6999235, 21.770056, 0, 0, 0, 0, 0, 0, 28.137703, 2.864623, 23.755932, 0, 0, 0, 0, 0, 0, 26.531971, 2.0651712, 25.569109, 0, 0, 0, 0, 0, 0, 24.909397, 1.3301334, 27.172308, 0, 0, 0, 0, 0, 0, 23.288555, 0.68807125, 28.52825, 0, 0, 0, 0, 0, 0, 21.688026, 0.16754913, 29.599657, 0, 0, 0, 0, 0, 0, 20.126385, -0.20286846, 30.349245, 0, 0, 0, 0, 0, 0, 18.622208, -0.394619, 30.739737, 0, 0, 0, 0, 0, 0, 17.021664, -0.36361122, 30.707022, 0, 0, 0, 0, 0, 0, 15.352188, -0.03006363, 30.104311, 0, 0, 0, 0, 0, 0, 13.78706, 0.5604992, 29.002779, 0, 0, 0, 0, 0, 0, 12.305859, 1.3460188, 27.506876, 0, 0, 0, 0, 0, 0, 10.888172, 2.2644377, 25.721043, 0, 0, 0, 0, 0, 0, 9.51358, 3.2536983, 23.74972, 0, 0, 0, 0, 0, 0, 8.161667, 4.2517414, 21.69735, 0, 0, 0, 0, 0, 0, 6.8120193, 5.19651, 19.668377, 0, 0, 0, 0, 0, 0, 5.444212, 6.025946, 17.767242, 0, 0, 0, 0, 0, 0, 3.8351402, 6.7536297, 15.885132, 0, 0, 0, 0, 0, 0, 1.6497974, 7.3180056, 13.964485, 0, 0, 0, 0, 0, 0, -0.56225204, 7.548505, 12.534401, 0, 0, 0, 0, 0, 0, -2.729435, 7.570648, 11.443262, 0, 0, 0, 0, 0, 0, -4.7801876, 7.5099573, 10.539455, 0, 0, 0, 0, 0, 0, -6.6429405, 7.491953, 9.671365, 0, 0, 0, 0, 0, 0, -8.314457, 7.6553755, 8.635541, 0, 0, 0, 0, 0, 0, -9.98506, 8.262461, 6.9271107, 0, 0, 0, 0, 0, 0, -11.109148, 9.174318, 4.891329, 0, 0, 0, 0, 0, 0, -11.734144, 10.202784, 2.647519, 0, 0, 0, 0, 0, 0, -11.907473, 11.159694, 0.3150072, 0, 0, 0, 0, 0, 0, -11.645706, 11.904883, -2.1440206, 0, 0, 0, 0, 0, 0, -10.926532, 12.343547, -4.5485144, 0, 0, 0, 0, 0, 0, -9.7849865, 12.536755, -6.7029495, 0, 0, 0, 0, 0, 0, -8.254637, 12.585206, -8.510824, 0, 0, 0, 0, 0, 0, -6.1860733, 12.586612, -9.976372, 0, 0, 0, 0, 0, 0, -3.61339, 12.586612, -10.882897, 0, 0, 0, 0, 0, 0, -0.7806206, 12.586612, -11.078479, 0, 0, 0, 0, 0, 0, 2.1343174, 12.58661, -10.541589, 0, 0, 0, 0, 0, 0, 4.2820454, 12.5787525, -9.679647, 0, 0, 0, 0, 0, 0, 6.352726, 12.529075, -8.468483, 0, 0, 0, 0, 0, 0, 8.26646, 12.398193, -6.9640746, 0, 0, 0, 0, 0, 0, 9.943348, 12.146725, -5.2224016, 0, 0, 0, 0, 0, 0, 11.260139, 11.753645, -3.372223, 0, 0, 0, 0, 0, 0, 12.087292, 11.275275, -1.660887, 0, 0, 0, 0, 0, 0, 12.53204, 10.6616, 0.19943452, 0, 0, 0, 0, 0, 0, 12.494274, 9.909262, 2.2537363, 0, 0, 0, 0, 0, 0, 11.873882, 9.014902, 4.5470114, 0, 0, 0, 0, 0, 0, 10.570763, 7.975162, 7.124254, 0, 0, 0, 0, 0, 0, 8.950916, 7.026597, 9.444669, 0, 0, 0, 0, 0, 0, 7.7476807, 6.423888, 10.911117, 0, 0, 0, 0, 0, 0, 6.3785114, 5.7950854, 12.427306, 0, 0, 0, 0, 0, 0, 4.8624363, 5.1461344, 13.970309, 0, 0, 0, 0, 0, 0, 3.2184925, 4.482982, 15.517188, 0, 0, 0, 0, 0, 0, 1.4657154, 3.8115745, 17.045013, 0, 0, 0, 0, 0, 0, -0.37685776, 3.137858, 18.530853, 0, 0, 0, 0, 0, 0, -2.2901936, 2.4677792, 19.951773, 0, 0, 0, 0, 0, 0, -4.2552567, 1.8072844, 21.284842, 0, 0, 0, 0, 0, 0, -6.25301, 1.1623201, 22.507126, 0, 0, 0, 0, 0, 0, -8.26442, 0.53883266, 23.595694, 0, 0, 0, 0, 0, 0, -10.270451, -0.057231903, 24.527613, 0, 0, 0, 0, 0, 0, -12.379524, -0.6551943, 25.322098, 0, 0, 0, 0, 0, 0, -15.703487, -1.5361891, 26.155663, 0, 0, 0, 0, 0, 0, -18.857227, -2.307087, 26.501125, 0, 0, 0, 0, 0, 0, -21.79946, -2.9736376, 26.462559, 0, 0, 0, 0, 0, 0, -24.4889, -3.5415936, 26.144032, 0, 0, 0, 0, 0, 0, -26.884266, -4.0167055, 25.649612, 0, 0, 0, 0, 0, 0, -28.944273, -4.404724, 25.083376, 0, 0, 0, 0, 0, 0, -34.127796, -5.3444805, 23.407694),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 151
+
+[sub_resource type="Curve3D" id="Curve3D_c1155"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -34.326668, -5.238083, 23.673483, 0, 0, 0, 0, 0, 0, -27.584274, -4.9088287, 26.410337, 0, 0, 0, 0, 0, 0, -29.492128, -4.9975204, 25.62684, 0, 0, 0, 0, 0, 0, -31.022736, -5.0604515, 24.98161, 0, 0, 0, 0, 0, 0, -32.230568, -5.09659, 24.445053, 0, 0, 0, 0, 0, 0, -33.170097, -5.104904, 23.987583, 0, 0, 0, 0, 0, 0, -33.895794, -5.084362, 23.579609, 0, 0, 0, 0, 0, 0, -34.46213, -5.0339336, 23.191544, 0, 0, 0, 0, 0, 0, -34.923584, -4.952587, 22.793795, 0, 0, 0, 0, 0, 0, -35.334625, -4.8392887, 22.356773, 0, 0, 0, 0, 0, 0, -35.749725, -4.6930084, 21.850891, 0, 0, 0, 0, 0, 0, -37.106133, -4.1902466, 20.084534, 0, 0, 0, 0, 0, 0, -40.068142, -3.6607132, 15.055296, 0, 0, 0, 0, 0, 0, -41.394844, -5.5361958, 8.465406, 0, 0, 0, 0, 0, 0, -40.162815, -9.830566, 1.5485516, 0, 0, 0, 0, 0, 0, -38.064167, -13.795731, -5.6528983, 0, 0, 0, 0, 0, 0, -36.798862, -14.475246, -11.942274, 0, 0, 0, 0, 0, 0, -36.007046, -10.830093, -17.660154, 0, 0, 0, 0, 0, 0, -34.690872, -1.6682892, -23.122704, 0, 0, 0, 0, 0, 0, -33.430283, 6.0292645, -25.99813, 0, 0, 0, 0, 0, 0, -31.990452, 13.643388, -28.348328, 0, 0, 0, 0, 0, 0, -30.188114, 21.720303, -30.611744, 0, 0, 0, 0, 0, 0, -28.008799, 29.712757, -32.765533, 0, 0, 0, 0, 0, 0, -25.438032, 37.0735, -34.786842, 0, 0, 0, 0, 0, 0, -22.461342, 43.255283, -36.652824, 0, 0, 0, 0, 0, 0, -17.997496, 48.70211, -38.799408, 0, 0, 0, 0, 0, 0, -12.036574, 51.569115, -40.885246, 0, 0, 0, 0, 0, 0, -5.725379, 51.679108, -42.40718, 0, 0, 0, 0, 0, 0, 0.5197592, 50.219765, -43.28574, 0, 0, 0, 0, 0, 0, 7.1271505, 48.097164, -43.40331, 0, 0, 0, 0, 0, 0, 13.842818, 46.18918, -42.39925, 0, 0, 0, 0, 0, 0, 19.84864, 45.21893, -40.463406, 0, 0, 0, 0, 0, 0, 25.426155, 45.457497, -37.971836, 0, 0, 0, 0, 0, 0, 30.661156, 46.7554, -35.18976, 0, 0, 0, 0, 0, 0, 35.54317, 48.63237, -32.09849, 0, 0, 0, 0, 0, 0, 39.95872, 50.641296, -28.654568, 0, 0, 0, 0, 0, 0, 43.980534, 52.60475, -24.436203, 0, 0, 0, 0, 0, 0, 47.016285, 54.45721, -19.529253, 0, 0, 0, 0, 0, 0, 49.134335, 56.55391, -13.291485, 0, 0, 0, 0, 0, 0, 50.23569, 58.558254, -5.4137764, 0, 0, 0, 0, 0, 0, 50.207127, 58.820778, 2.832055, 0, 0, 0, 0, 0, 0, 49.38889, 56.75602, 9.524805, 0, 0, 0, 0, 0, 0, 48.05991, 53.50685, 15.58194, 0, 0, 0, 0, 0, 0, 46.408627, 50.418316, 21.110563, 0, 0, 0, 0, 0, 0, 44.538326, 48.35814, 26.200012, 0, 0, 0, 0, 0, 0, 42.413967, 45.730698, 30.682215, 0, 0, 0, 0, 0, 0, 39.8855, 39.927975, 34.53916, 0, 0, 0, 0, 0, 0, 38.088634, 33.940723, 36.58503, 0, 0, 0, 0, 0, 0, 36.116108, 26.600414, 38.394394, 0, 0, 0, 0, 0, 0, 34.00021, 18.70906, 39.964264, 0, 0, 0, 0, 0, 0, 31.773533, 11.069572, 41.291275, 0, 0, 0, 0, 0, 0, 28.983643, 3.307828, 42.565445, 0, 0, 0, 0, 0, 0, 24.751656, -4.2243586, 43.806725, 0, 0, 0, 0, 0, 0, 20.776249, -7.5537233, 44.26159, 0, 0, 0, 0, 0, 0, 17.703281, -7.701434, 44.02466, 0, 0, 0, 0, 0, 0, 14.732212, -4.8880205, 43.21285, 0, 0, 0, 0, 0, 0, 10.663204, 2.239747, 41.723446, 0, 0, 0, 0, 0, 0, 6.4110603, 11.076792, 40.13392, 0, 0, 0, 0, 0, 0, 3.526867, 17.225021, 39.06084, 0, 0, 0, 0, 0, 0, 0.3402481, 23.810247, 37.833755, 0, 0, 0, 0, 0, 0, -3.063282, 30.387636, 36.441696, 0, 0, 0, 0, 0, 0, -6.598215, 36.512356, 34.873688, 0, 0, 0, 0, 0, 0, -10.179037, 41.739574, 33.11876, 0, 0, 0, 0, 0, 0, -13.720236, 45.624462, 31.165941, 0, 0, 0, 0, 0, 0, -17.136303, 47.722183, 29.004263, 0, 0, 0, 0, 0, 0, -20.279583, 47.63777, 26.676512, 0, 0, 0, 0, 0, 0, -23.139212, 45.500847, 24.206573, 0, 0, 0, 0, 0, 0, -25.776323, 41.68945, 21.601517, 0, 0, 0, 0, 0, 0, -28.196117, 36.57554, 18.908367, 0, 0, 0, 0, 0, 0, -30.40379, 30.531063, 16.174154, 0, 0, 0, 0, 0, 0, -32.404537, 23.927982, 13.445904, 0, 0, 0, 0, 0, 0, -34.20356, 17.138248, 10.770643, 0, 0, 0, 0, 0, 0, -35.806057, 10.533815, 8.195399, 0, 0, 0, 0, 0, 0, -37.51201, 3.2097569, 5.2350855, 0, 0, 0, 0, 0, 0, -39.310486, -4.889454, 1.5492308, 0, 0, 0, 0, 0, 0, -40.349792, -10.931095, -1.9368279, 0, 0, 0, 0, 0, 0, -40.455334, -15.054081, -5.4454403, 0, 0, 0, 0, 0, 0, -39.45251, -17.397331, -9.198955, 0, 0, 0, 0, 0, 0, -37.390842, -18.09999, -13.075355, 0, 0, 0, 0, 0, 0, -34.613945, -17.601894, -16.859375, 0, 0, 0, 0, 0, 0, -31.062613, -16.05767, -20.753872, 0, 0, 0, 0, 0, 0, -26.852335, -13.477974, -24.553791, 0, 0, 0, 0, 0, 0, -22.098602, -9.873455, -28.054089, 0, 0, 0, 0, 0, 0, -16.916906, -5.2547607, -31.049713, 0, 0, 0, 0, 0, 0, -12.137499, -0.4083042, -33.092148, 0, 0, 0, 0, 0, 0, -8.003824, 4.1658173, -34.33728, 0, 0, 0, 0, 0, 0, -3.7938633, 9.065776, -35.172005, 0, 0, 0, 0, 0, 0, 0.45294952, 14.151136, -35.61405, 0, 0, 0, 0, 0, 0, 4.697176, 19.281464, -35.68115, 0, 0, 0, 0, 0, 0, 8.899378, 24.316322, -35.391033, 0, 0, 0, 0, 0, 0, 13.020121, 29.115276, -34.76143, 0, 0, 0, 0, 0, 0, 17.019968, 33.53789, -33.810066, 0, 0, 0, 0, 0, 0, 21.55266, 38.10588, -32.289326, 0, 0, 0, 0, 0, 0, 27.10132, 42.906548, -29.677326, 0, 0, 0, 0, 0, 0, 31.953428, 46.388012, -26.493927, 0, 0, 0, 0, 0, 0, 35.933067, 48.69964, -22.854511, 0, 0, 0, 0, 0, 0, 38.86432, 49.99079, -18.874464, 0, 0, 0, 0, 0, 0, 40.72962, 50.40693, -13.939474, 0, 0, 0, 0, 0, 0, 39.84777, 49.14401, -5.3758163, 0, 0, 0, 0, 0, 0, 35.216805, 47.470978, -0.79296684, 0, 0, 0, 0, 0, 0, 29.669739, 47.473396, -2.766964, 0, 0, 0, 0, 0, 0, 23.882298, 47.395607, -7.091717, 0, 0, 0, 0, 0, 0, 17.940414, 44.169884, -7.9176044, 0, 0, 0, 0, 0, 0, 15.612865, 41.418194, -6.099452, 0, 0, 0, 0, 0, 0, 13.386936, 38.089203, -3.3529577, 0, 0, 0, 0, 0, 0, 11.053928, 34.18215, 0.08434677, 0, 0, 0, 0, 0, 0, 8.549507, 29.839882, 3.9022284, 0, 0, 0, 0, 0, 0, 5.8093452, 25.205235, 7.7904544, 0, 0, 0, 0, 0, 0, 2.7691078, 20.421055, 11.438792, 0, 0, 0, 0, 0, 0, -0.63554, 15.630183, 14.537009, 0, 0, 0, 0, 0, 0, -4.819929, 10.58376, 16.926777, 0, 0, 0, 0, 0, 0, -9.985239, 5.464781, 18.211624, 0, 0, 0, 0, 0, 0, -15.364956, 1.3256168, 18.161243, 0, 0, 0, 0, 0, 0, -20.625023, -1.3686047, 16.915607, 0, 0, 0, 0, 0, 0, -25.431385, -2.1527557, 14.614689, 0, 0, 0, 0, 0, 0, -29.44999, -0.5617027, 11.398461, 0, 0, 0, 0, 0, 0, -32.24997, 3.6137028, 7.592713, 0, 0, 0, 0, 0, 0, -33.597977, 8.861295, 4.1681905, 0, 0, 0, 0, 0, 0, -34.168507, 15.307168, 0.5772834, 0, 0, 0, 0, 0, 0, -33.989906, 22.380775, -2.9957728, 0, 0, 0, 0, 0, 0, -33.09052, 29.511566, -6.366739, 0, 0, 0, 0, 0, 0, -31.498688, 36.128994, -9.3513775, 0, 0, 0, 0, 0, 0, -29.242758, 41.662506, -11.765453, 0, 0, 0, 0, 0, 0, -26.351074, 45.541557, -13.4247265, 0, 0, 0, 0, 0, 0, -22.859709, 47.194874, -14.144571, 0, 0, 0, 0, 0, 0, -19.755733, 46.673363, -13.971998, 0, 0, 0, 0, 0, 0, -16.356384, 44.71016, -13.218708, 0, 0, 0, 0, 0, 0, -12.713769, 41.537422, -11.976816, 0, 0, 0, 0, 0, 0, -8.879994, 37.38733, -10.33843, 0, 0, 0, 0, 0, 0, -4.9071684, 32.49205, -8.395664, 0, 0, 0, 0, 0, 0, -0.8473978, 27.083752, -6.240631, 0, 0, 0, 0, 0, 0, 3.2472105, 21.394604, -3.9654417, 0, 0, 0, 0, 0, 0, 7.324546, 15.656776, -1.6622066, 0, 0, 0, 0, 0, 0, 11.332503, 10.10244, 0.5769615, 0, 0, 0, 0, 0, 0, 15.218974, 4.963763, 2.6599503, 0, 0, 0, 0, 0, 0, 20.61465, -1.3975954, 5.2692027, 0, 0, 0, 0, 0, 0, 27.18203, -7.6321516, 8.016603, 0, 0, 0, 0, 0, 0, 32.578922, -11.423232, 10.211761, 0, 0, 0, 0, 0, 0, 36.56593, -13.247569, 12.304392, 0, 0, 0, 0, 0, 0, 38.903675, -13.581893, 14.744209, 0, 0, 0, 0, 0, 0, 39.344997, -12.886622, 18.03575, 0, 0, 0, 0, 0, 0, 37.615864, -11.491317, 22.482788, 0, 0, 0, 0, 0, 0, 33.8633, -9.714385, 27.310738, 0, 0, 0, 0, 0, 0, 28.347065, -7.84188, 31.78459, 0, 0, 0, 0, 0, 0, 21.326908, -6.1598425, 35.169342, 0, 0, 0, 0, 0, 0, 13.285107, -4.9744616, 36.725292, 0, 0, 0, 0, 0, 0, 4.9261436, -4.3780336, 36.39701, 0, 0, 0, 0, 0, 0, -3.6381474, -4.186576, 34.77893, 0, 0, 0, 0, 0, 0, -11.8759365, -4.275426, 32.38863, 0, 0, 0, 0, 0, 0, -19.255398, -4.5199213, 29.743689, 0, 0, 0, 0, 0, 0, -34.326668, -5.2380743, 23.673485),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 151
+
+[sub_resource type="Curve3D" id="Curve3D_rpuhn"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -17.27412, 14.3462715, 18.125797, 0, 0, 0, 0, 0, 0, -14.442272, 14.34627, 19.936546, 0, 0, 0, 0, 0, 0, -13.933441, 14.34627, 20.260452, 0, 0, 0, 0, 0, 0, -13.381243, 14.34627, 20.609537, 0, 0, 0, 0, 0, 0, -12.790568, 14.34627, 20.979395, 0, 0, 0, 0, 0, 0, -12.16631, 14.34627, 21.365618, 0, 0, 0, 0, 0, 0, -11.513361, 14.34627, 21.763802, 0, 0, 0, 0, 0, 0, -10.836613, 14.34627, 22.16954, 0, 0, 0, 0, 0, 0, -10.140958, 14.34627, 22.578426, 0, 0, 0, 0, 0, 0, -9.431289, 14.34627, 22.986053, 0, 0, 0, 0, 0, 0, -8.712498, 14.34627, 23.388016, 0, 0, 0, 0, 0, 0, -7.9894767, 14.34627, 23.77991, 0, 0, 0, 0, 0, 0, -7.2671185, 14.34627, 24.157324, 0, 0, 0, 0, 0, 0, -6.550315, 14.34627, 24.515858, 0, 0, 0, 0, 0, 0, -5.843958, 14.34627, 24.8511, 0, 0, 0, 0, 0, 0, -5.1529408, 14.34627, 25.15865, 0, 0, 0, 0, 0, 0, -4.482155, 14.34627, 25.434095, 0, 0, 0, 0, 0, 0, -3.498787, 14.34627, 25.786915, 0, 0, 0, 0, 0, 0, -2.397582, 14.34627, 26.099228, 0, 0, 0, 0, 0, 0, -1.3692303, 14.34627, 26.303827, 0, 0, 0, 0, 0, 0, -0.40244293, 14.34627, 26.413961, 0, 0, 0, 0, 0, 0, 0.51406956, 14.34627, 26.442888, 0, 0, 0, 0, 0, 0, 1.3915958, 14.34627, 26.403856, 0, 0, 0, 0, 0, 0, 2.2414265, 14.34627, 26.310122, 0, 0, 0, 0, 0, 0, 3.0748482, 14.34627, 26.174936, 0, 0, 0, 0, 0, 0, 3.9031506, 14.34627, 26.011553, 0, 0, 0, 0, 0, 0, 4.7575855, 14.34627, 25.827162, 0, 0, 0, 0, 0, 0, 5.6256447, 14.34627, 25.62432, 0, 0, 0, 0, 0, 0, 6.497986, 14.34627, 25.398567, 0, 0, 0, 0, 0, 0, 7.371687, 14.34627, 25.144058, 0, 0, 0, 0, 0, 0, 8.243828, 14.34627, 24.85494, 0, 0, 0, 0, 0, 0, 9.111485, 14.34627, 24.525366, 0, 0, 0, 0, 0, 0, 9.971737, 14.34627, 24.149483, 0, 0, 0, 0, 0, 0, 10.821659, 14.34627, 23.721445, 0, 0, 0, 0, 0, 0, 11.637714, 14.34627, 23.248236, 0, 0, 0, 0, 0, 0, 12.340151, 14.34627, 22.784658, 0, 0, 0, 0, 0, 0, 13.032673, 14.34627, 22.27112, 0, 0, 0, 0, 0, 0, 13.71656, 14.34627, 21.704035, 0, 0, 0, 0, 0, 0, 14.393095, 14.34627, 21.079817, 0, 0, 0, 0, 0, 0, 15.063559, 14.34627, 20.394884, 0, 0, 0, 0, 0, 0, 15.729231, 14.34627, 19.645653, 0, 0, 0, 0, 0, 0, 16.391394, 14.34627, 18.828537, 0, 0, 0, 0, 0, 0, 17.05133, 14.34627, 17.939955, 0, 0, 0, 0, 0, 0, 17.71032, 14.34627, 16.976318, 0, 0, 0, 0, 0, 0, 18.356441, 14.34627, 15.95569, 0, 0, 0, 0, 0, 0, 18.881256, 14.34627, 15.070083, 0, 0, 0, 0, 0, 0, 19.401844, 14.34627, 14.138075, 0, 0, 0, 0, 0, 0, 19.913502, 14.34627, 13.164669, 0, 0, 0, 0, 0, 0, 20.411518, 14.34627, 12.15487, 0, 0, 0, 0, 0, 0, 20.891193, 14.34627, 11.113681, 0, 0, 0, 0, 0, 0, 21.347813, 14.34627, 10.046106, 0, 0, 0, 0, 0, 0, 21.776672, 14.34627, 8.9571495, 0, 0, 0, 0, 0, 0, 22.173069, 14.34627, 7.8518133, 0, 0, 0, 0, 0, 0, 22.532288, 14.34627, 6.735103, 0, 0, 0, 0, 0, 0, 22.849628, 14.34627, 5.6120214, 0, 0, 0, 0, 0, 0, 23.120384, 14.34627, 4.487572, 0, 0, 0, 0, 0, 0, 23.33984, 14.34627, 3.366759, 0, 0, 0, 0, 0, 0, 23.511276, 14.34627, 2.1889954, 0, 0, 0, 0, 0, 0, 23.623528, 14.34627, 0.9451828, 0, 0, 0, 0, 0, 0, 23.665455, 14.34627, -0.2809621, 0, 0, 0, 0, 0, 0, 23.640366, 14.34627, -1.4873296, 0, 0, 0, 0, 0, 0, 23.551556, 14.34627, -2.67181, 0, 0, 0, 0, 0, 0, 23.402332, 14.34627, -3.8322933, 0, 0, 0, 0, 0, 0, 23.195995, 14.34627, -4.96667, 0, 0, 0, 0, 0, 0, 22.935852, 14.34627, -6.07283, 0, 0, 0, 0, 0, 0, 22.625202, 14.34627, -7.148664, 0, 0, 0, 0, 0, 0, 22.267353, 14.34627, -8.192061, 0, 0, 0, 0, 0, 0, 21.8656, 14.34627, -9.200913, 0, 0, 0, 0, 0, 0, 21.434277, 14.34627, -10.150298, 0, 0, 0, 0, 0, 0, 20.998066, 14.34627, -11.005892, 0, 0, 0, 0, 0, 0, 20.531399, 14.34627, -11.831058, 0, 0, 0, 0, 0, 0, 20.03537, 14.34627, -12.626896, 0, 0, 0, 0, 0, 0, 19.511066, 14.34627, -13.394506, 0, 0, 0, 0, 0, 0, 18.959583, 14.34627, -14.134988, 0, 0, 0, 0, 0, 0, 18.382008, 14.34627, -14.84944, 0, 0, 0, 0, 0, 0, 17.779434, 14.34627, -15.538962, 0, 0, 0, 0, 0, 0, 17.152946, 14.34627, -16.204655, 0, 0, 0, 0, 0, 0, 16.503641, 14.34627, -16.847616, 0, 0, 0, 0, 0, 0, 15.832603, 14.34627, -17.468946, 0, 0, 0, 0, 0, 0, 15.140928, 14.34627, -18.069744, 0, 0, 0, 0, 0, 0, 14.427853, 14.34627, -18.652578, 0, 0, 0, 0, 0, 0, 13.646421, 14.34627, -19.253557, 0, 0, 0, 0, 0, 0, 12.845207, 14.34627, -19.830845, 0, 0, 0, 0, 0, 0, 12.025549, 14.34627, -20.381872, 0, 0, 0, 0, 0, 0, 11.188789, 14.34627, -20.904074, 0, 0, 0, 0, 0, 0, 10.336273, 14.34627, -21.394886, 0, 0, 0, 0, 0, 0, 9.469341, 14.34627, -21.851742, 0, 0, 0, 0, 0, 0, 8.589336, 14.34627, -22.272074, 0, 0, 0, 0, 0, 0, 7.6975994, 14.34627, -22.65332, 0, 0, 0, 0, 0, 0, 6.795473, 14.34627, -22.992912, 0, 0, 0, 0, 0, 0, 5.884302, 14.34627, -23.288286, 0, 0, 0, 0, 0, 0, 4.9654274, 14.34627, -23.536875, 0, 0, 0, 0, 0, 0, 3.957201, 14.34627, -23.751604, 0, 0, 0, 0, 0, 0, 2.8864346, 14.34627, -23.914028, 0, 0, 0, 0, 0, 0, 1.8091812, 14.34627, -24.011635, 0, 0, 0, 0, 0, 0, 0.7261944, 14.34627, -24.04551, 0, 0, 0, 0, 0, 0, -0.36176968, 14.34627, -24.016737, 0, 0, 0, 0, 0, 0, -1.4539595, 14.34627, -23.9264, 0, 0, 0, 0, 0, 0, -2.5496197, 14.34627, -23.775585, 0, 0, 0, 0, 0, 0, -3.6479979, 14.34627, -23.565374, 0, 0, 0, 0, 0, 0, -4.7483387, 14.34627, -23.296852, 0, 0, 0, 0, 0, 0, -5.8498898, 14.34627, -22.971106, 0, 0, 0, 0, 0, 0, -6.7957478, 14.34627, -22.646702, 0, 0, 0, 0, 0, 0, -7.6547394, 14.34627, -22.316729, 0, 0, 0, 0, 0, 0, -8.509903, 14.34627, -21.954832, 0, 0, 0, 0, 0, 0, -9.358845, 14.34627, -21.562271, 0, 0, 0, 0, 0, 0, -10.199169, 14.34627, -21.140305, 0, 0, 0, 0, 0, 0, -11.0284815, 14.34627, -20.690195, 0, 0, 0, 0, 0, 0, -11.844387, 14.34627, -20.213202, 0, 0, 0, 0, 0, 0, -12.64449, 14.34627, -19.710583, 0, 0, 0, 0, 0, 0, -13.426396, 14.34627, -19.1836, 0, 0, 0, 0, 0, 0, -14.187711, 14.34627, -18.633514, 0, 0, 0, 0, 0, 0, -14.926038, 14.34627, -18.061584, 0, 0, 0, 0, 0, 0, -15.638983, 14.34627, -17.46907, 0, 0, 0, 0, 0, 0, -16.32415, 14.34627, -16.857235, 0, 0, 0, 0, 0, 0, -17.022057, 14.346299, -16.184795, 0, 0, 0, 0, 0, 0, -17.691177, 14.346544, -15.487768, 0, 0, 0, 0, 0, 0, -18.328169, 14.347244, -14.771348, 0, 0, 0, 0, 0, 0, -18.934568, 14.348638, -14.036212, 0, 0, 0, 0, 0, 0, -19.511915, 14.350964, -13.283036, 0, 0, 0, 0, 0, 0, -20.061747, 14.354462, -12.5125, 0, 0, 0, 0, 0, 0, -20.585602, 14.359371, -11.725278, 0, 0, 0, 0, 0, 0, -21.085018, 14.3659315, -10.922048, 0, 0, 0, 0, 0, 0, -21.561535, 14.374381, -10.103486, 0, 0, 0, 0, 0, 0, -22.01669, 14.384959, -9.270271, 0, 0, 0, 0, 0, 0, -22.452019, 14.397905, -8.423078, 0, 0, 0, 0, 0, 0, -22.870743, 14.4135275, -7.5590196, 0, 0, 0, 0, 0, 0, -23.32125, 14.43438, -6.5674777, 0, 0, 0, 0, 0, 0, -23.740322, 14.457804, -5.557991, 0, 0, 0, 0, 0, 0, -24.11841, 14.482754, -4.528924, 0, 0, 0, 0, 0, 0, -24.445967, 14.5081835, -3.4786408, 0, 0, 0, 0, 0, 0, -24.713444, 14.533047, -2.405506, 0, 0, 0, 0, 0, 0, -24.911293, 14.556298, -1.3078839, 0, 0, 0, 0, 0, 0, -25.029968, 14.576891, -0.18413901, 0, 0, 0, 0, 0, 0, -25.059923, 14.593779, 0.9673642, 0, 0, 0, 0, 0, 0, -24.991608, 14.605916, 2.1482615, 0, 0, 0, 0, 0, 0, -24.815475, 14.612256, 3.3601882, 0, 0, 0, 0, 0, 0, -24.566952, 14.612266, 4.4429107, 0, 0, 0, 0, 0, 0, -24.275253, 14.607936, 5.418509, 0, 0, 0, 0, 0, 0, -23.925533, 14.600008, 6.402411, 0, 0, 0, 0, 0, 0, -23.526997, 14.5889635, 7.3872037, 0, 0, 0, 0, 0, 0, -23.08885, 14.575284, 8.365475, 0, 0, 0, 0, 0, 0, -22.6203, 14.55945, 9.32981, 0, 0, 0, 0, 0, 0, -22.130552, 14.541943, 10.272799, 0, 0, 0, 0, 0, 0, -21.628813, 14.523242, 11.187026, 0, 0, 0, 0, 0, 0, -21.124287, 14.50383, 12.065081, 0, 0, 0, 0, 0, 0, -20.62618, 14.484188, 12.899549, 0, 0, 0, 0, 0, 0, -20.1437, 14.464796, 13.683019, 0, 0, 0, 0, 0, 0, -19.68605, 14.4461355, 14.408077, 0, 0, 0, 0, 0, 0, -19.26244, 14.428688, 15.067311, 0, 0, 0, 0, 0, 0, -17.274113, 14.346266, 18.125797),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 151
+
+[sub_resource type="Curve3D" id="Curve3D_gvg75"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -34.326668, -5.238084, 23.673483, 0, 0, 0, 0, 0, 0, -34.142788, -2.8370757, 22.46415, 0, 0, 0, 0, 0, 0, -34.130333, -2.6747682, 22.382439, 0, 0, 0, 0, 0, 0, -34.117344, -2.5059354, 22.29751, 0, 0, 0, 0, 0, 0, -34.103806, -2.3307538, 22.209486, 0, 0, 0, 0, 0, 0, -34.089718, -2.1493993, 22.11849, 0, 0, 0, 0, 0, 0, -34.07507, -1.9620483, 22.024645, 0, 0, 0, 0, 0, 0, -34.05986, -1.7688768, 21.928074, 0, 0, 0, 0, 0, 0, -34.04408, -1.5700612, 21.828901, 0, 0, 0, 0, 0, 0, -34.02772, -1.3657775, 21.727247, 0, 0, 0, 0, 0, 0, -34.01078, -1.1562018, 21.623238, 0, 0, 0, 0, 0, 0, -33.993256, -0.94151056, 21.516993, 0, 0, 0, 0, 0, 0, -33.975132, -0.72187966, 21.408638, 0, 0, 0, 0, 0, 0, -33.956406, -0.49748543, 21.298296, 0, 0, 0, 0, 0, 0, -33.937077, -0.26850396, 21.18609, 0, 0, 0, 0, 0, 0, -33.91713, -0.035111487, 21.072142, 0, 0, 0, 0, 0, 0, -33.896564, 0.20251584, 20.956573, 0, 0, 0, 0, 0, 0, -33.875374, 0.44420186, 20.839512, 0, 0, 0, 0, 0, 0, -33.853554, 0.6897704, 20.721075, 0, 0, 0, 0, 0, 0, -33.831093, 0.9390453, 20.60139, 0, 0, 0, 0, 0, 0, -33.807987, 1.1918503, 20.48058, 0, 0, 0, 0, 0, 0, -33.78423, 1.4480094, 20.358765, 0, 0, 0, 0, 0, 0, -33.759815, 1.7073462, 20.23607, 0, 0, 0, 0, 0, 0, -33.73474, 1.9696847, 20.112617, 0, 0, 0, 0, 0, 0, -33.708996, 2.2348487, 19.98853, 0, 0, 0, 0, 0, 0, -33.682575, 2.502662, 19.863932, 0, 0, 0, 0, 0, 0, -33.65547, 2.7729485, 19.738945, 0, 0, 0, 0, 0, 0, -33.62768, 3.045532, 19.613693, 0, 0, 0, 0, 0, 0, -33.599197, 3.320236, 19.488298, 0, 0, 0, 0, 0, 0, -33.57001, 3.596885, 19.362885, 0, 0, 0, 0, 0, 0, -33.54012, 3.875302, 19.237576, 0, 0, 0, 0, 0, 0, -33.509514, 4.1553116, 19.112492, 0, 0, 0, 0, 0, 0, -33.47819, 4.436737, 18.987759, 0, 0, 0, 0, 0, 0, -33.446144, 4.719403, 18.863499, 0, 0, 0, 0, 0, 0, -33.413364, 5.0031323, 18.739834, 0, 0, 0, 0, 0, 0, -33.379845, 5.287749, 18.616888, 0, 0, 0, 0, 0, 0, -33.345585, 5.573077, 18.494785, 0, 0, 0, 0, 0, 0, -33.310574, 5.858941, 18.373646, 0, 0, 0, 0, 0, 0, -33.274807, 6.1451635, 18.253595, 0, 0, 0, 0, 0, 0, -33.238277, 6.431569, 18.134756, 0, 0, 0, 0, 0, 0, -33.20098, 6.7179813, 18.01725, 0, 0, 0, 0, 0, 0, -33.16291, 7.004224, 17.901203, 0, 0, 0, 0, 0, 0, -33.124054, 7.290121, 17.786734, 0, 0, 0, 0, 0, 0, -33.084415, 7.5754967, 17.67397, 0, 0, 0, 0, 0, 0, -33.04398, 7.8601737, 17.56303, 0, 0, 0, 0, 0, 0, -32.997223, 8.181521, 17.43974, 0, 0, 0, 0, 0, 0, -32.94744, 8.514823, 17.314074, 0, 0, 0, 0, 0, 0, -32.896507, 8.846883, 17.191137, 0, 0, 0, 0, 0, 0, -32.844406, 9.17772, 17.070911, 0, 0, 0, 0, 0, 0, -32.791115, 9.507356, 16.95338, 0, 0, 0, 0, 0, 0, -32.736614, 9.835812, 16.838531, 0, 0, 0, 0, 0, 0, -32.68088, 10.163107, 16.726349, 0, 0, 0, 0, 0, 0, -32.623898, 10.489263, 16.616814, 0, 0, 0, 0, 0, 0, -32.565643, 10.814301, 16.509914, 0, 0, 0, 0, 0, 0, -32.506096, 11.13824, 16.405634, 0, 0, 0, 0, 0, 0, -32.44524, 11.4611025, 16.303959, 0, 0, 0, 0, 0, 0, -32.38305, 11.7829075, 16.20487, 0, 0, 0, 0, 0, 0, -32.319504, 12.103678, 16.108355, 0, 0, 0, 0, 0, 0, -32.254585, 12.423432, 16.014397, 0, 0, 0, 0, 0, 0, -32.188274, 12.742192, 15.922979, 0, 0, 0, 0, 0, 0, -32.12055, 13.0599785, 15.834091, 0, 0, 0, 0, 0, 0, -32.051388, 13.376811, 15.747713, 0, 0, 0, 0, 0, 0, -31.980774, 13.692711, 15.66383, 0, 0, 0, 0, 0, 0, -31.908684, 14.007699, 15.58243, 0, 0, 0, 0, 0, 0, -31.835098, 14.321796, 15.503492, 0, 0, 0, 0, 0, 0, -31.759995, 14.635023, 15.427006, 0, 0, 0, 0, 0, 0, -31.683357, 14.9474, 15.352953, 0, 0, 0, 0, 0, 0, -31.60516, 15.258947, 15.281319, 0, 0, 0, 0, 0, 0, -31.525387, 15.569687, 15.212088, 0, 0, 0, 0, 0, 0, -31.444016, 15.879638, 15.145245, 0, 0, 0, 0, 0, 0, -31.361027, 16.188822, 15.080774, 0, 0, 0, 0, 0, 0, -31.276402, 16.49726, 15.0186615, 0, 0, 0, 0, 0, 0, -31.190117, 16.804972, 14.958891, 0, 0, 0, 0, 0, 0, -31.10215, 17.111979, 14.901445, 0, 0, 0, 0, 0, 0, -31.012486, 17.4183, 14.846312, 0, 0, 0, 0, 0, 0, -30.9211, 17.723959, 14.793474, 0, 0, 0, 0, 0, 0, -30.827972, 18.028973, 14.742916, 0, 0, 0, 0, 0, 0, -30.733086, 18.333366, 14.694622, 0, 0, 0, 0, 0, 0, -30.636421, 18.637157, 14.648579, 0, 0, 0, 0, 0, 0, -30.537949, 18.940367, 14.604769, 0, 0, 0, 0, 0, 0, -30.43766, 19.243017, 14.563177, 0, 0, 0, 0, 0, 0, -30.335526, 19.545126, 14.523788, 0, 0, 0, 0, 0, 0, -30.22142, 19.875721, 14.483122, 0, 0, 0, 0, 0, 0, -30.063473, 20.321686, 14.432255, 0, 0, 0, 0, 0, 0, -29.901505, 20.765074, 14.386126, 0, 0, 0, 0, 0, 0, -29.735615, 21.204653, 14.344696, 0, 0, 0, 0, 0, 0, -29.565887, 21.639196, 14.307928, 0, 0, 0, 0, 0, 0, -29.39243, 22.067474, 14.275782, 0, 0, 0, 0, 0, 0, -29.215324, 22.488258, 14.24822, 0, 0, 0, 0, 0, 0, -29.034676, 22.900318, 14.225204, 0, 0, 0, 0, 0, 0, -28.85057, 23.30243, 14.206694, 0, 0, 0, 0, 0, 0, -28.663109, 23.69336, 14.19265, 0, 0, 0, 0, 0, 0, -28.472385, 24.07188, 14.183033, 0, 0, 0, 0, 0, 0, -28.278488, 24.436766, 14.177807, 0, 0, 0, 0, 0, 0, -28.08152, 24.786783, 14.176931, 0, 0, 0, 0, 0, 0, -27.881569, 25.120707, 14.180368, 0, 0, 0, 0, 0, 0, -27.678734, 25.437305, 14.188078, 0, 0, 0, 0, 0, 0, -27.47311, 25.735353, 14.200022, 0, 0, 0, 0, 0, 0, -27.264786, 26.01362, 14.21616, 0, 0, 0, 0, 0, 0, -27.053864, 26.270878, 14.236456, 0, 0, 0, 0, 0, 0, -26.840431, 26.505896, 14.26087, 0, 0, 0, 0, 0, 0, -26.624588, 26.717447, 14.289362, 0, 0, 0, 0, 0, 0, -26.406425, 26.904303, 14.321894, 0, 0, 0, 0, 0, 0, -26.186037, 27.065233, 14.358427, 0, 0, 0, 0, 0, 0, -25.963524, 27.19901, 14.398922, 0, 0, 0, 0, 0, 0, -25.738974, 27.304407, 14.44334, 0, 0, 0, 0, 0, 0, -25.512486, 27.380192, 14.491644, 0, 0, 0, 0, 0, 0, -25.284151, 27.425138, 14.543793, 0, 0, 0, 0, 0, 0, -25.029081, 27.437876, 14.606009, 0, 0, 0, 0, 0, 0, -24.769136, 27.412289, 14.673464, 0, 0, 0, 0, 0, 0, -24.507935, 27.350018, 14.745106, 0, 0, 0, 0, 0, 0, -24.24597, 27.253105, 14.820618, 0, 0, 0, 0, 0, 0, -23.983736, 27.123596, 14.899679, 0, 0, 0, 0, 0, 0, -23.721727, 26.963533, 14.981976, 0, 0, 0, 0, 0, 0, -23.460438, 26.774956, 15.067186, 0, 0, 0, 0, 0, 0, -23.200361, 26.55991, 15.154995, 0, 0, 0, 0, 0, 0, -22.941992, 26.320435, 15.245085, 0, 0, 0, 0, 0, 0, -22.685823, 26.058577, 15.337135, 0, 0, 0, 0, 0, 0, -22.43235, 25.776375, 15.430832, 0, 0, 0, 0, 0, 0, -22.182068, 25.475872, 15.525854, 0, 0, 0, 0, 0, 0, -21.935467, 25.159115, 15.621887, 0, 0, 0, 0, 0, 0, -21.693047, 24.82814, 15.718609, 0, 0, 0, 0, 0, 0, -21.455296, 24.484995, 15.815706, 0, 0, 0, 0, 0, 0, -21.222712, 24.131721, 15.912859, 0, 0, 0, 0, 0, 0, -20.995789, 23.770359, 16.009748, 0, 0, 0, 0, 0, 0, -20.775019, 23.402954, 16.10606, 0, 0, 0, 0, 0, 0, -20.560898, 23.031546, 16.201471, 0, 0, 0, 0, 0, 0, -20.35392, 22.658178, 16.29567, 0, 0, 0, 0, 0, 0, -20.154577, 22.284895, 16.388334, 0, 0, 0, 0, 0, 0, -19.963366, 21.913738, 16.479147, 0, 0, 0, 0, 0, 0, -19.774353, 21.5336, 16.570948, 0, 0, 0, 0, 0, 0, -19.582417, 21.133102, 16.666447, 0, 0, 0, 0, 0, 0, -19.401073, 20.740063, 16.758987, 0, 0, 0, 0, 0, 0, -19.229998, 20.354965, 16.848545, 0, 0, 0, 0, 0, 0, -19.068861, 19.978285, 16.935102, 0, 0, 0, 0, 0, 0, -18.917337, 19.610506, 17.018637, 0, 0, 0, 0, 0, 0, -18.775097, 19.252106, 17.099127, 0, 0, 0, 0, 0, 0, -18.641813, 18.903564, 17.176556, 0, 0, 0, 0, 0, 0, -18.517159, 18.565361, 17.250898, 0, 0, 0, 0, 0, 0, -18.400806, 18.237978, 17.322138, 0, 0, 0, 0, 0, 0, -18.292427, 17.921894, 17.390251, 0, 0, 0, 0, 0, 0, -18.191694, 17.617588, 17.45522, 0, 0, 0, 0, 0, 0, -18.09828, 17.32554, 17.517021, 0, 0, 0, 0, 0, 0, -18.011856, 17.04623, 17.575638, 0, 0, 0, 0, 0, 0, -17.932096, 16.78014, 17.631044, 0, 0, 0, 0, 0, 0, -17.858671, 16.527746, 17.683226, 0, 0, 0, 0, 0, 0, -17.791256, 16.28953, 17.732157, 0, 0, 0, 0, 0, 0, -17.72952, 16.065973, 17.77782, 0, 0, 0, 0, 0, 0, -17.673138, 15.857553, 17.820194, 0, 0, 0, 0, 0, 0, -17.62178, 15.66475, 17.859259, 0, 0, 0, 0, 0, 0, -17.274122, 14.3462715, 18.125797),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 151
+
+[sub_resource type="Curve3D" id="Curve3D_m7pab"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -7.649591, -0.2111634, 43.646004, 0, 0, 0, 0, 0, 0, -5.417339, -0.2111634, 35.53021, 0, 0, 0, 0, 0, 0, -5.129899, -0.2111634, 34.48891, 0, 0, 0, 0, 0, 0, -4.821814, -0.2111634, 33.37909, 0, 0, 0, 0, 0, 0, -4.4938, -0.2111634, 32.206623, 0, 0, 0, 0, 0, 0, -4.1465726, -0.2111634, 30.977379, 0, 0, 0, 0, 0, 0, -3.780847, -0.2111634, 29.697235, 0, 0, 0, 0, 0, 0, -3.3973389, -0.2111634, 28.372063, 0, 0, 0, 0, 0, 0, -2.996764, -0.2111634, 27.007732, 0, 0, 0, 0, 0, 0, -2.5798378, -0.2111634, 25.61012, 0, 0, 0, 0, 0, 0, -2.1472757, -0.2111634, 24.185099, 0, 0, 0, 0, 0, 0, -1.6997936, -0.2111634, 22.738539, 0, 0, 0, 0, 0, 0, -1.2381066, -0.2111634, 21.276314, 0, 0, 0, 0, 0, 0, -0.76293063, -0.2111634, 19.804298, 0, 0, 0, 0, 0, 0, -0.2749811, -0.2111634, 18.328363, 0, 0, 0, 0, 0, 0, 0.2250264, -0.2111634, 16.854383, 0, 0, 0, 0, 0, 0, 0.7363763, -0.2111634, 15.388231, 0, 0, 0, 0, 0, 0, 1.258353, -0.2111634, 13.935779, 0, 0, 0, 0, 0, 0, 1.7902411, -0.2111634, 12.502898, 0, 0, 0, 0, 0, 0, 2.331325, -0.2111634, 11.095465, 0, 0, 0, 0, 0, 0, 2.8808892, -0.2111634, 9.719351, 0, 0, 0, 0, 0, 0, 3.4382179, -0.2111634, 8.380427, 0, 0, 0, 0, 0, 0, 4.0025954, -0.2111634, 7.084569, 0, 0, 0, 0, 0, 0, 4.5733066, -0.2111634, 5.8376484, 0, 0, 0, 0, 0, 0, 5.496251, -0.21115413, 3.9552546, 0, 0, 0, 0, 0, 0, 6.471379, -0.21107355, 2.1154578, 0, 0, 0, 0, 0, 0, 7.443338, -0.21084094, 0.39604807, 0, 0, 0, 0, 0, 0, 8.402173, -0.21037558, -1.2219994, 0, 0, 0, 0, 0, 0, 9.337929, -0.20959674, -2.75771, 0, 0, 0, 0, 0, 0, 10.240649, -0.20842369, -4.2301083, 0, 0, 0, 0, 0, 0, 11.100381, -0.20677572, -5.6582203, 0, 0, 0, 0, 0, 0, 11.907167, -0.20457208, -7.0610704, 0, 0, 0, 0, 0, 0, 12.651053, -0.20173207, -8.457684, 0, 0, 0, 0, 0, 0, 13.322084, -0.19817494, -9.8670845, 0, 0, 0, 0, 0, 0, 13.910305, -0.19381997, -11.3083, 0, 0, 0, 0, 0, 0, 14.40576, -0.18858644, -12.800353, 0, 0, 0, 0, 0, 0, 14.798493, -0.18239361, -14.36227, 0, 0, 0, 0, 0, 0, 15.082172, -0.1750324, -16.04113, 0, 0, 0, 0, 0, 0, 15.253628, -0.16531844, -18.071701, 0, 0, 0, 0, 0, 0, 15.2624855, -0.154391, -20.18646, 0, 0, 0, 0, 0, 0, 15.108999, -0.1425004, -22.333176, 0, 0, 0, 0, 0, 0, 14.7934265, -0.12989698, -24.459616, 0, 0, 0, 0, 0, 0, 14.316022, -0.11683107, -26.513548, 0, 0, 0, 0, 0, 0, 13.677042, -0.103553005, -28.44274, 0, 0, 0, 0, 0, 0, 12.876742, -0.090313114, -30.194956, 0, 0, 0, 0, 0, 0, 11.915379, -0.07736173, -31.717966, 0, 0, 0, 0, 0, 0, 10.793207, -0.0649492, -32.95954, 0, 0, 0, 0, 0, 0, 9.510484, -0.053325832, -33.86744, 0, 0, 0, 0, 0, 0, 8.067465, -0.042741977, -34.389435, 0, 0, 0, 0, 0, 0, 6.5609093, -0.033942737, -34.481304, 0, 0, 0, 0, 0, 0, 5.330544, -0.028136974, -34.275684, 0, 0, 0, 0, 0, 0, 4.033918, -0.023034131, -33.845955, 0, 0, 0, 0, 0, 0, 2.683511, -0.01858885, -33.208633, 0, 0, 0, 0, 0, 0, 1.2918044, -0.014755774, -32.38023, 0, 0, 0, 0, 0, 0, -0.1287216, -0.011489546, -31.377262, 0, 0, 0, 0, 0, 0, -1.565586, -0.008744809, -30.21624, 0, 0, 0, 0, 0, 0, -3.006308, -0.0064762062, -28.91368, 0, 0, 0, 0, 0, 0, -4.4384074, -0.0046383804, -27.486094, 0, 0, 0, 0, 0, 0, -5.849403, -0.0031859751, -25.949995, 0, 0, 0, 0, 0, 0, -7.2268143, -0.0020736333, -24.3219, 0, 0, 0, 0, 0, 0, -8.55816, -0.0012559982, -22.61832, 0, 0, 0, 0, 0, 0, -9.83096, -0.0006877128, -20.855772, 0, 0, 0, 0, 0, 0, -11.032734, -0.00032342024, -19.050766, 0, 0, 0, 0, 0, 0, -12.151, -0.00011776367, -17.219818, 0, 0, 0, 0, 0, 0, -13.173279, -2.538618e-05, -15.379442, 0, 0, 0, 0, 0, 0, -14.087089, -9.3086965e-07, -13.546151, 0, 0, 0, 0, 0, 0, -14.913593, 4.1618245e-05, -11.653712, 0, 0, 0, 0, 0, 0, -15.627289, 0.0011125728, -9.716852, 0, 0, 0, 0, 0, 0, -16.187466, 0.0051405453, -7.8212137, 0, 0, 0, 0, 0, 0, -16.592768, 0.014093606, -5.969008, 0, 0, 0, 0, 0, 0, -16.841843, 0.029939828, -4.1624446, 0, 0, 0, 0, 0, 0, -16.933334, 0.05464728, -2.4037342, 0, 0, 0, 0, 0, 0, -16.865889, 0.09018405, -0.6950877, 0, 0, 0, 0, 0, 0, -16.638153, 0.13851818, 0.9612849, 0, 0, 0, 0, 0, 0, -16.24877, 0.20161778, 2.5631733, 0, 0, 0, 0, 0, 0, -15.696386, 0.2814509, 4.1083665, 0, 0, 0, 0, 0, 0, -14.979648, 0.3799856, 5.594655, 0, 0, 0, 0, 0, 0, -14.097199, 0.49918997, 7.0198274, 0, 0, 0, 0, 0, 0, -13.047688, 0.6410321, 8.381674, 0, 0, 0, 0, 0, 0, -11.829758, 0.80748, 9.677984, 0, 0, 0, 0, 0, 0, -10.442054, 1.0005018, 10.906547, 0, 0, 0, 0, 0, 0, -8.867375, 1.22434, 12.075972, 0, 0, 0, 0, 0, 0, -7.055456, 1.4874827, 13.207926, 0, 0, 0, 0, 0, 0, -5.083303, 1.7782056, 14.24439, 0, 0, 0, 0, 0, 0, -2.974712, 2.0919871, 15.171385, 0, 0, 0, 0, 0, 0, -0.7534771, 2.424306, 15.974936, 0, 0, 0, 0, 0, 0, 1.5566065, 2.77064, 16.641066, 0, 0, 0, 0, 0, 0, 3.9317443, 3.126468, 17.155796, 0, 0, 0, 0, 0, 0, 6.348141, 3.4872684, 17.50515, 0, 0, 0, 0, 0, 0, 8.782002, 3.8485196, 17.675154, 0, 0, 0, 0, 0, 0, 11.209534, 4.2057, 17.651827, 0, 0, 0, 0, 0, 0, 13.606939, 4.5542874, 17.421194, 0, 0, 0, 0, 0, 0, 15.950424, 4.8897614, 16.969276, 0, 0, 0, 0, 0, 0, 18.216194, 5.2075996, 16.2821, 0, 0, 0, 0, 0, 0, 20.380455, 5.5032806, 15.345689, 0, 0, 0, 0, 0, 0, 22.419413, 5.7722826, 14.146063, 0, 0, 0, 0, 0, 0, 23.98143, 5.96988, 12.956625, 0, 0, 0, 0, 0, 0, 25.225592, 6.1211624, 11.800601, 0, 0, 0, 0, 0, 0, 26.3867, 6.2575674, 10.524258, 0, 0, 0, 0, 0, 0, 27.461212, 6.3798647, 9.138636, 0, 0, 0, 0, 0, 0, 28.445591, 6.4888244, 7.654773, 0, 0, 0, 0, 0, 0, 29.336298, 6.5852165, 6.083712, 0, 0, 0, 0, 0, 0, 30.129791, 6.6698112, 4.436492, 0, 0, 0, 0, 0, 0, 30.822533, 6.743379, 2.7241528, 0, 0, 0, 0, 0, 0, 31.41098, 6.8066893, 0.95773506, 0, 0, 0, 0, 0, 0, 31.891596, 6.8605127, -0.8517213, 0, 0, 0, 0, 0, 0, 32.26084, 6.9056187, -2.6931763, 0, 0, 0, 0, 0, 0, 32.515175, 6.942778, -4.5555897, 0, 0, 0, 0, 0, 0, 32.65106, 6.9727607, -6.427921, 0, 0, 0, 0, 0, 0, 32.66495, 6.996336, -8.29913, 0, 0, 0, 0, 0, 0, 32.553314, 7.014275, -10.158177, 0, 0, 0, 0, 0, 0, 32.312607, 7.0273476, -11.994022, 0, 0, 0, 0, 0, 0, 31.93929, 7.036323, -13.795625, 0, 0, 0, 0, 0, 0, 31.429823, 7.0419726, -15.551945, 0, 0, 0, 0, 0, 0, 30.780668, 7.045066, -17.251942, 0, 0, 0, 0, 0, 0, 29.988287, 7.046373, -18.884575, 0, 0, 0, 0, 0, 0, 29.049137, 7.0466633, -20.438807, 0, 0, 0, 0, 0, 0, 27.820818, 7.04668, -22.072878, 0, 0, 0, 0, 0, 0, 26.34241, 7.046855, -23.661528, 0, 0, 0, 0, 0, 0, 24.693417, 7.047427, -25.11688, 0, 0, 0, 0, 0, 0, 22.896868, 7.0486345, -26.436073, 0, 0, 0, 0, 0, 0, 20.97579, 7.050713, -27.61624, 0, 0, 0, 0, 0, 0, 18.953215, 7.0538993, -28.654514, 0, 0, 0, 0, 0, 0, 16.852165, 7.05843, -29.548035, 0, 0, 0, 0, 0, 0, 14.695672, 7.064543, -30.293934, 0, 0, 0, 0, 0, 0, 12.506763, 7.072473, -30.889349, 0, 0, 0, 0, 0, 0, 10.308467, 7.0824585, -31.331413, 0, 0, 0, 0, 0, 0, 8.12381, 7.0947356, -31.617264, 0, 0, 0, 0, 0, 0, 5.9758215, 7.109541, -31.744036, 0, 0, 0, 0, 0, 0, 3.8875291, 7.127111, -31.708862, 0, 0, 0, 0, 0, 0, 1.8819606, 7.147683, -31.508879, 0, 0, 0, 0, 0, 0, -0.017855287, 7.1714935, -31.141222, 0, 0, 0, 0, 0, 0, -1.7888911, 7.198779, -30.603027, 0, 0, 0, 0, 0, 0, -3.4081182, 7.229777, -29.89143, 0, 0, 0, 0, 0, 0, -4.8525095, 7.264723, -29.003563, 0, 0, 0, 0, 0, 0, -6.224975, 7.30816, -27.815786, 0, 0, 0, 0, 0, 0, -7.380047, 7.3567834, -26.412682, 0, 0, 0, 0, 0, 0, -8.317443, 7.409434, -24.832994, 0, 0, 0, 0, 0, 0, -9.055008, 7.4654455, -23.102396, 0, 0, 0, 0, 0, 0, -9.610586, 7.524154, -21.246555, 0, 0, 0, 0, 0, 0, -10.002024, 7.584895, -19.291145, 0, 0, 0, 0, 0, 0, -10.247165, 7.6470027, -17.261831, 0, 0, 0, 0, 0, 0, -10.363853, 7.709812, -15.184288, 0, 0, 0, 0, 0, 0, -10.369936, 7.7726593, -13.084183, 0, 0, 0, 0, 0, 0, -10.283256, 7.8348784, -10.987186, 0, 0, 0, 0, 0, 0, -10.121658, 7.895805, -8.918968, 0, 0, 0, 0, 0, 0, -9.9029875, 7.9547744, -6.9051976, 0, 0, 0, 0, 0, 0, -9.645089, 8.011121, -4.971546, 0, 0, 0, 0, 0, 0, -9.3658085, 8.06418, -3.1436825, 0, 0, 0, 0, 0, 0, -9.082989, 8.113288, -1.4472771, 0, 0, 0, 0, 0, 0, -7.461808, 8.38, 7.782668),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 151
+
+[sub_resource type="Curve3D" id="Curve3D_0bjdc"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 37.79735, 152.29095, 29.920977, 0, 0, 0, 0, 0, 0, 40.025177, 149.91754, 20.530228, 0, 0, 0, 0, 0, 0, 40.274994, 149.6457, 19.458023, 0, 0, 0, 0, 0, 0, 40.53252, 149.35573, 18.31995, 0, 0, 0, 0, 0, 0, 40.79281, 149.04791, 17.120138, 0, 0, 0, 0, 0, 0, 41.050922, 148.72256, 15.862722, 0, 0, 0, 0, 0, 0, 41.301918, 148.37997, 14.551832, 0, 0, 0, 0, 0, 0, 41.540848, 148.02046, 13.191601, 0, 0, 0, 0, 0, 0, 41.76277, 147.6443, 11.78616, 0, 0, 0, 0, 0, 0, 41.96275, 147.2518, 10.339643, 0, 0, 0, 0, 0, 0, 42.135834, 146.84328, 8.85618, 0, 0, 0, 0, 0, 0, 42.27709, 146.419, 7.339905, 0, 0, 0, 0, 0, 0, 42.381565, 145.97931, 5.794949, 0, 0, 0, 0, 0, 0, 42.44433, 145.52448, 4.2254443, 0, 0, 0, 0, 0, 0, 42.460426, 145.0548, 2.6355233, 0, 0, 0, 0, 0, 0, 42.424923, 144.57059, 1.0293179, 0, 0, 0, 0, 0, 0, 42.332874, 144.07214, -0.5890398, 0, 0, 0, 0, 0, 0, 42.179337, 143.55975, -2.2154176, 0, 0, 0, 0, 0, 0, 41.95937, 143.03374, -3.8456833, 0, 0, 0, 0, 0, 0, 41.66803, 142.49438, -5.475705, 0, 0, 0, 0, 0, 0, 41.300373, 141.94199, -7.1013503, 0, 0, 0, 0, 0, 0, 40.85146, 141.37686, -8.718488, 0, 0, 0, 0, 0, 0, 40.316345, 140.7993, -10.322984, 0, 0, 0, 0, 0, 0, 39.690086, 140.2096, -11.910708, 0, 0, 0, 0, 0, 0, 38.967743, 139.60805, -13.477528, 0, 0, 0, 0, 0, 0, 38.144367, 138.99498, -15.01931, 0, 0, 0, 0, 0, 0, 37.215027, 138.37067, -16.531923, 0, 0, 0, 0, 0, 0, 36.028225, 137.64912, -18.207844, 0, 0, 0, 0, 0, 0, 34.696594, 136.90912, -19.84752, 0, 0, 0, 0, 0, 0, 33.236736, 136.15657, -21.434248, 0, 0, 0, 0, 0, 0, 31.657368, 135.39238, -22.96331, 0, 0, 0, 0, 0, 0, 29.967203, 134.61742, -24.429993, 0, 0, 0, 0, 0, 0, 28.17496, 133.83258, -25.82958, 0, 0, 0, 0, 0, 0, 26.289358, 133.03874, -27.157354, 0, 0, 0, 0, 0, 0, 24.319117, 132.2368, -28.4086, 0, 0, 0, 0, 0, 0, 22.27295, 131.42763, -29.578604, 0, 0, 0, 0, 0, 0, 20.159576, 130.6121, -30.662647, 0, 0, 0, 0, 0, 0, 17.987715, 129.79114, -31.656017, 0, 0, 0, 0, 0, 0, 15.766084, 128.9656, -32.553993, 0, 0, 0, 0, 0, 0, 13.503399, 128.13638, -33.351868, 0, 0, 0, 0, 0, 0, 11.20838, 127.30437, -34.044918, 0, 0, 0, 0, 0, 0, 8.889743, 126.470436, -34.62843, 0, 0, 0, 0, 0, 0, 6.556206, 125.63548, -35.097687, 0, 0, 0, 0, 0, 0, 4.216488, 124.80038, -35.44798, 0, 0, 0, 0, 0, 0, 1.8793054, 123.96602, -35.674583, 0, 0, 0, 0, 0, 0, -0.44662356, 123.133286, -35.772785, 0, 0, 0, 0, 0, 0, -2.7525814, 122.30307, -35.737873, 0, 0, 0, 0, 0, 0, -5.0298495, 121.47626, -35.56513, 0, 0, 0, 0, 0, 0, -7.2697115, 120.65372, -35.249836, 0, 0, 0, 0, 0, 0, -9.417932, 119.853455, -34.798542, 0, 0, 0, 0, 0, 0, -11.243265, 119.162674, -34.2902, 0, 0, 0, 0, 0, 0, -13.028288, 118.476326, -33.677517, 0, 0, 0, 0, 0, 0, -14.771671, 117.79454, -32.96501, 0, 0, 0, 0, 0, 0, -16.472088, 117.11745, -32.157196, 0, 0, 0, 0, 0, 0, -18.128214, 116.44517, -31.258595, 0, 0, 0, 0, 0, 0, -19.73872, 115.77784, -30.273722, 0, 0, 0, 0, 0, 0, -21.30228, 115.11558, -29.207098, 0, 0, 0, 0, 0, 0, -22.817566, 114.45852, -28.063238, 0, 0, 0, 0, 0, 0, -24.283253, 113.806786, -26.84666, 0, 0, 0, 0, 0, 0, -25.698013, 113.1605, -25.561886, 0, 0, 0, 0, 0, 0, -27.060518, 112.5198, -24.21343, 0, 0, 0, 0, 0, 0, -28.369442, 111.8848, -22.805813, 0, 0, 0, 0, 0, 0, -29.623459, 111.255646, -21.34355, 0, 0, 0, 0, 0, 0, -30.82124, 110.63245, -19.831161, 0, 0, 0, 0, 0, 0, -31.96146, 110.015335, -18.273163, 0, 0, 0, 0, 0, 0, -33.04279, 109.40444, -16.674074, 0, 0, 0, 0, 0, 0, -34.063908, 108.7999, -15.038411, 0, 0, 0, 0, 0, 0, -35.02348, 108.20181, -13.370695, 0, 0, 0, 0, 0, 0, -35.92018, 107.61033, -11.675441, 0, 0, 0, 0, 0, 0, -36.75269, 107.025566, -9.957169, 0, 0, 0, 0, 0, 0, -37.519672, 106.44766, -8.220395, 0, 0, 0, 0, 0, 0, -38.219807, 105.87673, -6.469639, 0, 0, 0, 0, 0, 0, -38.85176, 105.312904, -4.7094173, 0, 0, 0, 0, 0, 0, -39.414215, 104.75632, -2.944249, 0, 0, 0, 0, 0, 0, -39.905834, 104.207085, -1.1786515, 0, 0, 0, 0, 0, 0, -40.3253, 103.66534, 0.582857, 0, 0, 0, 0, 0, 0, -40.69238, 103.09472, 2.4560003, 0, 0, 0, 0, 0, 0, -41.005566, 102.46092, 4.553277, 0, 0, 0, 0, 0, 0, -41.213745, 101.836754, 6.6309795, 0, 0, 0, 0, 0, 0, -41.319298, 101.22105, 8.687102, 0, 0, 0, 0, 0, 0, -41.324604, 100.612625, 10.719638, 0, 0, 0, 0, 0, 0, -41.23204, 100.01031, 12.726581, 0, 0, 0, 0, 0, 0, -41.043987, 99.41293, 14.705925, 0, 0, 0, 0, 0, 0, -40.76283, 98.81933, 16.655664, 0, 0, 0, 0, 0, 0, -40.390945, 98.2283, 18.573792, 0, 0, 0, 0, 0, 0, -39.930714, 97.6387, 20.458302, 0, 0, 0, 0, 0, 0, -39.384514, 97.04934, 22.307186, 0, 0, 0, 0, 0, 0, -38.754726, 96.45904, 24.118443, 0, 0, 0, 0, 0, 0, -38.04373, 95.86664, 25.890062, 0, 0, 0, 0, 0, 0, -37.25391, 95.27096, 27.620039, 0, 0, 0, 0, 0, 0, -36.38764, 94.67082, 29.306366, 0, 0, 0, 0, 0, 0, -35.447308, 94.065056, 30.947039, 0, 0, 0, 0, 0, 0, -34.435284, 93.45249, 32.54005, 0, 0, 0, 0, 0, 0, -33.35396, 92.831955, 34.083393, 0, 0, 0, 0, 0, 0, -32.2057, 92.20226, 35.57506, 0, 0, 0, 0, 0, 0, -30.992899, 91.56225, 37.013054, 0, 0, 0, 0, 0, 0, -29.71793, 90.91074, 38.395355, 0, 0, 0, 0, 0, 0, -28.383175, 90.24656, 39.719967, 0, 0, 0, 0, 0, 0, -26.969713, 89.55826, 41.003384, 0, 0, 0, 0, 0, 0, -25.316957, 88.76831, 42.367794, 0, 0, 0, 0, 0, 0, -23.598684, 87.96119, 43.650322, 0, 0, 0, 0, 0, 0, -21.820475, 87.13885, 44.84905, 0, 0, 0, 0, 0, 0, -19.987907, 86.30321, 45.96204, 0, 0, 0, 0, 0, 0, -18.106562, 85.45621, 46.987377, 0, 0, 0, 0, 0, 0, -16.182016, 84.59978, 47.923126, 0, 0, 0, 0, 0, 0, -14.21985, 83.73587, 48.767365, 0, 0, 0, 0, 0, 0, -12.225642, 82.86642, 49.51817, 0, 0, 0, 0, 0, 0, -10.204973, 81.99334, 50.17361, 0, 0, 0, 0, 0, 0, -8.163421, 81.1186, 50.731762, 0, 0, 0, 0, 0, 0, -6.1065655, 80.24411, 51.190697, 0, 0, 0, 0, 0, 0, -4.0399857, 79.37182, 51.54849, 0, 0, 0, 0, 0, 0, -1.9692607, 78.50366, 51.803215, 0, 0, 0, 0, 0, 0, 0.10003042, 77.64157, 51.95295, 0, 0, 0, 0, 0, 0, 2.162308, 76.78749, 51.99576, 0, 0, 0, 0, 0, 0, 4.211993, 75.94335, 51.929726, 0, 0, 0, 0, 0, 0, 6.243507, 75.11109, 51.752922, 0, 0, 0, 0, 0, 0, 8.25127, 74.29264, 51.463413, 0, 0, 0, 0, 0, 0, 10.229703, 73.48995, 51.059284, 0, 0, 0, 0, 0, 0, 12.145797, 72.71595, 50.547173, 0, 0, 0, 0, 0, 0, 14.005633, 71.96698, 49.931942, 0, 0, 0, 0, 0, 0, 15.826024, 71.234566, 49.215603, 0, 0, 0, 0, 0, 0, 17.604437, 70.51805, 48.404827, 0, 0, 0, 0, 0, 0, 19.338337, 69.81679, 47.506294, 0, 0, 0, 0, 0, 0, 21.025188, 69.13012, 46.52668, 0, 0, 0, 0, 0, 0, 22.66246, 68.45738, 45.472652, 0, 0, 0, 0, 0, 0, 24.247616, 67.79794, 44.350895, 0, 0, 0, 0, 0, 0, 25.77812, 67.15113, 43.16808, 0, 0, 0, 0, 0, 0, 27.251444, 66.5163, 41.93088, 0, 0, 0, 0, 0, 0, 28.665047, 65.892784, 40.645977, 0, 0, 0, 0, 0, 0, 30.0164, 65.279945, 39.32004, 0, 0, 0, 0, 0, 0, 31.302967, 64.677124, 37.959747, 0, 0, 0, 0, 0, 0, 32.522213, 64.083664, 36.57177, 0, 0, 0, 0, 0, 0, 33.671604, 63.49891, 35.162785, 0, 0, 0, 0, 0, 0, 34.748608, 62.92221, 33.73947, 0, 0, 0, 0, 0, 0, 35.75069, 62.352913, 32.308502, 0, 0, 0, 0, 0, 0, 36.675316, 61.790363, 30.87655, 0, 0, 0, 0, 0, 0, 37.519947, 61.233906, 29.450294, 0, 0, 0, 0, 0, 0, 38.28206, 60.682888, 28.036407, 0, 0, 0, 0, 0, 0, 39.13064, 59.986797, 26.260767, 0, 0, 0, 0, 0, 0, 39.93259, 59.192963, 24.264395, 0, 0, 0, 0, 0, 0, 40.54865, 58.401035, 22.316545, 0, 0, 0, 0, 0, 0, 40.97827, 57.606125, 20.418306, 0, 0, 0, 0, 0, 0, 41.22091, 56.80333, 18.570765, 0, 0, 0, 0, 0, 0, 41.27601, 55.98775, 16.775011, 0, 0, 0, 0, 0, 0, 41.14302, 55.15449, 15.032132, 0, 0, 0, 0, 0, 0, 40.821404, 54.29865, 13.343218, 0, 0, 0, 0, 0, 0, 40.310604, 53.415325, 11.709356, 0, 0, 0, 0, 0, 0, 39.610077, 52.499622, 10.131637, 0, 0, 0, 0, 0, 0, 38.71927, 51.546642, 8.611147, 0, 0, 0, 0, 0, 0, 37.637634, 50.551483, 7.1489763, 0, 0, 0, 0, 0, 0, 36.36462, 49.50925, 5.7462125, 0, 0, 0, 0, 0, 0, 34.899685, 48.415047, 4.403945, 0, 0, 0, 0, 0, 0, 33.519333, 47.45126, 3.3227613, 0, 0, 0, 0, 0, 0, 32.031246, 46.462334, 2.3026557, 0, 0, 0, 0, 0, 0, 30.43498, 45.44365, 1.3396466, 0, 0, 0, 0, 0, 0, 28.743586, 44.40029, 0.44108176, 0, 0, 0, 0, 0, 0, 26.970114, 43.337334, -0.38569117, 0, 0, 0, 0, 0, 0, 25.127613, 42.259857, -1.1333245, 0, 0, 0, 0, 0, 0, 23.229136, 41.172935, -1.7944705, 0, 0, 0, 0, 0, 0, 21.287733, 40.081646, -2.3617816, 0, 0, 0, 0, 0, 0, 19.316454, 38.991074, -2.8279102, 0, 0, 0, 0, 0, 0, 17.32835, 37.906292, -3.185508, 0, 0, 0, 0, 0, 0, 15.336471, 36.83238, -3.4272282, 0, 0, 0, 0, 0, 0, 13.353867, 35.774414, -3.5457222, 0, 0, 0, 0, 0, 0, 11.39359, 34.737473, -3.5336432, 0, 0, 0, 0, 0, 0, 9.468689, 33.726635, -3.383643, 0, 0, 0, 0, 0, 0, 7.592216, 32.74698, -3.0883737, 0, 0, 0, 0, 0, 0, 5.7772202, 31.803583, -2.6404881, 0, 0, 0, 0, 0, 0, 4.152822, 30.961687, -2.0797346, 0, 0, 0, 0, 0, 0, 2.68006, 30.20038, -1.4218755, 0, 0, 0, 0, 0, 0, 1.2655103, 29.471842, -0.643104, 0, 0, 0, 0, 0, 0, -0.09329486, 28.775461, 0.25307977, 0, 0, 0, 0, 0, 0, -1.3988237, 28.110632, 1.2631758, 0, 0, 0, 0, 0, 0, -2.6535447, 27.476748, 2.3836844, 0, 0, 0, 0, 0, 0, -3.859926, 26.873196, 3.611105, 0, 0, 0, 0, 0, 0, -5.020436, 26.299374, 4.941938, 0, 0, 0, 0, 0, 0, -6.137542, 25.754671, 6.372683, 0, 0, 0, 0, 0, 0, -7.213713, 25.238478, 7.899841, 0, 0, 0, 0, 0, 0, -8.251418, 24.75019, 9.519911, 0, 0, 0, 0, 0, 0, -9.253123, 24.289198, 11.229392, 0, 0, 0, 0, 0, 0, -10.221299, 23.854893, 13.024787, 0, 0, 0, 0, 0, 0, -11.158412, 23.446669, 14.902593, 0, 0, 0, 0, 0, 0, -12.066932, 23.063915, 16.859312, 0, 0, 0, 0, 0, 0, -12.949325, 22.706026, 18.891441, 0, 0, 0, 0, 0, 0, -13.808061, 22.372393, 20.995485, 0, 0, 0, 0, 0, 0, -14.645608, 22.062408, 23.16794, 0, 0, 0, 0, 0, 0, -15.464434, 21.775463, 25.405308, 0, 0, 0, 0, 0, 0, -16.184671, 21.53677, 27.46374, 0, 0, 0, 0, 0, 0, -16.88933, 21.313692, 29.5574, 0, 0, 0, 0, 0, 0, -17.580997, 21.10206, 31.68707, 0, 0, 0, 0, 0, 0, -18.259644, 20.898598, 33.846176, 0, 0, 0, 0, 0, 0, -18.925232, 20.700024, 36.028145, 0, 0, 0, 0, 0, 0, -19.577726, 20.503065, 38.226395, 0, 0, 0, 0, 0, 0, -20.217093, 20.304443, 40.434357, 0, 0, 0, 0, 0, 0, -20.843298, 20.100878, 42.64545, 0, 0, 0, 0, 0, 0, -21.456305, 19.889095, 44.853104, 0, 0, 0, 0, 0, 0, -22.05608, 19.665817, 47.050743, 0, 0, 0, 0, 0, 0, -22.642588, 19.427765, 49.23179, 0, 0, 0, 0, 0, 0, -23.215796, 19.171663, 51.389668, 0, 0, 0, 0, 0, 0, -23.775665, 18.894234, 53.517803, 0, 0, 0, 0, 0, 0, -24.322165, 18.592197, 55.609623, 0, 0, 0, 0, 0, 0, -24.855257, 18.26228, 57.658546, 0, 0, 0, 0, 0, 0, -25.374908, 17.901201, 59.658005, 0, 0, 0, 0, 0, 0, -25.881084, 17.505684, 61.60142, 0, 0, 0, 0, 0, 0, -26.37375, 17.072454, 63.482216, 0, 0, 0, 0, 0, 0, -26.85287, 16.59823, 65.29382, 0, 0, 0, 0, 0, 0, -27.31841, 16.079739, 67.029655, 0, 0, 0, 0, 0, 0, -27.81183, 15.458336, 68.83309, 0, 0, 0, 0, 0, 0, -28.508245, 14.441502, 71.29814, 0, 0, 0, 0, 0, 0, -29.17284, 13.318514, 73.55432, 0, 0, 0, 0, 0, 0, -29.808577, 12.110009, 75.61738, 0, 0, 0, 0, 0, 0, -30.418419, 10.836624, 77.503075, 0, 0, 0, 0, 0, 0, -31.00533, 9.518997, 79.227165, 0, 0, 0, 0, 0, 0, -31.572273, 8.177764, 80.80539, 0, 0, 0, 0, 0, 0, -32.12221, 6.8335605, 82.2535, 0, 0, 0, 0, 0, 0, -32.658104, 5.5070252, 83.587265, 0, 0, 0, 0, 0, 0, -33.182922, 4.218794, 84.82242, 0, 0, 0, 0, 0, 0, -33.699623, 2.9895036, 85.974724, 0, 0, 0, 0, 0, 0, -34.21117, 1.8397914, 87.05993, 0, 0, 0, 0, 0, 0, -34.720528, 0.79029405, 88.09379, 0, 0, 0, 0, 0, 0, -35.30966, -0.26982963, 89.24394, 0, 0, 0, 0, 0, 0, -36.216026, -1.5416352, 90.94563, 0, 0, 0, 0, 0, 0, -37.118866, -2.3882236, 92.58621, 0, 0, 0, 0, 0, 0, -38.007088, -2.8126276, 94.174644, 0, 0, 0, 0, 0, 0, -38.8696, -2.8178792, 95.71989, 0, 0, 0, 0, 0, 0, -39.695297, -2.4070115, 97.23089, 0, 0, 0, 0, 0, 0, -40.47309, -1.5830569, 98.71661, 0, 0, 0, 0, 0, 0, -41.191887, -0.34904778, 100.18601, 0, 0, 0, 0, 0, 0, -41.698128, 0.86722386, 101.308235, 0, 0, 0, 0, 0, 0, -42.157585, 2.213537, 102.39498, 0, 0, 0, 0, 0, 0, -42.6111, 3.6962004, 103.51761, 0, 0, 0, 0, 0, 0, -43.07596, 5.2717495, 104.697075, 0, 0, 0, 0, 0, 0, -43.569443, 6.896719, 105.95433, 0, 0, 0, 0, 0, 0, -44.108837, 8.527644, 107.310326, 0, 0, 0, 0, 0, 0, -44.711426, 10.12106, 108.786, 0, 0, 0, 0, 0, 0, -45.394493, 11.633502, 110.40233, 0, 0, 0, 0, 0, 0, -46.17532, 13.021504, 112.18025, 0, 0, 0, 0, 0, 0, -47.07119, 14.241603, 114.14072, 0, 0, 0, 0, 0, 0, -47.892284, 15.081526, 115.876564, 0, 0, 0, 0, 0, 0, -48.752243, 15.76208, 117.650604, 0, 0, 0, 0, 0, 0, -49.667816, 16.329494, 119.50468, 0, 0, 0, 0, 0, 0, -50.62483, 16.794056, 121.41429, 0, 0, 0, 0, 0, 0, -51.609116, 17.166046, 123.35496, 0, 0, 0, 0, 0, 0, -52.6065, 17.455753, 125.30219, 0, 0, 0, 0, 0, 0, -53.60281, 17.673462, 127.2315, 0, 0, 0, 0, 0, 0, -54.583878, 17.829458, 129.1184, 0, 0, 0, 0, 0, 0, -55.53553, 17.934029, 130.9384, 0, 0, 0, 0, 0, 0, -56.443592, 17.997456, 132.667, 0, 0, 0, 0, 0, 0, -57.29389, 18.030025, 134.27974, 0, 0, 0, 0, 0, 0, -58.07226, 18.042025, 135.7521, 0, 0, 0, 0, 0, 0, -61.52601, 18.04374, 142.27386),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 251
+
+[node name="dam_bs" type="Node3D" unique_id=1760565000 node_paths=PackedStringArray("exits", "player_entry")]
+script = ExtResource("1_rlc82")
+level_key = &"dam_bs"
+mode = 3
+exits = [NodePath("Exits/Exit_apos_0026")]
+player_entry = NodePath("PlayerEntry")
+music = ExtResource("2_ymuis")
+source_text = PackedStringArray("DAM_BS\\CSJUANITA.SKL", "DAM_BS\\JUANINTRO_S1.SKL", "DAM_BS\\JUANINTRO_S2.SKL", "DAM_BS\\JUANEXTRO_S1.SKL", "DAM_BS\\JUANEXTRO_S2.SKL", "dam_bs\\juanscale.dsk", "npc\\mrs_reco_rec.dsk")
+script_tracks = Array[ExtResource("3_ud8p0")]([SubResource("Resource_vfthy"), SubResource("Resource_i4c2r"), SubResource("Resource_y6ku3"), SubResource("Resource_uix11"), SubResource("Resource_mf412"), SubResource("Resource_tnb1s"), SubResource("Resource_noprc"), SubResource("Resource_tpw1p"), SubResource("Resource_kr81g"), SubResource("Resource_4crao"), SubResource("Resource_if5h0"), SubResource("Resource_1ruhe"), SubResource("Resource_5kaac"), SubResource("Resource_whkgl"), SubResource("Resource_2bre2"), SubResource("Resource_08otm")])
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=2113441780]
+environment = SubResource("Environment_du62y")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=603485868 instance=ExtResource("5_kqw5y")]
+
+[node name="Machinery" parent="." instance=ExtResource("15_hub_machinery")]
+
+[node name="JuanitaEncounter" parent="." instance=ExtResource("16_juanita")]
+
+[node name="Water" parent="." instance=ExtResource("13_water")]
+
+[node name="GameplayActors" parent="." instance=ExtResource("12_gameplay_actors")]
+
+[node name="Pickups" parent="." instance=ExtResource("11_pickups")]
+
+[node name="PlayerEntry" type="Marker3D" parent="." unique_id=148358638]
+transform = Transform3D(0.9659258, 0, -0.25881913, 0, 1, 0, 0.25881913, 0, 0.9659258, -57.029243, 16.328346, 125.59629)
+
+[node name="AuthoredPaths" type="Node3D" parent="." unique_id=1779259104]
+
+[node name="wpts_0000" type="Path3D" parent="AuthoredPaths" unique_id=38233561]
+curve = SubResource("Curve3D_44iob")
+
+[node name="wpts_0001" type="Path3D" parent="AuthoredPaths" unique_id=705339893]
+curve = SubResource("Curve3D_c1155")
+
+[node name="wpts_0002" type="Path3D" parent="AuthoredPaths" unique_id=1054405021]
+curve = SubResource("Curve3D_rpuhn")
+
+[node name="wpts_0003" type="Path3D" parent="AuthoredPaths" unique_id=566908796]
+curve = SubResource("Curve3D_gvg75")
+
+[node name="wpts_0004" type="Path3D" parent="AuthoredPaths" unique_id=745027170]
+curve = SubResource("Curve3D_m7pab")
+
+[node name="wpts_0005" type="Path3D" parent="AuthoredPaths" unique_id=1861708827]
+curve = SubResource("Curve3D_0bjdc")
+
+[node name="Placements" type="Node3D" parent="." unique_id=1592293797]
+
+[node name="Placement_apos_0000" type="Marker3D" parent="Placements" unique_id=1478911957]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -18.667389, 0.6934749)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0000"
+actor_type = 58572
+parameters = PackedInt32Array(0, 23040, 5, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 197
+
+[node name="Placement_apos_0001" type="Marker3D" parent="Placements" unique_id=2131517063]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.32667, -5.2982635, 23.605663)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0001"
+actor_type = 51017
+parent_id = &"apos_0003"
+parameters = PackedInt32Array(1, 0, 2, 3)
+parameter_bytes = PackedByteArray(5, 5, 5, 14)
+
+[node name="Placement_apos_0002" type="Marker3D" parent="Placements" unique_id=484916671]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -63.61315, 13.334609, 64.62947)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0002"
+actor_type = 35615
+parent_id = &"apos_0017"
+parameters = PackedInt32Array(16384, 16384, 11797260, 18)
+parameter_bytes = PackedByteArray(9, 11, 3, 13)
+flags = 66
+
+[node name="Placement_apos_0003" type="Marker3D" parent="Placements" unique_id=802880289]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -97.569405, 32.161915, -8.036127)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0003"
+actor_type = 48191
+parameters = PackedInt32Array(1, 1, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0004" type="Marker3D" parent="Placements" unique_id=572645803]
+transform = Transform3D(5.900557e-07, 1, 0, 1, -5.900557e-07, 0, 0, 0, -1, -22.6715, 23.45205, 57.39044)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0004"
+actor_type = 46713
+parameters = PackedInt32Array(1, 1024, 30, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+flags = 1025
+
+[node name="Placement_apos_0005" type="Marker3D" parent="Placements" unique_id=1573594431]
+transform = Transform3D(-0.9396926, 0, 0.34202015, 0, 1, 0, -0.34202015, 0, -0.9396926, -30.666643, 15.323097, 53.4955)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0005"
+actor_type = 20383
+parent_id = &"apos_0006"
+parameters = PackedInt32Array(2048, 1024, 2048, 0)
+parameter_bytes = PackedByteArray(9, 10, 11, 0)
+flags = 16
+
+[node name="Placement_apos_0006" type="Marker3D" parent="Placements" unique_id=651164238]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -31.975958, 9.902641, 56.882942)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0006"
+actor_type = 48191
+parameters = PackedInt32Array(3, 3, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0007" type="Marker3D" parent="Placements" unique_id=464785903]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -60.767693, 16.328346, 140.73897)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0007"
+actor_type = 11072
+parameters = PackedInt32Array(4, 512, 0, 0)
+parameter_bytes = PackedByteArray(6, 1, 0, 0)
+
+[node name="Placement_apos_0008" type="Marker3D" parent="Placements" unique_id=1124806398]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9.316271, 0, -78.11336)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0008"
+actor_type = 58572
+parameters = PackedInt32Array(2, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="Placement_apos_0009" type="Marker3D" parent="Placements" unique_id=1372507926]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.899453, 0, -78.11336)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0009"
+actor_type = 29212
+parent_id = &"apos_0008"
+parameters = PackedInt32Array(8, 8, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+flags = 1
+
+[node name="Placement_apos_0010" type="Marker3D" parent="Placements" unique_id=592858945]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5795231e-06, -27.383204, -6.546242)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0010"
+actor_type = 38885
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0011" type="Marker3D" parent="Placements" unique_id=314659503]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 41.47199, -15.461916, 0.042532682)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0011"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0012" type="Marker3D" parent="Placements" unique_id=1714000150]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.944397, -20.438559, 45.132896)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0012"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0013" type="Marker3D" parent="Placements" unique_id=1855637524]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42.624004, -15.461916, 0.33053577)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0013"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0014" type="Marker3D" parent="Placements" unique_id=738650249]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -26.709625, 15.779227, 64.21113)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0014"
+actor_type = 10949
+parameters = PackedInt32Array(4, 512, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0015" type="Marker3D" parent="Placements" unique_id=746962756]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.439945, 1.2392303, 23.569244)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0015"
+actor_type = 60593
+parent_id = &"apos_0001"
+parameters = PackedInt32Array(9, 0, 1280, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+flags = 1
+
+[node name="Placement_apos_0016" type="Marker3D" parent="Placements" unique_id=1351074613]
+transform = Transform3D(-1, 1.3766087e-06, 2.3439152e-06, 2.3439195e-06, 3.034571e-06, 1, 1.3766016e-06, 1, -3.0345743e-06, -15.058577, -29.600004, -14.141422)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0016"
+actor_type = 35479
+parameters = PackedInt32Array(3840, 3840, 3200, 51)
+parameter_bytes = PackedByteArray(9, 10, 11, 1)
+flags = 1
+
+[node name="Placement_apos_0017" type="Marker3D" parent="Placements" unique_id=586909955]
+transform = Transform3D(0, -1, 0, -1, 0, 0, 0, 0, -1, -84.51656, 12.166665, 63.854538)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0017"
+actor_type = 46713
+parameters = PackedInt32Array(3, 6144, 150, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+flags = 9
+
+[node name="Placement_apos_0018" type="Marker3D" parent="Placements" unique_id=507589152]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.90320814, 16.148233, 17.195408)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0018"
+actor_type = 28131
+parent_id = &"apos_0015"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Placement_apos_0019" type="Marker3D" parent="Placements" unique_id=2087675013]
+transform = Transform3D(0.78754413, 0, 0.61625826, 0, 1, 0, -0.61625826, 0, 0.78754413, -5.410658, 20.255505, -24.707579)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0019"
+actor_type = 40391
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 5
+
+[node name="Placement_apos_0020" type="Marker3D" parent="Placements" unique_id=1134080992]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.19854426, -20.416668, 2.1009016)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0020"
+actor_type = 60593
+parameters = PackedInt32Array(9, 0, 640, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+flags = 2
+
+[node name="Placement_apos_0021" type="Marker3D" parent="Placements" unique_id=1104968638]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.08357167, -27.295248, -1.6574676)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0021"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0022" type="Marker3D" parent="Placements" unique_id=1707051601]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.054402083, -27.61469, 7.81147)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0022"
+actor_type = 38885
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0023" type="Marker3D" parent="Placements" unique_id=384844314]
+transform = Transform3D(5.900557e-07, -1, 0, -1, -5.900557e-07, 0, 0, 0, -1, -65.544136, 17.45205, 150.3692)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0023"
+actor_type = 46713
+parameters = PackedInt32Array(4, 1024, 30, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+flags = 33
+
+[node name="Placement_apos_0024" type="Marker3D" parent="Placements" unique_id=1275637592]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -33.697926, 0, 118.27538)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0024"
+actor_type = 36664
+parent_id = &"apos_0025"
+parameters = PackedInt32Array(2, 4, 0, 0)
+parameter_bytes = PackedByteArray(6, 6, 0, 0)
+flags = 2
+
+[node name="Placement_apos_0025" type="Marker3D" parent="Placements" unique_id=1962209828]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -25.345932, 0, 118.56338)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0025"
+actor_type = 48191
+parameters = PackedInt32Array(2, 2, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0026" type="Marker3D" parent="Placements" unique_id=1224310776]
+transform = Transform3D(0.90630776, 0, -0.42261836, 0, 1, 0, 0.42261836, 0, 0.90630776, -61.529358, 14.109257, 157.53743)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0026"
+actor_type = 40981
+parent_id = &"apos_0078"
+parameters = PackedInt32Array(0, 0, 1920, 1920)
+parameter_bytes = PackedByteArray(6, 0, 9, 10)
+flags = 16
+
+[node name="Placement_apos_0027" type="Marker3D" parent="Placements" unique_id=299050410]
+transform = Transform3D(0.9113129, 0, 0.4117145, 0, 1, 0, -0.4117145, 0, 0.9113129, 6.8224955, 20.255505, -24.386076)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0027"
+actor_type = 40391
+parameters = PackedInt32Array(25, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 6
+
+[node name="Placement_apos_0028" type="Marker3D" parent="Placements" unique_id=2048539527]
+transform = Transform3D(-0.92858535, 0, 0.37111884, 0, 1, 0, -0.37111884, 0, -0.92858535, -8.763033, 15.224753, 21.558825)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0028"
+actor_type = 40391
+parameters = PackedInt32Array(51, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 6
+
+[node name="Placement_apos_0029" type="Marker3D" parent="Placements" unique_id=1138003240]
+transform = Transform3D(-0.92858535, 0, 0.37111884, 0, 1, 0, -0.37111884, 0, -0.92858535, 54.372192, 15.224753, 59.08377)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0029"
+actor_type = 40391
+parameters = PackedInt32Array(51, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 1
+
+[node name="Placement_apos_0030" type="Marker3D" parent="Placements" unique_id=1820924154]
+transform = Transform3D(-0.98984903, 0, 0.1421228, 0, 1, 0, -0.1421228, 0, -0.98984903, -7.6371646, -0.20967633, 43.647606)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0030"
+actor_type = 6723
+parameters = PackedInt32Array(5, 4, 192, 1920)
+parameter_bytes = PackedByteArray(8, 5, 1, 11)
+flags = 2
+
+[node name="Placement_apos_0031" type="Marker3D" parent="Placements" unique_id=1152434266]
+transform = Transform3D(-0.990016, 0, 0.14095534, 0, 1, 0, -0.14095534, 0, -0.990016, -7.6376987, 0.026791578, 43.646015)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0031"
+actor_type = 39426
+parent_id = &"apos_0030"
+parameters = PackedInt32Array(1, 97, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 9473
+
+[node name="Placement_apos_0032" type="Marker3D" parent="Placements" unique_id=2108825721]
+transform = Transform3D(0.91754234, -0.18492663, -0.3520202, 7.9681906e-09, 0.8852778, -0.46506262, 0.3976381, 0.42671463, 0.8122798, -2.9873664, 41.645554, 18.602837)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0032"
+actor_type = 39025
+parameters = PackedInt32Array(4, 38, 1280, 0)
+parameter_bytes = PackedByteArray(12, 1, 18, 0)
+
+[node name="Placement_apos_0033" type="Marker3D" parent="Placements" unique_id=1448900898]
+transform = Transform3D(0.9153318, -0.19296041, -0.3534601, -6.08985e-09, 0.87772435, -0.47916594, 0.4027006, 0.43859583, 0.803409, -2.98737, 42.217934, 19.174877)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0033"
+actor_type = 28131
+parent_id = &"apos_0032"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 74
+
+[node name="Placement_apos_0034" type="Marker3D" parent="Placements" unique_id=1986623880]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.3686776, 18.013706, 19.231607)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0034"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0035" type="Marker3D" parent="Placements" unique_id=239001598]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15.406158, 16.715582, 52.482056)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0035"
+actor_type = 28131
+parent_id = &"apos_0004"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Placement_apos_0036" type="Marker3D" parent="Placements" unique_id=1988236874]
+transform = Transform3D(-0.93979967, -3.175694e-09, 0.34172583, -0.02978337, 0.9961947, -0.081908934, -0.34042546, -0.08715574, -0.93622345, -10.8874, 17.274916, 26.843851)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0036"
+actor_type = 28131
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 72
+
+[node name="Placement_apos_0037" type="Marker3D" parent="Placements" unique_id=501691232]
+transform = Transform3D(0.92858535, 0, -0.37111884, 0, 1, 0, 0.37111884, 0, 0.92858535, -7.798526, 15.224753, 21.880327)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0037"
+actor_type = 40391
+parameters = PackedInt32Array(12, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 6
+
+[node name="Placement_apos_0038" type="Marker3D" parent="Placements" unique_id=932009482]
+transform = Transform3D(0.037941903, 0.79487026, -0.605592, -1.2087881e-08, 0.6060284, 0.795443, 0.99928, -0.030180614, 0.02299388, 5.9899225, -10.6787, 14.083106)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0038"
+actor_type = 28131
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 72
+
+[node name="Placement_apos_0039" type="Marker3D" parent="Placements" unique_id=105366281]
+transform = Transform3D(-4.951908e-07, -0.044257663, 0.99902016, 1, -8.448154e-07, 4.582503e-07, 8.2370656e-07, 0.99902016, 0.044257663, 8.586328, 28.424322, 22.808517)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0039"
+actor_type = 28131
+parent_id = &"apos_0030"
+parameters = PackedInt32Array(4500, 1280, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Placement_apos_0040" type="Marker3D" parent="Placements" unique_id=1538195516]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -9.571223, 14.537909, 18.11882)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0040"
+actor_type = 39426
+parent_id = &"apos_0080"
+parameters = PackedInt32Array(2, 97, 256, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 21760
+
+[node name="Placement_apos_0041" type="Marker3D" parent="Placements" unique_id=288724591]
+transform = Transform3D(0.6658986, 0, 0.74604225, 0, 1, 0, -0.74604225, 0, 0.6658986, -20.809685, 16.615725, 13.868821)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0041"
+actor_type = 28131
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 72
+
+[node name="Placement_apos_0042" type="Marker3D" parent="Placements" unique_id=967631184]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.833795, 14.868445, 26.157688)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0042"
+actor_type = 39426
+parameters = PackedInt32Array(3, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17664
+
+[node name="Placement_apos_0043" type="Marker3D" parent="Placements" unique_id=805756363]
+transform = Transform3D(0.76604426, -3.5154073e-08, -0.6427878, -0.056022685, 0.99619466, -0.06676525, 0.6403418, 0.087155834, 0.76312923, -6.743217, 17.189514, 23.247818)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0043"
+actor_type = 28131
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 72
+
+[node name="Placement_apos_0044" type="Marker3D" parent="Placements" unique_id=766513876]
+transform = Transform3D(-0.92858535, 0, 0.37111884, 0, 1, 0, -0.37111884, 0, -0.92858535, -9.376751, 15.224753, 23.399984)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0044"
+actor_type = 40391
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 1
+
+[node name="Placement_apos_0045" type="Marker3D" parent="Placements" unique_id=134736029]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 76.31443, 0, 57.15789)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0045"
+actor_type = 48191
+parameters = PackedInt32Array(9, 9, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0046" type="Marker3D" parent="Placements" unique_id=1227614389]
+transform = Transform3D(-0.9956742, -8.944553e-08, 0.09291335, 9.227238e-08, -1, 2.6128633e-08, 0.09291335, 3.4588943e-08, 0.9956742, -15.356094, 18.53439, 20.33489)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0046"
+actor_type = 28131
+parent_id = &"apos_0053"
+parameters = PackedInt32Array(9390, 768, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Placement_apos_0047" type="Marker3D" parent="Placements" unique_id=1953197140]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.853999, 14.866572, 24.755806)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0047"
+actor_type = 39426
+parameters = PackedInt32Array(4, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17664
+
+[node name="Placement_apos_0048" type="Marker3D" parent="Placements" unique_id=1399954035]
+transform = Transform3D(0.9037801, 0.04494337, -0.42563078, -0.24620555, 0.8680489, -0.43113104, 0.35009184, 0.49444032, 0.79559064, -9.916673, 18.052364, 22.074259)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0048"
+actor_type = 28131
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 72
+
+[node name="Placement_apos_0049" type="Marker3D" parent="Placements" unique_id=173426113]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.880372, 14.866572, 24.113916)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0049"
+actor_type = 39426
+parent_id = &"apos_0077"
+parameters = PackedInt32Array(5, 50, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 13568
+
+[node name="Placement_apos_0050" type="Marker3D" parent="Placements" unique_id=663704045]
+transform = Transform3D(-0.90630776, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, -0.90630776, -82.75107, 14.353958, 116.88147)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0050"
+actor_type = 35615
+parameters = PackedInt32Array(8960, 8960, 11797260, 18)
+parameter_bytes = PackedByteArray(9, 11, 3, 13)
+flags = 65
+
+[node name="Placement_apos_0051" type="Marker3D" parent="Placements" unique_id=1612168960]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 75.64493, 0, -3.9813147)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0051"
+actor_type = 3645
+parameters = PackedInt32Array(10, 2, 30, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 2
+
+[node name="Placement_apos_0052" type="Marker3D" parent="Placements" unique_id=1912182636]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.1337633, 10.943368, 19.092958)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0052"
+actor_type = 60593
+parameters = PackedInt32Array(15, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="Placement_apos_0053" type="Marker3D" parent="Placements" unique_id=504329011]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.870421, 15.886707, 24.613388)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0053"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0054" type="Marker3D" parent="Placements" unique_id=1198507137]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.547483, 16.493053, -23.04892)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0054"
+actor_type = 40391
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 3
+
+[node name="Placement_apos_0055" type="Marker3D" parent="Placements" unique_id=1563140516]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 75.31523, 87.488396, 32.717445)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0055"
+actor_type = 2895
+parameters = PackedInt32Array(6, 2, 1, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+flags = 1
+
+[node name="Placement_apos_0056" type="Marker3D" parent="Placements" unique_id=94630675]
+transform = Transform3D(1.4329919e-06, 0, 1, 0, 1, 0, -1, 0, 1.4329919e-06, -3.4500868, 14.356364, 22.132315)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0056"
+actor_type = 39426
+parameters = PackedInt32Array(6, 48, 256, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 1280
+
+[node name="Placement_apos_0057" type="Marker3D" parent="Placements" unique_id=1089071384]
+transform = Transform3D(0.57097745, -0.8167203, 0.0833827, -0.42091608, -0.2040298, 0.88385606, -0.7048506, -0.539759, -0.46026713, 12.823601, 19.53476, 9.818751)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0057"
+actor_type = 28131
+parent_id = &"apos_0056"
+parameters = PackedInt32Array(190, 1920, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Placement_apos_0058" type="Marker3D" parent="Placements" unique_id=1343974699]
+transform = Transform3D(1.4329919e-06, 0, -1, 0, 1, 0, 1, 0, 1.4329919e-06, -3.1270752, 13.954557, 22.132689)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0058"
+actor_type = 39426
+parameters = PackedInt32Array(7, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 256
+
+[node name="Placement_apos_0059" type="Marker3D" parent="Placements" unique_id=227473000]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 74.96803, 0, 14.319507)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0059"
+actor_type = 60593
+parameters = PackedInt32Array(17, 10, 0, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="Placement_apos_0060" type="Marker3D" parent="Placements" unique_id=1210668572]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 75.45373, 136.13162, 3.1988926)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0060"
+actor_type = 48191
+parameters = PackedInt32Array(6, 6, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0061" type="Marker3D" parent="Placements" unique_id=815334065]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 74.766914, 135.53455, 45.85831)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0061"
+actor_type = 2188
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0062" type="Marker3D" parent="Placements" unique_id=57054734]
+transform = Transform3D(-0.9815287, -2.0140266e-08, 0.1913149, -0.049515948, 0.9659259, -0.25403824, -0.184796, -0.25881898, -0.94808394, 37.798027, 152.2906, 29.91726)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0062"
+actor_type = 6723
+parameters = PackedInt32Array(7, 5, 179, 1280)
+parameter_bytes = PackedByteArray(8, 5, 1, 11)
+flags = 66
+
+[node name="Placement_apos_0063" type="Marker3D" parent="Placements" unique_id=1160012185]
+transform = Transform3D(0.66128296, -0.3216796, 0.67766297, 3.1411267e-09, 0.9033861, 0.42882806, -0.75013655, -0.28357667, 0.5973939, 6.397795, 78.230156, 0.5516119)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0063"
+actor_type = 39025
+parameters = PackedInt32Array(7, 384, 200, 0)
+parameter_bytes = PackedByteArray(12, 1, 18, 0)
+
+[node name="Placement_apos_0064" type="Marker3D" parent="Placements" unique_id=76987330]
+transform = Transform3D(0.6433831, -0.31544936, 0.6975313, -1.9281467e-08, 0.9111572, 0.41205892, -0.76554435, -0.26511174, 0.5862231, 6.302847, 78.20014, 0.755867)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0064"
+actor_type = 28131
+parent_id = &"apos_0063"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 74
+
+[node name="Placement_apos_0065" type="Marker3D" parent="Placements" unique_id=1064613922]
+transform = Transform3D(-0.9396926, 0, 0.34202024, 0, 1, 0, -0.34202024, 0, -0.9396926, -71.24682, 2.1424906, 128.02757)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0065"
+actor_type = 55724
+parent_id = &"apos_0067"
+parameters = PackedInt32Array(3840, 3840, 1920, 8)
+parameter_bytes = PackedByteArray(9, 10, 11, 12)
+
+[node name="Placement_apos_0066" type="Marker3D" parent="Placements" unique_id=2141848985]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -55.17661, 15.51406, 122.76438)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0066"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0067" type="Marker3D" parent="Placements" unique_id=2044612968]
+transform = Transform3D(-0.9815287, 0, 0.1913149, 0, 1, 0, -0.1913149, 0, -0.9815287, 38.575382, 151.71664, 27.87996)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0067"
+actor_type = 18767
+parent_id = &"apos_0062"
+parameters = PackedInt32Array(20, 2, 384, 640)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0068" type="Marker3D" parent="Placements" unique_id=1176862429]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 76.72915, 0, 67.5259)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0068"
+actor_type = 48191
+parameters = PackedInt32Array(5, 5, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0069" type="Marker3D" parent="Placements" unique_id=1084238502]
+transform = Transform3D(0.066247515, 0, -0.9978032, 0, 1, 0, 0.9978032, 0, 0.066247515, 18.908125, 16.05733, 21.958889)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0069"
+actor_type = 40391
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 1
+
+[node name="Placement_apos_0070" type="Marker3D" parent="Placements" unique_id=1436928700]
+transform = Transform3D(-0.081289396, 0, -0.9966905, 0, 1, 0, 0.9966905, 0, -0.081289396, -0.47795707, 15.464812, 22.473156)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0070"
+actor_type = 40391
+parameters = PackedInt32Array(51, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 6
+
+[node name="Placement_apos_0071" type="Marker3D" parent="Placements" unique_id=785346827]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.3561141, 10.943368, 22.227604)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0071"
+actor_type = 60593
+parameters = PackedInt32Array(15, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="Placement_apos_0072" type="Marker3D" parent="Placements" unique_id=993586627]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -54.641384, 0, 75.31231)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0072"
+actor_type = 35041
+parameters = PackedInt32Array(8, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+
+[node name="Placement_apos_0073" type="Marker3D" parent="Placements" unique_id=1512807599]
+transform = Transform3D(-0.9063077, 0, 0.42261848, 0, 1, 0, -0.42261848, 0, -0.9063077, -90.16138, -22.560001, 118.032326)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0073"
+actor_type = 20383
+parent_id = &"apos_0074"
+parameters = PackedInt32Array(10240, 10240, 10240, 0)
+parameter_bytes = PackedByteArray(9, 10, 11, 0)
+flags = 1
+
+[node name="Placement_apos_0074" type="Marker3D" parent="Placements" unique_id=1812413763]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -99.04139, 0, 118.99231)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0074"
+actor_type = 32579
+parent_id = &"apos_0075"
+parameters = PackedInt32Array(4, 4, 4, 4)
+parameter_bytes = PackedByteArray(6, 6, 6, 6)
+
+[node name="Placement_apos_0075" type="Marker3D" parent="Placements" unique_id=891660435]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -105.281395, 0, 119.23231)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0075"
+actor_type = 48191
+parameters = PackedInt32Array(11, 10, 5, 5)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0076" type="Marker3D" parent="Placements" unique_id=498912971]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -35.599995, 0, 143.8)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0076"
+actor_type = 48191
+parameters = PackedInt32Array(12, 12, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 4
+
+[node name="Placement_apos_0077" type="Marker3D" parent="Placements" unique_id=60314907]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.2514515, 0, 26.328966)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0077"
+actor_type = 27915
+parameters = PackedInt32Array(0, 3, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="Placement_apos_0078" type="Marker3D" parent="Placements" unique_id=910441541]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.6885943, 0, 26.384783)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0078"
+actor_type = 27915
+parameters = PackedInt32Array(0, 3, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="Placement_apos_0079" type="Marker3D" parent="Placements" unique_id=393086943]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.360952, 0, 26.352827)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0079"
+actor_type = 60593
+parameters = PackedInt32Array(11, 15, 128, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="Placement_apos_0080" type="Marker3D" parent="Placements" unique_id=26616073]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.0974174, 0, 25.189987)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0080"
+actor_type = 48191
+parameters = PackedInt32Array(13, 13, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0081" type="Marker3D" parent="Placements" unique_id=15354193]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -28.809196, 15.779227, 63.56511)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0081"
+actor_type = 38449
+parameters = PackedInt32Array(4, 512, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0082" type="Marker3D" parent="Placements" unique_id=1904327284]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24.44855, 15.779227, 65.30937)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0082"
+actor_type = 38449
+parameters = PackedInt32Array(4, 512, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0083" type="Marker3D" parent="Placements" unique_id=1246611641]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.08357167, -27.628582, 3.5092)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0083"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0084" type="Marker3D" parent="Placements" unique_id=1987056342]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.335135, -27.628582, 0.6253576)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0084"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0085" type="Marker3D" parent="Placements" unique_id=601875170]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5953057, -27.628582, 0.5788441)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0085"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0086" type="Marker3D" parent="Placements" unique_id=411549926]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24.788492, 16.581722, 1.0695121)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0086"
+actor_type = 38449
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0087" type="Marker3D" parent="Placements" unique_id=494297792]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -27.051504, 16.581722, 1.0695121)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0087"
+actor_type = 38449
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0088" type="Marker3D" parent="Placements" unique_id=232766132]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.308489, 16.581722, -17.890482)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0088"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0089" type="Marker3D" parent="Placements" unique_id=924078715]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -20.81151, 16.581722, 16.189516)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0089"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0090" type="Marker3D" parent="Placements" unique_id=1860256156]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 83.748116, 136.13162, 3.5444925)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0090"
+actor_type = 48191
+parameters = PackedInt32Array(15, 15, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 4
+
+[node name="Placement_apos_0091" type="Marker3D" parent="Placements" unique_id=1330465094]
+transform = Transform3D(-0.92858535, 0, 0.37111884, 0, 1, 0, -0.37111884, 0, -0.92858535, -7.088544, 15.224753, 21.186714)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0091"
+actor_type = 40391
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(1, 2, 0, 0)
+flags = 5
+
+[node name="Placement_apos_0092" type="Marker3D" parent="Placements" unique_id=1081058529]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 85.84745, 0, 21.781372)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0092"
+actor_type = 48191
+parameters = PackedInt32Array(14, 14, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="Placement_apos_0093" type="Marker3D" parent="Placements" unique_id=1839760134]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 74.23528, 0, 22.610813)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0093"
+actor_type = 22694
+parent_id = &"apos_0092"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0094" type="Marker3D" parent="Placements" unique_id=768222386]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.400001, 0, 72.6)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0094"
+actor_type = 36664
+parent_id = &"apos_0095"
+parameters = PackedInt32Array(6, 4, 0, 0)
+parameter_bytes = PackedByteArray(6, 6, 0, 0)
+flags = 2
+
+[node name="Placement_apos_0095" type="Marker3D" parent="Placements" unique_id=166140401]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16.4, 0, 72.799995)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0095"
+actor_type = 51929
+parameters = PackedInt32Array(13, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 0, 0, 0)
+
+[node name="Placement_apos_0096" type="Marker3D" parent="Placements" unique_id=946534046]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.273726, 16.581722, -18.374933)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0096"
+actor_type = 38449
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0097" type="Marker3D" parent="Placements" unique_id=585057627]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.0596075, 16.581722, 23.291739)
+script = ExtResource("6_d1y6x")
+source_id = &"apos_0097"
+actor_type = 38449
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Exits" type="Node3D" parent="." unique_id=1965609553]
+
+[node name="Exit_apos_0026" type="Marker3D" parent="Exits" unique_id=261215930]
+transform = Transform3D(0.90630776, 0, -0.42261836, 0, 1, 0, 0.42261836, 0, 0.90630776, -68.32667, 21.609257, 154.3678)
+script = ExtResource("7_ihbnb")
+source_id = &"apos_0026"
+destination = &"dam_hb"
+initially_active = true
+contact_enabled = true
+flags = 16
+bounds_min = Vector3(-7.5, -7.5, 0)
+bounds_max = Vector3(7.5, 7.5, 3)
+
+[node name="Collision" parent="." unique_id=2044918252 instance=ExtResource("binary_static_collision")]
+
+[node name="MovementSupplements" parent="Collision" instance=ExtResource("17_movement_supplements")]
+
+[node name="WaterContactSurfaces" parent="." instance=ExtResource("source_water_contact_surfaces")]
+
+[node name="GeometryParts" parent="." instance=ExtResource("editable_geometry_parts")]
+
+[editable path="GeometryParts"]

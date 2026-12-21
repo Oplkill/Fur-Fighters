@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_byyds"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_144yq"]
+[ext_resource type="PackedScene" path="res://generated/models/items-battery/items-battery.glb" id="3_3g67k"]
+
+[node name="Quests" type="Node3D" unique_id=1989795669]
+script = ExtResource("1_byyds")
+
+[node name="Quest_apos_0360" type="Node3D" parent="." unique_id=1153900234]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 131.13295, 5.7104616, -607.76105)
+script = ExtResource("2_144yq")
+source_id = &"apos_0360"
+actor_type = 17430
+item_id = 41
+persistent_id = 104
+flags = 2791
+parameters = PackedInt32Array(256, 41, 8, 21)
+
+[node name="Quest_apos_0363" type="Node3D" parent="." unique_id=672698908]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 199.69516, 10.064033, -456.50613)
+script = ExtResource("2_144yq")
+source_id = &"apos_0363"
+actor_type = 2754
+item_id = 41
+persistent_id = 105
+parameters = PackedInt32Array(41, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0363" unique_id=142957027 instance=ExtResource("3_3g67k")]

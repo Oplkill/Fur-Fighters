@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/museum/museum.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world_quack/security_actor.gd" id="guard"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-security/npc-security.glb" id="guard_model"]
+[ext_resource type="Shader" path="res://scripts/vab/beam.gdshader" id="beam"]
+[ext_resource type="Texture2D" path="res://generated/vab/beam-strip.png" id="strip"]
+[ext_resource type="Texture2D" path="res://generated/vab/beam-impact.png" id="impact"]
+
+[sub_resource type="ShaderMaterial" id="Strip"]
+shader = ExtResource("beam")
+shader_parameter/tile = ExtResource("strip")
+
+[sub_resource type="ShaderMaterial" id="Impact"]
+shader = ExtResource("beam")
+shader_parameter/tile = ExtResource("impact")
+
+[node name="Museum" type="Node3D"]
+script = ExtResource("1")
+beam_strip = SubResource("Strip")
+beam_impact = SubResource("Impact")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0410": 94,
+&"apos_0412": 95,
+&"apos_0526": 98,
+&"apos_0527": 99,
+&"apos_0638": 101,
+&"apos_0639": 102,
+&"apos_0648": 103,
+&"apos_0649": 104,
+&"apos_0651": 105,
+&"apos_0674": 110,
+&"apos_0688": 111,
+&"apos_0802": 124,
+&"apos_0803": 125
+})
+
+[node name="KeyGuard" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -126.11242, 98.26688, 244.86852)
+script = ExtResource("guard")
+placement_id = &"apos_0260"
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+
+[node name="Model" parent="KeyGuard" instance=ExtResource("guard_model")]
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beaver_dam/beaver_dam.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/beaver_dam/hydraulics.tscn" id="2"]
+
+[node name="BeaverDam" type="Node3D"]
+script = ExtResource("1")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0386": 104,
+&"apos_0390": 105,
+&"apos_0391": 106,
+&"apos_0418": 107,
+&"apos_0511": 109,
+&"apos_0552": 110,
+&"apos_0553": 111,
+&"apos_0554": 112,
+&"apos_0555": 113,
+&"apos_0556": 114,
+&"apos_0557": 115,
+&"apos_0558": 116,
+&"apos_0559": 117,
+&"apos_0560": 118,
+&"apos_0561": 119,
+&"apos_0562": 120,
+&"apos_0603": 122,
+&"apos_0660": 124,
+&"apos_0661": 125
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Hydraulics" parent="." instance=ExtResource("2")]

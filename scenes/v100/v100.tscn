@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/v100/v100.gd" id="v100"]
+[ext_resource type="Script" path="res://scripts/v100/sonar.gd" id="sonar"]
+[ext_resource type="Script" path="res://scripts/v100/depth_charges.gd" id="depth_charges"]
+[ext_resource type="Script" path="res://scripts/v100/proximity_alert.gd" id="proximity_alert"]
+[ext_resource type="Script" path="res://scripts/v100/proximity_stage.gd" id="proximity_stage"]
+[ext_resource type="Script" path="res://scripts/v100/source_current.gd" id="source_current"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="water"]
+[ext_resource type="PackedScene" path="res://generated/models/sub/sub.glb" id="sub"]
+[ext_resource type="PackedScene" path="res://generated/models/subprop/subprop.glb" id="subprop"]
+[ext_resource type="PackedScene" path="res://generated/models/depthcharge/depthcharge.glb" id="depthcharge"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l2/sample_0014.wav" id="engine"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l2/sample_0015.wav" id="impact"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l2/sample_0016.wav" id="fall"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l2/sample_0017.wav" id="ping"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/final_l2/sample_0019.wav" id="wheels"]
+
+[ext_resource type="PackedScene" path="res://scenes/v100/cast.tscn" id="cast"]
+
+[sub_resource type="Resource" id="stage_0"]
+script = ExtResource("proximity_stage")
+show_start = 180
+input_start = 300
+end_frame = 360
+style = 0
+input_sequence = Array[int]([0, 1])
+
+[sub_resource type="Resource" id="stage_1"]
+script = ExtResource("proximity_stage")
+show_start = 180
+input_start = 285
+end_frame = 365
+style = 0
+input_sequence = Array[int]([2, 0, 3])
+
+[sub_resource type="Resource" id="stage_2"]
+script = ExtResource("proximity_stage")
+show_start = 180
+input_start = 285
+end_frame = 385
+style = 1
+input_sequence = Array[int]([0, 1, 3, 2])
+
+[sub_resource type="Resource" id="stage_3"]
+script = ExtResource("proximity_stage")
+show_start = 180
+input_start = 270
+end_frame = 390
+style = 1
+input_sequence = Array[int]([1, 2, 0, 3, 1])
+
+[sub_resource type="Resource" id="stage_4"]
+script = ExtResource("proximity_stage")
+show_start = 180
+input_start = 290
+end_frame = 410
+style = 0
+input_sequence = Array[int]([3, 1, 0, 1, 2, 0, 1])
+
+[node name="V100" type="Node3D"]
+script = ExtResource("v100")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0458": 106,
+&"apos_0459": 107,
+&"apos_0460": 108,
+&"apos_0469": 109,
+&"apos_0474": 110,
+&"apos_0483": 111,
+&"apos_0485": 112,
+&"apos_0488": 113
+})
+
+[node name="ProximityAlert" type="Node" parent="."]
+script = ExtResource("proximity_alert")
+stages = Array[ExtResource("proximity_stage")]([SubResource("stage_0"), SubResource("stage_1"), SubResource("stage_2"), SubResource("stage_3"), SubResource("stage_4")])
+
+[node name="Directions" type="CanvasLayer" parent="ProximityAlert"]
+layer = 12
+
+[node name="Sequence" type="Label" parent="ProximityAlert/Directions"]
+visible = false
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = 18.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_constants/outline_size = 8
+
+[node name="Sonar" type="Node3D" parent="."]
+visible = false
+script = ExtResource("sonar")
+thrust_sample = ExtResource("engine")
+wheels_sample = ExtResource("wheels")
+impact_sample = ExtResource("impact")
+sonar_sample = ExtResource("ping")
+
+[node name="Hull" parent="Sonar" instance=ExtResource("sub")]
+
+[node name="Gear" type="Node3D" parent="Sonar"]
+
+[node name="Left" parent="Sonar/Gear" instance=ExtResource("subprop")]
+
+[node name="Right" parent="Sonar/Gear" instance=ExtResource("subprop")]
+
+[node name="Eject" type="Node3D" parent="Sonar"]
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="Sonar"]
+bus = &"Effects"
+unit_size = 32.0
+
+[node name="Rolling" type="AudioStreamPlayer3D" parent="Sonar"]
+bus = &"Effects"
+unit_size = 32.0
+
+[node name="Event" type="AudioStreamPlayer3D" parent="Sonar"]
+bus = &"Effects"
+unit_size = 32.0
+
+[node name="SonarPing" type="AudioStreamPlayer" parent="Sonar"]
+bus = &"Effects"
+
+[node name="DepthCharges" type="Node3D" parent="."]
+script = ExtResource("depth_charges")
+placement_ids = PackedStringArray("apos_0200", "apos_0201", "apos_0202", "apos_0203", "apos_0204", "apos_0205", "apos_0206", "apos_0207", "apos_0208", "apos_0209", "apos_0210", "apos_0211", "apos_0212", "apos_0491", "apos_0492", "apos_0493", "apos_0494")
+model = ExtResource("depthcharge")
+fall_sample = ExtResource("fall")
+blast_sample = ExtResource("impact")
+
+[node name="Hydraulics" type="Node3D" parent="."]
+
+[node name="ExteriorWater" type="Node3D" parent="Hydraulics"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, 13.69300842285156, 16, 1279.52783203125)
+script = ExtResource("water")
+source_id = &"apos_0002"
+source_parent_id = &"apos_0001"
+footprint = Vector2(500, 500)
+water_tag = 16776960
+
+[node name="Currents" type="Node3D" parent="."]
+
+[node name="Current_apos_0070" type="Node3D" parent="Currents"]
+transform = Transform3D(-0, -0, 1, -0, 1, 0, -1, 0, -0, -962.3970947265625, -104.7118759155273, -381.9991760253906)
+script = ExtResource("source_current")
+source_id = &"apos_0070"
+footprint = Vector3(70, 46, 1200)
+strength = 0.24
+active = true
+
+[node name="Current_apos_0077" type="Node3D" parent="Currents"]
+transform = Transform3D(-0, 0, -1, -0, 1, -0, 1, 0, -0, 165.2770233154297, -70.00589752197266, -341.9069213867188)
+script = ExtResource("source_current")
+source_id = &"apos_0077"
+footprint = Vector3(12, 20, 12)
+strength = 0.36
+active = false
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.1
+anchor_top = 0.8
+anchor_right = 0.9
+anchor_bottom = 0.95
+theme_override_font_sizes/font_size = 22
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Speech"
+
+[node name="Cast" parent="." instance=ExtResource("cast")]

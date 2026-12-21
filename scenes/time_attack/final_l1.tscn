@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/time_attack.gd" id="clock"]
+[ext_resource type="PackedScene" path="res://generated/models/items-stopwatch/items-stopwatch.glb" id="model"]
+
+[node name="TimeAttack" type="Node3D"]
+script = ExtResource("clock")
+placement_id = &"apos_0543"
+duration_ticks = 2700
+native_level_id = 55
+ground_offset = Vector3(-0.0644683838, -2.15431213, -0.0644569397)
+
+[node name="Model" parent="." instance=ExtResource("model")]

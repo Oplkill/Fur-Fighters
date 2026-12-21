@@ -1,0 +1,1288 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_u7wou"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="2_bk570"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb" id="3_enudb"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-pistol/weapons-pistol.glb" id="4_e7w1c"]
+[ext_resource type="Script" path="res://scripts/secret_island/guardian_bear.gd" id="5_jx8ph"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.glb" id="6_5ofxu"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-bowler/bearitems-bowler.glb" id="7_t8xnb"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-submach/weapons-submach.glb" id="8_cm1mi"]
+[ext_resource type="PackedScene" path="res://generated/models/bearitems-topper/bearitems-topper.glb" id="9_44yb0"]
+[ext_resource type="Script" path="res://scripts/secret_island/guardian_fox.gd" id="10_j0ljh"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/enemies-20thdfox/enemies-20thdfox.glb" id="11_g1n11"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.glb" id="12_r13sx"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/enemies-mrg_mra/enemies-mrg_mra.glb" id="13_g7amx"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="14_w0krk"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/npc-general/npc-general.glb" id="15_lcdfh"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="16_3btcp"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/fifi/fifi.glb" id="17_lxsfe"]
+[ext_resource type="PackedScene" path="res://generated/final_l3_story/npc-sarge_rack/npc-sarge_rack.glb" id="18_mdy45"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_asxb8"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c6uvk"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mylqt"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xjlho"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ps1t"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7nbdr"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_da8uj"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5pvor"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufblp"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tchu1"]
+size = Vector3(2, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fh14n"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_om4cb"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tlng8"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dr8lt"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_by0al"]
+size = Vector3(2, 8, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o740y"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0na3"]
+size = Vector3(1.8, 4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_td11o"]
+size = Vector3(3, 4, 1.5)
+
+[node name="Cast" type="Node3D" unique_id=1739347514]
+
+[node name="Dojo" type="Node3D" parent="." unique_id=1394671847]
+script = ExtResource("1_u7wou")
+level_key = &"final_l3"
+source_sha256 = "e0449d7401bc0f8645091d8dc7c424b0541cc45f8e098b7af04c6dfea8c5d4ed"
+
+[node name="apos_0354" type="CharacterBody3D" parent="Dojo" unique_id=2019300322]
+transform = Transform3D(0.09850818, 0, 0.99513626, 0, 1, 0, -0.99513626, 0, 0.09850818, -344.86133, 215.11938, -276.0574)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0354"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0354" unique_id=437635088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_asxb8")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0354" unique_id=898210470 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0354" unique_id=1212163608 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0355" type="CharacterBody3D" parent="Dojo" unique_id=693891117]
+transform = Transform3D(0.09850818, 0, 0.99513626, 0, 1, 0, -0.99513626, 0, 0.09850818, -340.3013, 215.11938, -258.77744)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0355"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0355" unique_id=792135132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_c6uvk")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0355" unique_id=1494156717 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0355" unique_id=2080714813 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0356" type="CharacterBody3D" parent="Dojo" unique_id=586980329]
+transform = Transform3D(-0.30278748, 0, 0.9530581, 0, 1, 0, -0.9530581, 0, -0.30278748, -339.5813, 215.11938, -234.29745)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0356"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0356" unique_id=1019530880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_mylqt")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0356" unique_id=1272020156 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0356" unique_id=1629086447 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0357" type="CharacterBody3D" parent="Dojo" unique_id=1774899859]
+transform = Transform3D(-0.9489829, 0, 0.3153276, 0, 1, 0, -0.3153276, 0, -0.9489829, -296.86133, 215.11938, -195.1775)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0357"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0357" unique_id=2107318087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_xjlho")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0357" unique_id=545774593 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0357" unique_id=602422445 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0358" type="CharacterBody3D" parent="Dojo" unique_id=1854151222]
+transform = Transform3D(-0.9489829, 0, 0.3153276, 0, 1, 0, -0.3153276, 0, -0.9489829, -296.86133, 215.11938, -195.1775)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0358"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0358" unique_id=172794672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_1ps1t")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0358" unique_id=550869000 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0358" unique_id=1239571954 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0359" type="CharacterBody3D" parent="Dojo" unique_id=2075507110]
+transform = Transform3D(-0.9489829, 0, 0.3153276, 0, 1, 0, -0.3153276, 0, -0.9489829, -257.0213, 215.11938, -195.8975)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0359"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0359" unique_id=470952826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7nbdr")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0359" unique_id=179595470 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0359" unique_id=2046553802 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0360" type="CharacterBody3D" parent="Dojo" unique_id=241137141]
+transform = Transform3D(-0.9489829, 0, 0.3153276, 0, 1, 0, -0.3153276, 0, -0.9489829, -274.44638, 215.11938, -316.67862)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0360"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0360" unique_id=1003568452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_da8uj")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0360" unique_id=169898482 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0360" unique_id=1634480726 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0361" type="CharacterBody3D" parent="Dojo" unique_id=1991508238]
+transform = Transform3D(0.7151841, 0, -0.6989361, 0, 1, 0, 0.6989361, 0, 0.7151841, -224.88048, 215.11938, -304.76147)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0361"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0361" unique_id=732523575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_5pvor")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0361" unique_id=1064261850 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0361" unique_id=1643573605 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0362" type="CharacterBody3D" parent="Dojo" unique_id=951444816]
+transform = Transform3D(-0.6528152, 0, -0.75751716, 0, 1, 0, 0.75751716, 0, -0.6528152, -224.8805, 215.11938, -209.72154)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0362"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0362" unique_id=1512977117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_ufblp")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0362" unique_id=1997760799 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0362" unique_id=1013218685 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="apos_0363" type="CharacterBody3D" parent="Dojo" unique_id=673867700]
+transform = Transform3D(-0.03049838, 0, -0.99953485, 0, 1, 0, 0.99953485, 0, -0.03049838, -208.63728, 215.11938, -263.28952)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bk570")
+source_id = &"apos_0363"
+parent_id = &"apos_0199"
+actor_type = 29479
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 26.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.1, 0.0, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4275503.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.1, 0.0, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4271762.0,
+"model": "enemies/islebear.skl",
+"name": "Blue Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 381.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.json",
+"clips_count": 33.0,
+"scene": "res://generated/final_l3_story/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 0.8,
+"shot_period": 16.0,
+"type": 29479.0,
+"variant": 1.0,
+"weapon": "weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Dojo/apos_0363" unique_id=2084889004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_tchu1")
+
+[node name="Model" type="Node3D" parent="Dojo/apos_0363" unique_id=1980786801 instance=ExtResource("3_enudb")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Dojo/apos_0363" unique_id=565134479 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="Encounters" type="Node3D" parent="." unique_id=100058042]
+
+[node name="apos_0089" type="CharacterBody3D" parent="Encounters" unique_id=1817388540]
+transform = Transform3D(-0.99639803, 0, -0.084799305, 0, 1, 0, 0.084799305, 0, -0.99639803, 68.81631, 117.761734, 12.597196)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0089"
+parent_id = &"apos_0160"
+actor_type = 30334
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 7.0,
+"idle": 14.0,
+"melee": 19.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 8.0,
+"walk": 9.0
+},
+"barrel": [0.1, 0.0, 0.1],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4280492.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.6, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+"constructor": 4285475.0,
+"death_back": 10.0,
+"death_front": 10.0,
+"grip": [0.6, 0.6, 0.4],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": "bearitems/bowler.r2",
+"hat_acceleration": 0.2,
+"hat_actor_flags": 270663751.0,
+"hat_angles": [0.0, -1.0, 2.0],
+"hat_bone": 10.0,
+"hat_bounds": [-1.0, 0.5, 0.5, 1.0, -1.0, 0.5],
+"hat_callbacks": ["004142FA", "00414951"],
+"hat_capture_range": 8.0,
+"hat_capture_smoothing": 0.25,
+"hat_catch_end": "00414FFF",
+"hat_catch_update": "00414DD9",
+"hat_contact_range": 2.0,
+"hat_damage": 10.0,
+"hat_damage_category": 15.0,
+"hat_damping": 0.9,
+"hat_initial_fade": 15.0,
+"hat_offset": [0.6, 0.6, 0.4],
+"hat_return_after": 60.0,
+"hat_scene": "res://generated/models/bearitems-bowler/bearitems-bowler.glb",
+"hat_smoothing": 0.1,
+"hat_throw_callback": "00414A7E",
+"hat_throw_update": "0041576C",
+"health": 600.0,
+"hit_back": 0.0,
+"hit_front": 0.0,
+"initializer": 4283034.0,
+"model": "enemies/bondbears.skl",
+"movement_clip_multiplier": 1.5,
+"name": "Oddfelt guardian",
+"native_actor_flags": 268451856.0,
+"native_config_flags": 7.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.json",
+"clips_count": 20.0,
+"scene": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 30334.0,
+"variant": 1.0,
+"walk_fast": 9.0,
+"walk_slow": 16.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0089" unique_id=161926623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_fh14n")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0089" unique_id=259056860 instance=ExtResource("6_5ofxu")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Hat" type="Node3D" parent="Encounters/apos_0089" unique_id=633819301 instance=ExtResource("7_t8xnb")]
+top_level = true
+
+[node name="apos_0090" type="CharacterBody3D" parent="Encounters" unique_id=175821619]
+transform = Transform3D(0.99997896, 0, -0.006488682, 0, 1, 0, 0.006488682, 0, 0.99997896, 29.062134, 117.761734, -29.527431)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0090"
+parent_id = &"apos_0157"
+actor_type = 32210
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 14.0,
+"melee": 4.0,
+"melee_damage": 20.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 3.0,
+"walk": 1.0
+},
+"barrel": [0.0, 0.3, 1.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4280492.0,
+"chase_speed": 0.6,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4286372.0,
+"death_back": 10.0,
+"death_front": 6.0,
+"grip": [0.0, 0.3, 0.3],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": "bearitems/topper.r2",
+"hat_bone": 3.0,
+"hat_offset": [0.0, -0.1, 0.0],
+"hat_scene": "res://generated/models/bearitems-topper/bearitems-topper.glb",
+"head_bone": 2.0,
+"head_chain": [3.0, 6.0, 5.0, 4.0, 7.0],
+"health": 670.0,
+"hit_back": 0.0,
+"hit_front": 0.0,
+"initializer": 4284733.0,
+"melee_clips": [4.0, 5.0],
+"melee_repeat_callback": "00416016",
+"melee_repeat_delay": 40.0,
+"melee_repeat_margin": 0.5,
+"model": "enemies/bondbears.skl",
+"movement_clip_multiplier": 2.5,
+"name": "Odebah Bear guardian",
+"native_actor_flags": 268451840.0,
+"native_config_flags": 71.0,
+"resource_weapon_hidden_while_unarmed": true,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.json",
+"clips_count": 20.0,
+"scene": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"taunt_mover": "0042FCD0",
+"type": 32210.0,
+"variant": 0.0,
+"weapon": "Weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0090" unique_id=1998991754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_om4cb")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0090" unique_id=1245489045 instance=ExtResource("6_5ofxu")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Encounters/apos_0090" unique_id=295382384 instance=ExtResource("8_cm1mi")]
+top_level = true
+
+[node name="Hat" type="Node3D" parent="Encounters/apos_0090" unique_id=1351682679 instance=ExtResource("9_44yb0")]
+top_level = true
+
+[node name="apos_0091" type="CharacterBody3D" parent="Encounters" unique_id=1218137232]
+transform = Transform3D(-0.99975693, 0, 0.022046389, 0, 1, 0, -0.022046389, 0, -0.99975693, -4.1071486, 117.761734, 13.803702)
+collision_layer = 0
+script = ExtResource("10_j0ljh")
+placement_id = &"apos_0091"
+constructed_height_offset = -2.2379456
+native_config_flags = 87
+native_actor_flags = 268451858
+shot_events = Dictionary[int, PackedInt32Array]({
+0: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+1: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+2: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+3: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+4: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+5: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0),
+6: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+7: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+8: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+9: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+10: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+11: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+12: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+13: PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+14: PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
+})
+pistol = ExtResource("4_e7w1c")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0091" unique_id=1031066229 instance=ExtResource("11_g1n11")]
+
+[node name="ShotTarget" type="Area3D" parent="Encounters/apos_0091" unique_id=1049152723]
+collision_layer = 16
+collision_mask = 0
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0091/ShotTarget" unique_id=1986581967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_tlng8")
+
+[node name="WorldBounds" type="CollisionShape3D" parent="Encounters/apos_0091" unique_id=2146130302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_dr8lt")
+
+[node name="ShotSound" type="AudioStreamPlayer3D" parent="Encounters/apos_0091" unique_id=1259555906]
+bus = &"Effects"
+
+[node name="apos_0092" type="CharacterBody3D" parent="Encounters" unique_id=931360584]
+transform = Transform3D(0.9996558, 0, 0.02623631, 0, 1, 0, -0.02623631, 0, 0.9996558, -40.11564, 117.761734, -29.419058)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0092"
+parent_id = &"apos_0148"
+actor_type = 47592
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 14.0,
+"melee": 19.0,
+"melee_damage": 10.0,
+"melee_range": 8.0,
+"shot_damage": 5.0,
+"speed": 0.3,
+"taunt": 12.0,
+"walk": 1.0
+},
+"aim_bone": 8.0,
+"aim_chain": [8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0],
+"barrel": [0.0, 0.6, 1.4],
+"bounds": [-1.0, 1.0, 0.0, 8.0, -1.0, 1.0],
+"callback": 4280492.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4287284.0,
+"death_back": 10.0,
+"death_front": 6.0,
+"grip": [0.0, 0.0, 0.0],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": null,
+"hat_scene": "",
+"health": 570.0,
+"hit_back": 0.0,
+"hit_front": 0.0,
+"initializer": 4283782.0,
+"model": "enemies/bondbears.skl",
+"movement_clip_multiplier": 1.5,
+"name": "Uber Bear guardian",
+"native_actor_flags": 268451856.0,
+"native_config_flags": 87.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.json",
+"clips_count": 20.0,
+"scene": "res://generated/final_l3_story/enemies-bondbears/enemies-bondbears.glb"
+},
+"scale": 2.0,
+"shot_period": 3.0,
+"type": 47592.0,
+"variant": 2.0,
+"weapon": "Weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0092" unique_id=1140344051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("BoxShape3D_by0al")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0092" unique_id=1806063533 instance=ExtResource("6_5ofxu")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Encounters/apos_0092" unique_id=69970701 instance=ExtResource("8_cm1mi")]
+top_level = true
+
+[node name="apos_0183" type="CharacterBody3D" parent="Encounters" unique_id=1347449182]
+transform = Transform3D(0.46110663, 0, -0.8873447, 0, 1, 0, 0.8873447, 0, 0.46110663, 272.42667, 229.6773, 112.06062)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0183"
+parent_id = &"apos_0347"
+actor_type = 33745
+profile = {
+"activation_message": 17.0,
+"ai": {
+"detect_range": 80.0,
+"fire": 6.0,
+"idle": 2.0,
+"melee": 11.0,
+"melee_damage": 5.0,
+"melee_range": 4.0,
+"shot_damage": 0.0,
+"speed": 1.0,
+"taunt": 8.0,
+"walk": 1.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 5164691.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 5166111.0,
+"death_back": 4.0,
+"death_front": 4.0,
+"grip": [0.0, 0.0, 0.0],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": null,
+"hat_scene": "",
+"head_chain": [3.0, 4.0, 5.0, 6.0, 7.0, 9.0, 10.0, 11.0, 12.0, 13.0],
+"head_pivot": 2.0,
+"health": 800.0,
+"hidden_flag": 1.0,
+"hit_back": 10.0,
+"hit_front": 10.0,
+"initial_clip": 8.0,
+"initializer": 5164861.0,
+"melee_clips": [11.0, 13.0, 12.0, 14.0],
+"model": "enemies/bambithump.skl",
+"name": "Mr Grr",
+"native_actor_flags": 0.0,
+"native_config_flags": 289.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.json",
+"clips_count": 15.0,
+"scene": "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 33745.0,
+"variant": 1.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 2.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0183" unique_id=681245298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_o740y")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0183" unique_id=994618501 instance=ExtResource("12_r13sx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0184" type="CharacterBody3D" parent="Encounters" unique_id=121106734]
+transform = Transform3D(0.55915385, 0, -0.8290639, 0, 1, 0, 0.8290639, 0, 0.55915385, 271.31027, 229.6773, 108.19843)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0184"
+parent_id = &"apos_0347"
+actor_type = 41406
+profile = {
+"activation_message": 17.0,
+"ai": {
+"detect_range": 80.0,
+"fire": 7.0,
+"idle": 2.0,
+"melee": 11.0,
+"melee_damage": 10.0,
+"melee_range": 4.0,
+"shot_damage": 0.0,
+"speed": 1.0,
+"taunt": 9.0,
+"walk": 1.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.9, 0.9, 0.0, 4.0, -0.9, 0.9],
+"callback": 5164691.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 5168130.0,
+"death_back": 4.0,
+"death_front": 4.0,
+"grip": [0.0, 0.0, 0.0],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": null,
+"hat_scene": "",
+"head_chain": [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0],
+"head_pivot": 2.0,
+"health": 800.0,
+"hidden_flag": 1.0,
+"hit_back": 10.0,
+"hit_front": 10.0,
+"initial_clip": 9.0,
+"initializer": 5166897.0,
+"melee_clips": [11.0, 13.0, 12.0, 14.0],
+"model": "enemies/bambithump.skl",
+"name": "Mr Arr",
+"native_actor_flags": 0.0,
+"native_config_flags": 289.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.json",
+"clips_count": 15.0,
+"scene": "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 41406.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 2.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0184" unique_id=418012996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_g0na3")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0184" unique_id=1267443774 instance=ExtResource("12_r13sx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0203" type="CharacterBody3D" parent="Encounters" unique_id=117249949]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 313.5078, 122.48002, -459.00476)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("5_jx8ph")
+source_id = &"apos_0203"
+parent_id = &"apos_0373"
+actor_type = 48040
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 2.0,
+"idle": 3.0,
+"melee": 1.0,
+"melee_damage": 0.0,
+"melee_range": 30.0,
+"shot_damage": 5.0,
+"speed": 0.5,
+"taunt": 1.0,
+"walk": 0.0
+},
+"arm_chains": [[39.0, 40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0], [15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0]],
+"arm_pivots": [39.0, 15.0],
+"ballistic_compensation": 0.0,
+"barrel": [0.0, 0.25, 0.7],
+"bounds": [-1.5, 1.5, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+"constructor": 4292681.0,
+"death_back": 4.0,
+"death_front": 4.0,
+"fire_speed": 0.5,
+"gib_head": "bearitems/bbearhed.r2",
+"grip": [0.0, 0.0, 0.0],
+"ground_query_end": -100.0,
+"ground_query_start": 2.0,
+"hat": null,
+"hat_scene": "",
+"head_chains": [[34.0, 37.0, 36.0, 35.0, 38.0], [3.0, 6.0, 5.0, 4.0, 7.0]],
+"head_pivots": [33.0, 2.0],
+"health": 1200.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4291549.0,
+"model": "enemies/mrg_mra.skl",
+"name": "Unfluffables",
+"native_actor_flags": 16.0,
+"native_config_flags": 275.0,
+"native_melee_event_mask": 0.0,
+"resources": {
+"clips": "res://generated/final_l3_story/enemies-mrg_mra/enemies-mrg_mra.json",
+"clips_count": 7.0,
+"scene": "res://generated/final_l3_story/enemies-mrg_mra/enemies-mrg_mra.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 48040.0,
+"variant": 0.0,
+"weapon": "Weapons/pistol.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 46.0,
+"weapon_bones": [46.0, 22.0],
+"weapon_scene": "res://generated/models/weapons-pistol/weapons-pistol.glb",
+"wet_fire_speed": 0.25
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Encounters/apos_0203" unique_id=1356674214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_td11o")
+
+[node name="Model" type="Node3D" parent="Encounters/apos_0203" unique_id=1792244196 instance=ExtResource("13_g7amx")]
+
+[node name="Weapon" type="Node3D" parent="Encounters/apos_0203" unique_id=208068772 instance=ExtResource("4_e7w1c")]
+top_level = true
+
+[node name="Presentation" type="Node3D" parent="." unique_id=1348569812]
+
+[node name="apos_0246" type="Marker3D" parent="Presentation" unique_id=135883335]
+transform = Transform3D(-0.32706758, 0, 0.94500095, 0, 1, 0, -0.94500095, 0, -0.32706758, -245.9908, 176.46808, 154.41887)
+script = ExtResource("14_w0krk")
+model_data_path = "res://generated/final_l3_story/npc-general/npc-general.json"
+source_id = &"apos_0246"
+actor_type = 2864
+parameters = PackedInt32Array(0, 0, 0, 0)
+flags = 1
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0246" unique_id=1089716474 instance=ExtResource("15_lcdfh")]
+
+[node name="apos_0328" type="Marker3D" parent="Presentation" unique_id=1146047922]
+transform = Transform3D(0.49972713, 0, -0.8661829, 0, 1, 0, 0.8661829, 0, 0.49972713, 270.49915, 229.66574, 110.122475)
+script = ExtResource("16_3btcp")
+placement_id = &"apos_0328"
+model_data_path = "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.json"
+source_id = &"apos_0328"
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0328" unique_id=255610243 instance=ExtResource("12_r13sx")]
+
+[node name="apos_0336" type="Marker3D" parent="Presentation" unique_id=541155606]
+transform = Transform3D(0.49972713, 0, -0.8661829, 0, 1, 0, 0.8661829, 0, 0.49972713, 270.73065, 229.62679, 112.43729)
+script = ExtResource("16_3btcp")
+placement_id = &"apos_0336"
+model_data_path = "res://generated/final_l3_story/enemies-bambithump/enemies-bambithump.json"
+source_id = &"apos_0336"
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0336" unique_id=1635459539 instance=ExtResource("12_r13sx")]
+
+[node name="apos_0352" type="Marker3D" parent="Presentation" unique_id=1988367447]
+transform = Transform3D(-0.7391058, 0, 0.67358935, 0, 1, 0, -0.67358935, 0, -0.7391058, -174.97858, 172.77878, -248.34673)
+script = ExtResource("14_w0krk")
+model_data_path = "res://generated/final_l3_story/npc-general/npc-general.json"
+source_id = &"apos_0352"
+actor_type = 2864
+parameters = PackedInt32Array(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0352" unique_id=148940624 instance=ExtResource("15_lcdfh")]
+
+[node name="apos_0378" type="Marker3D" parent="Presentation" unique_id=551254544]
+transform = Transform3D(-0.5603028, 0, 0.8282879, 0, 1, 0, -0.8282879, 0, -0.5603028, 275.18536, 124.40363, -724.4711)
+script = ExtResource("14_w0krk")
+model_data_path = "res://generated/final_l3_story/npc-general/npc-general.json"
+source_id = &"apos_0378"
+actor_type = 2864
+parameters = PackedInt32Array(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0378" unique_id=1303915914 instance=ExtResource("15_lcdfh")]
+
+[node name="apos_0434" type="Marker3D" parent="Presentation" unique_id=1018211716]
+transform = Transform3D(-0.99977845, 0, 0.021047866, 0, 1, 0, -0.021047866, 0, -0.99977845, 10.471041, -89.818436, -41.269226)
+script = ExtResource("16_3btcp")
+placement_id = &"apos_0434"
+model_data_path = "res://generated/final_l3_story/fifi/fifi.json"
+source_id = &"apos_0434"
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0434" unique_id=525684067 instance=ExtResource("17_lxsfe")]
+
+[node name="apos_0525" type="Marker3D" parent="Presentation" unique_id=1937647771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.569698, 122.93413, -60.910606)
+script = ExtResource("16_3btcp")
+placement_id = &"apos_0525"
+model_data_path = "res://generated/final_l3_story/npc-sarge_rack/npc-sarge_rack.json"
+source_id = &"apos_0525"
+
+[node name="Model" type="Node3D" parent="Presentation/apos_0525" unique_id=535874713 instance=ExtResource("18_mdy45")]

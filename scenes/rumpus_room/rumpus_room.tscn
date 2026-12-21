@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rumpus_room/bomber_cabinet.tscn" id="bomber_cabinet"]
+[ext_resource type="Script" path="res://scripts/rumpus_room/rumpus_room.gd" id="rumpus"]
+[ext_resource type="Script" path="res://scripts/rumpus_room/source_ball.gd" id="ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-1ball/balls-1ball.glb" id="balls-1ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-2ball/balls-2ball.glb" id="balls-2ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-3ball/balls-3ball.glb" id="balls-3ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-4ball/balls-4ball.glb" id="balls-4ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-5ball/balls-5ball.glb" id="balls-5ball"]
+[ext_resource type="PackedScene" path="res://generated/models/balls-cueball/balls-cueball.glb" id="balls-cueball"]
+
+[ext_resource type="Script" path="res://scripts/rumpus_room/texture_alias.gd" id="texture_alias"]
+[ext_resource type="PackedScene" path="res://generated/dino_l3_secondary/screen.gltf" id="screen_model"]
+[ext_resource type="Texture2D" path="res://generated/dino_l3_secondary/textures/6553f5982812775323eacd1c.png" id="screen_68"]
+[ext_resource type="Texture2D" path="res://generated/dino_l3_secondary/textures/efbe98cadce673785d3185ef.png" id="screen_69"]
+[ext_resource type="Texture2D" path="res://generated/dino_l3_secondary/textures/313d11eeec3a993db068741f.png" id="screen_70"]
+[ext_resource type="Texture2D" path="res://generated/dino_l3_secondary/textures/f4a1d871b641a0e8e2addd78.png" id="screen_71"]
+[ext_resource type="Texture2D" path="res://generated/dino_l3_secondary/textures/0dcfcf611677b8b5e7b4c93f.png" id="screen_225"]
+
+[sub_resource type="SphereShape3D" id="unit_sphere"]
+radius = 1.0
+
+[node name="RumpusRoom" type="Node3D"]
+script = ExtResource("rumpus")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0645": 110
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="Ball_apos_0001" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -52.5365372, 35.1720352, -9.39345741)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0001"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0001"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0001" instance=ExtResource("balls-2ball")]
+
+[node name="Ball_apos_0002" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -43.1117554, 34.3524971, -15.5400505)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0002"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0002"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0002" instance=ExtResource("balls-1ball")]
+
+[node name="Ball_apos_0003" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -31.638113, 34.3524971, -22.5061893)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0003"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0003"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0003" instance=ExtResource("balls-3ball")]
+
+[node name="Ball_apos_0004" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -32.457653, 35.1720352, 4.12903786)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0004"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0004"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0004" instance=ExtResource("balls-5ball")]
+
+[node name="Ball_apos_0005" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -48.0290413, 35.1720352, 2.08017468)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0005"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0005"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0005" instance=ExtResource("balls-4ball")]
+
+[node name="Ball_apos_0008" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, -43.5215263, 35.1720352, -39.3068581)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0008"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0008"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0008" instance=ExtResource("balls-cueball")]
+
+[node name="Ball_apos_0386" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, 369.718719, 34.6090965, -81.7435379)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0386"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0386"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0386" instance=ExtResource("balls-cueball")]
+
+[node name="Ball_apos_0513" type="RigidBody3D" parent="Balls"]
+transform = Transform3D(-1, -0, -0, 0, 1, 0, -0, -0, -1, 386.709473, 37.2423706, -37.2526207)
+collision_layer = 9
+collision_mask = 1
+custom_integrator = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("ball")
+placement_id = &"apos_0513"
+
+[node name="Sphere" type="CollisionShape3D" parent="Balls/Ball_apos_0513"]
+shape = SubResource("unit_sphere")
+
+[node name="Model" parent="Balls/Ball_apos_0513" instance=ExtResource("balls-cueball")]
+
+[node name="Screen" type="Node3D" parent="."]
+script = ExtResource("texture_alias")
+source_textures = Dictionary[int, Texture2D]({
+68: ExtResource("screen_68"),
+69: ExtResource("screen_69"),
+70: ExtResource("screen_70"),
+71: ExtResource("screen_71"),
+225: ExtResource("screen_225")
+})
+
+[node name="SecondaryPass" parent="Screen" instance=ExtResource("screen_model")]
+
+[node name="BomberCabinet" parent="." instance=ExtResource("bomber_cabinet")]

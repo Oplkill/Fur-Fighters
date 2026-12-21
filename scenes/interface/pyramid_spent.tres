@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/materials/pyramid_reflection.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://generated/pickup_presentation/pyramid-reflection.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/reflection_image = ExtResource("2")
+shader_parameter/tint = Vector3(0.5, 0.75, 0.99609375)

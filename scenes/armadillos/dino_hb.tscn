@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_o4l6j"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/armadillo.gd" id="2_bupqf"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb" id="3_jqlrb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ky0x0"]
+size = Vector3(2.4, 4, 4.3)
+
+[node name="Armadillos" type="Node3D" unique_id=358453577]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1271001880]
+script = ExtResource("1_o4l6j")
+level_key = &"dino_hb"
+source_sha256 = "57a2e1f78488b6cd3c6a0c45ece40dc3b84f9995885a562edd09f2523a4892ea"
+
+[node name="apos_0056_96f2" type="CharacterBody3D" parent="Enemies" unique_id=161466137]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -209.3706, 0.02747918, -23.161694)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_bupqf")
+source_id = &"apos_0056"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0056_96f2" unique_id=493505085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_ky0x0")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0056_96f2" unique_id=1106347352 instance=ExtResource("3_jqlrb")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

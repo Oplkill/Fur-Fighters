@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dinos_downstairs/dinos_downstairs.gd" id="dino"]
+[ext_resource type="Script" path="res://scripts/dinos_downstairs/story_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="water"]
+[ext_resource type="PackedScene" path="res://generated/dino_l1_story/chicken/chicken.glb" id="chicken"]
+[ext_resource type="PackedScene" path="res://generated/dino_l1_story/dinoboy/dinoboy.glb" id="dinoboy"]
+[ext_resource type="PackedScene" path="res://generated/dino_l1_story/dinomum/dinomum.glb" id="dinomum"]
+
+[node name="DinosDownstairs" type="Node3D"]
+script = ExtResource("dino")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0405": 64,
+&"apos_0406": 65,
+&"apos_0550": 96,
+&"apos_0597": 102,
+&"apos_0606": 103,
+&"apos_0608": 104,
+&"apos_0640": 111
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Hydraulics" type="Node3D" parent="."]
+
+[node name="FridgeWater" type="Node3D" parent="Hydraulics"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -311.050934, 36.6224098, -61.3754387)
+script = ExtResource("water")
+source_id = &"apos_0038"
+footprint = Vector2(52, 32)
+water_tag = 2951680
+
+[node name="Rigs" type="Node3D" parent="."]
+
+[node name="GrowingChicken" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+model_data_path = "res://generated/dino_l1_story/chicken/chicken.json"
+placement_id = &"apos_0221"
+
+[node name="Model" parent="Rigs/GrowingChicken" instance=ExtResource("chicken")]
+
+[node name="FinishedChicken" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+model_data_path = "res://generated/dino_l1_story/chicken/chicken.json"
+placement_id = &"apos_0547"
+
+[node name="Model" parent="Rigs/FinishedChicken" instance=ExtResource("chicken")]
+
+[node name="DinoBoy" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+model_data_path = "res://generated/dino_l1_story/dinoboy/dinoboy.json"
+placement_id = &"apos_0205"
+
+[node name="Model" parent="Rigs/DinoBoy" instance=ExtResource("dinoboy")]
+
+[node name="DinoMum" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+model_data_path = "res://generated/dino_l1_story/dinomum/dinomum.json"
+placement_id = &"apos_0259"
+
+[node name="Model" parent="Rigs/DinoMum" instance=ExtResource("dinomum")]

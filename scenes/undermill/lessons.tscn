@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/undermill/lessons.gd" id="lessons"]
+[ext_resource type="Script" path="res://scripts/undermill/lesson_actor.gd" id="actor"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.glb" id="model_2864"]
+[ext_resource type="PackedScene" path="res://generated/sarge/sarge/sarge.glb" id="model_3649"]
+
+[node name="UndermillLessons" type="Node3D"]
+script = ExtResource("lessons")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0280": 100,
+&"apos_0322": 101,
+&"apos_0323": 102,
+&"apos_0324": 103,
+&"apos_0350": 104,
+&"apos_0362": 111
+})
+general_rates = Array[float]([0.15000000596046448, 0.15000000596046448, 0.15000000596046448, 0.15000000596046448])
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="apos_0162" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0162"
+source_index = 162
+model_data_path = "res://generated/sarge/sarge/sarge.json"
+construction_offset = Vector3(0.0, 0.0044574737548828125, 0.0)
+
+[node name="Model" parent="Cast/apos_0162" instance=ExtResource("model_3649")]
+
+[node name="apos_0170" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0170"
+source_index = 170
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.6840705871582031, -0.4369049072265625, -0.7319259643554688)
+
+[node name="Model" parent="Cast/apos_0170" instance=ExtResource("model_2864")]
+
+[node name="apos_0177" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0177"
+source_index = 177
+model_data_path = "res://generated/sarge/sarge/sarge.json"
+construction_offset = Vector3(0.0, 0.032867431640625, 0.0)
+
+[node name="Model" parent="Cast/apos_0177" instance=ExtResource("model_3649")]
+
+[node name="apos_0185" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0185"
+source_index = 185
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.0, 1.010000228881836, 1.0)
+
+[node name="Model" parent="Cast/apos_0185" instance=ExtResource("model_2864")]
+
+[node name="apos_0197" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0197"
+source_index = 197
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.44085693359375, 0.5133552551269531, -0.8939476013183594)
+
+[node name="Model" parent="Cast/apos_0197" instance=ExtResource("model_2864")]
+
+[node name="apos_0211" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0211"
+source_index = 211
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(-0.6427841186523438, 0.009999990463256836, 0.7660446166992188)
+
+[node name="Model" parent="Cast/apos_0211" instance=ExtResource("model_2864")]
+
+[node name="apos_0229" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0229"
+source_index = 229
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.9962005615234375, 0.8230724334716797, 0.087158203125)
+
+[node name="Model" parent="Cast/apos_0229" instance=ExtResource("model_2864")]
+
+[node name="apos_0230" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0230"
+source_index = 230
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(-0.7730875015258789, 0.8230724334716797, -0.6343002319335938)
+
+[node name="Model" parent="Cast/apos_0230" instance=ExtResource("model_2864")]
+
+[node name="apos_0231" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0231"
+source_index = 231
+model_data_path = "res://generated/sarge/sarge/sarge.json"
+construction_offset = Vector3(0.0, 0.03880453109741211, 0.0)
+
+[node name="Model" parent="Cast/apos_0231" instance=ExtResource("model_3649")]
+
+[node name="apos_0245" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0245"
+source_index = 245
+model_data_path = "res://generated/sarge/sarge/sarge.json"
+construction_offset = Vector3(0.0, 0.048030853271484375, 0.0)
+
+[node name="Model" parent="Cast/apos_0245" instance=ExtResource("model_3649")]
+
+[node name="apos_0259" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0259"
+source_index = 259
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.087158203125, 0.5099992752075195, -0.9961948394775391)
+
+[node name="Model" parent="Cast/apos_0259" instance=ExtResource("model_2864")]
+
+[node name="apos_0310" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0310"
+source_index = 310
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.99053955078125, 1.5168390274047852, 0.13721084594726562)
+
+[node name="Model" parent="Cast/apos_0310" instance=ExtResource("model_2864")]
+
+[node name="apos_0316" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0316"
+source_index = 316
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.9905433654785156, 2.0925416946411133, 0.13721084594726562)
+
+[node name="Model" parent="Cast/apos_0316" instance=ExtResource("model_2864")]
+
+[node name="apos_0337" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0337"
+source_index = 337
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.4760136604309082, 1.7023591995239258, 0.8794364929199219)
+
+[node name="Model" parent="Cast/apos_0337" instance=ExtResource("model_2864")]
+
+[node name="apos_0338" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0338"
+source_index = 338
+model_data_path = "res://generated/sarge/sarge/sarge.json"
+construction_offset = Vector3(0.0, -0.0838479995727539, 0.0)
+
+[node name="Model" parent="Cast/apos_0338" instance=ExtResource("model_3649")]
+
+[node name="apos_0351" type="Marker3D" parent="Cast"]
+script = ExtResource("actor")
+source_id = &"apos_0351"
+source_index = 351
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+construction_offset = Vector3(0.7445907592773438, 1.6716461181640625, -0.6675224304199219)
+
+[node name="Model" parent="Cast/apos_0351" instance=ExtResource("model_2864")]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Cinematic"
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.08
+anchor_top = 0.80
+anchor_right = 0.92
+anchor_bottom = 0.95
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2

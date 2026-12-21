@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vab/vab.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/vab/transport.gd" id="transport"]
+[ext_resource type="PackedScene" path="res://generated/models/jumboshuttle/jumboshuttle.glb" id="jumboshuttle"]
+[ext_resource type="PackedScene" path="res://generated/models/jumbogear/jumbogear.glb" id="jumbogear"]
+[ext_resource type="PackedScene" path="res://generated/models/baby_eject/baby_eject.glb" id="baby_eject"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/space_l1/sample_0003.wav" id="thrust"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/space_l1/sample_0004.wav" id="wheels"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/space_l1/sample_0005.wav" id="impact"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/space_l1/sample_0006.wav" id="touchdown"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/space_l1/sample_0023.wav" id="stop"]
+[ext_resource type="Script" path="res://scripts/vab/beam.gd" id="beam"]
+[ext_resource type="Shader" path="res://scripts/vab/beam.gdshader" id="beam_shader"]
+[ext_resource type="Texture2D" path="res://generated/vab/beam-strip.png" id="beam_strip"]
+[ext_resource type="Texture2D" path="res://generated/vab/beam-impact.png" id="beam_impact"]
+
+[sub_resource type="ShaderMaterial" id="beam_strip_material"]
+shader = ExtResource("beam_shader")
+shader_parameter/tile = ExtResource("beam_strip")
+
+[sub_resource type="ShaderMaterial" id="beam_impact_material"]
+shader = ExtResource("beam_shader")
+shader_parameter/tile = ExtResource("beam_impact")
+
+[node name="VabBuilding" type="Node3D"]
+script = ExtResource("1")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0750": 110,
+&"apos_0752": 111,
+&"apos_0753": 112,
+&"apos_0823": 114,
+&"apos_0832": 115,
+&"apos_0836": 116,
+&"apos_0869": 117
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Transport" type="Node3D" parent="."]
+visible = false
+script = ExtResource("transport")
+thrust_sample = ExtResource("thrust")
+wheels_sample = ExtResource("wheels")
+impact_sample = ExtResource("impact")
+touchdown_sample = ExtResource("touchdown")
+stop_sample = ExtResource("stop")
+
+[node name="Hull" parent="Transport" instance=ExtResource("jumboshuttle")]
+
+[node name="Gear" parent="Transport" instance=ExtResource("jumbogear")]
+
+[node name="Eject" parent="Transport" instance=ExtResource("baby_eject")]
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="Transport"]
+unit_size = 32.0
+max_distance = 500.0
+volume_db = -2.4988
+bus = &"Effects"
+
+[node name="Rolling" type="AudioStreamPlayer3D" parent="Transport"]
+unit_size = 32.0
+max_distance = 500.0
+volume_db = -2.9638
+bus = &"Effects"
+
+[node name="Event" type="AudioStreamPlayer3D" parent="Transport"]
+unit_size = 32.0
+max_distance = 500.0
+volume_db = 0.0
+bus = &"Effects"
+
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+top_level = true
+cast_shadow = 0
+script = ExtResource("beam")
+strip_material = SubResource("beam_strip_material")
+impact_material = SubResource("beam_impact_material")

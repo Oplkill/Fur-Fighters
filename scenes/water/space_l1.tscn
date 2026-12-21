@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="1_oseev"]
+[ext_resource type="Shader" path="res://scripts/water_surface.gdshader" id="2_aks67"]
+[ext_resource type="Texture2D" path="res://generated/water/space_l1/apos_0461.png" id="3_6cdf2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iftjv"]
+render_priority = 0
+shader = ExtResource("2_aks67")
+shader_parameter/surface_texture = ExtResource("3_6cdf2")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vu4kw"]
+material = SubResource("ShaderMaterial_iftjv")
+size = Vector2(40, 40)
+center_offset = Vector3(20, 0, 20)
+
+[node name="Water" type="Node3D" unique_id=628984257]
+
+[node name="Water_apos_0461" type="Node3D" parent="." unique_id=1528672855]
+transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, 547.45746, -5.9526277, 567.2626)
+script = ExtResource("1_oseev")
+source_id = &"apos_0461"
+footprint = Vector2(40, 40)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0461" unique_id=1581463249]
+mesh = SubResource("PlaneMesh_vu4kw")
+
+[node name="Water_apos_0704" type="Node3D" parent="." unique_id=1891662382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.193756, -30.496315, 400.55862)
+script = ExtResource("1_oseev")
+source_id = &"apos_0704"
+footprint = Vector2(300, 150)
+water_tag = 2951680

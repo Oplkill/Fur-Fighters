@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-mouse/npc-mouse.glb" id="model_1"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0482" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 221.19186, 17.277744, -222.05682)
+script = ExtResource("story_actor")
+placement_id = &"apos_0482"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-mouse/npc-mouse.json"
+
+[node name="Model" parent="Npc_apos_0482" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0483" type="Marker3D" parent="."]
+transform = Transform3D(0.8732888, 0, 0.48720285, 0, 1, 0, -0.48720285, 0, 0.8732888, 223.96964, 17.277744, -225.16296)
+script = ExtResource("story_actor")
+placement_id = &"apos_0483"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-mouse/npc-mouse.json"
+
+[node name="Model" parent="Npc_apos_0483" instance=ExtResource("model_1")]

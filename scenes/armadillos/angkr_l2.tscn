@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_q4fu3"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/armadillo.gd" id="2_yam0s"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-armadillo/enemies-armadillo.glb" id="3_amjyp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvdo2"]
+size = Vector3(2.4, 4, 4.3)
+
+[node name="Armadillos" type="Node3D" unique_id=1182684846]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=105287353]
+script = ExtResource("1_q4fu3")
+level_key = &"angkr_l2"
+source_sha256 = "ba3c21c2467ce4793114638522bb191153b3ff0a9cf5a92e32cd9eb8cd730a2d"
+
+[node name="apos_0371_96f2" type="CharacterBody3D" parent="Enemies" unique_id=425889697]
+transform = Transform3D(0.96224093, 0, 0.27219927, 0, 1, 0, -0.27219927, 0, 0.96224093, -7.8442345, 16.009968, -14.135172)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_yam0s")
+source_id = &"apos_0371"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/armadillo.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-armadillo/enemies-armadillo.json",
+"scene": "res://generated/combat/enemies/models/enemies-armadillo/enemies-armadillo.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0371_96f2" unique_id=1845945238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_bvdo2")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0371_96f2" unique_id=1916637282 instance=ExtResource("3_amjyp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_uupyu"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/crocodile.gd" id="2_5ueqy"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.glb" id="3_eai61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6deky"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dmyq8"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dgbj3"]
+size = Vector3(1.5, 4, 1.5)
+
+[node name="Crocodiles" type="Node3D" unique_id=1365299669]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1932096012]
+script = ExtResource("1_uupyu")
+level_key = &"space_l3"
+source_sha256 = "68806980f01c0031302bf768f771fcfbb960ef2d559a13a2fb47517dcf4d91af"
+
+[node name="apos_0380_a957" type="CharacterBody3D" parent="Enemies" unique_id=1871095254]
+transform = Transform3D(0.20734271, 0, 0.9782684, 0, 1, 0, -0.9782684, 0, 0.20734271, -222.2702, -16.8969479, -357.45767)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_5ueqy")
+source_id = &"apos_0380"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/spacecroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0380_a957" unique_id=541137335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_6deky")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0380_a957" unique_id=359420916 instance=ExtResource("3_eai61")]
+
+[node name="apos_0381_a957" type="CharacterBody3D" parent="Enemies" unique_id=562148354]
+transform = Transform3D(0.86040765, 0, -0.50960636, 0, 1, 0, 0.50960636, 0, 0.86040765, -278.2702, -16.896954, -458.25766)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_5ueqy")
+source_id = &"apos_0381"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/spacecroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0381_a957" unique_id=1150887481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_dmyq8")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0381_a957" unique_id=603448553 instance=ExtResource("3_eai61")]
+
+[node name="apos_0382_a957" type="CharacterBody3D" parent="Enemies" unique_id=7964887]
+transform = Transform3D(0.4805372, 0, -0.87697434, 0, 1, 0, 0.87697434, 0, 0.4805372, -208.2702, 0.616309702, -525.45764)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_5ueqy")
+source_id = &"apos_0382"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/spacecroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-spacecroc/enemies-spacecroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0382_a957" unique_id=2100989092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_dgbj3")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0382_a957" unique_id=1236744499 instance=ExtResource("3_eai61")]

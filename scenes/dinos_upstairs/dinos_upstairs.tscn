@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dinos_upstairs/dinos_upstairs.gd" id="dino"]
+[ext_resource type="Script" path="res://scripts/dinos_downstairs/story_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="water"]
+[ext_resource type="Script" path="res://scripts/current_volume.gd" id="current"]
+[ext_resource type="Script" path="res://scripts/machinery/ground_vehicle.gd" id="tank"]
+[ext_resource type="Script" path="res://scripts/dinos_upstairs/tank_launcher.gd" id="launcher"]
+[ext_resource type="PackedScene" path="res://scenes/vehicle_queries/dino_l2.tscn" id="queries"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-shell/pickups-shell.glb" id="shell"]
+[ext_resource type="AudioStream" path="res://generated/audio/samples/dino_l2/sample_0004.wav" id="engine"]
+[ext_resource type="PackedScene" path="res://generated/dino_l2_story/dinodad/dinodad.glb" id="dinodad"]
+[ext_resource type="PackedScene" path="res://generated/dino_l2_story/dinobaby/dinobaby.glb" id="dinobaby"]
+
+[node name="DinosUpstairs" type="Node3D"]
+script = ExtResource("dino")
+memory_ids = Dictionary[StringName, int]({
+&"apos_0375": 107,
+&"apos_0376": 108,
+&"apos_0377": 109,
+&"apos_0378": 110,
+&"apos_0396": 111,
+&"apos_0471": 112
+})
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Tank" type="Node3D" parent="."]
+script = ExtResource("tank")
+vehicle_id = &"apos_0030"
+camera_id = &"apos_0241"
+
+[node name="VehicleQueries" parent="Tank" instance=ExtResource("queries")]
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="Tank"]
+stream = ExtResource("engine")
+unit_size = 32.0
+max_distance = 120.0
+bus = &"Effects"
+
+[node name="TankLauncher" type="Node3D" parent="."]
+script = ExtResource("launcher")
+shell_model = ExtResource("shell")
+
+[node name="Hydraulics" type="Node3D" parent="."]
+
+[node name="MovingWater" type="Node3D" parent="Hydraulics"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.018549, 1.25, -193.485916)
+script = ExtResource("water")
+source_id = &"apos_0379"
+footprint = Vector2(38, 29)
+water_tag = 669941
+
+[node name="Currents" type="Node3D" parent="."]
+
+[node name="Current_apos_0288" type="Node3D" parent="Currents"]
+transform = Transform3D(0.9848077893257141, -1.375041392748244e-06, 0.1736481189727783, 0.1736481189727783, 1.14893373392988e-06, -0.9848077893257141, 1.154641267930856e-06, 1, 1.370252221022383e-06, 206.4202270507812, 46.50204467773438, -562.0443115234375)
+script = ExtResource("current")
+source_id = &"apos_0288"
+footprint = Vector3(2, 7.5, 19)
+strength = 0.0178125
+
+[node name="Current_apos_0299" type="Node3D" parent="Currents"]
+transform = Transform3D(-1, -0, -0, 0, 0, 1, -0, 1, -0, 138.784424, 1.50180817, -452.751038)
+script = ExtResource("current")
+source_id = &"apos_0299"
+footprint = Vector3(12, 12, 0.1953125)
+strength = 1.44
+
+[node name="Current_apos_0300" type="Node3D" parent="Currents"]
+transform = Transform3D(1, 0, -0, -0, 0, 1, 0, -1, -0, 150.749755859375, 1.501808166503906, -440.7740173339844)
+script = ExtResource("current")
+source_id = &"apos_0300"
+footprint = Vector3(12, 12, 0.1953125)
+strength = 0.24
+
+[node name="Current_apos_0304" type="Node3D" parent="Currents"]
+transform = Transform3D(0.9848077893257141, -1.230187194778409e-06, -0.1736481189727783, -0.1736481189727783, -1.24622238217853e-06, -0.9848077893257141, 9.950937283065286e-07, 1, -1.440909159100556e-06, 213.6388549804688, 46.10016632080078, -561.8168334960938)
+script = ExtResource("current")
+source_id = &"apos_0304"
+footprint = Vector3(2, 7.5, 19)
+strength = 0.0178125
+
+[node name="Current_apos_0305" type="Node3D" parent="Currents"]
+transform = Transform3D(1, -8.753886504564434e-07, -1.391377963955165e-07, -1.391359489844035e-07, 2.10734037864313e-06, -1, 8.753889346735377e-07, 1, 2.107340151269455e-06, 211.9733276367188, 48.83293914794922, -561.9738159179688)
+script = ExtResource("current")
+source_id = &"apos_0305"
+footprint = Vector3(6, 7.5, 11)
+strength = 0.02390625
+
+[node name="Current_apos_0306" type="Node3D" parent="Currents"]
+transform = Transform3D(1, -8.753886504564434e-07, -1.391377963955165e-07, -1.391359489844035e-07, 2.10734037864313e-06, -1, 8.753889346735377e-07, 1, 2.107340151269455e-06, 210.5264282226562, 40.79537200927734, -561.9738159179688)
+script = ExtResource("current")
+source_id = &"apos_0306"
+footprint = Vector3(3, 7.5, 11)
+strength = 0.0178125
+
+[node name="Current_apos_0326" type="Node3D" parent="Currents"]
+transform = Transform3D(1, -1.51539325088379e-06, 3.907050256657385e-07, 7.696036163906683e-07, 0.2588182687759399, -0.9659260511398315, 1.362636226076575e-06, 0.9659260511398315, 0.2588182687759399, 210.5524291992188, 46.12271881103516, -566.9821166992188)
+script = ExtResource("current")
+source_id = &"apos_0326"
+footprint = Vector3(2, 7.5, 19)
+strength = 0.0178125
+
+[node name="Current_apos_0327" type="Node3D" parent="Currents"]
+transform = Transform3D(-1, 7.09404617e-07, -4.05223273e-06, 4.09776385e-06, 0.258818269, -0.965926051, 3.63559536e-07, -0.965926051, -0.258818269, 208.641296, 45.9072647, -549.378662)
+script = ExtResource("current")
+source_id = &"apos_0327"
+footprint = Vector3(2, 7.5, 19)
+strength = 0.0178125
+
+[node name="Rigs" type="Node3D" parent="."]
+
+[node name="DinoDad" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+placement_id = &"apos_0161"
+model_data_path = "res://generated/dino_l2_story/dinodad/dinodad.json"
+
+[node name="Model" parent="Rigs/DinoDad" instance=ExtResource("dinodad")]
+
+[node name="EggFirst" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+placement_id = &"apos_0264"
+model_data_path = "res://generated/dino_l2_story/dinobaby/dinobaby.json"
+
+[node name="Model" parent="Rigs/EggFirst" instance=ExtResource("dinobaby")]
+
+[node name="EggSecond" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+placement_id = &"apos_0272"
+model_data_path = "res://generated/dino_l2_story/dinobaby/dinobaby.json"
+
+[node name="Model" parent="Rigs/EggSecond" instance=ExtResource("dinobaby")]
+
+[node name="EggThird" type="Marker3D" parent="Rigs"]
+script = ExtResource("rig")
+placement_id = &"apos_0280"
+model_data_path = "res://generated/dino_l2_story/dinobaby/dinobaby.json"
+
+[node name="Model" parent="Rigs/EggThird" instance=ExtResource("dinobaby")]

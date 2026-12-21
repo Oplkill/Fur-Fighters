@@ -1,0 +1,148 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/session.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/options.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interface/campaign_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/interface/debug_menu.tscn" id="6_debug"]
+[ext_resource type="PackedScene" path="res://scenes/interface/performance_overlay.tscn" id="7_performance"]
+[ext_resource type="PackedScene" path="res://scenes/interface/token_guide.tscn" id="8_guide"]
+
+[node name="CampaignSession" type="Node3D"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 1
+bus = &"Music"
+
+[node name="PerformanceOverlay" parent="." instance=ExtResource("7_performance")]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Countdowns" type="Control" parent="Interface"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="CampaignHud" parent="Interface" instance=ExtResource("4_hud")]
+visible = false
+
+[node name="TokenGuide" parent="Interface" instance=ExtResource("8_guide")]
+
+[node name="PowerCounter" type="Label" parent="Interface"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -82.0
+offset_right = 490.0
+offset_bottom = -55.0
+visible = false
+
+[node name="HubNotice" type="Label" parent="Interface"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -305.0
+offset_top = -118.0
+offset_right = 305.0
+offset_bottom = -94.0
+horizontal_alignment = 1
+visible = false
+
+[node name="PauseShade" type="ColorRect" parent="Interface"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.023, 0.033, 0.043, 0.57)
+
+[node name="Overlay" type="PanelContainer" parent="Interface"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -54.0
+offset_right = 240.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReplayNotice" type="Label" parent="Interface"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -245.0
+offset_top = 18.0
+offset_right = 245.0
+offset_bottom = 46.0
+text = "PORT_DEMO_NOTICE"
+horizontal_alignment = 1
+
+[node name="TimeAttackClock" type="Label" parent="Interface"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 18.0
+offset_right = 110.0
+offset_bottom = 50.0
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.04, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Content" type="VBoxContainer" parent="Interface/Overlay"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Message" type="Label" parent="Interface/Overlay/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "PORT_PAUSED"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResultValues" type="Label" parent="Interface/Overlay/Content"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RecordInitials" type="LineEdit" parent="Interface/Overlay/Content"]
+visible = false
+layout_mode = 2
+placeholder_text = "AAA"
+tooltip_text = "PORT_TIME_ATTACK_INITIALS"
+max_length = 3
+alignment = 1
+
+[node name="Language" type="OptionButton" parent="Interface/Overlay/Content"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Interface/Overlay/Content"]
+layout_mode = 2
+theme_type_variation = &"ActionButton"
+text = "PORT_RESUME"
+
+[node name="Settings" type="Button" parent="Interface/Overlay/Content"]
+layout_mode = 2
+text = "PORT_SETTINGS"
+
+[node name="ReturnToHub" type="Button" parent="Interface/Overlay/Content"]
+visible = false
+layout_mode = 2
+text = "PORT_RETURN_HUB"
+
+[node name="Quit" type="Button" parent="Interface/Overlay/Content"]
+layout_mode = 2
+text = "PORT_QUIT"
+
+[node name="Options" parent="Interface" instance=ExtResource("2")]
+
+[node name="DebugMenu" parent="Interface" instance=ExtResource("6_debug")]

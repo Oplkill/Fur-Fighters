@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/supply_generators.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pickup.gd" id="item"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammo/pickups-ammo.glb" id="pickups-ammo"]
+
+[node name="SupplyGenerators" type="Node3D"]
+script = ExtResource("supply")
+level_key = &"final_l2"
+source_sha256 = "1e309114fcb0f3815076a9b2821ffb7e3f2ddd6114a5a1437f4c83a9cddc9057"
+start_y_offset = 0.200000003
+cast_distance = 100
+ground_offset = 0.800000012
+bob_spring = 0.00999999978
+collection_range = 2
+
+[node name="Supply_apos_0478" type="Node3D" parent="."]
+position = Vector3(277.768768, 1.5295639, 10.9536562)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0478"
+actor_type = 59228
+pool_ordinal = 478
+pickup_id = 22
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0478" instance=ExtResource("pickups-ammo")]

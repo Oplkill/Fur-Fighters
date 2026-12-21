@@ -1,0 +1,50 @@
+# Fur Fighters — Godot Port
+
+## Running and Editing
+
+Imported game assets are in `generated/`. To share the assets, run `python3 scripts/pack_game_resources.py`. Rebuild any archives created before the directory structure changed.
+
+The `--no-mouse-capture` argument keeps the cursor free in the campaign and arenas. The mouse still controls the game while the window has focus. The argument applies until you exit the game.
+
+```bash
+./build/fur-fighters-ge.x86_64 -- --no-mouse-capture
+godot --path . -- --no-mouse-capture --level homew_l1
+```
+
+In the campaign, **F2** opens the debug menu. It includes invulnerability, unlimited ammo, weapon grants, bypasses for entry requirements, flight, faster dialogue, teleports, and completion of supported challenges. While flying, WASD moves relative to the camera, Space/E ascends, Ctrl/Q descends, and Shift increases speed.
+
+**F3** shows the map name, frame times, and coordinates during gameplay. Once first enabled, the overlay logs measurements once per second to `user://diagnostics/performance.jsonl`. Process memory usage is available on Linux.
+
+The Campaign Placement IDs plugin assigns a unique `local_…` ID when you add a new `PortPlacement` to `Placements` or duplicate a placement. You can use this ID in a script's `Target Id` field. Existing actors keep their IDs when you rename them or move them in the scene tree.
+
+To create a level, open `scenes/templates/campaign_level.tscn` and save a copy in `scenes/levels/`. Set `Level Key` in the Inspector and use the same key in the filename. Configure `PlayerEntry`, add your nodes under `Geometry`, and set the destination level key in the `Destination` property of `NativeActions/Exit`. The exit uses the standard campaign transition queue and saves progress. The build includes the new scene, its Godot resource dependencies, and the contents of `assets/` for resources that scripts load dynamically.
+
+```bash
+godot --headless --path . --script res://tools/new_level.gd -- my_level homew_hb
+```
+
+To update `APOS` and `SCPT`, first save the scene in the editor and export a new `scene.json` to a temporary directory. Close the scene in the editor, preview the changes, and then apply the approved changes from the same file.
+
+```bash
+godot --headless --path . --script res://tools/sync_level.gd -- preview homew_l1 /tmp/scene.json
+godot --headless --path . --script res://tools/sync_level.gd -- apply homew_l1 /tmp/scene.json
+godot --headless --path . --script res://tools/sync_level.gd -- undo homew_l1
+```
+
+The comparison uses the saved import baseline in `tools/level_baselines/`. It merges independent edits from both sources. If there is a conflict, the tool identifies the level, the APOS or SCPT entry, and the property before writing any changes. To resolve a conflict, pass `--resolutions=/tmp/choices.json` with the exact field path from the report and either `editor` or `source` as the value, for example `{"placements/apos_0000/pose":"editor"}`. The `--structure` flag lets you add or remove entries at the end of the source ID sequence after verifying that the IDs correspond. Renumbering entries and changing their types require a manual check. The `undo` command restores the scene and its baseline to their state before the last apply operation and protects subsequent editor changes. Geometry, collision, LPTS, and mechanism subscenes each use their own importers. The `record LEVEL` command records the first import of a level from source data.
+
+Audio, display, controls, and language settings are available from the main and pause menus. Settings are saved in `user://settings.cfg`. UI strings are in `localization/en.po` and `localization/ru.po`. Map dialogue catalogs are in `localization/imported/dialogues/`, and voice recordings are in `generated/audio/`.
+
+To translate a line, add its `translation_key` from the JSON to the PO catalog for the target language. Register new PO catalogs in Godot's translation list. For each line, the game checks the regional catalog first, then the base language, then the English entry. For multi-page dialogue, separate the translated pages with blank lines. The original codes, voice cue order, and timing remain in the FPP files. Older map text that current scripts do not display is stored under its original numeric IDs in `localization/legacy_text/`.
+
+## Builds
+
+Run from the project root.
+
+```bash
+./tools/build_port.sh \
+  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/godot.x11.opt.tools.64' \
+  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/editor_data/export_templates/4.7.2.stable'
+```
+
+The script produces `build/fur-fighters-ge.x86_64` and `build/fur-fighters-ge.exe`. It exports from a clean temporary copy of the project and uses isolated settings directories.

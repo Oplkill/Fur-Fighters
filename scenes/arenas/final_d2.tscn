@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/static_collision/arenas/final_d2.scn" id="binary_static_collision"]
+
+[ext_resource type="PackedScene" path="res://scenes/geometry_parts/final_d2.scn" id="editable_geometry_parts"]
+
+[ext_resource type="PackedScene" path="res://scenes/water/final_d2.tscn" id="source_arena_water"]
+
+[ext_resource type="PackedScene" path="res://scenes/arena_logic/final_d2.tscn" id="90_arena_logic"]
+[ext_resource type="Script" path="res://scripts/arena/arena_map.gd" id="1_yg4ch"]
+[ext_resource type="PackedScene" path="res://generated/final_d2/level.gltf" id="2_maigq"]
+[ext_resource type="PackedScene" path="res://scenes/arena_equipment/final_d2.tscn" id="2_arena_equipment"]
+
+[sub_resource type="Environment" id="Environment_8laxr"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="final_d2" type="Node3D" unique_id=1853963660 node_paths=PackedStringArray("spawns")]
+script = ExtResource("1_yg4ch")
+arena_key = &"final_d2"
+arena_title = "Live and let Fluff"
+spawns = [NodePath("Spawns/lpts_0000"), NodePath("Spawns/lpts_0001"), NodePath("Spawns/lpts_0002"), NodePath("Spawns/lpts_0003"), NodePath("Spawns/lpts_0004"), NodePath("Spawns/lpts_0005"), NodePath("Spawns/lpts_0006"), NodePath("Spawns/lpts_0007"), NodePath("Spawns/lpts_0008"), NodePath("Spawns/lpts_0009"), NodePath("Spawns/lpts_0010"), NodePath("Spawns/lpts_0011"), NodePath("Spawns/lpts_0012"), NodePath("Spawns/lpts_0013"), NodePath("Spawns/lpts_0014"), NodePath("Spawns/lpts_0015")]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1144977231 instance=ExtResource("2_maigq")]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=263728627]
+environment = SubResource("Environment_8laxr")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=1493522582]
+
+[node name="lpts_0000" type="Marker3D" parent="Spawns" unique_id=256407906]
+transform = Transform3D(0.016893372, 0, -0.9998573, 0, 1, 0, 0.9998573, 0, 0.016893372, -19.83416, 23.23874, -34.05224)
+
+[node name="lpts_0001" type="Marker3D" parent="Spawns" unique_id=475486688]
+transform = Transform3D(0.9999602, 0, 0.008928071, 0, 1.0000001, 0, -0.008928071, 0, 0.9999602, 75.083336, 31.137789, 366.25427)
+
+[node name="lpts_0002" type="Marker3D" parent="Spawns" unique_id=264905869]
+transform = Transform3D(0.9999602, 0, 0.008928071, 0, 1.0000001, 0, -0.008928071, 0, 0.9999602, -52.8991, 31.137789, 367.41763)
+
+[node name="lpts_0003" type="Marker3D" parent="Spawns" unique_id=2045351447]
+transform = Transform3D(0.99996734, 0, -0.008087187, 0, 1.0000001, 0, 0.008087187, 0, 0.99996734, 57.79359, 23.23874, 70.338165)
+
+[node name="lpts_0004" type="Marker3D" parent="Spawns" unique_id=1893295120]
+transform = Transform3D(-0.016341304, 0, -0.9998665, 0, 1, 0, 0.9998665, 0, -0.016341304, -41.714214, 64.05224, 167.96521)
+
+[node name="lpts_0005" type="Marker3D" parent="Spawns" unique_id=5274229]
+transform = Transform3D(-0.7849733, 0, -0.61952955, 0, 1, 0, 0.61952955, 0, -0.7849733, -33.458202, 51.413353, 142.21945)
+
+[node name="lpts_0006" type="Marker3D" parent="Spawns" unique_id=562023482]
+transform = Transform3D(-0.754467, 0, 0.656338, 0, 1, 0, -0.656338, 0, -0.754467, 56.30179, 51.413353, 141.83586)
+
+[node name="lpts_0007" type="Marker3D" parent="Spawns" unique_id=349721633]
+transform = Transform3D(0.032388806, 0, 0.99947536, 0, 1, 0, -0.99947536, 0, 0.032388806, 101.562706, 23.90486, 20.132504)
+
+[node name="lpts_0008" type="Marker3D" parent="Spawns" unique_id=1520864169]
+transform = Transform3D(-0.016127387, 0, -0.99986994, 0, 1, 0, 0.99986994, 0, -0.016127387, -30.879642, 40.309975, 204.49452)
+
+[node name="lpts_0009" type="Marker3D" parent="Spawns" unique_id=311161596]
+transform = Transform3D(0.01612722, 0, 0.99986994, 0, 1, 0, -0.99986994, 0, 0.01612722, 54.186188, 40.309975, 204.4387)
+
+[node name="lpts_0010" type="Marker3D" parent="Spawns" unique_id=7156052]
+transform = Transform3D(0.0057448447, 0, 0.9999835, 0, 1, 0, -0.9999835, 0, 0.0057448447, 134.26338, -33.984005, 42.723152)
+
+[node name="lpts_0011" type="Marker3D" parent="Spawns" unique_id=1323265438]
+transform = Transform3D(0.06286749, 0, -0.9980219, 0, 1, 0, 0.9980219, 0, 0.06286749, -90.96575, 23.20718, 52.231182)
+
+[node name="lpts_0012" type="Marker3D" parent="Spawns" unique_id=1466843778]
+transform = Transform3D(-0.99997437, 0, 0.0071644112, 0, 1.0000001, 0, -0.0071644112, 0, -0.99997437, -68.167564, -32.124016, 62.853683)
+
+[node name="lpts_0013" type="Marker3D" parent="Spawns" unique_id=475349698]
+transform = Transform3D(0.999898, 0, 0.0142839085, 0, 1.0000001, 0, -0.0142839085, 0, 0.999898, 110.58582, -30.790834, -76.28652)
+
+[node name="lpts_0014" type="Marker3D" parent="Spawns" unique_id=1749671855]
+transform = Transform3D(0.009084743, 0, 0.99995875, 0, 1, 0, -0.99995875, 0, 0.009084743, 126.300644, 24.199999, -134.59233)
+
+[node name="lpts_0015" type="Marker3D" parent="Spawns" unique_id=508506492]
+transform = Transform3D(-0.009084828, 0, -0.99995875, 0, 1, 0, 0.99995875, 0, -0.009084828, -89.08451, 24.199999, -135.47894)
+
+[node name="Collision" parent="." unique_id=1334818002 instance=ExtResource("binary_static_collision")]
+
+[node name="ArenaEquipment" parent="." instance=ExtResource("2_arena_equipment")]
+
+[node name="ArenaLogic" parent="." instance=ExtResource("90_arena_logic")]
+
+[node name="Water" parent="." instance=ExtResource("source_arena_water")]
+
+[node name="GeometryParts" parent="." instance=ExtResource("editable_geometry_parts")]
+
+[editable path="GeometryParts"]

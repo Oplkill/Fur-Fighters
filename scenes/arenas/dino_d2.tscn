@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/static_collision/arenas/dino_d2.scn" id="binary_static_collision"]
+
+[ext_resource type="PackedScene" path="res://scenes/geometry_parts/dino_d2.scn" id="editable_geometry_parts"]
+
+[ext_resource type="PackedScene" path="res://scenes/arena_logic/dino_d2.tscn" id="90_arena_logic"]
+[ext_resource type="Script" path="res://scripts/arena/arena_map.gd" id="1_o8ifn"]
+[ext_resource type="PackedScene" path="res://generated/dino_d2/level.gltf" id="2_jsadg"]
+[ext_resource type="PackedScene" path="res://scenes/arena_equipment/dino_d2.tscn" id="2_arena_equipment"]
+
+[sub_resource type="Environment" id="Environment_eqh0b"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="dino_d2" type="Node3D" unique_id=77959214 node_paths=PackedStringArray("spawns")]
+script = ExtResource("1_o8ifn")
+arena_key = &"dino_d2"
+arena_title = "20,000 Fluffs B.C."
+spawns = [NodePath("Spawns/lpts_0000"), NodePath("Spawns/lpts_0001"), NodePath("Spawns/lpts_0002"), NodePath("Spawns/lpts_0003"), NodePath("Spawns/lpts_0004"), NodePath("Spawns/lpts_0005"), NodePath("Spawns/lpts_0006"), NodePath("Spawns/lpts_0007")]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=2135298808 instance=ExtResource("2_jsadg")]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=682321791]
+environment = SubResource("Environment_eqh0b")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=292539610]
+
+[node name="lpts_0000" type="Marker3D" parent="Spawns" unique_id=1933450184]
+transform = Transform3D(-0.44106364, 0, 0.89747584, 0, 1, 0, -0.89747584, 0, -0.44106364, 6.0049667, 2.15905, -13.116898)
+
+[node name="lpts_0001" type="Marker3D" parent="Spawns" unique_id=1443792447]
+transform = Transform3D(0.9949555, 0, -0.10031766, 0, 1, 0, 0.10031766, 0, 0.9949555, -32.27281, 4.15905, -45.172455)
+
+[node name="lpts_0002" type="Marker3D" parent="Spawns" unique_id=702597308]
+transform = Transform3D(0.6621977, 0, -0.74932915, 0, 1, 0, 0.74932915, 0, 0.6621977, -30.056509, 16.60118, 12.675772)
+
+[node name="lpts_0003" type="Marker3D" parent="Spawns" unique_id=1347043953]
+transform = Transform3D(0.30817693, 0, -0.95132905, 0, 1, 0, 0.95132905, 0, 0.30817693, -34.163506, 18.337292, -64.04744)
+
+[node name="lpts_0004" type="Marker3D" parent="Spawns" unique_id=353027193]
+transform = Transform3D(0.7561688, 0, -0.6543766, 0, 1, 0, 0.6543766, 0, 0.7561688, -50.856403, 16.311829, -46.88077)
+
+[node name="lpts_0005" type="Marker3D" parent="Spawns" unique_id=635454947]
+transform = Transform3D(-0.88703156, 0, -0.46170884, 0, 1, 0, 0.46170884, 0, -0.88703156, -2.5493114, 20.073406, -59.847446)
+
+[node name="lpts_0006" type="Marker3D" parent="Spawns" unique_id=151602765]
+transform = Transform3D(-0.9965108, 0, -0.083463885, 0, 1, 0, 0.083463885, 0, -0.9965108, -1.5209162, 16.311829, -38.358097)
+
+[node name="lpts_0007" type="Marker3D" parent="Spawns" unique_id=100048278]
+transform = Transform3D(-0.6502599, 0, 0.7597118, 0, 1, 0, -0.7597118, 0, -0.6502599, -18.15641, 16.311829, -22.447449)
+
+[node name="Collision" parent="." unique_id=2143819247 instance=ExtResource("binary_static_collision")]
+
+[node name="ArenaEquipment" parent="." instance=ExtResource("2_arena_equipment")]
+
+[node name="ArenaLogic" parent="." instance=ExtResource("90_arena_logic")]
+
+[node name="GeometryParts" parent="." instance=ExtResource("editable_geometry_parts")]
+
+[editable path="GeometryParts"]

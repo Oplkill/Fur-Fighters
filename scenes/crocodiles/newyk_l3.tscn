@@ -1,0 +1,379 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_ji3qy"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/crocodile.gd" id="2_6m6oa"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb" id="3_sb2b2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owbqp"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0l5xc"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c7ve6"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s8vxm"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3cq0"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5q5ow"]
+size = Vector3(1.5, 4, 1.5)
+
+[node name="Crocodiles" type="Node3D" unique_id=346769355]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1665538515]
+script = ExtResource("1_ji3qy")
+level_key = &"newyk_l3"
+source_sha256 = "5515bbc63c6e9f73c45a8eb6f540e205deaaea73942df555c646a2f21b8c4784"
+
+[node name="apos_0329_a957" type="CharacterBody3D" parent="Enemies" unique_id=943997602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.04474, 100.831215, -225.42215)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_id = &"apos_0329"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0329_a957" unique_id=1168488273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_owbqp")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0329_a957" unique_id=1720292132 instance=ExtResource("3_sb2b2")]
+
+[node name="apos_0331_a957" type="CharacterBody3D" parent="Enemies" unique_id=1641136946]
+transform = Transform3D(0.7328071, 0, 0.68043643, 0, 1, 0, -0.68043643, 0, 0.7328071, -164.15933, 100.9574, -174.6604)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_id = &"apos_0331"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0331_a957" unique_id=1415413559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_0l5xc")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0331_a957" unique_id=190600032 instance=ExtResource("3_sb2b2")]
+
+[node name="apos_0332_a957" type="CharacterBody3D" parent="Enemies" unique_id=1759413185]
+transform = Transform3D(0.4208005, 0, 0.9071532, 0, 1, 0, -0.9071532, 0, 0.4208005, -220.1465, 100.9574, -99.181366)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_id = &"apos_0332"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0332_a957" unique_id=1540999727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_c7ve6")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0332_a957" unique_id=1790429774 instance=ExtResource("3_sb2b2")]
+
+[node name="apos_0580_a957" type="CharacterBody3D" parent="Enemies" unique_id=2050971281]
+transform = Transform3D(0.030281316, 0, 0.9995414, 0, 1, 0, -0.9995414, 0, 0.030281316, 55.685856, -81.838036, 322.9895)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_flags = 8192
+source_id = &"apos_0580"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0580_a957" unique_id=1436139287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_s8vxm")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0580_a957" unique_id=1414241732 instance=ExtResource("3_sb2b2")]
+
+[node name="apos_0862_a957" type="CharacterBody3D" parent="Enemies" unique_id=1990364759]
+transform = Transform3D(0.9965973, 0, 0.082424805, 0, 1, 0, -0.082424805, 0, 0.9965973, -271.05008, -41.6210098, 92.088264)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_id = &"apos_0862"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0862_a957" unique_id=1135279182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_b3cq0")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0862_a957" unique_id=966281701 instance=ExtResource("3_sb2b2")]
+
+[node name="apos_0863_a957" type="CharacterBody3D" parent="Enemies" unique_id=1711237535]
+transform = Transform3D(-0.98412704, 0, 0.17746541, 0, 1, 0, -0.17746541, 0, -0.98412704, -271.05008, -41.6210098, 202.6803)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_6m6oa")
+source_id = &"apos_0863"
+actor_type = 43351
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 0.0,
+"idle": 3.0,
+"melee": 5.0,
+"melee_damage": 10.0,
+"melee_range": 5.5,
+"shot_damage": 0.0,
+"speed": 0.6,
+"taunt": 5.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 0.0],
+"bounds": [-0.75, 0.75, 0.0, 4.0, -0.75, 0.75],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.6, 0.4, 0.4, 0.4, 1.0, 1.0, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.4, 0.8],
+"constructor": 4371366.0,
+"death_back": 11.0,
+"death_front": 12.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 60.0,
+"hit_back": 8.0,
+"hit_front": 8.0,
+"initializer": 4370820.0,
+"model": "enemies/nycroc.skl",
+"name": "Crocodile",
+"native_actor_flags": 0.0,
+"native_config_flags": 257.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.json",
+"scene": "res://generated/combat/enemies/models/enemies-nycroc/enemies-nycroc.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 43351.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0863_a957" unique_id=1221832877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_5q5ow")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0863_a957" unique_id=324179346 instance=ExtResource("3_sb2b2")]

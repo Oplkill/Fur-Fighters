@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_rxb2b"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_aqrja"]
+[ext_resource type="PackedScene" path="res://generated/models/items-plug/items-plug.glb" id="3_h2ks4"]
+
+[node name="Quests" type="Node3D" unique_id=218093911]
+script = ExtResource("1_rxb2b")
+
+[node name="Quest_apos_0070" type="Node3D" parent="." unique_id=1567130439]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -137.08253, 157.3346, -99.22915)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0070"
+actor_type = 2754
+item_id = 15
+persistent_id = 2
+parameters = PackedInt32Array(15, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0070" unique_id=2099680327 instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0071" type="Node3D" parent="." unique_id=1665063583]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -138.66812, 166.69833, -47.211975)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0071"
+actor_type = 2754
+item_id = 15
+persistent_id = 3
+parameters = PackedInt32Array(15, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0071" unique_id=1714871658 instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0072" type="Node3D" parent="." unique_id=2138088561]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -136.97089, 157.3346, 4.173244)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0072"
+actor_type = 2754
+item_id = 15
+persistent_id = 4
+parameters = PackedInt32Array(15, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0072" unique_id=2004791981 instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0073" type="Node3D" parent="." unique_id=1345768999]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -117.30833, 163.11195, -11.049103)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0073"
+actor_type = 2754
+item_id = 15
+persistent_id = 5
+parameters = PackedInt32Array(15, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0073" unique_id=1798865880 instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0076" type="Node3D" parent="." unique_id=1814250301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.5195, 143.67517, -86.00849)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0076"
+actor_type = 17430
+item_id = 15
+persistent_id = 6
+flags = 2119
+parameters = PackedInt32Array(256, 15, 15, 16)
+show_installed_item = true
+
+[node name="Model" parent="Quest_apos_0076" instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0077" type="Node3D" parent="." unique_id=51612090]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -127.58369, 143.67517, -8.282196)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0077"
+actor_type = 17430
+item_id = 15
+persistent_id = 7
+flags = 2119
+parameters = PackedInt32Array(256, 15, 15, 16)
+show_installed_item = true
+
+[node name="Model" parent="Quest_apos_0077" instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0078" type="Node3D" parent="." unique_id=1367749589]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -106.46166, 143.67517, -8.271625)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0078"
+actor_type = 17430
+item_id = 15
+persistent_id = 8
+flags = 2119
+parameters = PackedInt32Array(256, 15, 15, 16)
+show_installed_item = true
+
+[node name="Model" parent="Quest_apos_0078" instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0079" type="Node3D" parent="." unique_id=197665183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.35762, 143.7868, -86.0433)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0079"
+actor_type = 17430
+item_id = 15
+persistent_id = 9
+flags = 2119
+parameters = PackedInt32Array(256, 15, 15, 16)
+show_installed_item = true
+
+[node name="Model" parent="Quest_apos_0079" instance=ExtResource("3_h2ks4")]
+
+[node name="Quest_apos_0704" type="Node3D" parent="." unique_id=1398627080]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -68.194466, -1114.7349, -30.839016)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0704"
+actor_type = 19413
+item_id = -1
+persistent_id = 115
+parameters = PackedInt32Array(72, 0, 0, 0)
+
+[node name="Quest_apos_0710" type="Node3D" parent="." unique_id=385594709]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -43.41783, 1103.7361, -26.655148)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0710"
+actor_type = 19413
+item_id = -1
+persistent_id = 116
+parameters = PackedInt32Array(73, 0, 0, 0)
+
+[node name="Quest_apos_0715" type="Node3D" parent="." unique_id=731146183]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 92.51083, 4.186223, -63.45687)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0715"
+actor_type = 19413
+item_id = -1
+persistent_id = 117
+parameters = PackedInt32Array(74, 0, 0, 0)
+
+[node name="Quest_apos_0784" type="Node3D" parent="." unique_id=689523381]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37.696358, 156.27472, -48.828594)
+script = ExtResource("2_aqrja")
+source_id = &"apos_0784"
+actor_type = 19413
+item_id = -1
+persistent_id = 120
+parameters = PackedInt32Array(77, 0, 0, 0)
+
+[node name="Quest_apos_0491" type="Node3D" parent="." unique_id=952145333]
+script = ExtResource("2_aqrja")
+source_id = &"apos_0491"
+parent_id = &"apos_0493"
+actor_type = 62387
+flags = 7
+sequence_text = "02312;0321;012313;1302132;0320123"

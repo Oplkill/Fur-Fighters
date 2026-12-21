@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/temple/slot_machine.gd" id="slot"]
+[ext_resource type="PackedScene" path="res://generated/temple_reels/reels.gltf" id="symbols"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/npc-winnie_with_pup/npc-winnie_with_pup.glb" id="winnie"]
+
+[node name="TempleSlotMachine" type="Node3D"]
+script = ExtResource("slot")
+matcher_id = &"apos_0059"
+reel_ids = Array[StringName]([&"apos_0056", &"apos_0057", &"apos_0058"])
+memory_ids = Dictionary[StringName, int]({&"apos_0516": 120, &"apos_0517": 121, &"apos_0519": 122, &"apos_0520": 123, &"apos_0546": 124, &"apos_0624": 126, &"apos_0659": 127})
+emitter_ids = Array[StringName]([&"apos_0066", &"apos_0072", &"apos_0073", &"apos_0074", &"apos_0075", &"apos_0076", &"apos_0485", &"apos_0486", &"apos_0487", &"apos_0488", &"apos_0489", &"apos_0490"])
+
+[node name="ReelSymbols" parent="." instance=ExtResource("symbols")]
+
+[node name="WinnieWithPup" type="Marker3D" parent="."]
+script = ExtResource("story")
+placement_id = &"apos_0542"
+model_data_path = "res://generated/skeletons/npc-winnie_with_pup/npc-winnie_with_pup.json"
+
+[node name="Model" parent="WinnieWithPup" instance=ExtResource("winnie")]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Cinematic"
+
+[node name="Captions" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Subtitle" type="Label" parent="Captions"]
+visible = false
+anchor_left = 0.08
+anchor_top = 0.80
+anchor_right = 0.92
+anchor_bottom = 0.95
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

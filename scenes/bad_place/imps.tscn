@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bad_place/imp.gd" id="flight"]
+[ext_resource type="PackedScene" path="res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.glb" id="model"]
+
+[node name="Imps" type="Node3D"]
+
+[node name="apos_0358" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0358" instance=ExtResource("model")]
+
+[node name="apos_0360" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0360" instance=ExtResource("model")]
+
+[node name="apos_0361" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0361" instance=ExtResource("model")]
+
+[node name="apos_0362" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0362" instance=ExtResource("model")]
+
+[node name="apos_0370" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0370" instance=ExtResource("model")]
+
+[node name="apos_0371" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0371" instance=ExtResource("model")]
+
+[node name="apos_0372" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0372" instance=ExtResource("model")]
+
+[node name="apos_0373" type="Marker3D" parent="."]
+script = ExtResource("flight")
+model_data_path = "res://generated/bad_place_imps/creatures-bear_imp/creatures-bear_imp.json"
+
+[node name="Model" parent="apos_0373" instance=ExtResource("model")]

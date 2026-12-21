@@ -1,0 +1,424 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_k0pnk"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/5.tres" id="2_npkci"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-chang/overlays-chang.glb" id="3_1yv2r"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_bpmgd"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_d61s4"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_km6fo"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/4.tres" id="7_qc1uq"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-rico/overlays-rico.glb" id="8_a3osq"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/3.tres" id="9_vgbvu"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-tweek/overlays-tweek.glb" id="10_7p2t8"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/1.tres" id="11_c4g7c"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-juliette/overlays-juliette.glb" id="12_0h1qp"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/0.tres" id="13_thvc7"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-roofus/overlays-roofus.glb" id="14_c1mqc"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/2.tres" id="15_yuefp"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-bungalow/overlays-bungalow.glb" id="16_ldlqh"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="17_8rcxx"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/ordinary_bear.gd" id="18_s5tpy"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.glb" id="19_u54co"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-submach/weapons-submach.glb" id="20_2pxn1"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-shotgun/weapons-shotgun.glb" id="21_x0u42"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7e7e"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rk64l"]
+size = Vector3(2, 5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmr32"]
+size = Vector3(2, 4, 1.8)
+
+[node name="GameplayActors" type="Node3D" unique_id=1278356482]
+
+[node name="Changers" type="Node3D" parent="." unique_id=344687774]
+
+[node name="Change_apos_0000" type="Node3D" parent="Changers" unique_id=989923068]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -133.83737, 137.51927, -53.33263)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0000"
+target = ExtResource("2_npkci")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0000" unique_id=1405074472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0000/Face" unique_id=1006225587 instance=ExtResource("3_1yv2r")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0000/Face" unique_id=93512213 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0000" unique_id=203645586 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0000" unique_id=1832335369 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0002" type="Node3D" parent="Changers" unique_id=1044456964]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -220.51259, 181.19882, 120.66947)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0002"
+target = ExtResource("7_qc1uq")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0002" unique_id=1733890150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0002/Face" unique_id=1193691543 instance=ExtResource("8_a3osq")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0002/Face" unique_id=2130296142 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0002" unique_id=1447879725 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0002" unique_id=1127060797 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0003" type="Node3D" parent="Changers" unique_id=2142617281]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -275.85397, 185.63187, -14.365925)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0003"
+target = ExtResource("9_vgbvu")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0003" unique_id=760766843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0003/Face" unique_id=124246581 instance=ExtResource("10_7p2t8")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0003/Face" unique_id=1283545472 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0003" unique_id=2083527738 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0003" unique_id=1400176341 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0101" type="Node3D" parent="Changers" unique_id=1451807180]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -147.46555, 171.40758, -360.38983)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0101"
+target = ExtResource("11_c4g7c")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0101" unique_id=2128378237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0101/Face" unique_id=31321256 instance=ExtResource("12_0h1qp")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0101/Face" unique_id=1495637646 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0101" unique_id=185711780 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0101" unique_id=1415832185 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0440" type="Node3D" parent="Changers" unique_id=1259092320]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -35.74217, 230.09625, 185.41461)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0440"
+target = ExtResource("9_vgbvu")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0440" unique_id=397803442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0440/Face" unique_id=1091006877 instance=ExtResource("10_7p2t8")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0440/Face" unique_id=874614070 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0440" unique_id=185117962 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0440" unique_id=852068134 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0590" type="Node3D" parent="Changers" unique_id=434343483]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -261.16202, 119.883354, 92.49938)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0590"
+target = ExtResource("13_thvc7")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0590" unique_id=2035096134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0590/Face" unique_id=1749381033 instance=ExtResource("14_c1mqc")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0590/Face" unique_id=1649755075 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0590" unique_id=1913857552 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0590" unique_id=1776459380 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0643" type="Node3D" parent="Changers" unique_id=1547797096]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -377.2521, 257.85553, -266.85403)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0643"
+target = ExtResource("13_thvc7")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0643" unique_id=1706242081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0643/Face" unique_id=1882534011 instance=ExtResource("14_c1mqc")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0643/Face" unique_id=1144896962 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0643" unique_id=1135277470 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0643" unique_id=1194250164 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0645" type="Node3D" parent="Changers" unique_id=763765921]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 54.30757, 151.19704, 13.84367)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0645"
+target = ExtResource("13_thvc7")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0645" unique_id=1281300117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0645/Face" unique_id=1360854043 instance=ExtResource("14_c1mqc")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0645/Face" unique_id=1946823689 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0645" unique_id=1853223416 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0645" unique_id=524751777 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0646" type="Node3D" parent="Changers" unique_id=885367948]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -32.026222, 151.20285, 12.34367)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0646"
+target = ExtResource("11_c4g7c")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0646" unique_id=504914138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0646/Face" unique_id=1764072171 instance=ExtResource("12_0h1qp")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0646/Face" unique_id=1173003897 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0646" unique_id=389458645 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0646" unique_id=117239951 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0833" type="Node3D" parent="Changers" unique_id=1493085121]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 140.43365, 124.91654, -819.2421)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0833"
+target = ExtResource("15_yuefp")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0833" unique_id=2132277118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0833/Face" unique_id=1828538086 instance=ExtResource("16_ldlqh")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0833/Face" unique_id=1151198513 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0833" unique_id=337567408 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0833" unique_id=1608711860 instance=ExtResource("6_km6fo")]
+
+[node name="Change_apos_0899" type="Node3D" parent="Changers" unique_id=271766390]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 338.07712, 231.75285, 34.8816)
+script = ExtResource("1_k0pnk")
+source_id = &"apos_0899"
+target = ExtResource("13_thvc7")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0899" unique_id=804648308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0899/Face" unique_id=168650651 instance=ExtResource("14_c1mqc")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0899/Face" unique_id=1830273904 instance=ExtResource("4_bpmgd")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0899" unique_id=118783069 instance=ExtResource("5_d61s4")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0899" unique_id=922509441 instance=ExtResource("6_km6fo")]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1423101822]
+script = ExtResource("17_8rcxx")
+level_key = &"final_l3"
+source_sha256 = "e0449d7401bc0f8645091d8dc7c424b0541cc45f8e098b7af04c6dfea8c5d4ed"
+
+[node name="apos_0345_e11d" type="CharacterBody3D" parent="Enemies" unique_id=1280058958]
+transform = Transform3D(-0.9358759, 0, 0.35232988, 0, 1, 0, -0.35232988, 0, -0.9358759, -148.16805, 168.997589, -286.96143)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_s5tpy")
+source_id = &"apos_0345"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 20.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/islebear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.json",
+"scene": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0345_e11d" unique_id=589965080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_s7e7e")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0345_e11d" unique_id=1593320325 instance=ExtResource("19_u54co")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0345_e11d" unique_id=505208802 instance=ExtResource("20_2pxn1")]
+top_level = true
+
+[node name="apos_0346_e11d" type="CharacterBody3D" parent="Enemies" unique_id=637879420]
+transform = Transform3D(-0.98671347, 0, -0.16247006, 0, 1, 0, 0.16247006, 0, -0.98671347, -133.23811, 168.99759, -267.55252)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_s5tpy")
+source_id = &"apos_0346"
+actor_type = 57629
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 28.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 4.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 27.0
+},
+"barrel": [0.0, 0.4, 0.3],
+"bounds": [-1.0, 1.0, 0.0, 5.0, -1.0, 1.0],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4273998.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.0, 0.0],
+"hat": null,
+"hat_scene": "",
+"health": 20.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4270254.0,
+"model": "enemies/islebear.skl",
+"name": "Polar Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 383.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.json",
+"scene": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 1.2,
+"shot_period": 3.0,
+"type": 57629.0,
+"variant": 0.0,
+"weapon": "weapons/submach.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-submach/weapons-submach.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0346_e11d" unique_id=1407268189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_rk64l")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0346_e11d" unique_id=784175885 instance=ExtResource("19_u54co")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0346_e11d" unique_id=435792871 instance=ExtResource("20_2pxn1")]
+top_level = true
+
+[node name="apos_0368_c258" type="CharacterBody3D" parent="Enemies" unique_id=1623693246]
+transform = Transform3D(-0.84297425, 0, -0.5379539, 0, 1, 0, 0.5379539, 0, -0.84297425, -289.44485, 168.4148, -403.11536)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("18_s5tpy")
+source_id = &"apos_0368"
+actor_type = 49752
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 15.0,
+"idle": 9.0,
+"melee": 18.0,
+"melee_damage": 44.0,
+"melee_range": 4.8,
+"shot_damage": 9.0,
+"speed": 0.3,
+"taunt": 16.0,
+"walk": 2.0
+},
+"barrel": [0.0, 0.0, 1.0],
+"bounds": [-1.0, 1.0, 0.0, 4.0, -0.9, 0.9],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.2, 0.2, 0.8, 0.8, 0.4, 0.2, 0.2, 1.0, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.7, 0.4, 0.4, 0.4],
+"constructor": 4272448.0,
+"death_back": 4.0,
+"death_front": 23.0,
+"grip": [0.0, 0.5, 0.1],
+"hat": null,
+"hat_scene": "",
+"health": 12.0,
+"hit_back": 10.0,
+"hit_front": 11.0,
+"initializer": 4269189.0,
+"model": "enemies/islebear.skl",
+"name": "Brown Bear",
+"native_actor_flags": 16.0,
+"native_config_flags": 365.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.json",
+"scene": "res://generated/combat/enemies/models/enemies-islebear/enemies-islebear.glb"
+},
+"scale": 1.0,
+"shot_period": 0.0,
+"type": 49752.0,
+"variant": 2.0,
+"weapon": "weapons/shotgun.r2",
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 15.0,
+"weapon_scene": "res://generated/models/weapons-shotgun/weapons-shotgun.glb"
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0368_c258" unique_id=338882339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_jmr32")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0368_c258" unique_id=1267580134 instance=ExtResource("19_u54co")]
+
+[node name="Weapon" type="Node3D" parent="Enemies/apos_0368_c258" unique_id=658751222 instance=ExtResource("21_x0u42")]
+top_level = true

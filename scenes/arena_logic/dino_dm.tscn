@@ -1,0 +1,217 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/arena_logic.gd" id="1_x3ibq"]
+[ext_resource type="Script" path="res://scripts/placement.gd" id="2_b74qx"]
+
+[node name="ArenaLogic" type="Node3D" unique_id=2104941394]
+script = ExtResource("1_x3ibq")
+
+[node name="Placements" type="Node3D" parent="." unique_id=684455204]
+
+[node name="Placement_apos_0000" type="Marker3D" parent="Placements" unique_id=854607858]
+transform = Transform3D(0.06730733, 0, 0.9977323, 0, 1, 0, -0.9977323, 0, 0.06730733, 36.107483, 8.985981, 4.077409)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0000"
+actor_type = 37503
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0001" type="Marker3D" parent="Placements" unique_id=1986366192]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 76.08882, 18.152647, 20.041964)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0001"
+actor_type = 37503
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0002" type="Marker3D" parent="Placements" unique_id=82053699]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 76.23549, 3.38598, -19.427698)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0002"
+actor_type = 2229
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0003" type="Marker3D" parent="Placements" unique_id=643737846]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 124.00542, 19.465979, -28.029243)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0003"
+actor_type = 51409
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0004" type="Marker3D" parent="Placements" unique_id=1825605047]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 123.99444, 19.465979, 20.03882)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0004"
+actor_type = 30326
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0005" type="Marker3D" parent="Placements" unique_id=221180189]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 115.97522, 1.5493124, 3.9592595)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0005"
+actor_type = 30326
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0006" type="Marker3D" parent="Placements" unique_id=1091550333]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 74.42596, 18.07709, 44.80577)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0006"
+actor_type = 51409
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0007" type="Marker3D" parent="Placements" unique_id=1883356468]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.033184, 9.819314, 44.007977)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0007"
+actor_type = 15686
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0008" type="Marker3D" parent="Placements" unique_id=205196186]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20.010021, 1.7637588, 4.071772)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0008"
+actor_type = 51409
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0009" type="Marker3D" parent="Placements" unique_id=1909790021]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28.013666, 1.7637588, 36.014133)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0009"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0010" type="Marker3D" parent="Placements" unique_id=974164930]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.32437, 1.7637588, -4.2277)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0010"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0011" type="Marker3D" parent="Placements" unique_id=1843675360]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 68.22693, 10.582736, -4.902855)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0011"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0012" type="Marker3D" parent="Placements" unique_id=1802585304]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 108.01983, 17.52718, 4.032832)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0012"
+actor_type = 7459
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0013" type="Marker3D" parent="Placements" unique_id=672346923]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 10, 20)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0013"
+actor_type = 35348
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0014" type="Marker3D" parent="Placements" unique_id=9013983]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 56.004684, 0.9722222, 24.055868)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0014"
+actor_type = 11072
+parameters = PackedInt32Array(1, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 1, 0, 0)
+
+[node name="Placement_apos_0015" type="Marker3D" parent="Placements" unique_id=2010330236]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.8000064, 0.9722222, 24.199997)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0015"
+actor_type = 11072
+parameters = PackedInt32Array(3, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 1, 0, 0)
+
+[node name="Placement_apos_0016" type="Marker3D" parent="Placements" unique_id=524209966]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 115.9537, 0.9722222, -4.3024716)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0016"
+actor_type = 11072
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 1, 0, 0)
+
+[node name="Placement_apos_0017" type="Marker3D" parent="Placements" unique_id=1957974601]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 52.033348, 0.9722222, -27.566677)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0017"
+actor_type = 11072
+parameters = PackedInt32Array(4, 0, 0, 0)
+parameter_bytes = PackedByteArray(6, 1, 0, 0)
+
+[node name="Placement_apos_0018" type="Marker3D" parent="Placements" unique_id=390437627]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.019092, 1.7637588, 4.033011)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0018"
+actor_type = 57243
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0019" type="Marker3D" parent="Placements" unique_id=1957244763]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.0077925, 1.7637588, 4.051307)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0019"
+actor_type = 30221
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0020" type="Marker3D" parent="Placements" unique_id=361347176]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 116.00507, 19.465979, -28.029247)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0020"
+actor_type = 34963
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0021" type="Marker3D" parent="Placements" unique_id=2081983067]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 52.03443, 17.94039, -43.034466)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0021"
+actor_type = 3488
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0022" type="Marker3D" parent="Placements" unique_id=1500751825]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 60.012913, 17.94039, -43.034466)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0022"
+actor_type = 5912
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0023" type="Marker3D" parent="Placements" unique_id=230980777]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 67.96671, 17.94039, -42.987953)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0023"
+actor_type = 5912
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0024" type="Marker3D" parent="Placements" unique_id=147538586]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 43.98758, 17.94039, -42.987953)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0024"
+actor_type = 34963
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Placement_apos_0025" type="Marker3D" parent="Placements" unique_id=2032975537]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 123.99444, 2.2659757, 20.03882)
+script = ExtResource("2_b74qx")
+source_id = &"apos_0025"
+actor_type = 10949
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)

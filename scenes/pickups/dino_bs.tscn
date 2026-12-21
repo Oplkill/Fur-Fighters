@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pool.gd" id="1_qd1n2"]
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pickup.gd" id="2_drjwp"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammo/pickups-ammo.glb" id="3_gralu"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-pyumjnr/pickups-pyumjnr.glb" id="4_a3drd"]
+[ext_resource type="PackedScene" path="res://generated/models/weapons-machgun/weapons-machgun.glb" id="5_ewixh"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammobig/pickups-ammobig.glb" id="6_3uwwv"]
+
+[node name="Pickups" type="Node3D" unique_id=367532286]
+
+[node name="Equipment" type="Node3D" parent="." unique_id=19772036]
+script = ExtResource("1_qd1n2")
+level_key = &"dino_bs"
+source_sha256 = "d33473a83912e9227326f80b2b13074c55cb7b7f6dd473cf0738d6650ba665b5"
+
+[node name="apos_0042_item_22" type="Node3D" parent="Equipment" unique_id=1913701372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.1688, 8.898564, 4.018369)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0042"
+actor_type = 30326
+pickup_id = 22
+authored_position = Vector3(-156.0864, 9.259473, 4.10076)
+source_ground = "saving-esmerelda-pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0042_item_22" unique_id=1174302828 instance=ExtResource("3_gralu")]
+
+[node name="apos_0043_item_01" type="Node3D" parent="Equipment" unique_id=1483158359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.067215, 10.449343, -4.091148)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0043"
+actor_type = 34963
+pool_ordinal = 1
+pickup_id = 1
+authored_position = Vector3(38.147385, 11.032434, -4.0109787)
+source_ground = "traced_e700"
+source_ground_section = 4
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0043_item_01" unique_id=603211821 instance=ExtResource("4_a3drd")]
+
+[node name="apos_0044_item_01" type="Node3D" parent="Equipment" unique_id=1001331511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.524265, 10.548792, 27.737595)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0044"
+actor_type = 34963
+pool_ordinal = 2
+pickup_id = 1
+authored_position = Vector3(37.600418, 11.533232, 27.813751)
+source_ground = "traced_e700"
+source_ground_section = 4
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0044_item_01" unique_id=1770561298 instance=ExtResource("4_a3drd")]
+
+[node name="apos_0045_item_09" type="Node3D" parent="Equipment" unique_id=676415940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.33678, 8.898529, 1.4903744)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0045"
+actor_type = 19369
+pool_ordinal = 3
+pickup_id = 9
+authored_position = Vector3(-156.25488, 9.31034, 1.5722563)
+source_ground = "saving-esmerelda-pickup-positions.json"
+weapon_id = 3
+weapon_grant_slot = 2
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0045_item_09" unique_id=1703579636 instance=ExtResource("5_ewixh")]
+
+[node name="apos_0059_item_29" type="Node3D" parent="Equipment" unique_id=984037415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.66595, 18.695734, 12.324808)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0059"
+actor_type = 32970
+pool_ordinal = 4
+pickup_id = 29
+authored_position = Vector3(37.749634, 18.927263, 12.408493)
+source_ground = "saving-esmerelda-pickup-positions.json"
+source_ground_section = 6
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0059_item_29" unique_id=505919453 instance=ExtResource("6_3uwwv")]
+
+[node name="apos_0060_item_22" type="Node3D" parent="Equipment" unique_id=338472631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.1688, 8.898564, -0.8845469)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0060"
+actor_type = 30326
+pool_ordinal = 5
+pickup_id = 22
+authored_position = Vector3(-156.0864, 9.259473, -0.802156)
+source_ground = "saving-esmerelda-pickup-positions.json"
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0060_item_22" unique_id=2003620716 instance=ExtResource("3_gralu")]
+
+[node name="apos_0112_item_09" type="Node3D" parent="Equipment" unique_id=2076933801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.21069, 10.376146, 11.823935)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0112"
+actor_type = 19369
+pool_ordinal = 6
+pickup_id = 9
+authored_position = Vector3(53.290127, 11.032434, 11.903372)
+source_ground = "saving-esmerelda-pickup-positions.json"
+source_ground_section = 4
+weapon_id = 3
+weapon_grant_slot = 2
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0112_item_09" unique_id=235112134 instance=ExtResource("5_ewixh")]
+
+[node name="apos_0113_item_29" type="Node3D" parent="Equipment" unique_id=1625241540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.22421, 10.413176, 11.920016)
+script = ExtResource("2_drjwp")
+source_id = &"apos_0113"
+actor_type = 32970
+pool_ordinal = 7
+pickup_id = 29
+authored_position = Vector3(20.304018, 11.032434, 11.999824)
+source_ground = "saving-esmerelda-pickup-positions.json"
+source_ground_section = 4
+
+[node name="Model" type="Node3D" parent="Equipment/apos_0113_item_29" unique_id=2092439347 instance=ExtResource("6_3uwwv")]

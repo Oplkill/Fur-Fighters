@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_encounter.gd" id="1_r13kp"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_boss.gd" id="2_kih7j"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/bosses-momtweek/bosses-momtweek.glb" id="3_roruy"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="4_pdbx7"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtwintsh1_2/newyk_bs-mtwintsh1_2.glb" id="5_oo3ue"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtwintsh3/newyk_bs-mtwintsh3.glb" id="6_k4ue7"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtintsh4/newyk_bs-mtintsh4.glb" id="7_vrnxc"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtextsh1/newyk_bs-mtextsh1.glb" id="8_nyij7"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtextsh2/newyk_bs-mtextsh2.glb" id="9_olohg"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.glb" id="10_1vx36"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtscale/newyk_bs-mtscale.glb" id="11_b4361"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/npc-mrs_tweak_rec/npc-mrs_tweak_rec.glb" id="12_irloj"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_effects.gd" id="13_3s6sc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmxbb"]
+size = Vector3(8, 13, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_os2dn"]
+size = Vector3(6, 3.5, 4)
+
+[node name="GwynthEncounter" type="Node3D" unique_id=136893289]
+script = ExtResource("1_r13kp")
+
+[node name="Cast" type="Node3D" parent="." unique_id=763733877]
+
+[node name="Boss" type="Marker3D" parent="Cast" unique_id=2086621455]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 55.711414, 147.1163, 430.928)
+script = ExtResource("2_kih7j")
+source_index = 6
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/bosses-momtweek/bosses-momtweek.json"
+source_id = &"apos_0006"
+actor_type = 59082
+parent_id = &"apos_0077"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Cast/Boss" unique_id=2139817111 instance=ExtResource("3_roruy")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="BodyReceiver" type="Area3D" parent="Cast/Boss" unique_id=1947246407]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="Box" type="CollisionShape3D" parent="Cast/Boss/BodyReceiver" unique_id=515405859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
+shape = SubResource("BoxShape3D_vmxbb")
+
+[node name="MouthReceiver" type="Area3D" parent="Cast/Boss" unique_id=1368697507]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="Box" type="CollisionShape3D" parent="Cast/Boss/MouthReceiver" unique_id=390939641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_os2dn")
+
+[node name="apos_0147" type="Marker3D" parent="Cast" unique_id=1940682965]
+transform = Transform3D(-0.9999988, 0, 0.0015260517, 0, 1, 0, -0.0015260517, 0, -0.9999988, -40.88862, 118.91147, 471.2346)
+script = ExtResource("4_pdbx7")
+source_index = 147
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtwintsh1_2/newyk_bs-mtwintsh1_2.json"
+source_id = &"apos_0147"
+actor_type = 39426
+parameters = PackedInt32Array(1, 39, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17416
+
+[node name="Model" type="Node3D" parent="Cast/apos_0147" unique_id=1762303479 instance=ExtResource("5_oo3ue")]
+
+[node name="apos_0148" type="Marker3D" parent="Cast" unique_id=1526528529]
+transform = Transform3D(-0.64281464, 0, 0.7660217, 0, 1, 0, -0.7660217, 0, -0.64281464, 31.800663, 25.93463, 393.27972)
+script = ExtResource("4_pdbx7")
+source_index = 148
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtwintsh3/newyk_bs-mtwintsh3.json"
+source_id = &"apos_0148"
+actor_type = 39426
+parent_id = &"apos_0198"
+parameters = PackedInt32Array(2, 31, 25600, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 21760
+
+[node name="Model" type="Node3D" parent="Cast/apos_0148" unique_id=1865458292 instance=ExtResource("6_k4ue7")]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0, 0)
+
+[node name="apos_0149" type="Marker3D" parent="Cast" unique_id=1744340864]
+transform = Transform3D(0.9999928, 0, 0.0038047677, 0, 1, 0, -0.0038047677, 0, 0.9999928, 14.08137, 147.10524, 468.50372)
+script = ExtResource("4_pdbx7")
+source_index = 149
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtintsh4/newyk_bs-mtintsh4.json"
+source_id = &"apos_0149"
+actor_type = 39426
+parameters = PackedInt32Array(3, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17664
+
+[node name="Model" type="Node3D" parent="Cast/apos_0149" unique_id=751896301 instance=ExtResource("7_vrnxc")]
+
+[node name="apos_0150" type="Marker3D" parent="Cast" unique_id=514563716]
+transform = Transform3D(0.99999994, 0, -0.00041294153, 0, 1, 0, 0.00041294153, 0, 0.99999994, -107.36225, 299.77686, 487.53656)
+script = ExtResource("4_pdbx7")
+source_index = 150
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtextsh1/newyk_bs-mtextsh1.json"
+source_id = &"apos_0150"
+actor_type = 39426
+parameters = PackedInt32Array(4, 75, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17664
+
+[node name="Model" type="Node3D" parent="Cast/apos_0150" unique_id=1774377580 instance=ExtResource("8_nyij7")]
+
+[node name="apos_0151" type="Marker3D" parent="Cast" unique_id=1426983336]
+transform = Transform3D(0.99999523, 0, 0.0030877767, 0, 1, 0, -0.0030877767, 0, 0.99999523, -104.88854, 299.78696, 482.81467)
+script = ExtResource("4_pdbx7")
+source_index = 151
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtextsh2/newyk_bs-mtextsh2.json"
+source_id = &"apos_0151"
+actor_type = 39426
+parameters = PackedInt32Array(5, 48, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17664
+
+[node name="Model" type="Node3D" parent="Cast/apos_0151" unique_id=1842753325 instance=ExtResource("9_olohg")]
+
+[node name="apos_0152" type="Marker3D" parent="Cast" unique_id=1999671138]
+transform = Transform3D(0.8337304, 0, -0.55217177, 0, 1, 0, 0.55217177, 0, 0.8337304, 9.6475525, 149.101, 479.93997)
+script = ExtResource("4_pdbx7")
+source_index = 152
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+source_id = &"apos_0152"
+actor_type = 2864
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Cast/apos_0152" unique_id=346739417 instance=ExtResource("10_1vx36")]
+
+[node name="apos_0169" type="Marker3D" parent="Cast" unique_id=1738999591]
+transform = Transform3D(0.77933526, 0, 0.6266072, 0, 1, 0, -0.6266072, 0, 0.77933526, -126.49397, 301.50888, 469.18256)
+script = ExtResource("4_pdbx7")
+source_index = 169
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-general/npc-general.json"
+source_id = &"apos_0169"
+actor_type = 2864
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Cast/apos_0169" unique_id=166720622 instance=ExtResource("10_1vx36")]
+
+[node name="apos_0186" type="Marker3D" parent="Cast" unique_id=1112518170]
+transform = Transform3D(-0.64281464, 0, 0.7660217, 0, 1, 0, -0.7660217, 0, -0.64281464, 31.763103, 45.188213, 393.28915)
+script = ExtResource("4_pdbx7")
+source_index = 186
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtwintsh3/newyk_bs-mtwintsh3.json"
+source_id = &"apos_0186"
+actor_type = 39426
+parameters = PackedInt32Array(2, 39, 25600, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 17408
+
+[node name="Model" type="Node3D" parent="Cast/apos_0186" unique_id=1855286220 instance=ExtResource("6_k4ue7")]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0, 0)
+
+[node name="apos_0194" type="Marker3D" parent="Cast" unique_id=230775094]
+transform = Transform3D(0.99999523, 0, 0.0030877767, 0, 1, 0, -0.0030877767, 0, 0.99999523, -109.46995, 299.78696, 471.40134)
+script = ExtResource("4_pdbx7")
+source_index = 194
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/newyk_bs-mtscale/newyk_bs-mtscale.json"
+source_id = &"apos_0194"
+actor_type = 39426
+parameters = PackedInt32Array(6, 40, 320, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 1280
+
+[node name="Model" type="Node3D" parent="Cast/apos_0194" unique_id=874666409 instance=ExtResource("11_b4361")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+
+[node name="apos_0196" type="Marker3D" parent="Cast" unique_id=823544189]
+transform = Transform3D(-0.003087843, 0, 0.99999523, 0, 1, 0, -0.99999523, 0, -0.003087843, -109.50638, 299.78696, 471.35257)
+script = ExtResource("4_pdbx7")
+source_index = 196
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-mrs_tweak_rec/npc-mrs_tweak_rec.json"
+source_id = &"apos_0196"
+actor_type = 39426
+parameters = PackedInt32Array(7, 40, 50, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 1280
+
+[node name="Model" type="Node3D" parent="Cast/apos_0196" unique_id=1363298696 instance=ExtResource("12_irloj")]
+transform = Transform3D(0.390625, 0, 0, 0, 0.390625, 0, 0, 0, 0.390625, 0, 0, 0)
+
+[node name="Effects" type="Node3D" parent="." unique_id=622000123]
+script = ExtResource("13_3s6sc")
+
+[node name="Presentation" type="CanvasLayer" parent="." unique_id=1165820845]
+
+[node name="Subtitle" type="Label" parent="Presentation" unique_id=186862057]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -20.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=1039360086]
+bus = &"Cinematic"

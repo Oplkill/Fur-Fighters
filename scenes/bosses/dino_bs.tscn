@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/esmerelda_encounter.gd" id="1_dxn50"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-shell/pickups-shell.glb" id="2_1yg8a"]
+[ext_resource type="Script" path="res://scripts/bosses/esmerelda_boss.gd" id="3_dcoiv"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/bosses-esmerelda/bosses-esmerelda.glb" id="4_0054c"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="5_y5oxs"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh1_2/dino_bs-esintsh1_2.glb" id="6_idnjs"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh3/dino_bs-esintsh3.glb" id="7_2vcgp"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh4/dino_bs-esintsh4.glb" id="8_s31y2"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh1/dino_bs-esextsh1.glb" id="9_7vd27"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh2/dino_bs-esextsh2.glb" id="10_hskt6"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh3/dino_bs-esextsh3.glb" id="11_n7y86"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/npc-mrs_bung_rec/npc-mrs_bung_rec.glb" id="12_jhjey"]
+
+[node name="LateBossEncounter" type="Node3D" unique_id=1131848173]
+script = ExtResource("1_dxn50")
+shell_scene = ExtResource("2_1yg8a")
+level_key = &"dino_bs"
+
+[node name="Cast" type="Node3D" parent="." unique_id=663738610]
+
+[node name="Boss" type="Marker3D" parent="Cast" unique_id=624257451]
+transform = Transform3D(7.58643e-07, 0, 1, 0, 1, 0, -1, 0, 7.58643e-07, -58.171936, 22.956804, 0.8355026)
+script = ExtResource("3_dcoiv")
+source_index = 24
+model_data_path = "res://generated/bosses/dino_bs/skeletons/bosses-esmerelda/bosses-esmerelda.json"
+source_id = &"apos_0024"
+actor_type = 26294
+parent_id = &"apos_0020"
+parameters = PackedInt32Array(27, 0, 0, 0)
+parameter_bytes = PackedByteArray(14, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Cast/Boss" unique_id=1930780848 instance=ExtResource("4_0054c")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="apos_0080" type="Marker3D" parent="Cast" unique_id=30973070]
+transform = Transform3D(2.7816882e-06, 0, -1, 0, 1, 0, 1, 0, 2.7816882e-06, 155.37047, 24.558247, 10.179735)
+script = ExtResource("5_y5oxs")
+source_index = 80
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh1_2/dino_bs-esintsh1_2.json"
+source_id = &"apos_0080"
+actor_type = 39426
+parameters = PackedInt32Array(4, 39, 3200, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19456
+
+[node name="Model" type="Node3D" parent="Cast/apos_0080" unique_id=696369324 instance=ExtResource("6_idnjs")]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, 0, 0)
+
+[node name="apos_0081" type="Marker3D" parent="Cast" unique_id=767536357]
+transform = Transform3D(5.0576205e-07, 0, -1, 0, 1, 0, 1, 0, 5.0576205e-07, 82.62677, 24.05427, 7.944435)
+script = ExtResource("5_y5oxs")
+source_index = 81
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh3/dino_bs-esintsh3.json"
+source_id = &"apos_0081"
+actor_type = 39426
+parameters = PackedInt32Array(5, 39, 2560, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Cast/apos_0081" unique_id=57564210 instance=ExtResource("7_2vcgp")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="apos_0082" type="Marker3D" parent="Cast" unique_id=319833502]
+transform = Transform3D(4.214684e-07, 0, -1, 0, 1, 0, 1, 0, 4.214684e-07, 16.747433, 16.760609, 12.549373)
+script = ExtResource("5_y5oxs")
+source_index = 82
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esintsh4/dino_bs-esintsh4.json"
+source_id = &"apos_0082"
+actor_type = 39426
+parameters = PackedInt32Array(6, 40, 256, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Cast/apos_0082" unique_id=93396681 instance=ExtResource("8_s31y2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="apos_0083" type="Marker3D" parent="Cast" unique_id=1179160324]
+transform = Transform3D(5.0576205e-07, 0, -1, 0, 1, 0, 1, 0, 5.0576205e-07, 39.891403, 18.150545, 11.332184)
+script = ExtResource("5_y5oxs")
+source_index = 83
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh1/dino_bs-esextsh1.json"
+source_id = &"apos_0083"
+actor_type = 39426
+parameters = PackedInt32Array(1, 39, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Cast/apos_0083" unique_id=1434435794 instance=ExtResource("9_7vd27")]
+
+[node name="apos_0084" type="Marker3D" parent="Cast" unique_id=150452433]
+transform = Transform3D(0.7660437, 0, -0.6427884, 0, 1, 0, 0.6427884, 0, 0.7660437, 39.68382, 18.150034, 7.0457196)
+script = ExtResource("5_y5oxs")
+source_index = 84
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh2/dino_bs-esextsh2.json"
+source_id = &"apos_0084"
+actor_type = 39426
+parameters = PackedInt32Array(2, 96, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Cast/apos_0084" unique_id=1825389256 instance=ExtResource("10_hskt6")]
+
+[node name="apos_0085" type="Marker3D" parent="Cast" unique_id=1202362538]
+transform = Transform3D(-0.17364621, 0, 0.9848081, 0, 1, 0, -0.9848081, 0, -0.17364621, 40.02385, 18.116713, 10.95005)
+script = ExtResource("5_y5oxs")
+source_index = 85
+model_data_path = "res://generated/bosses/dino_bs/skeletons/dino_bs-esextsh3/dino_bs-esextsh3.json"
+source_id = &"apos_0085"
+actor_type = 39426
+parameters = PackedInt32Array(3, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 11520
+
+[node name="Model" type="Node3D" parent="Cast/apos_0085" unique_id=73344966 instance=ExtResource("11_n7y86")]
+
+[node name="apos_0108" type="Marker3D" parent="Cast" unique_id=19562630]
+transform = Transform3D(-0.9993629, -5.1902775e-06, -0.035691384, 3.8548914e-13, 1, -0.00014542103, 0.035691384, -0.00014532838, -0.9993628, 59.087112, -7.8324466, 39.00008)
+script = ExtResource("5_y5oxs")
+source_index = 108
+model_data_path = "res://generated/bosses/dino_bs/skeletons/npc-mrs_bung_rec/npc-mrs_bung_rec.json"
+source_id = &"apos_0108"
+actor_type = 57749
+parent_id = &"apos_0107"
+parameters = PackedInt32Array(7, 0, 0, 60)
+parameter_bytes = PackedByteArray(16, 0, 0, 0)
+flags = 5376
+
+[node name="Model" type="Node3D" parent="Cast/apos_0108" unique_id=1595665228 instance=ExtResource("12_jhjey")]
+
+[node name="Shells" type="Node3D" parent="." unique_id=98643146]
+
+[node name="Presentation" type="CanvasLayer" parent="." unique_id=950839621]
+
+[node name="Subtitle" type="Label" parent="Presentation" unique_id=286624465]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -20.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=1647744857]
+bus = &"Cinematic"

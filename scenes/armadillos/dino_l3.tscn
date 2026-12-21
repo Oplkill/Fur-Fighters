@@ -1,0 +1,446 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/enemy_pool.gd" id="1_tg6e0"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/armadillo.gd" id="2_k6bss"]
+[ext_resource type="PackedScene" path="res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb" id="3_pjkf2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dg6ui"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rtj0m"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxhxw"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1a8m"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t5qoo"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rsiuc"]
+size = Vector3(2.4, 4, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15ydy"]
+size = Vector3(2.4, 4, 4.3)
+
+[node name="Armadillos" type="Node3D" unique_id=362941794]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=973150704]
+script = ExtResource("1_tg6e0")
+level_key = &"dino_l3"
+source_sha256 = "1952bc754c59d0b4a653c68463c8782e74f4fe7034e8bf23f0c52eca2e1123c9"
+
+[node name="apos_0474_96f2" type="CharacterBody3D" parent="Enemies" unique_id=440194231]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 295.8696, 15.084306, 197.1972)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0474"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0474_96f2" unique_id=242698013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_dg6ui")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0474_96f2" unique_id=1106347352 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0475_96f2" type="CharacterBody3D" parent="Enemies" unique_id=1671145939]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 304.70294, 15.084306, 197.1972)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0475"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0475_96f2" unique_id=1504718509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_rtj0m")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0475_96f2" unique_id=498059014 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0476_96f2" type="CharacterBody3D" parent="Enemies" unique_id=975634324]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 479.172, 15.084307, -17.22083)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0476"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0476_96f2" unique_id=111342191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_rxhxw")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0476_96f2" unique_id=324801440 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0477_96f2" type="CharacterBody3D" parent="Enemies" unique_id=202952824]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 478.67203, 15.084308, -7.0541635)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0477"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0477_96f2" unique_id=1018707947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_u1a8m")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0477_96f2" unique_id=1375753341 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0519_96f2" type="CharacterBody3D" parent="Enemies" unique_id=744965837]
+transform = Transform3D(-0.8720396, 0, 0.48943526, 0, 1, 0, -0.48943526, 0, -0.8720396, 78.458496, 62.528675, -26.345457)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0519"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0519_96f2" unique_id=107646979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_t5qoo")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0519_96f2" unique_id=1483717956 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0532_96f2" type="CharacterBody3D" parent="Enemies" unique_id=1102405552]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -93.61511, -22.415691, -235.19217)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0532"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0532_96f2" unique_id=474384401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_rsiuc")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0532_96f2" unique_id=377236135 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="apos_0638_96f2" type="CharacterBody3D" parent="Enemies" unique_id=1182761270]
+transform = Transform3D(0.9650656, 0, 0.2620084, 0, 1, 0, -0.2620084, 0, 0.9650656, 80.058495, 62.528675, 0.054546148)
+collision_layer = 16
+floor_snap_length = 0.15
+script = ExtResource("2_k6bss")
+source_id = &"apos_0638"
+actor_type = 38642
+profile = {
+"ai": {
+"detect_range": 80.0,
+"fire": 1.0,
+"idle": 4.0,
+"melee": 7.0,
+"melee_damage": 10.0,
+"melee_range": 6.8,
+"shot_damage": 2.0,
+"speed": 0.3,
+"taunt": 4.0,
+"walk": 0.0
+},
+"barrel": [0.0, 2.1, -0.2],
+"bounds": [-1.2, 1.2, 0.0, 4.0, -0.9, 3.4],
+"callback": 4401200.0,
+"clip_rates": [0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.8],
+"constructor": 4253055.0,
+"death_back": 2.0,
+"death_front": 2.0,
+"grip": [0.0, 3.2, -2.0],
+"hat": null,
+"hat_scene": "",
+"health": 30.0,
+"hit_back": 6.0,
+"hit_front": 5.0,
+"initializer": 4252937.0,
+"model": "enemies/dinoarma.skl",
+"name": "Armadillo",
+"native_actor_flags": 16.0,
+"native_config_flags": 405.0,
+"resources": {
+"clips": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.json",
+"scene": "res://generated/combat/enemies/models/enemies-dinoarma/enemies-dinoarma.glb"
+},
+"scale": 1.5,
+"shot_period": 0.0,
+"type": 38642.0,
+"variant": 0.0,
+"weapon": null,
+"weapon_angles": [1.6, 3.1415927, 0.0],
+"weapon_bone": 11.0,
+"weapon_scene": ""
+}
+
+[node name="SourceBounds" type="CollisionShape3D" parent="Enemies/apos_0638_96f2" unique_id=320669776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.25)
+shape = SubResource("BoxShape3D_15ydy")
+
+[node name="Model" type="Node3D" parent="Enemies/apos_0638_96f2" unique_id=1258320888 instance=ExtResource("3_pjkf2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

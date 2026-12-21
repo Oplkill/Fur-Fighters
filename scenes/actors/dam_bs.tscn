@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_hqawp"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/4.tres" id="2_1spqo"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-rico/overlays-rico.glb" id="3_8g00w"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_hyudy"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_pwn6o"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_de6lu"]
+
+[node name="GameplayActors" type="Node3D" unique_id=1263472927]
+
+[node name="Changers" type="Node3D" parent="." unique_id=324116270]
+
+[node name="Change_apos_0007" type="Node3D" parent="Changers" unique_id=1201848753]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -60.767693, 17.871916, 140.73897)
+script = ExtResource("1_hqawp")
+source_id = &"apos_0007"
+target = ExtResource("2_1spqo")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0007" unique_id=508156457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0007/Face" unique_id=1193691543 instance=ExtResource("3_8g00w")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0007/Face" unique_id=93512213 instance=ExtResource("4_hyudy")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0007" unique_id=203645586 instance=ExtResource("5_pwn6o")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0007" unique_id=1832335369 instance=ExtResource("6_de6lu")]

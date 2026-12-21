@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-bikini/npc-bikini.glb" id="model_1"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0445" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 434.16397, 1036.1854, -86.80906)
+script = ExtResource("story_actor")
+placement_id = &"apos_0445"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-bikini/npc-bikini.json"
+
+[node name="Model" parent="Npc_apos_0445" instance=ExtResource("model_1")]

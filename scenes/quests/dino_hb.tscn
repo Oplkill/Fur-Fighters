@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_y05lj"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_84vf7"]
+[ext_resource type="PackedScene" path="res://generated/models/items-fedora/items-fedora.glb" id="3_220m0"]
+
+[node name="Quests" type="Node3D" unique_id=1861563152]
+script = ExtResource("1_y05lj")
+
+[node name="Quest_apos_0038" type="Node3D" parent="." unique_id=1846632013]
+transform = Transform3D(-0.49847168, 0, 0.866906, 0, 1, 0, -0.866906, 0, -0.49847168, -323.17493, 1.2056324, 19.311657)
+script = ExtResource("2_84vf7")
+source_id = &"apos_0038"
+actor_type = 18927
+item_id = 4
+persistent_id = 4
+flags = 32
+parameters = PackedInt32Array(4, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0038" unique_id=626662570 instance=ExtResource("3_220m0")]

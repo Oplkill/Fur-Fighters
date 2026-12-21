@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_changer.gd" id="1_qro71"]
+[ext_resource type="Resource" path="res://generated/characters/profiles/3.tres" id="2_762if"]
+[ext_resource type="PackedScene" path="res://generated/models/overlays-tweek/overlays-tweek.glb" id="3_k8p58"]
+[ext_resource type="PackedScene" path="res://generated/models/changebit/changebit.glb" id="4_pok1r"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp3/changesp3.glb" id="5_gunc3"]
+[ext_resource type="PackedScene" path="res://generated/models/changesp2/changesp2.glb" id="6_avj5a"]
+
+[node name="GameplayActors" type="Node3D" unique_id=772113084]
+
+[node name="Changers" type="Node3D" parent="." unique_id=1543103]
+
+[node name="Change_apos_0000" type="Node3D" parent="Changers" unique_id=1303024669]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 105.63703, 220.1852, 427.4862)
+script = ExtResource("1_qro71")
+source_id = &"apos_0000"
+target = ExtResource("2_762if")
+rotation_per_unit = Vector3(0.03, 0.042341325, 0.021436537)
+
+[node name="Face" type="Node3D" parent="Changers/Change_apos_0000" unique_id=1790597658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Portrait" type="Node3D" parent="Changers/Change_apos_0000/Face" unique_id=124246581 instance=ExtResource("3_k8p58")]
+
+[node name="Frame" type="Node3D" parent="Changers/Change_apos_0000/Face" unique_id=93512213 instance=ExtResource("4_pok1r")]
+
+[node name="Shell" type="Node3D" parent="Changers/Change_apos_0000" unique_id=203645586 instance=ExtResource("5_gunc3")]
+
+[node name="Expansion" type="Node3D" parent="Changers/Change_apos_0000" unique_id=1832335369 instance=ExtResource("6_avj5a")]

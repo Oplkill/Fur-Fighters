@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/campaign_player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/player_powerups.gd" id="3"]
+
+[sub_resource type="SphereShape3D" id="Sphere_player"]
+radius = 1.0
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("view", "presentation")]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 0.17
+script = ExtResource("1")
+view = NodePath("View")
+presentation = NodePath("Presentation")
+
+[node name="MovementSphere" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("Sphere_player")
+
+[node name="Presentation" type="Node3D" parent="."]
+
+[node name="Powerups" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="View" type="Camera3D" parent="."]
+top_level = true
+current = true
+fov = 60.0
+near = 0.15
+far = 2500.0
+script = ExtResource("2")

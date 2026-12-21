@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="1_a7uqq"]
+
+[node name="Water" type="Node3D" unique_id=1941412567]
+
+[node name="Water_apos_0065" type="Node3D" parent="." unique_id=1803612014]
+transform = Transform3D(0.819152, 0, 0.5735765, 0, 1, 0, -0.5735765, 0, 0.819152, -145.03522, 0.41666412, -35.296246)
+script = ExtResource("1_a7uqq")
+source_id = &"apos_0065"
+footprint = Vector2(65, 35)
+water_tag = 2951680
+
+[node name="Water_apos_0115" type="Node3D" parent="." unique_id=2121400692]
+transform = Transform3D(-0.9848077, 0, -0.17364821, 0, 1, 0, 0.17364821, 0, -0.9848077, 78.98396, 0.14722465, -43.802025)
+script = ExtResource("1_a7uqq")
+source_id = &"apos_0115"
+footprint = Vector2(110, 40)
+water_tag = 2951680
+
+[node name="Water_apos_0251" type="Node3D" parent="." unique_id=403115153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6670837, -8.87878, -3.3597438)
+script = ExtResource("1_a7uqq")
+source_id = &"apos_0251"
+footprint = Vector2(90, 90)
+water_tag = 33023

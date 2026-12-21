@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rescue_child.gd" id="rescue"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/babies/babies.glb" id="model"]
+
+[node name="RescueChild" type="Node3D"]
+script = ExtResource("rescue")
+
+[node name="Model" parent="." instance=ExtResource("model")]

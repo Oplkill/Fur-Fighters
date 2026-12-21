@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_b4q1a"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_bsj66"]
+
+[node name="Quests" type="Node3D" unique_id=1269330433]
+script = ExtResource("1_b4q1a")
+
+[node name="Quest_apos_0065" type="Node3D" parent="." unique_id=1395223353]
+script = ExtResource("2_bsj66")
+source_id = &"apos_0065"
+parent_id = &"apos_0067"
+actor_type = 62387
+flags = 7
+sequence_text = "0312;0132;02301;02312;031201"

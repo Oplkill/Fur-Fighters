@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_gna5m"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_0vydq"]
+[ext_resource type="PackedScene" path="res://generated/models/items-author_cert/items-author_cert.glb" id="3_45i6p"]
+
+[node name="Quests" type="Node3D" unique_id=1239391661]
+script = ExtResource("1_gna5m")
+
+[node name="Quest_apos_0152" type="Node3D" parent="." unique_id=1299959206]
+transform = Transform3D(-0.49847168, 0, 0.866906, 0, 1, 0, -0.866906, 0, -0.49847168, 24.036325, -0.9040758, -99.45286)
+script = ExtResource("2_0vydq")
+source_id = &"apos_0152"
+actor_type = 18927
+persistent_id = 10
+flags = 32
+parameters = PackedInt32Array(0, 0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Quest_apos_0152" unique_id=2112389354 instance=ExtResource("3_45i6p")]

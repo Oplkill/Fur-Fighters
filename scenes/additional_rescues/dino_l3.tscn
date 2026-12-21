@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="rescue_child"]
+
+[node name="AdditionalRescues" type="Node3D" unique_id=1859763804]
+
+[node name="Child_apos_0297" parent="." unique_id=732998476 instance=ExtResource("rescue_child")]
+transform = Transform3D(0.2425941, 0, 0.9701279, 0, 1, 0, -0.9701279, 0, 0.2425941, -20.74682, 28.810822, -208.48405)
+source_id = &"apos_0297"
+persistent_id = 101
+species = 5
+flags = 9
+parent_id = &"apos_0645"
+

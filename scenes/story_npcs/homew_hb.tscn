@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="PackedScene" path="res://generated/jungle_story/npc-beetleyn/npc-beetleyn.glb" id="model_1"]
+[ext_resource type="PackedScene" path="res://generated/compound_story/npc-beaver/npc-beaver.glb" id="model_2"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-spaceduck/npc-spaceduck.glb" id="model_3"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-security/npc-security.glb" id="model_4"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dam_bs/skeletons/npc-mrs_reco_rec/npc-mrs_reco_rec.glb" id="model_5"]
+[ext_resource type="PackedScene" path="res://generated/bosses/dino_bs/skeletons/npc-mrs_bung_rec/npc-mrs_bung_rec.glb" id="model_6"]
+[ext_resource type="PackedScene" path="res://generated/bosses/newyk_bs/skeletons/npc-mrs_tweak_rec/npc-mrs_tweak_rec.glb" id="model_7"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-clude_rec/npc-clude_rec.glb" id="model_8"]
+[ext_resource type="PackedScene" path="res://generated/bosses/angkr_bs/skeletons/npc-winnie_sleep/npc-winnie_sleep.glb" id="model_9"]
+[ext_resource type="PackedScene" path="res://generated/bosses/angkr_bs/skeletons/npc-mai_sleep/npc-mai_sleep.glb" id="model_10"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0070" type="Marker3D" parent="."]
+transform = Transform3D(0.99857473, 0, 0.05337097, 0, 1, 0, -0.05337097, 0, 0.99857473, -201.4409, 3.8198793, -52.049232)
+script = ExtResource("story_actor")
+placement_id = &"apos_0070"
+use_scene_pose = true
+model_data_path = "res://generated/jungle_story/npc-beetleyn/npc-beetleyn.json"
+
+[node name="Model" parent="Npc_apos_0070" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0071" type="Marker3D" parent="."]
+transform = Transform3D(0.5615884, 0, -0.8274167, 0, 1, 0, 0.8274167, 0, 0.5615884, -22.460995, 1.8409424, -189.90082)
+script = ExtResource("story_actor")
+placement_id = &"apos_0071"
+use_scene_pose = true
+model_data_path = "res://generated/compound_story/npc-beaver/npc-beaver.json"
+
+[node name="Model" parent="Npc_apos_0071" instance=ExtResource("model_2")]
+
+[node name="Npc_apos_0072" type="Marker3D" parent="."]
+transform = Transform3D(0.8465228, 0, -0.53235245, 0, 1, 0, 0.53235245, 0, 0.8465228, 116.4987, 10.047726, -55.745914)
+script = ExtResource("story_actor")
+placement_id = &"apos_0072"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-spaceduck/npc-spaceduck.json"
+
+[node name="Model" parent="Npc_apos_0072" instance=ExtResource("model_3")]
+
+[node name="Npc_apos_0073" type="Marker3D" parent="."]
+transform = Transform3D(0.5459518, 0, 0.8378166, 0, 1, 0, -0.8378166, 0, 0.5459518, -97.54865, -8.642851, -118.72354)
+script = ExtResource("story_actor")
+placement_id = &"apos_0073"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+
+[node name="Model" parent="Npc_apos_0073" instance=ExtResource("model_4")]
+
+[node name="Npc_apos_0327" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94757116, -0.31954476, 0, 0.31954476, 0.94757116, -94.35847, 0.12521803, 15.156933)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0327"
+use_scene_pose = true
+model_data_path = "res://generated/bosses/dam_bs/skeletons/npc-mrs_reco_rec/npc-mrs_reco_rec.json"
+
+[node name="Model" parent="Npc_apos_0327" instance=ExtResource("model_5")]
+
+[node name="Npc_apos_0334" type="Marker3D" parent="."]
+transform = Transform3D(0.99987286, 0, 0.015943596, 0, 1, 0, -0.015943596, 0, 0.99987286, -22.4172, 2.2173328, 50.010666)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0334"
+use_scene_pose = true
+model_data_path = "res://generated/bosses/dino_bs/skeletons/npc-mrs_bung_rec/npc-mrs_bung_rec.json"
+
+[node name="Model" parent="Npc_apos_0334" instance=ExtResource("model_6")]
+
+[node name="Npc_apos_0335" type="Marker3D" parent="."]
+transform = Transform3D(-0.96509, 0, 0.26191863, 0, 1, 0, -0.26191863, 0, -0.96509, 47.135044, 8.251814, 27.121908)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0335"
+use_scene_pose = true
+model_data_path = "res://generated/bosses/newyk_bs/skeletons/npc-mrs_tweak_rec/npc-mrs_tweak_rec.json"
+
+[node name="Model" parent="Npc_apos_0335" instance=ExtResource("model_7")]
+
+[node name="Npc_apos_0357" type="Marker3D" parent="."]
+transform = Transform3D(-0.8191519, 0, 0.5735767, 0, 1, 0, -0.5735767, 0, -0.8191519, 117.491516, -0.051996686, 98.18027)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0357"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-clude_rec/npc-clude_rec.json"
+
+[node name="Model" parent="Npc_apos_0357" instance=ExtResource("model_8")]
+
+[node name="Npc_apos_0360" type="Marker3D" parent="."]
+transform = Transform3D(0.24200322, 0, -0.97027546, 0, 1, 0, 0.97027546, 0, 0.24200322, -89.44822, 12.394396, -24.791891)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0360"
+use_scene_pose = true
+model_data_path = "res://generated/bosses/angkr_bs/skeletons/npc-winnie_sleep/npc-winnie_sleep.json"
+
+[node name="Model" parent="Npc_apos_0360" instance=ExtResource("model_9")]
+
+[node name="Npc_apos_0363" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 97.27254, -3.2379963, 140.80647)
+visible = false
+script = ExtResource("story_actor")
+placement_id = &"apos_0363"
+use_scene_pose = true
+model_data_path = "res://generated/bosses/angkr_bs/skeletons/npc-mai_sleep/npc-mai_sleep.json"
+
+[node name="Model" parent="Npc_apos_0363" instance=ExtResource("model_10")]

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ocean_motion.gd" id="1_06r7r"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="2_qwoxb"]
+
+[node name="WaterMotion" type="Node3D" unique_id=2073700211]
+
+[node name="Ocean" type="Node3D" parent="." unique_id=580995788]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -602.43384, -3.5504687, 160.46121)
+script = ExtResource("1_06r7r")
+orbit_pose = Transform3D(0, 0, 1, -1, 0, 0, 0, -1, 0, -599.02716, -19.739714, 176.61133)
+radius = 2.1953125
+period = 210
+axis_flags = 26
+geometry_sections = Array[NodePath]([NodePath("dynamic_0011"), NodePath("dynamic_0000")])
+
+[node name="Water_apos_0012" type="Node3D" parent="Ocean" unique_id=239395746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -365.98956, 1.7011465, -462.4034)
+script = ExtResource("2_qwoxb")
+source_id = &"apos_0012"
+footprint = Vector2(345.59375, 480)
+water_tag = 2951680

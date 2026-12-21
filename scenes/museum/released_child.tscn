@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="child"]
+[ext_resource type="Script" path="res://scripts/museum/released_child.gd" id="release"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_released"]
+size = Vector3(1.5, 1.25, 1.5)
+
+[node name="ReleasedChild" instance=ExtResource("child")]
+script = ExtResource("release")
+
+[node name="PhysicalBody" type="CharacterBody3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="PhysicalBody"]
+position = Vector3(0, 0.625, 0)
+shape = SubResource("BoxShape3D_released")

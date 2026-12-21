@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/supply_generators.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/pickups/equipment_pickup.gd" id="item"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammobig/pickups-ammobig.glb" id="pickups-ammobig"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-plasma/pickups-plasma.glb" id="pickups-plasma"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-plasbig/pickups-plasbig.glb" id="pickups-plasbig"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-ammo/pickups-ammo.glb" id="pickups-ammo"]
+[ext_resource type="PackedScene" path="res://generated/models/pickups-pyumjnr/pickups-pyumjnr.glb" id="pickups-pyumjnr"]
+
+[node name="SupplyGenerators" type="Node3D"]
+script = ExtResource("supply")
+level_key = &"final_l1"
+source_sha256 = "33e76c83bb4d3d0bc6d7d4f100beff54c757ac267e186798ef077b52a0c48dfd"
+start_y_offset = 0.200000003
+cast_distance = 100
+ground_offset = 0.800000012
+bob_spring = 0.00999999978
+collection_range = 2
+
+[node name="Supply_apos_0690" type="Node3D" parent="."]
+position = Vector3(-600.376953, 133.030472, -55.9939613)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0690"
+actor_type = 59228
+pool_ordinal = 690
+pickup_id = 29
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0690" instance=ExtResource("pickups-ammobig")]
+
+[node name="Supply_apos_0691" type="Node3D" parent="."]
+position = Vector3(-597.736816, 133.030472, -0.553958893)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0691"
+actor_type = 59228
+pool_ordinal = 691
+pickup_id = 26
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0691" instance=ExtResource("pickups-plasma")]
+
+[node name="Supply_apos_0692" type="Node3D" parent="."]
+position = Vector3(-385.608398, 133.030472, 166.470169)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0692"
+actor_type = 59228
+pool_ordinal = 692
+pickup_id = 33
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0692" instance=ExtResource("pickups-plasbig")]
+
+[node name="Supply_apos_0693" type="Node3D" parent="."]
+position = Vector3(-328.941895, 133.030472, 165.303513)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0693"
+actor_type = 59228
+pool_ordinal = 693
+pickup_id = 29
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0693" instance=ExtResource("pickups-ammobig")]
+
+[node name="Supply_apos_0694" type="Node3D" parent="."]
+position = Vector3(-110.964355, 133.030472, -181.763535)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0694"
+actor_type = 59228
+pool_ordinal = 694
+pickup_id = 26
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0694" instance=ExtResource("pickups-plasma")]
+
+[node name="Supply_apos_0695" type="Node3D" parent="."]
+position = Vector3(-53.7421875, 133.030472, -180.791321)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0695"
+actor_type = 59228
+pool_ordinal = 695
+pickup_id = 22
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0695" instance=ExtResource("pickups-ammo")]
+
+[node name="Supply_apos_0743" type="Node3D" parent="."]
+position = Vector3(-623.543457, 133.030472, -58.1606255)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0743"
+actor_type = 59228
+pool_ordinal = 743
+pickup_id = 1
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0743" instance=ExtResource("pickups-pyumjnr")]
+
+[node name="Supply_apos_0744" type="Node3D" parent="."]
+position = Vector3(-51.7050781, 133.030472, -204.911697)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0744"
+actor_type = 59228
+pool_ordinal = 744
+pickup_id = 1
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0744" instance=ExtResource("pickups-pyumjnr")]
+
+[node name="Supply_apos_0746" type="Node3D" parent="."]
+position = Vector3(-387.229004, 133.030472, 193.669235)
+visible = false
+script = ExtResource("item")
+source_id = &"apos_0746"
+actor_type = 59228
+pool_ordinal = 746
+pickup_id = 1
+native_flags = 0
+
+[node name="Model" parent="Supply_apos_0746" instance=ExtResource("pickups-pyumjnr")]

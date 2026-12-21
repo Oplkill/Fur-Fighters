@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machinery/story_npc_layer.gd" id="npc_layer"]
+[ext_resource type="Script" path="res://scripts/machinery/story_actor.gd" id="story_actor"]
+[ext_resource type="Script" path="res://scripts/bosses/gwynth_cast.gd" id="projection"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-security/npc-security.glb" id="model_1"]
+[ext_resource type="PackedScene" path="res://generated/bosses/final_bs/skeletons/npc-general/npc-general.glb" id="model_2"]
+[ext_resource type="PackedScene" path="res://generated/story_npcs/npc-streetpunk/npc-streetpunk.glb" id="model_3"]
+[ext_resource type="PackedScene" path="res://generated/world_quack_briefing/npc-bikini/npc-bikini.glb" id="model_4"]
+
+[node name="StoryNpcs" type="Node3D"]
+script = ExtResource("npc_layer")
+
+[node name="Npc_apos_0284" type="Marker3D" parent="."]
+transform = Transform3D(0.0127479825, 0, -0.99991876, 0, 1, 0, 0.99991876, 0, 0.0127479825, 43.597603, -16.182266, -93.50584)
+script = ExtResource("story_actor")
+placement_id = &"apos_0284"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-security/npc-security.json"
+
+[node name="Model" parent="Npc_apos_0284" instance=ExtResource("model_1")]
+
+[node name="Npc_apos_0380" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -236.67075, 33.37815, -373.91528)
+visible = false
+script = ExtResource("projection")
+source_id = &"apos_0380"
+model_data_path = "res://generated/bosses/final_bs/skeletons/npc-general/npc-general.json"
+
+[node name="Model" parent="Npc_apos_0380" instance=ExtResource("model_2")]
+
+[node name="Npc_apos_0382" type="Marker3D" parent="."]
+transform = Transform3D(2.528811e-07, 0, -1, 0, 1, 0, 1, 0, 2.528811e-07, -197.32489, 33.37815, 70.50181)
+visible = false
+script = ExtResource("projection")
+source_id = &"apos_0382"
+model_data_path = "res://generated/bosses/final_bs/skeletons/npc-general/npc-general.json"
+
+[node name="Model" parent="Npc_apos_0382" instance=ExtResource("model_2")]
+
+[node name="Npc_apos_0435" type="Marker3D" parent="."]
+transform = Transform3D(0.99998826, 0, -0.004847594, 0, 1, 0, 0.004847594, 0, 0.99998826, -107.75278, -15.63613, -66.025696)
+script = ExtResource("story_actor")
+placement_id = &"apos_0435"
+use_scene_pose = true
+model_data_path = "res://generated/story_npcs/npc-streetpunk/npc-streetpunk.json"
+
+[node name="Model" parent="Npc_apos_0435" instance=ExtResource("model_3")]
+
+[node name="Npc_apos_0490" type="Marker3D" parent="."]
+transform = Transform3D(0.35907465, 0, -0.93330884, 0, 1, 0, 0.93330884, 0, 0.35907465, 43.64821, -15.254185, -96.2264)
+script = ExtResource("story_actor")
+placement_id = &"apos_0490"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-bikini/npc-bikini.json"
+
+[node name="Model" parent="Npc_apos_0490" instance=ExtResource("model_4")]
+
+[node name="Npc_apos_0491" type="Marker3D" parent="."]
+transform = Transform3D(-0.32229292, 0, -0.94664, 0, 1, 0, 0.94664, 0, -0.32229292, 43.648205, -15.254185, -90.92384)
+script = ExtResource("story_actor")
+placement_id = &"apos_0491"
+use_scene_pose = true
+model_data_path = "res://generated/world_quack_briefing/npc-bikini/npc-bikini.json"
+
+[node name="Model" parent="Npc_apos_0491" instance=ExtResource("model_4")]

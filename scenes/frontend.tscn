@@ -1,0 +1,175 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/frontend.gd" id="1_frontend"]
+
+[ext_resource type="PackedScene" path="res://scenes/options.tscn" id="2_options"]
+[ext_resource type="PackedScene" path="res://scenes/title_backdrop.tscn" id="3_backdrop"]
+[ext_resource type="AudioStream" path="res://generated/audio/music/title.ogg" id="4_track"]
+
+[ext_resource type="Texture2D" path="res://generated/hud/progress.png" id="5_plaque"]
+[ext_resource type="PackedScene" path="res://scenes/interface/hud_model.tscn" id="6_model"]
+
+[node name="Frontend" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_frontend")
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FrontView" type="SubViewportContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Menu/FrontView"]
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 2
+
+[node name="TitleBackdrop" parent="Menu/FrontView/Viewport" instance=ExtResource("3_backdrop")]
+
+[node name="Backdrop" type="ColorRect" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.044, 0.063, 0.073, 0.32)
+
+[node name="Showcase" type="CenterContainer" parent="Menu"]
+layout_mode = 1
+anchor_right = 0.43
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Menu/Showcase"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudCard"
+
+[node name="Content" type="VBoxContainer" parent="Menu/Showcase/Frame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Character" parent="Menu/Showcase/Frame/Content" instance=ExtResource("6_model")]
+custom_minimum_size = Vector2(292, 300)
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Menu/Showcase/Frame/Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"HudNumber"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="CenterContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Menu/Center"]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Menu/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Menu/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PORT_CAMPAIGN_TITLE"
+
+[node name="Plaque" type="TextureRect" parent="Menu/Center/Panel/Content"]
+custom_minimum_size = Vector2(132, 7)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_plaque")
+
+[node name="Slots" type="ItemList" parent="Menu/Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+theme_override_constants/v_separation = 10
+
+[node name="Actions" type="HBoxContainer" parent="Menu/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="Menu/Center/Panel/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActionButton"
+text = "PORT_NEW_CAMPAIGN"
+
+[node name="Restart" type="Button" parent="Menu/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "PORT_RESTART_PROFILE"
+
+[node name="Import" type="Button" parent="Menu/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "PORT_IMPORT"
+
+[node name="Quit" type="Button" parent="Menu/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "PORT_QUIT"
+
+[node name="Arena" type="Button" parent="Menu/Center/Panel/Content"]
+layout_mode = 2
+text = "PORT_ARENA"
+
+[node name="Settings" type="Button" parent="Menu/Center/Panel/Content"]
+layout_mode = 2
+text = "PORT_SETTINGS"
+
+[node name="Options" parent="." instance=ExtResource("2_options")]
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+stream = ExtResource("4_track")
+volume_db = -7.0
+
+[node name="ReplaceProfile" type="ConfirmationDialog" parent="."]
+title = "PORT_RESTART_PROFILE"
+
+[node name="ImportFile" type="FileDialog" parent="."]
+title = "PORT_OPEN_LEGACY_SAVE"
+initial_position = 2
+size = Vector2i(760, 500)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.sav, *.SAV, *.bin, *.profile")
+
+[node name="ImportPreview" type="ConfirmationDialog" parent="."]
+title = "PORT_IMPORT"
+size = Vector2i(560, 162)
+dialog_text = "PORT_IMPORT_DETAILS"
+ok_button_text = "PORT_IMPORT"
+
+[node name="Slots" type="OptionButton" parent="ImportPreview"]
+custom_minimum_size = Vector2(440, 0)
+
+[node name="Notice" type="AcceptDialog" parent="."]
+title = "PORT_IMPORT"

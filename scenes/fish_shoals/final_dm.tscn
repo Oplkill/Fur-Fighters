@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/fish_shoals.gd" id="group"]
+[ext_resource type="Script" path="res://scripts/environment/fish_shoal.gd" id="shoal"]
+[ext_resource type="PackedScene" path="res://generated/models/fish/fish.glb" id="fish"]
+[ext_resource type="PackedScene" path="res://generated/models/fishmed/fishmed.glb" id="fishmed"]
+[ext_resource type="PackedScene" path="res://generated/models/fishbig/fishbig.glb" id="fishbig"]
+
+[node name="FishShoals" type="Node3D"]
+script = ExtResource("group")
+
+[node name="Shoal_apos_0046" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0046"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+aquarium_bounds = AABB(-0.44, 52.0, -96.53, 29.7, 8.0, 11.66)
+
+[node name="Shoal_apos_0047" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0047"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+aquarium_bounds = AABB(0.33, 52.0, 54.51, 28.32, 8.0, 13.46)
+
+[node name="Shoal_apos_0048" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0048"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+
+[node name="Shoal_apos_0049" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0049"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+swim_floor = 48.9
+
+[node name="Shoal_apos_0050" type="Node3D" parent="."]
+script = ExtResource("shoal")
+source_id = &"apos_0050"
+species = Array[PackedScene]([ExtResource("fish"), ExtResource("fishmed"), ExtResource("fishbig")])
+swim_floor = 47.2

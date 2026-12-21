@@ -1,0 +1,140 @@
+extends RefCounted
+## Persist Godot audio, window, accessibility and input options in the user profile.
+
+const PATH := "user://settings.cfg"
+const VOLUMES := {&"Master": "master", &"Music": "music", &"Effects": "effects",
+	&"Gunfire": "gunfire", &"Cinematic": "cinematic"}
+const AUDIO_TOGGLES := {"mute_background": "PORT_SETTINGS_MUTE_BACKGROUND",
+	"mute_equipment_return": "PORT_SETTINGS_MUTE_EQUIPMENT_RETURN"}
+const ACTIONS := [&"move_forward", &"move_back", &"move_left", &"move_right", &"jump",
+	&"port_walk", &"port_fire", &"port_next_weapon", &"port_cycle_weapon_up", &"port_cycle_weapon_down",
+	&"port_toggle_view", &"port_leave_activity", &"port_pause", &"look_left", &"look_right", &"look_up", &"look_down"]
+
+static var mute_equipment_return := false
+static var _mute_background := false
+static var _master_volume := 100.0
+
+
+## Read the game settings data.
+static func read() -> Dictionary:
+	var file := ConfigFile.new()
+	file.load(PATH)
+	var levels: Dictionary = {}
+	for field in VOLUMES.values():
+		var fallback := float(file.get_value("audio", "effects", 100.0)) if field == "gunfire" else 100.0
+		levels[field] = clampf(float(file.get_value("audio", field, fallback)), 0.0, 100.0)
+	var bindings: Variant = file.get_value("controls", "bindings", {})
+	var controller_bindings: Variant = file.get_value("controls", "controller_bindings", {})
+	return {
+		"audio": levels,
+		"mute_background": bool(file.get_value("audio", "mute_background", false)),
+		"mute_equipment_return": bool(file.get_value("audio", "mute_equipment_return", false)),
+		"fullscreen": bool(file.get_value("video", "fullscreen", false)),
+		"fov": clampf(float(file.get_value("video", "fov", 60.0)), 45.0, 110.0),
+		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
+		"locale": String(file.get_value("interface", "locale", TranslationServer.get_locale())),
+		"sensitivity": clampf(float(file.get_value("controls", "mouse_sensitivity", 100.0)), 25.0, 250.0),
+		"controller_sensitivity": clampf(float(file.get_value("controls", "controller_sensitivity", 100.0)), 25.0, 250.0),
+		"bindings": bindings if bindings is Dictionary else {},
+		"controller_bindings": controller_bindings if controller_bindings is Dictionary else {},
+	}
+
+
+## Write the supplied state to its destination.
+static func write(state: Dictionary) -> Error:
+	var file := ConfigFile.new()
+	file.load(PATH)
+	for field in VOLUMES.values():
+		file.set_value("audio", field, state.audio[field])
+	for field in AUDIO_TOGGLES:
+		file.set_value("audio", field, state.get(field, false))
+	file.set_value("video", "fullscreen", state.fullscreen)
+	file.set_value("video", "fov", state.fov)
+	file.set_value("interface", "hud_scale", state.hud)
+	var locale: String = state.get("locale", "")
+	if locale in TranslationServer.get_loaded_locales():
+		file.set_value("interface", "locale", locale)
+	file.set_value("controls", "mouse_sensitivity", state.sensitivity)
+	file.set_value("controls", "bindings", state.bindings)
+	file.set_value("controls", "controller_sensitivity", state.get("controller_sensitivity", 100.0))
+	file.set_value("controls", "controller_bindings", state.get("controller_bindings", {}))
+	var pending := PATH + ".pending"
+	var result := file.save(pending)
+	if result != OK:
+		return result
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(pending), ProjectSettings.globalize_path(PATH))
+
+
+## Apply the supplied state for the game settings.
+static func apply(state: Dictionary) -> void:
+	var locale: String = state.get("locale", "")
+	if locale in TranslationServer.get_loaded_locales():
+		TranslationServer.set_locale(locale)
+	mute_equipment_return = bool(state.get("mute_equipment_return", false))
+	_mute_background = bool(state.get("mute_background", false))
+	_master_volume = float(state.audio.master)
+	for bus in VOLUMES:
+		var index := AudioServer.get_bus_index(bus)
+		if index >= 0:
+			var percentage := float(state.audio[VOLUMES[bus]]) / 100.0
+			AudioServer.set_bus_mute(index, percentage == 0.0)
+			AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, percentage)))
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if state.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+		apply_audio_focus(DisplayServer.window_is_focused())
+	var controller: Dictionary = state.get("controller_bindings", {})
+	for action in ACTIONS:
+		_apply_binding(action, state.bindings.get(String(action), {}), controller.get(String(action), {}))
+
+
+## Apply the audio focus.
+static func apply_audio_focus(focused: bool) -> void:
+	AudioServer.set_bus_mute(0, _master_volume == 0.0 or (_mute_background and not focused))
+
+
+## Return [code]null[/code] when [code]not encoded is Dictionary[/code].
+static func binding_event(encoded: Variant) -> InputEvent:
+	if not encoded is Dictionary:
+		return null
+	var value := int(encoded.get("value", -1))
+	match encoded.get("type", ""):
+		"key":
+			if value > 0 and value < (1 << 25):
+				var key := InputEventKey.new()
+				key.physical_keycode = value as Key
+				return key
+		"mouse":
+			if value in range(1, 10):
+				var mouse := InputEventMouseButton.new()
+				mouse.button_index = value as MouseButton
+				return mouse
+		"controller_button":
+			if value in range(JOY_BUTTON_MAX):
+				var button := InputEventJoypadButton.new()
+				button.device = -1
+				button.button_index = value as JoyButton
+				return button
+		"controller_axis":
+			if value in range(JOY_AXIS_MAX):
+				var axis := InputEventJoypadMotion.new()
+				axis.device = -1
+				axis.axis = value as JoyAxis
+				axis.axis_value = -1.0 if float(encoded.get("direction", 1.0)) < 0.0 else 1.0
+				return axis
+	return null
+
+
+## Apply the binding.
+static func _apply_binding(action: StringName, desktop_encoded: Variant, controller_encoded: Variant) -> void:
+	var desktop := binding_event(desktop_encoded)
+	var controller := binding_event(controller_encoded)
+	var stock: Array = ProjectSettings.get_setting("input/" + String(action)).events
+	InputMap.action_erase_events(action)
+	for old: InputEvent in stock:
+		var from_controller := old is InputEventJoypadButton or old is InputEventJoypadMotion
+		if (from_controller and controller == null) or (not from_controller and desktop == null):
+			InputMap.action_add_event(action, old)
+	if desktop != null:
+		InputMap.action_add_event(action, desktop)
+	if controller != null:
+		InputMap.action_add_event(action, controller)

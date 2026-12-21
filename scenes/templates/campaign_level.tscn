@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_entry.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/native_level_portal.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.28, 0.36, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector3(24, 1, 24)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(24, 1, 24)
+
+[sub_resource type="BoxShape3D" id="PortalShape"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.1, 0.13, 0.17, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.82, 0.87, 1)
+ambient_light_energy = 0.65
+
+[node name="CampaignLevel" type="Node3D" node_paths=PackedStringArray("player_entry")]
+script = ExtResource("1")
+mode = 1
+player_entry = NodePath("PlayerEntry")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, 0.4, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="PlayerEntry" type="Marker3D" parent="."]
+position = Vector3(0, 0.5, 4)
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Geometry"]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="Collision" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Collision"]
+position = Vector3(0, -0.5, 0)
+collision_layer = 11
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Collision/Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Placements" type="Node3D" parent="."]
+
+[node name="NativeActions" type="Node3D" parent="."]
+
+[node name="Exit" type="Area3D" parent="NativeActions"]
+position = Vector3(0, 1, -7)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="NativeActions/Exit"]
+shape = SubResource("PortalShape")

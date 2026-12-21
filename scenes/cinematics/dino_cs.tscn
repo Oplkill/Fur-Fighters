@@ -1,0 +1,2421 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/geometry_parts/dino_cs.scn" id="editable_geometry_parts"]
+
+[ext_resource type="Script" path="res://scripts/cinematics/homew_director.gd" id="1_xntbc"]
+[ext_resource type="Script" path="res://scripts/script_track.gd" id="2_farar"]
+[ext_resource type="Script" path="res://scripts/script_command.gd" id="3_mujnk"]
+[ext_resource type="Script" path="res://scripts/cinematics/homew_sky.gd" id="4_g4xuf"]
+[ext_resource type="PackedScene" path="res://generated/models/skys-dinosky/skys-dinosky.glb" id="5_cvb8s"]
+[ext_resource type="PackedScene" path="res://generated/models/skys-dinosky2/skys-dinosky2.glb" id="6_jgfqe"]
+[ext_resource type="PackedScene" path="res://generated/models/skys-dinosky3/skys-dinosky3.glb" id="7_u26hn"]
+[ext_resource type="PackedScene" path="res://generated/dino_cs/level.gltf" id="8_kcovd"]
+[ext_resource type="Script" path="res://scripts/cinematics/cinematic_path.gd" id="9_22w5s"]
+[ext_resource type="Script" path="res://scripts/cinematics/cinematic_actor.gd" id="10_kotwf"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocs_sh2_3/dino_cs-dinocs_sh2_3.glb" id="11_m0uak"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh7/dino_cs-dinocssh7.glb" id="12_pmc6u"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh8/dino_cs-dinocssh8.glb" id="13_77y0p"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh9/dino_cs-dinocssh9.glb" id="14_fu4ab"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh10/dino_cs-dinocssh10.glb" id="15_2qx43"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh11/dino_cs-dinocssh11.glb" id="16_crvay"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh12/dino_cs-dinocssh12.glb" id="17_ihbl1"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh13/dino_cs-dinocssh13.glb" id="18_ortvv"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh14/dino_cs-dinocssh14.glb" id="19_wm2r2"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocssh5/dino_cs-dinocssh5.glb" id="20_ouq7d"]
+[ext_resource type="PackedScene" path="res://generated/skeletons/dino_cs-dinocsextra/dino_cs-dinocsextra.glb" id="21_ev5rj"]
+
+[sub_resource type="Resource" id="Resource_ubnc4"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_tudq8"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 16
+target_id = &"apos_0016"
+
+[sub_resource type="Resource" id="Resource_a02tu"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0000"
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_ubnc4"), SubResource("Resource_tudq8")])
+
+[sub_resource type="Resource" id="Resource_w3hjj"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 4
+target_id = &"apos_0004"
+
+[sub_resource type="Resource" id="Resource_rh5uf"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 5
+target_id = &"apos_0005"
+
+[sub_resource type="Resource" id="Resource_brv8q"]
+script = ExtResource("3_mujnk")
+frame = 2
+message = 6
+target_index = 6
+target_id = &"apos_0006"
+
+[sub_resource type="Resource" id="Resource_xkeda"]
+script = ExtResource("3_mujnk")
+frame = 3
+message = 6
+target_index = 7
+target_id = &"apos_0007"
+
+[sub_resource type="Resource" id="Resource_fsvyy"]
+script = ExtResource("3_mujnk")
+frame = 5
+message = 6
+target_index = 8
+target_id = &"apos_0008"
+
+[sub_resource type="Resource" id="Resource_0r573"]
+script = ExtResource("3_mujnk")
+frame = 6
+message = 6
+target_index = 9
+target_id = &"apos_0009"
+
+[sub_resource type="Resource" id="Resource_wn1hk"]
+script = ExtResource("3_mujnk")
+frame = 7
+message = 6
+target_index = 10
+target_id = &"apos_0010"
+
+[sub_resource type="Resource" id="Resource_6213s"]
+script = ExtResource("3_mujnk")
+frame = 8
+message = 6
+target_index = 11
+target_id = &"apos_0011"
+
+[sub_resource type="Resource" id="Resource_3bnqr"]
+script = ExtResource("3_mujnk")
+frame = 9
+message = 6
+target_index = 12
+target_id = &"apos_0012"
+
+[sub_resource type="Resource" id="Resource_cm6gn"]
+script = ExtResource("3_mujnk")
+frame = 10
+message = 6
+target_index = 13
+target_id = &"apos_0013"
+
+[sub_resource type="Resource" id="Resource_18a7n"]
+script = ExtResource("3_mujnk")
+frame = 11
+message = 6
+target_index = 14
+target_id = &"apos_0014"
+
+[sub_resource type="Resource" id="Resource_exyp7"]
+script = ExtResource("3_mujnk")
+frame = 12
+message = 6
+target_index = 15
+target_id = &"apos_0015"
+
+[sub_resource type="Resource" id="Resource_qcngx"]
+script = ExtResource("3_mujnk")
+frame = 13
+message = 6
+target_id = &"apos_0000"
+
+[sub_resource type="Resource" id="Resource_nrmj1"]
+script = ExtResource("3_mujnk")
+frame = 4
+message = 6
+target_index = 68
+target_id = &"apos_0068"
+
+[sub_resource type="Resource" id="Resource_736ku"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0001"
+last_frame = 13
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_w3hjj"), SubResource("Resource_rh5uf"), SubResource("Resource_brv8q"), SubResource("Resource_xkeda"), SubResource("Resource_fsvyy"), SubResource("Resource_0r573"), SubResource("Resource_wn1hk"), SubResource("Resource_6213s"), SubResource("Resource_3bnqr"), SubResource("Resource_cm6gn"), SubResource("Resource_18a7n"), SubResource("Resource_exyp7"), SubResource("Resource_qcngx"), SubResource("Resource_nrmj1")])
+
+[sub_resource type="Resource" id="Resource_3fe50"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 16
+target_id = &"apos_0016"
+
+[sub_resource type="Resource" id="Resource_d15cb"]
+script = ExtResource("3_mujnk")
+frame = 80
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_pcy34"]
+script = ExtResource("3_mujnk")
+frame = 4
+message = 6
+argument = 1
+target_index = 94
+target_id = &"apos_0094"
+
+[sub_resource type="Resource" id="Resource_ch2qi"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0002"
+last_frame = 80
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_3fe50"), SubResource("Resource_d15cb"), SubResource("Resource_pcy34")])
+
+[sub_resource type="Resource" id="Resource_4lttc"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 17
+target_id = &"apos_0017"
+
+[sub_resource type="Resource" id="Resource_kqgos"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_menx6"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_xigix"]
+script = ExtResource("3_mujnk")
+frame = 160
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_5alqp"]
+script = ExtResource("3_mujnk")
+frame = 162
+message = 7
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_fy0gx"]
+script = ExtResource("3_mujnk")
+frame = 162
+message = 18
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_fou6f"]
+script = ExtResource("3_mujnk")
+frame = 15
+message = 6
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_yt15a"]
+script = ExtResource("3_mujnk")
+frame = 25
+message = 7
+target_index = 58
+target_id = &"apos_0058"
+
+[sub_resource type="Resource" id="Resource_hls56"]
+script = ExtResource("3_mujnk")
+frame = 14
+message = 42
+argument = 2
+target_index = 38
+target_id = &"apos_0038"
+
+[sub_resource type="Resource" id="Resource_hhn1x"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0003"
+last_frame = 162
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_4lttc"), SubResource("Resource_kqgos"), SubResource("Resource_menx6"), SubResource("Resource_xigix"), SubResource("Resource_5alqp"), SubResource("Resource_fy0gx"), SubResource("Resource_fou6f"), SubResource("Resource_yt15a"), SubResource("Resource_hls56")])
+
+[sub_resource type="Resource" id="Resource_id0me"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 18
+target_id = &"apos_0018"
+
+[sub_resource type="Resource" id="Resource_cg82h"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_a83ug"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 59
+target_id = &"apos_0059"
+
+[sub_resource type="Resource" id="Resource_8lnyn"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_xol10"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 61
+target_id = &"apos_0061"
+
+[sub_resource type="Resource" id="Resource_jqy3e"]
+script = ExtResource("3_mujnk")
+frame = 201
+message = 7
+target_index = 59
+target_id = &"apos_0059"
+
+[sub_resource type="Resource" id="Resource_rrelt"]
+script = ExtResource("3_mujnk")
+frame = 201
+message = 7
+target_index = 60
+target_id = &"apos_0060"
+
+[sub_resource type="Resource" id="Resource_3ou0n"]
+script = ExtResource("3_mujnk")
+frame = 201
+message = 7
+target_index = 61
+target_id = &"apos_0061"
+
+[sub_resource type="Resource" id="Resource_vnj56"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_l2nke"]
+script = ExtResource("3_mujnk")
+frame = 201
+message = 7
+target_index = 62
+target_id = &"apos_0062"
+
+[sub_resource type="Resource" id="Resource_grskp"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 72
+target_id = &"apos_0072"
+
+[sub_resource type="Resource" id="Resource_asrpb"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 73
+target_id = &"apos_0073"
+
+[sub_resource type="Resource" id="Resource_tpmu0"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 74
+target_id = &"apos_0074"
+
+[sub_resource type="Resource" id="Resource_me75r"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 3
+target_index = 78
+target_id = &"apos_0078"
+
+[sub_resource type="Resource" id="Resource_aj46v"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 4
+target_index = 79
+target_id = &"apos_0079"
+
+[sub_resource type="Resource" id="Resource_qvflh"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 5
+target_index = 80
+target_id = &"apos_0080"
+
+[sub_resource type="Resource" id="Resource_u8th6"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 5
+target_index = 81
+target_id = &"apos_0081"
+
+[sub_resource type="Resource" id="Resource_m7xhu"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 4
+target_index = 82
+target_id = &"apos_0082"
+
+[sub_resource type="Resource" id="Resource_bxhqy"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 5
+target_index = 84
+target_id = &"apos_0084"
+
+[sub_resource type="Resource" id="Resource_iinb0"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 3
+target_index = 83
+target_id = &"apos_0083"
+
+[sub_resource type="Resource" id="Resource_lrob4"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 82
+target_id = &"apos_0082"
+
+[sub_resource type="Resource" id="Resource_ritvu"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 78
+target_id = &"apos_0078"
+
+[sub_resource type="Resource" id="Resource_lqgre"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 84
+target_id = &"apos_0084"
+
+[sub_resource type="Resource" id="Resource_k06ho"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 79
+target_id = &"apos_0079"
+
+[sub_resource type="Resource" id="Resource_3o8tm"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 83
+target_id = &"apos_0083"
+
+[sub_resource type="Resource" id="Resource_h2x4j"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 80
+target_id = &"apos_0080"
+
+[sub_resource type="Resource" id="Resource_a4iwh"]
+script = ExtResource("3_mujnk")
+frame = 200
+message = 7
+target_index = 81
+target_id = &"apos_0081"
+
+[sub_resource type="Resource" id="Resource_5ht7h"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0004"
+last_frame = 201
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_id0me"), SubResource("Resource_cg82h"), SubResource("Resource_a83ug"), SubResource("Resource_8lnyn"), SubResource("Resource_xol10"), SubResource("Resource_jqy3e"), SubResource("Resource_rrelt"), SubResource("Resource_3ou0n"), SubResource("Resource_vnj56"), SubResource("Resource_l2nke"), SubResource("Resource_grskp"), SubResource("Resource_asrpb"), SubResource("Resource_tpmu0"), SubResource("Resource_me75r"), SubResource("Resource_aj46v"), SubResource("Resource_qvflh"), SubResource("Resource_u8th6"), SubResource("Resource_m7xhu"), SubResource("Resource_bxhqy"), SubResource("Resource_iinb0"), SubResource("Resource_lrob4"), SubResource("Resource_ritvu"), SubResource("Resource_lqgre"), SubResource("Resource_k06ho"), SubResource("Resource_3o8tm"), SubResource("Resource_h2x4j"), SubResource("Resource_a4iwh")])
+
+[sub_resource type="Resource" id="Resource_6247t"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 47
+target_id = &"apos_0047"
+
+[sub_resource type="Resource" id="Resource_tkbk7"]
+script = ExtResource("3_mujnk")
+frame = 315
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_b8ou5"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 48
+target_id = &"apos_0048"
+
+[sub_resource type="Resource" id="Resource_2fqvd"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 48
+target_id = &"apos_0048"
+
+[sub_resource type="Resource" id="Resource_g1k4k"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 67
+target_id = &"apos_0067"
+
+[sub_resource type="Resource" id="Resource_jsieg"]
+script = ExtResource("3_mujnk")
+frame = 317
+message = 18
+target_index = 48
+target_id = &"apos_0048"
+
+[sub_resource type="Resource" id="Resource_sxf8u"]
+script = ExtResource("3_mujnk")
+frame = 317
+message = 7
+target_index = 48
+target_id = &"apos_0048"
+
+[sub_resource type="Resource" id="Resource_spmhs"]
+script = ExtResource("3_mujnk")
+frame = 2
+message = 6
+argument = 7
+target_index = 86
+target_id = &"apos_0086"
+
+[sub_resource type="Resource" id="Resource_dhbe0"]
+script = ExtResource("3_mujnk")
+frame = 317
+message = 7
+target_index = 86
+target_id = &"apos_0086"
+
+[sub_resource type="Resource" id="Resource_ylkdd"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0005"
+last_frame = 317
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_6247t"), SubResource("Resource_tkbk7"), SubResource("Resource_b8ou5"), SubResource("Resource_2fqvd"), SubResource("Resource_g1k4k"), SubResource("Resource_jsieg"), SubResource("Resource_sxf8u"), SubResource("Resource_spmhs"), SubResource("Resource_dhbe0")])
+
+[sub_resource type="Resource" id="Resource_xhpi8"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 19
+target_id = &"apos_0019"
+
+[sub_resource type="Resource" id="Resource_yg8lf"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 39
+target_id = &"apos_0039"
+
+[sub_resource type="Resource" id="Resource_gua26"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 39
+target_id = &"apos_0039"
+
+[sub_resource type="Resource" id="Resource_vgsqp"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 10
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_13yrj"]
+script = ExtResource("3_mujnk")
+frame = 5
+message = 43
+target_index = 8
+target_id = &"apos_0008"
+
+[sub_resource type="Resource" id="Resource_0xsfw"]
+script = ExtResource("3_mujnk")
+frame = 10
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_ehu01"]
+script = ExtResource("3_mujnk")
+frame = 12
+message = 7
+target_index = 39
+target_id = &"apos_0039"
+
+[sub_resource type="Resource" id="Resource_ha6t1"]
+script = ExtResource("3_mujnk")
+frame = 12
+message = 18
+target_index = 39
+target_id = &"apos_0039"
+
+[sub_resource type="Resource" id="Resource_q4xt8"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 8
+target_index = 75
+target_id = &"apos_0075"
+
+[sub_resource type="Resource" id="Resource_vbsa2"]
+script = ExtResource("3_mujnk")
+frame = 10
+message = 18
+target_index = 75
+target_id = &"apos_0075"
+
+[sub_resource type="Resource" id="Resource_sl8u1"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0006"
+last_frame = 12
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_xhpi8"), SubResource("Resource_yg8lf"), SubResource("Resource_gua26"), SubResource("Resource_vgsqp"), SubResource("Resource_13yrj"), SubResource("Resource_0xsfw"), SubResource("Resource_ehu01"), SubResource("Resource_ha6t1"), SubResource("Resource_q4xt8"), SubResource("Resource_vbsa2")])
+
+[sub_resource type="Resource" id="Resource_dtvt7"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 20
+target_id = &"apos_0020"
+
+[sub_resource type="Resource" id="Resource_tgouk"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_6nnl5"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_4675d"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 20
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_x2thd"]
+script = ExtResource("3_mujnk")
+frame = 5
+message = 43
+target_index = 9
+target_id = &"apos_0009"
+
+[sub_resource type="Resource" id="Resource_rpg8x"]
+script = ExtResource("3_mujnk")
+frame = 30
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_spjfs"]
+script = ExtResource("3_mujnk")
+frame = 32
+message = 7
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_hjq8e"]
+script = ExtResource("3_mujnk")
+frame = 32
+message = 18
+target_index = 40
+target_id = &"apos_0040"
+
+[sub_resource type="Resource" id="Resource_im2xl"]
+script = ExtResource("3_mujnk")
+frame = 32
+message = 18
+target_index = 52
+target_id = &"apos_0052"
+
+[sub_resource type="Resource" id="Resource_kk1id"]
+script = ExtResource("3_mujnk")
+frame = 32
+message = 18
+target_index = 51
+target_id = &"apos_0051"
+
+[sub_resource type="Resource" id="Resource_81ee1"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 8
+target_index = 75
+target_id = &"apos_0075"
+
+[sub_resource type="Resource" id="Resource_y5d74"]
+script = ExtResource("3_mujnk")
+frame = 32
+message = 7
+target_index = 75
+target_id = &"apos_0075"
+
+[sub_resource type="Resource" id="Resource_w6sqp"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0007"
+last_frame = 32
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_dtvt7"), SubResource("Resource_tgouk"), SubResource("Resource_6nnl5"), SubResource("Resource_4675d"), SubResource("Resource_x2thd"), SubResource("Resource_rpg8x"), SubResource("Resource_spjfs"), SubResource("Resource_hjq8e"), SubResource("Resource_im2xl"), SubResource("Resource_kk1id"), SubResource("Resource_81ee1"), SubResource("Resource_y5d74")])
+
+[sub_resource type="Resource" id="Resource_kdbrg"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 21
+target_id = &"apos_0021"
+
+[sub_resource type="Resource" id="Resource_k4t0m"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 41
+target_id = &"apos_0041"
+
+[sub_resource type="Resource" id="Resource_4xl5m"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 41
+target_id = &"apos_0041"
+
+[sub_resource type="Resource" id="Resource_1ddfy"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 30
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_qihap"]
+script = ExtResource("3_mujnk")
+frame = 275
+message = 43
+target_index = 10
+target_id = &"apos_0010"
+
+[sub_resource type="Resource" id="Resource_wq7rw"]
+script = ExtResource("3_mujnk")
+frame = 280
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_b36r5"]
+script = ExtResource("3_mujnk")
+frame = 282
+message = 7
+target_index = 41
+target_id = &"apos_0041"
+
+[sub_resource type="Resource" id="Resource_hfsq3"]
+script = ExtResource("3_mujnk")
+frame = 282
+message = 18
+target_index = 41
+target_id = &"apos_0041"
+
+[sub_resource type="Resource" id="Resource_kgcbk"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 54
+target_id = &"apos_0054"
+
+[sub_resource type="Resource" id="Resource_ivht2"]
+script = ExtResource("3_mujnk")
+frame = 282
+message = 7
+target_index = 54
+target_id = &"apos_0054"
+
+[sub_resource type="Resource" id="Resource_3vkap"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 55
+target_id = &"apos_0055"
+
+[sub_resource type="Resource" id="Resource_fdqjw"]
+script = ExtResource("3_mujnk")
+frame = 270
+message = 17
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_tx36g"]
+script = ExtResource("3_mujnk")
+frame = 90
+message = 17
+target_index = 57
+target_id = &"apos_0057"
+
+[sub_resource type="Resource" id="Resource_vvbef"]
+script = ExtResource("3_mujnk")
+frame = 80
+message = 18
+target_index = 55
+target_id = &"apos_0055"
+
+[sub_resource type="Resource" id="Resource_154b7"]
+script = ExtResource("3_mujnk")
+frame = 260
+message = 18
+target_index = 57
+target_id = &"apos_0057"
+
+[sub_resource type="Resource" id="Resource_uedrr"]
+script = ExtResource("3_mujnk")
+frame = 282
+message = 18
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_xp8gs"]
+script = ExtResource("3_mujnk")
+message = 42
+argument = 9
+target_index = 55
+target_id = &"apos_0055"
+
+[sub_resource type="Resource" id="Resource_q7xkg"]
+script = ExtResource("3_mujnk")
+frame = 90
+message = 42
+argument = 9
+target_index = 57
+target_id = &"apos_0057"
+
+[sub_resource type="Resource" id="Resource_migqv"]
+script = ExtResource("3_mujnk")
+frame = 270
+message = 42
+argument = 9
+target_index = 56
+target_id = &"apos_0056"
+
+[sub_resource type="Resource" id="Resource_kvsv6"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 8
+target_index = 76
+target_id = &"apos_0076"
+
+[sub_resource type="Resource" id="Resource_yve5i"]
+script = ExtResource("3_mujnk")
+frame = 280
+message = 7
+target_index = 76
+target_id = &"apos_0076"
+
+[sub_resource type="Resource" id="Resource_c1qro"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0008"
+last_frame = 282
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_kdbrg"), SubResource("Resource_k4t0m"), SubResource("Resource_4xl5m"), SubResource("Resource_1ddfy"), SubResource("Resource_qihap"), SubResource("Resource_wq7rw"), SubResource("Resource_b36r5"), SubResource("Resource_hfsq3"), SubResource("Resource_kgcbk"), SubResource("Resource_ivht2"), SubResource("Resource_3vkap"), SubResource("Resource_fdqjw"), SubResource("Resource_tx36g"), SubResource("Resource_vvbef"), SubResource("Resource_154b7"), SubResource("Resource_uedrr"), SubResource("Resource_xp8gs"), SubResource("Resource_q7xkg"), SubResource("Resource_migqv"), SubResource("Resource_kvsv6"), SubResource("Resource_yve5i")])
+
+[sub_resource type="Resource" id="Resource_fbrcc"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 22
+target_id = &"apos_0022"
+
+[sub_resource type="Resource" id="Resource_q8oss"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_7ds34"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_06ov8"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 40
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_85yhl"]
+script = ExtResource("3_mujnk")
+frame = 5
+message = 43
+target_index = 11
+target_id = &"apos_0011"
+
+[sub_resource type="Resource" id="Resource_48w3q"]
+script = ExtResource("3_mujnk")
+frame = 10
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_7lany"]
+script = ExtResource("3_mujnk")
+frame = 12
+message = 7
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_tcvdh"]
+script = ExtResource("3_mujnk")
+frame = 12
+message = 18
+target_index = 42
+target_id = &"apos_0042"
+
+[sub_resource type="Resource" id="Resource_d2itp"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 8
+target_index = 77
+target_id = &"apos_0077"
+
+[sub_resource type="Resource" id="Resource_nrix6"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0009"
+last_frame = 12
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_fbrcc"), SubResource("Resource_q8oss"), SubResource("Resource_7ds34"), SubResource("Resource_06ov8"), SubResource("Resource_85yhl"), SubResource("Resource_48w3q"), SubResource("Resource_7lany"), SubResource("Resource_tcvdh"), SubResource("Resource_d2itp")])
+
+[sub_resource type="Resource" id="Resource_8g701"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 23
+target_id = &"apos_0023"
+
+[sub_resource type="Resource" id="Resource_q1yuf"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_8tl0e"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_qclem"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 50
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_a76ob"]
+script = ExtResource("3_mujnk")
+frame = 47
+message = 7
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_qs4yv"]
+script = ExtResource("3_mujnk")
+frame = 47
+message = 18
+target_index = 43
+target_id = &"apos_0043"
+
+[sub_resource type="Resource" id="Resource_u08cm"]
+script = ExtResource("3_mujnk")
+frame = 45
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_5x0qd"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0010"
+last_frame = 47
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_8g701"), SubResource("Resource_q1yuf"), SubResource("Resource_8tl0e"), SubResource("Resource_qclem"), SubResource("Resource_a76ob"), SubResource("Resource_qs4yv"), SubResource("Resource_u08cm")])
+
+[sub_resource type="Resource" id="Resource_37n0f"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 24
+target_id = &"apos_0024"
+
+[sub_resource type="Resource" id="Resource_stu4e"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_bfcps"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_jjqtg"]
+script = ExtResource("3_mujnk")
+frame = 100
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_lkwf2"]
+script = ExtResource("3_mujnk")
+frame = 102
+message = 7
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_xu6r7"]
+script = ExtResource("3_mujnk")
+frame = 102
+message = 18
+target_index = 44
+target_id = &"apos_0044"
+
+[sub_resource type="Resource" id="Resource_gvnrc"]
+script = ExtResource("3_mujnk")
+frame = 20
+message = 6
+target_index = 53
+target_id = &"apos_0053"
+
+[sub_resource type="Resource" id="Resource_0dy05"]
+script = ExtResource("3_mujnk")
+frame = 70
+message = 7
+target_index = 53
+target_id = &"apos_0053"
+
+[sub_resource type="Resource" id="Resource_g3pbj"]
+script = ExtResource("3_mujnk")
+frame = 20
+message = 42
+argument = 11
+target_index = 53
+target_id = &"apos_0053"
+
+[sub_resource type="Resource" id="Resource_gvktx"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0011"
+last_frame = 102
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_37n0f"), SubResource("Resource_stu4e"), SubResource("Resource_bfcps"), SubResource("Resource_jjqtg"), SubResource("Resource_lkwf2"), SubResource("Resource_xu6r7"), SubResource("Resource_gvnrc"), SubResource("Resource_0dy05"), SubResource("Resource_g3pbj")])
+
+[sub_resource type="Resource" id="Resource_o6rb7"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 25
+target_id = &"apos_0025"
+
+[sub_resource type="Resource" id="Resource_ivaih"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 45
+target_id = &"apos_0045"
+
+[sub_resource type="Resource" id="Resource_kbgu1"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 45
+target_id = &"apos_0045"
+
+[sub_resource type="Resource" id="Resource_lmd4c"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 60
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_cw4k3"]
+script = ExtResource("3_mujnk")
+frame = 5
+message = 43
+target_index = 14
+target_id = &"apos_0014"
+
+[sub_resource type="Resource" id="Resource_anjky"]
+script = ExtResource("3_mujnk")
+frame = 6
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_5acnh"]
+script = ExtResource("3_mujnk")
+frame = 7
+message = 7
+target_index = 45
+target_id = &"apos_0045"
+
+[sub_resource type="Resource" id="Resource_ctf4e"]
+script = ExtResource("3_mujnk")
+frame = 7
+message = 18
+target_index = 45
+target_id = &"apos_0045"
+
+[sub_resource type="Resource" id="Resource_n8wq6"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0012"
+last_frame = 7
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_o6rb7"), SubResource("Resource_ivaih"), SubResource("Resource_kbgu1"), SubResource("Resource_lmd4c"), SubResource("Resource_cw4k3"), SubResource("Resource_anjky"), SubResource("Resource_5acnh"), SubResource("Resource_ctf4e")])
+
+[sub_resource type="Resource" id="Resource_n38un"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 6
+target_index = 26
+target_id = &"apos_0026"
+
+[sub_resource type="Resource" id="Resource_kbx5l"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 46
+target_id = &"apos_0046"
+
+[sub_resource type="Resource" id="Resource_v1lmw"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 46
+target_id = &"apos_0046"
+
+[sub_resource type="Resource" id="Resource_nktev"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 70
+target_index = 2
+target_id = &"apos_0002"
+
+[sub_resource type="Resource" id="Resource_avgln"]
+script = ExtResource("3_mujnk")
+frame = 65
+message = 43
+target_index = 15
+target_id = &"apos_0015"
+
+[sub_resource type="Resource" id="Resource_75q6r"]
+script = ExtResource("3_mujnk")
+frame = 70
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_fadas"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 49
+target_id = &"apos_0049"
+
+[sub_resource type="Resource" id="Resource_na6fv"]
+script = ExtResource("3_mujnk")
+message = 42
+argument = 12
+target_index = 49
+target_id = &"apos_0049"
+
+[sub_resource type="Resource" id="Resource_bxo7d"]
+script = ExtResource("3_mujnk")
+frame = 70
+message = 7
+target_index = 77
+target_id = &"apos_0077"
+
+[sub_resource type="Resource" id="Resource_pj421"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0013"
+last_frame = 70
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_n38un"), SubResource("Resource_kbx5l"), SubResource("Resource_v1lmw"), SubResource("Resource_nktev"), SubResource("Resource_avgln"), SubResource("Resource_75q6r"), SubResource("Resource_fadas"), SubResource("Resource_na6fv"), SubResource("Resource_bxo7d")])
+
+[sub_resource type="Resource" id="Resource_pjxg6"]
+script = ExtResource("3_mujnk")
+frame = 1
+message = 27
+argument = 150
+target_index = 66
+target_id = &"apos_0066"
+
+[sub_resource type="Resource" id="Resource_ry1np"]
+script = ExtResource("3_mujnk")
+frame = 225
+message = 33
+argument = 95
+target_index = 64
+target_id = &"apos_0064"
+
+[sub_resource type="Resource" id="Resource_tbq75"]
+script = ExtResource("3_mujnk")
+frame = 150
+message = 27
+argument = 150
+target_index = 64
+target_id = &"apos_0064"
+
+[sub_resource type="Resource" id="Resource_25x6n"]
+script = ExtResource("3_mujnk")
+frame = 120
+message = 33
+argument = 105
+target_index = 66
+target_id = &"apos_0066"
+
+[sub_resource type="Resource" id="Resource_6trtl"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0014"
+last_frame = 225
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_pjxg6"), SubResource("Resource_ry1np"), SubResource("Resource_tbq75"), SubResource("Resource_25x6n")])
+
+[sub_resource type="Resource" id="Resource_tm8iu"]
+script = ExtResource("3_mujnk")
+message = 17
+target_index = 69
+target_id = &"apos_0069"
+
+[sub_resource type="Resource" id="Resource_8mdxw"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 69
+target_id = &"apos_0069"
+
+[sub_resource type="Resource" id="Resource_jsqsv"]
+script = ExtResource("3_mujnk")
+frame = 2
+message = 6
+target_index = 92
+target_id = &"apos_0092"
+
+[sub_resource type="Resource" id="Resource_wgc56"]
+script = ExtResource("3_mujnk")
+frame = 192
+message = 7
+target_index = 69
+target_id = &"apos_0069"
+
+[sub_resource type="Resource" id="Resource_64vyb"]
+script = ExtResource("3_mujnk")
+frame = 192
+message = 18
+target_index = 69
+target_id = &"apos_0069"
+
+[sub_resource type="Resource" id="Resource_xgftg"]
+script = ExtResource("3_mujnk")
+message = 6
+target_index = 91
+target_id = &"apos_0091"
+
+[sub_resource type="Resource" id="Resource_henvd"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 9
+target_index = 90
+target_id = &"apos_0090"
+
+[sub_resource type="Resource" id="Resource_xd6n1"]
+script = ExtResource("3_mujnk")
+frame = 190
+message = 6
+target_index = 1
+target_id = &"apos_0001"
+
+[sub_resource type="Resource" id="Resource_o322e"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0015"
+last_frame = 192
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_tm8iu"), SubResource("Resource_8mdxw"), SubResource("Resource_jsqsv"), SubResource("Resource_wgc56"), SubResource("Resource_64vyb"), SubResource("Resource_xgftg"), SubResource("Resource_henvd"), SubResource("Resource_xd6n1")])
+
+[sub_resource type="Resource" id="Resource_smvrq"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 6
+target_index = 85
+target_id = &"apos_0085"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_uu136"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0016"
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_smvrq")])
+
+[sub_resource type="Resource" id="Resource_1bj3o"]
+script = ExtResource("3_mujnk")
+message = 6
+argument = 10
+target_index = 87
+target_id = &"apos_0087"
+selector = 1
+
+[sub_resource type="Resource" id="Resource_lpmx3"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0017"
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_1bj3o")])
+
+[sub_resource type="Resource" id="Resource_rlugd"]
+script = ExtResource("3_mujnk")
+message = 27
+target_index = 90
+target_id = &"apos_0090"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_1yirw"]
+script = ExtResource("3_mujnk")
+message = 28
+target_index = 93
+target_id = &"apos_0093"
+selector = 0
+
+[sub_resource type="Resource" id="Resource_446qr"]
+script = ExtResource("2_farar")
+source_id = &"scpt_0018"
+commands = Array[ExtResource("3_mujnk")]([SubResource("Resource_rlugd"), SubResource("Resource_1yirw")])
+
+[sub_resource type="Environment" id="Environment_tkamg"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="dino_cs" type="Node3D" unique_id=1548758331]
+script = ExtResource("1_xntbc")
+section_level_id = 44
+level_key = &"dino_cs"
+script_tracks = Array[ExtResource("2_farar")]([SubResource("Resource_a02tu"), SubResource("Resource_736ku"), SubResource("Resource_ch2qi"), SubResource("Resource_hhn1x"), SubResource("Resource_5ht7h"), SubResource("Resource_ylkdd"), SubResource("Resource_sl8u1"), SubResource("Resource_w6sqp"), SubResource("Resource_c1qro"), SubResource("Resource_nrix6"), SubResource("Resource_5x0qd"), SubResource("Resource_gvktx"), SubResource("Resource_n8wq6"), SubResource("Resource_pj421"), SubResource("Resource_6trtl"), SubResource("Resource_o322e"), SubResource("Resource_uu136"), SubResource("Resource_lpmx3"), SubResource("Resource_446qr")])
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=772180905]
+environment = SubResource("Environment_tkamg")
+
+[node name="SkyLayers" type="Node3D" parent="." unique_id=979014252]
+script = ExtResource("4_g4xuf")
+rotation_per_tick = Vector3(0, 0.003, 0)
+fog_color = Color(0.88235295, 0.38431373, 0.11764706, 1)
+fog_radius = 101.9769
+fog_density = 0.4
+
+[node name="skys-dinosky2" type="Node3D" parent="SkyLayers" unique_id=1260994710 instance=ExtResource("5_cvb8s")]
+
+[node name="skys-dinosky22" type="Node3D" parent="SkyLayers" unique_id=1715990669 instance=ExtResource("6_jgfqe")]
+
+[node name="skys-dinosky32" type="Node3D" parent="SkyLayers" unique_id=1773472494 instance=ExtResource("7_u26hn")]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1562906774 instance=ExtResource("8_kcovd")]
+
+[node name="Paths" type="Node3D" parent="." unique_id=298631736]
+
+[node name="Path_0000" type="Node3D" parent="Paths" unique_id=894151014]
+script = ExtResource("9_22w5s")
+points = PackedVector3Array(61.309547, 25.927118, 55.97992, 69.982506, 25.934978, 54.027405, 70.0088, 25.935001, 54.021484, 70.03514, 25.935026, 54.015556, 70.06153, 25.93505, 54.009613, 70.08798, 25.935074, 54.00366, 70.11448, 25.935099, 53.997692, 70.14104, 25.935122, 53.991714, 70.16764, 25.935146, 53.985725, 70.1943, 25.93517, 53.979725, 70.22101, 25.935194, 53.97371, 70.24777, 25.935219, 53.967686, 70.27458, 25.935244, 53.961647, 70.30145, 25.935266, 53.9556, 70.32837, 25.935291, 53.94954, 70.35534, 25.935316, 53.943466, 70.38236, 25.93534, 53.937386, 70.40944, 25.935366, 53.93129, 70.43656, 25.93539, 53.925182, 70.46374, 25.935415, 53.919064, 70.49097, 25.93544, 53.912933, 70.51825, 25.935465, 53.90679, 70.54558, 25.93549, 53.90064, 70.57296, 25.935514, 53.89447, 70.600395, 25.93554, 53.888294, 70.62788, 25.935564, 53.882107, 70.65542, 25.935589, 53.875908, 70.683, 25.935614, 53.869698, 70.71064, 25.93564, 53.863472, 70.73833, 25.935665, 53.85724, 70.76607, 25.93569, 53.850994, 70.79385, 25.935717, 53.844738, 70.82169, 25.935741, 53.838467, 70.84959, 25.935766, 53.832188, 70.877525, 25.935793, 53.825897, 70.90552, 25.935818, 53.81959, 70.933556, 25.935844, 53.81328, 70.96165, 25.93587, 53.806953, 70.98979, 25.935896, 53.800617, 71.01798, 25.93592, 53.79427, 71.04623, 25.935947, 53.787907, 71.07452, 25.935974, 53.781536, 71.10286, 25.935999, 53.775154, 71.13125, 25.936026, 53.76876, 71.15968, 25.936052, 53.762356, 71.18818, 25.936079, 53.75594, 71.21671, 25.936104, 53.749516, 71.2453, 25.93613, 53.743076, 71.27394, 25.936157, 53.736626, 71.30263, 25.936184, 53.730164, 71.33137, 25.93621, 53.723694, 71.36015, 25.936237, 53.71721, 71.388985, 25.936264, 53.710716, 71.41787, 25.93629, 53.70421, 71.4468, 25.936317, 53.697693, 71.47578, 25.936344, 53.691166, 71.50481, 25.936373, 53.684628, 71.53388, 25.9364, 53.678078, 71.56301, 25.936426, 53.671516, 71.592186, 25.936453, 53.664944, 71.62141, 25.936481, 53.658363, 71.65068, 25.936508, 53.651768, 71.68, 25.936535, 53.645164, 71.709366, 25.936563, 53.63855, 71.738785, 25.93659, 53.63192, 71.76824, 25.936619, 53.625282, 71.79775, 25.936646, 53.618633, 71.82732, 25.936674, 53.611977, 71.85692, 25.936703, 53.605305, 71.88657, 25.93673, 53.598625, 71.916275, 25.936758, 53.59193, 71.94603, 25.936787, 53.585228, 71.97582, 25.936815, 53.578514, 72.00567, 25.936844, 53.571793, 72.03556, 25.93687, 53.565056, 72.0655, 25.9369, 53.55831, 72.09548, 25.936928, 53.55155, 72.12551, 25.936956, 53.544785, 72.155594, 25.936985, 53.538006, 72.18572, 25.937014, 53.53122, 72.21589, 25.937044, 53.524418, 72.24611, 25.937073, 53.51761, 72.276375, 25.937101, 53.510788, 72.30669, 25.93713, 53.503956, 72.33705, 25.93716, 53.497112, 72.367455, 25.93719, 53.490257, 72.3979, 25.937218, 53.483395, 72.428406, 25.937248, 53.47652, 72.45895, 25.937277, 53.469635, 72.48954, 25.937307, 53.46274, 72.52017, 25.937336, 53.455833, 72.55086, 25.937366, 53.448917, 72.58158, 25.937397, 53.44199, 72.61236, 25.937426, 53.435055, 72.64317, 25.937456, 53.428104, 72.67404, 25.937487, 53.421146, 72.70495, 25.937517, 53.41418, 72.73591, 25.937548, 53.4072, 72.76691, 25.937578, 53.40021, 72.79795, 25.937609, 53.39321, 72.82904, 25.93764, 53.3862, 72.860176, 25.93767, 53.379177, 72.89136, 25.9377, 53.372147, 72.922585, 25.93773, 53.365105, 72.95386, 25.937761, 53.358055, 72.985176, 25.937792, 53.35099, 73.01653, 25.937824, 53.343918, 73.04794, 25.937855, 53.336834, 73.07939, 25.937887, 53.329742, 73.110886, 25.937918, 53.32264, 73.142426, 25.937948, 53.315525, 73.174, 25.93798, 53.308403, 73.205635, 25.938013, 53.301266, 73.237305, 25.938044, 53.294125, 73.26902, 25.938076, 53.28697, 73.30078, 25.938108, 53.279804, 73.33258, 25.93814, 53.27263, 73.36443, 25.938171, 53.265446, 73.396324, 25.938204, 53.25825, 73.42825, 25.938236, 53.251045, 73.460236, 25.938269, 53.243828, 73.492256, 25.938301, 53.236603, 73.52432, 25.938334, 53.22937, 73.55643, 25.938368, 53.222122, 73.588585, 25.9384, 53.21487, 73.62077, 25.938433, 53.207603, 73.653015, 25.938465, 53.20033, 73.685295, 25.9385, 53.193043, 73.71762, 25.938532, 53.18575, 73.749985, 25.938566, 53.178444, 73.782394, 25.938599, 53.171127, 73.81485, 25.938633, 53.163803, 73.84734, 25.938665, 53.156467, 73.87988, 25.9387, 53.149124, 73.91246, 25.938734, 53.14177, 73.94508, 25.938768, 53.134403, 73.97775, 25.9388, 53.12703, 74.01046, 25.938835, 53.119644, 74.043205, 25.93887, 53.11225, 74.076004, 25.938904, 53.104847, 74.10883, 25.938938, 53.097435, 74.14171, 25.938974, 53.09001, 74.17463, 25.939009, 53.082577, 74.20759, 25.939043, 53.075134, 74.240585, 25.939077, 53.06768, 74.27363, 25.939114, 53.06022, 74.30672, 25.939148, 53.05275, 74.33984, 25.939182, 53.045265, 74.37301, 25.939219, 53.037777, 74.40622, 25.939255, 53.030273, 74.43947, 25.93929, 53.022762, 74.472755, 25.939325, 53.015244, 74.50609, 25.939362, 53.007713, 74.53946, 25.939396, 53.000175, 74.572876, 25.939432, 52.992626, 74.60633, 25.939468, 52.98507, 74.639824, 25.939505, 52.9775, 74.67336, 25.93954, 52.969925, 74.70694, 25.939577, 52.962337, 74.740555, 25.939613, 52.95474, 74.774216, 25.939651, 52.947136, 74.807915, 25.939688, 52.939518, 74.84165, 25.939724, 52.931896, 74.87543, 25.939762, 52.92426, 74.90925, 25.939798, 52.91662, 74.94311, 25.939837, 52.908966, 74.977005, 25.939873, 52.901302, 75.01095, 25.93991, 52.89363, 75.04492, 25.939949, 52.88595, 75.07894, 25.939985, 52.878258, 75.113, 25.940023, 52.87056, 75.147095, 25.940062, 52.86285, 75.18124, 25.9401, 52.855133, 75.21541, 25.940138, 52.847404, 75.249626, 25.940176, 52.83967, 75.28388, 25.940214, 52.831924, 75.31818, 25.940254, 52.82417, 75.35251, 25.940292, 52.816402, 75.38689, 25.94033, 52.80863, 75.421295, 25.940369, 52.800846, 75.45574, 25.940409, 52.793056, 75.490234, 25.940447, 52.785255, 75.524765, 25.940487, 52.777447, 75.559326, 25.940527, 52.769627, 75.59393, 25.940565, 52.7618, 75.62858, 25.940605, 52.75396, 75.66326, 25.940645, 52.746113, 75.69798, 25.940685, 52.73826, 75.73274, 25.940725, 52.730396, 75.76753, 25.940765, 52.722523, 75.80237, 25.940805, 52.714638, 75.83724, 25.940845, 52.70675, 75.872154, 25.940886, 52.69885, 75.907104, 25.940928, 52.690937, 75.94209, 25.940968, 52.683018, 75.97711, 25.94101, 52.67509, 76.01218, 25.94105, 52.667156, 76.04727, 25.941092, 52.65921, 76.08241, 25.941132, 52.651257, 76.117584, 25.941174, 52.643295, 76.1528, 25.941216, 52.635323, 76.18805, 25.941257, 52.627342, 76.223335, 25.9413, 52.619354, 76.25865, 25.941341, 52.611355, 76.294014, 25.941383, 52.603348, 76.329414, 25.941425, 52.595333, 76.364845, 25.941467, 52.587307, 76.400314, 25.94151, 52.579277, 76.43582, 25.941553, 52.57123, 76.47137, 25.941595, 52.563183, 76.50695, 25.941637, 52.555122, 76.542564, 25.94168, 52.547054, 76.57822, 25.941725, 52.53898, 76.61391, 25.941767, 52.530895, 76.649635, 25.94181, 52.5228, 76.685394, 25.941854, 52.514698, 76.72119, 25.941898, 52.506588, 76.75703, 25.941942, 52.498466, 76.79289, 25.941986, 52.49034, 76.8288, 25.94203, 52.482204, 76.86474, 25.942074, 52.474056, 76.90072, 25.942118, 52.465904, 76.93673, 25.942163, 52.45774, 76.97278, 25.942207, 52.44957, 77.00886, 25.942253, 52.44139, 77.04498, 25.942297, 52.433205, 77.08113, 25.942343, 52.425007, 77.117325, 25.942387, 52.416805, 77.15355, 25.942432, 52.408592, 77.189804, 25.942478, 52.400368, 77.2261, 25.942524, 52.39214, 77.26243, 25.94257, 52.383904, 77.29879, 25.942616, 52.375656, 77.33519, 25.942661, 52.3674, 77.37163, 25.942707, 52.35914, 77.4081, 25.942755, 52.350864, 77.444595, 25.9428, 52.342587, 77.48113, 25.942848, 52.334297, 77.5177, 25.942894, 52.326004, 77.554306, 25.942942, 52.3177, 77.59095, 25.942987, 52.309387, 77.62762, 25.943035, 52.301064, 77.66433, 25.943083, 52.292736, 77.701065, 25.94313, 52.284397, 77.73785, 25.943178, 52.276054, 77.77465, 25.943226, 52.2677, 77.81149, 25.943274, 52.25934, 77.84837, 25.943321, 52.25097, 77.885284, 25.94337, 52.24259, 77.922226, 25.943419, 52.234203, 77.9592, 25.943468, 52.22581, 77.99621, 25.943516, 52.217407, 78.03326, 25.943565, 52.209, 78.07033, 25.943613, 52.20058, 78.10744, 25.943663, 52.192154, 78.144585, 25.943712, 52.18372, 78.181755, 25.943762, 52.175278, 78.21896, 25.943811, 52.16683, 78.2562, 25.943861, 52.158367, 78.29348, 25.94391, 52.149902, 78.33079, 25.943962, 52.14143, 78.368126, 25.944012, 52.132946, 78.405495, 25.944061, 52.12446, 78.442894, 25.944113, 52.11596, 78.48033, 25.944164, 52.107456, 78.5178, 25.944214, 52.09894, 78.5553, 25.944265, 52.09042, 78.592834, 25.944317, 52.08189, 78.630394, 25.944368, 52.073357, 78.66799, 25.94442, 52.06481, 78.70562, 25.944471, 52.05626, 78.74328, 25.944523, 52.0477, 78.78097, 25.944574, 52.03913, 78.81869, 25.944628, 52.030556, 78.856445, 25.94468, 52.021973, 78.89423, 25.944733, 52.013382, 78.932045, 25.944784, 52.004784, 78.969894, 25.944838, 51.996178, 79.007774, 25.944891, 51.987564, 79.045685, 25.944942, 51.978943, 79.083626, 25.944996, 51.970314, 79.1216, 25.94505, 51.961678, 79.1596, 25.945105, 51.953033, 79.19763, 25.945158, 51.94438, 79.235695, 25.945211, 51.935722, 79.273796, 25.945265, 51.927055, 79.31192, 25.94532, 51.91838, 79.350075, 25.945374, 51.9097, 79.38826, 25.945429, 51.90101, 79.426476, 25.945484, 51.89231, 79.46472, 25.94554, 51.88361, 79.503, 25.945593, 51.874897, 79.541306, 25.945648, 51.866177, 79.57964, 25.945704, 51.857452, 79.61801, 25.94576, 51.848717, 79.65641, 25.945816, 51.839977, 79.69484, 25.945871, 51.831226, 79.73329, 25.945929, 51.82247, 79.77178, 25.945984, 51.81371, 79.810295, 25.946041, 51.80494, 79.84884, 25.946096, 51.79616, 79.88741, 25.946154, 51.787376, 79.92602, 25.94621, 51.778584, 79.964645, 25.946268, 51.769783, 80.00331, 25.946325, 51.76098, 80.042, 25.946383, 51.752163, 80.08072, 25.946442, 51.743343, 80.11947, 25.946499, 51.734512, 80.15825, 25.946556, 51.725677, 80.19705, 25.946615, 51.716835, 80.235886, 25.946672, 51.707985, 80.27475, 25.946732, 51.699127, 80.313644, 25.94679, 51.69026, 80.35256, 25.94685, 51.681393, 80.39151, 25.946909, 51.672512, 80.43049, 25.946968, 51.663628, 80.4695, 25.947027, 51.654736, 80.50853, 25.947086, 51.645836, 80.54759, 25.947147, 51.63693, 80.58668, 25.947206, 51.628017, 80.62579, 25.947268, 51.619095, 80.66494, 25.947327, 51.61017, 80.70412, 25.947388, 51.601234, 80.74332, 25.947449, 51.592293, 80.78254, 25.94751, 51.583344, 80.8218, 25.94757, 51.57439, 80.86108, 25.947632, 51.565426, 80.90039, 25.947693, 51.556458, 80.93973, 25.947754, 51.54748, 80.97909, 25.947817, 51.5385, 81.01848, 25.947878, 51.52951, 81.0579, 25.94794, 51.520515, 81.09734, 25.948002, 51.511513, 81.13682, 25.948065, 51.502502, 81.176315, 25.948128, 51.493484, 81.21584, 25.94819, 51.484463, 81.255394, 25.948254, 51.47543, 81.294975, 25.948317, 51.466393, 81.33458, 25.948381, 51.45735, 81.37421, 25.948444, 51.4483, 81.413864, 25.948507, 51.439243, 81.45355, 25.948572, 51.43018, 81.49326, 25.948637, 51.42111, 81.533, 25.9487, 51.412033, 81.57276, 25.948765, 51.40295, 81.61255, 25.94883, 51.39386, 81.65236, 25.948895, 51.38476, 81.6922, 25.94896, 51.37566, 81.73206, 25.949026, 51.36655, 81.77196, 25.949091, 51.357433, 81.811874, 25.949158, 51.34831, 81.851814, 25.949223, 51.33918, 81.891785, 25.94929, 51.330044, 81.93178, 25.949356, 51.320904, 81.971794, 25.94942, 51.311752, 82.01183, 25.949488, 51.302597, 82.0519, 25.949554, 51.293438, 82.091995, 25.949623, 51.284267, 82.13211, 25.94969, 51.275093, 82.17226, 25.949757, 51.26591, 82.212425, 25.949825, 51.256725, 82.25262, 25.949892, 51.24753, 82.29283, 25.94996, 51.23833, 82.33307, 25.95003, 51.229126, 82.37334, 25.950098, 51.219913, 82.41363, 25.950167, 51.210693, 82.45394, 25.950235, 51.20147, 82.49428, 25.950304, 51.192238, 82.53464, 25.950373, 51.183, 82.57503, 25.950443, 51.173756, 82.61544, 25.950512, 51.164505, 82.65587, 25.950583, 51.15525, 82.69633, 25.950653, 51.14599, 82.73681, 25.950722, 51.13672, 82.77731, 25.950792, 51.127445, 82.81784, 25.950863, 51.118164, 82.85839, 25.950935, 51.108875, 82.89897, 25.951006, 51.099583, 82.93957, 25.951077, 51.090282, 82.98019, 25.951149, 51.08098, 83.020836, 25.95122, 51.071667, 83.0615, 25.951292, 51.06235, 83.102196, 25.951365, 51.05303, 83.14291, 25.951437, 51.043697, 83.18365, 25.95151, 51.034363, 83.2244, 25.951582, 51.02502, 83.26518, 25.951654, 51.015675, 83.30599, 25.951727, 51.00632, 83.34682, 25.951801, 50.99696, 83.387665, 25.951874, 50.987595, 83.428535, 25.951948, 50.978226, 83.46944, 25.952023, 50.968845, 83.51035, 25.952097, 50.959465, 83.551285, 25.952171, 50.950077, 83.59225, 25.952246, 50.94068, 83.63323, 25.95232, 50.931282, 83.67423, 25.952394, 50.921875, 83.71526, 25.95247, 50.912464, 83.75631, 25.952545, 50.903046, 83.79738, 25.952621, 50.89362, 83.83847, 25.952698, 50.884193, 83.879585, 25.952774, 50.874756, 83.920715, 25.95285, 50.865314, 83.961876, 25.952927, 50.85587, 84.00305, 25.953003, 50.846416, 84.04425, 25.95308, 50.83696, 84.085464, 25.953157, 50.827496, 84.12671, 25.953234, 50.818027, 84.16797, 25.953312, 50.80855, 84.20925, 25.95339, 50.799072, 84.25055, 25.953468, 50.789585, 84.29188, 25.953547, 50.780094, 84.33322, 25.953625, 50.7706, 84.37458, 25.953703, 50.761097, 84.41597, 25.953783, 50.751587, 84.457375, 25.953861, 50.742073, 84.4988, 25.953941, 50.732555, 84.540245, 25.95402, 50.72303, 84.58171, 25.9541, 50.7135, 84.6232, 25.95418, 50.703964, 84.6647, 25.95426, 50.694424, 84.70623, 25.95434, 50.684875, 84.74777, 25.954422, 50.675327, 84.789345, 25.954502, 50.665768, 84.830925, 25.954582, 50.656204, 84.87253, 25.954664, 50.646637, 84.914154, 25.954746, 50.637066, 84.9558, 25.954828, 50.627487, 84.99746, 25.95491, 50.6179, 85.03915, 25.954992, 50.608315, 85.08085, 25.955074, 50.598717, 85.12257, 25.955156, 50.58912, 85.16431, 25.95524, 50.579514, 85.20607, 25.955322, 50.569904, 85.24784, 25.955406, 50.560287, 85.28964, 25.95549, 50.550667, 85.33146, 25.955574, 50.541042, 85.37329, 25.955658, 50.53141, 85.415146, 25.955742, 50.521774, 85.457016, 25.955826, 50.51213, 85.4989, 25.955912, 50.502487, 85.54081, 25.955996, 50.492836, 85.58273, 25.956081, 50.483177, 85.62468, 25.956167, 50.473515, 85.66664, 25.956253, 50.46385, 85.708626, 25.956339, 50.454178, 85.75062, 25.956425, 50.4445, 85.79264, 25.95651, 50.43482, 85.83467, 25.956596, 50.425133, 85.876724, 25.956684, 50.41544, 85.91879, 25.95677, 50.405743, 85.96088, 25.956858, 50.39604, 86.00298, 25.956945, 50.386333, 86.045105, 25.957033, 50.37662, 86.08724, 25.95712, 50.366905, 86.1294, 25.957209, 50.357185, 86.17158, 25.957298, 50.347458, 86.21377, 25.957386, 50.337727, 86.255974, 25.957476, 50.32799, 86.298195, 25.957565, 50.31825, 86.34044, 25.957653, 50.308502, 86.3827, 25.957743, 50.29875, 86.42497, 25.957834, 50.288998, 86.46726, 25.957924, 50.279236, 86.50957, 25.958014, 50.26947, 86.551895, 25.958105, 50.2597, 86.59424, 25.958195, 50.249928, 86.63659, 25.958286, 50.240147, 86.67896, 25.958378, 50.230366, 86.72135, 25.95847, 50.220577, 86.76376, 25.95856, 50.21078, 86.80618, 25.958652, 50.200985, 86.84862, 25.958746, 50.19118, 86.891075, 25.958838, 50.181377, 86.93354, 25.958931, 50.171562, 86.97603, 25.959023, 50.161747, 87.018524, 25.959116, 50.151928, 87.06104, 25.95921, 50.1421, 87.10358, 25.959303, 50.13227, 87.14612, 25.959398, 50.122437, 87.18868, 25.959492, 50.1126, 87.231255, 25.959587, 50.102757, 87.27385, 25.95968, 50.092907, 87.31646, 25.959776, 50.083054, 87.35908, 25.959871, 50.073196, 87.40172, 25.959967, 50.063335, 87.44437, 25.960062, 50.05347, 87.48704, 25.960157, 50.043602, 87.52972, 25.960255, 50.033726, 87.57241, 25.96035, 50.023846, 87.61512, 25.960447, 50.013966, 87.657845, 25.960545, 50.004078, 87.700584, 25.960642, 49.994183, 87.74334, 25.96074, 49.984287, 87.7861, 25.960836, 49.97439, 87.82889, 25.960936, 49.96448, 87.87168, 25.961033, 49.954575, 87.91449, 25.961132, 49.94466, 87.95731, 25.96123, 49.934742, 88.00015, 25.961329, 49.92482, 88.043, 25.961428, 49.914894, 88.08587, 25.961527, 49.904964, 88.128746, 25.961628, 49.89503, 88.17164, 25.961727, 49.885094, 88.21454, 25.961828, 49.87515, 88.257454, 25.961927, 49.865204, 88.30039, 25.962029, 49.85525, 88.34333, 25.96213, 49.8453, 88.38629, 25.96223, 49.83534, 88.42926, 25.962332, 49.825375, 88.472244, 25.962435, 49.81541, 88.51524, 25.962536, 49.80544, 88.55825, 25.962639, 49.795464, 88.60127, 25.962742, 49.785484, 88.6443, 25.962845, 49.7755, 88.687355, 25.962948, 49.765514, 88.73041, 25.96305, 49.755524, 88.77348, 25.963154, 49.74553, 88.81657, 25.963259, 49.735527, 88.859665, 25.963362, 49.725525, 88.90277, 25.963467, 49.71552, 88.94589, 25.963572, 49.70551, 88.98902, 25.963676, 49.695496, 89.032166, 25.963781, 49.685474, 89.075325, 25.963886, 49.675453, 89.11849, 25.963993, 49.66543, 89.16167, 25.964098, 49.6554, 89.20486, 25.964205, 49.645367, 89.24806, 25.964312, 49.635326, 89.291275, 25.964418, 49.625286, 89.3345, 25.964525, 49.615242, 89.37774, 25.964632, 49.605194, 89.42098, 25.964739, 49.595142, 89.46424, 25.964848, 49.585087, 89.507515, 25.964956, 49.575027, 89.5508, 25.965063, 49.564964, 89.594086, 25.965172, 49.554897, 89.63739, 25.96528, 49.544827, 89.6807, 25.965391, 49.53475, 89.72402, 25.9655, 49.524673, 89.76736, 25.96561, 49.51459, 89.8107, 25.96572, 49.50451, 89.85406, 25.96583, 49.49442, 89.89742, 25.96594, 49.48433, 89.940796, 25.966051, 49.47423, 89.984184, 25.966162, 49.464134, 90.02758, 25.966274, 49.454033, 90.070984, 25.966385, 49.443924, 90.1144, 25.966497, 49.433815, 90.15783, 25.96661, 49.423702, 90.20126, 25.966722, 49.413586, 90.244705, 25.966835, 49.40347, 90.28816, 25.966948, 49.393345, 90.33163, 25.96706, 49.383217, 90.3751, 25.967175, 49.37309, 90.41858, 25.967287, 49.362957, 90.462074, 25.967402, 49.352818, 90.50558, 25.967516, 49.342678, 90.54909, 25.96763, 49.332535, 90.592606, 25.967747, 49.322388, 90.63613, 25.967861, 49.31224, 90.67967, 25.967978, 49.302086, 90.72322, 25.968092, 49.29193, 90.76677, 25.968208, 49.281773, 90.81033, 25.968325, 49.27161, 90.85391, 25.968441, 49.261444, 90.89749, 25.968557, 49.251274, 90.94108, 25.968676, 49.241104, 90.98468, 25.968792, 49.230927, 91.02828, 25.96891, 49.22075, 91.0719, 25.969028, 49.210567, 91.11552, 25.969147, 49.200382, 91.15915, 25.969265, 49.190197, 91.20279, 25.969385, 49.180004, 91.24643, 25.969503, 49.16981, 91.290085, 25.969624, 49.159615, 91.33375, 25.969742, 49.149414, 91.37742, 25.969862, 49.13921, 91.4211, 25.969982, 49.129005, 91.464775, 25.970104, 49.118797, 91.50847, 25.970224, 49.108585, 91.55217, 25.970346, 49.09837, 91.59588, 25.970467, 49.088154, 91.63959, 25.970589, 49.07793, 91.68331, 25.97071, 49.067707, 91.727036, 25.970833, 49.057484, 91.77077, 25.970955, 49.047253, 91.814514, 25.971079, 49.03702, 91.85826, 25.9712, 49.026787, 91.902016, 25.971325, 49.01655, 91.94578, 25.971449, 49.006306, 91.98954, 25.971573, 48.996063, 92.03332, 25.971697, 48.985817, 92.077095, 25.971823, 48.97557, 92.12089, 25.971947, 48.965317, 92.16468, 25.972073, 48.955063, 92.20848, 25.972198, 48.944805, 92.25228, 25.972322, 48.934547, 92.2961, 25.97245, 48.924282, 92.33991, 25.972576, 48.91402, 92.383736, 25.972702, 48.90375, 92.42757, 25.97283, 48.893482, 92.4714, 25.972958, 48.88321, 92.515236, 25.973083, 48.872932, 92.55908, 25.973211, 48.86265, 92.602936, 25.973341, 48.85237, 92.64679, 25.973469, 48.84209, 92.69065, 25.973598, 48.831802, 92.73452, 25.973726, 48.821514, 92.7784, 25.973856, 48.811226, 92.82227, 25.973986, 48.80093, 92.86615, 25.974115, 48.790634, 92.91004, 25.974245, 48.780334, 92.95393, 25.974377, 48.770035, 92.997826, 25.974508, 48.75973, 93.041725, 25.974638, 48.749428, 93.08563, 25.97477, 48.739117, 93.12955, 25.974901, 48.72881, 93.17346, 25.975035, 48.718494, 93.21738, 25.975166, 48.70818, 93.2613, 25.975298, 48.69786, 93.30523, 25.975431, 48.687542, 93.34916, 25.975565, 48.67722, 93.3931, 25.975698, 48.666897, 93.437035, 25.975832, 48.65657, 93.48098, 25.975967, 48.64624, 93.524925, 25.9761, 48.63591, 93.56888, 25.976236, 48.625576, 93.61283, 25.976372, 48.61524, 93.65679, 25.976507, 48.6049, 93.70075, 25.976643, 48.594563, 93.74471, 25.976778, 48.584217, 93.78868, 25.976915, 48.573875, 93.83266, 25.97705, 48.563526, 93.87663, 25.977188, 48.55318, 93.92061, 25.977325, 48.542828, 93.964584, 25.977463, 48.532475, 94.00857, 25.977602, 48.52212, 94.05256, 25.97774, 48.511765, 94.09655, 25.977879, 48.501404, 94.14054, 25.978016, 48.491043, 94.18453, 25.978155, 48.48068, 94.22853, 25.978296, 48.470314, 94.27253, 25.978436, 48.459946, 94.31653, 25.978575, 48.449577, 94.360535, 25.978716, 48.439205, 94.40454, 25.978857, 48.428833, 94.44855, 25.978998, 48.418457, 94.49256, 25.97914, 48.40808, 94.536575, 25.97928, 48.397705, 94.58059, 25.979422, 48.38732, 94.6246, 25.979565, 48.37694, 94.66862, 25.979708, 48.366554, 94.71264, 25.97985, 48.35617, 94.75666, 25.979994, 48.345783, 94.80068, 25.980137, 48.335392, 94.84471, 25.98028, 48.325, 94.88873, 25.980425, 48.314606, 94.93276, 25.98057, 48.30421, 94.97679, 25.980715, 48.293816, 95.02082, 25.98086, 48.283417, 95.06485, 25.981005, 48.273014, 95.10888, 25.981152, 48.262615, 95.15291, 25.981297, 48.25221, 95.196945, 25.981443, 48.241806, 95.240974, 25.98159, 48.2314, 95.28501, 25.981737, 48.22099, 95.32904, 25.981884, 48.21058, 95.37308, 25.982033, 48.20017, 95.417114, 25.98218, 48.189754, 95.46115, 25.982328, 48.17934, 95.50519, 25.982477, 48.168922, 95.549225, 25.982626, 48.158504, 95.593254, 25.982777, 48.148083, 95.63729, 25.982925, 48.137665, 95.68133, 25.983076, 48.12724, 95.725365, 25.983225, 48.116817, 95.7694, 25.983376, 48.10639, 95.81344, 25.983528, 48.095963, 95.857475, 25.983679, 48.085537, 95.901505, 25.98383, 48.075108, 95.94554, 25.983982, 48.064674, 95.98957, 25.984135, 48.05424, 96.03361, 25.984287, 48.043808, 96.07764, 25.98444, 48.033375, 96.12167, 25.984594, 48.022938, 96.1657, 25.984747, 48.012497, 96.20973, 25.984901, 48.00206, 96.25375, 25.985056, 47.99162, 96.29778, 25.98521, 47.98118, 96.34181, 25.985365, 47.970734, 96.38583, 25.98552, 47.96029, 96.429855, 25.985676, 47.949844, 96.47388, 25.985832, 47.939396, 96.5179, 25.985989, 47.928947, 96.56191, 25.986145, 47.9185, 96.605934, 25.986301, 47.90805, 96.64995, 25.98646, 47.8976, 96.69396, 25.986616, 47.887146, 96.73797, 25.986774, 47.87669, 96.78198, 25.986933, 47.866238, 96.82599, 25.987091, 47.85578, 96.86999, 25.987251, 47.845325, 96.913994, 25.98741, 47.834866, 96.95799, 25.98757, 47.824406, 97.00199, 25.98773, 47.813946, 97.04598, 25.98789, 47.803486, 97.08997, 25.98805, 47.793022, 97.133965, 25.98821, 47.78256, 97.177956, 25.988373, 47.772095, 97.22194, 25.988535, 47.76163, 97.265915, 25.988697, 47.751163, 97.3099, 25.98886, 47.7407, 97.353874, 25.989021, 47.73023, 97.39784, 25.989183, 47.71976, 97.44181, 25.989347, 47.709293, 97.48578, 25.989511, 47.698822, 97.52974, 25.989676, 47.68835, 97.5737, 25.98984, 47.67788, 97.61765, 25.990005, 47.667404, 97.661606, 25.99017, 47.656933, 97.70555, 25.990335, 47.646458, 97.7495, 25.990501, 47.635983, 97.793434, 25.990667, 47.625507, 97.83737, 25.990833, 47.61503, 97.8813, 25.991001, 47.604553, 97.92523, 25.991167, 47.594074, 97.969154, 25.991335, 47.583595, 98.01308, 25.991503, 47.573116, 98.05699, 25.99167, 47.562634, 98.1009, 25.99184, 47.552155, 98.144806, 25.992008, 47.54167, 98.18871, 25.992178, 47.531193, 98.232605, 25.992348, 47.52071, 98.2765, 25.992517, 47.510223, 98.32039, 25.992687, 47.49974, 98.36427, 25.992859, 47.489258, 98.40815, 25.99303, 47.47877, 98.45202, 25.9932, 47.46829, 98.49589, 25.993372, 47.4578, 98.53975, 25.993546, 47.447315, 98.58361, 25.993717, 47.43683, 98.627464, 25.99389, 47.426342, 98.67131, 25.994062, 47.41585, 98.71515, 25.994236, 47.405365, 98.75899, 25.994411, 47.394875, 98.80281, 25.994585, 47.384388, 98.846634, 25.994759, 47.373898, 98.89046, 25.994934, 47.363407, 98.934265, 25.99511, 47.352917, 98.97807, 25.995285, 47.34243, 99.02187, 25.99546, 47.331936, 99.06567, 25.995638, 47.321445, 99.10946, 25.995815, 47.310955, 99.15324, 25.99599, 47.300465, 99.197014, 25.996168, 47.28997, 99.24078, 25.996347, 47.27948, 99.284546, 25.996525, 47.26899, 99.3283, 25.996704, 47.258495, 99.37205, 25.996881, 47.248, 99.415794, 25.99706, 47.23751, 99.459526, 25.997242, 47.227016, 99.50326, 25.997421, 47.216522, 99.54698, 25.9976, 47.20603, 99.59069, 25.997782, 47.195538, 99.6344, 25.997963, 47.185043, 99.6781, 25.998144, 47.17455, 99.721794, 25.998325, 47.16406, 99.76548, 25.998508, 47.153564, 99.80916, 25.998692, 47.14307, 99.85283, 25.998875, 47.132576, 99.89649, 25.999058, 47.12208, 99.94015, 25.99924, 47.111588, 99.983795, 25.999424, 47.101093, 100.02743, 25.999609, 47.090603, 100.07106, 25.999794, 47.08011, 100.114685, 25.999979, 47.069614, 100.1583, 26.000164, 47.05912, 100.20191, 26.000349, 47.048626, 100.24551, 26.000536, 47.038136, 100.2891, 26.000723, 47.02764, 100.33268, 26.00091, 47.017147, 100.37625, 26.001097, 47.006657, 100.419815, 26.001284, 46.996162, 100.46338, 26.001472, 46.985672, 100.50692, 26.001661, 46.975178, 100.55046, 26.00185, 46.964687, 100.593994, 26.002039, 46.954193, 100.63751, 26.002228, 46.943703, 100.68102, 26.002419, 46.933212, 100.724525, 26.00261, 46.92272, 100.76802, 26.0028, 46.91223, 100.81151, 26.00299, 46.90174, 100.85498, 26.003181, 46.89125, 100.898445, 26.003374, 46.88076, 100.9419, 26.003565, 46.870274, 100.98535, 26.003757, 46.859783, 101.028786, 26.00395, 46.849297, 101.07221, 26.004145, 46.838806, 101.11563, 26.004337, 46.82832, 101.159035, 26.004532, 46.817833, 101.20244, 26.004726, 46.807346, 101.24582, 26.004921, 46.79686, 101.2892, 26.005116, 46.786373, 101.332565, 26.005312, 46.775887, 101.37592, 26.005507, 46.765404, 101.419266, 26.005703, 46.75492, 101.46261, 26.005901, 46.744434, 101.50593, 26.006098, 46.73395, 101.54925, 26.006294, 46.72347, 101.592545, 26.006493, 46.71299, 101.63584, 26.006691, 46.702507, 101.67912, 26.00689, 46.692028, 101.7224, 26.007088, 46.681545, 101.765656, 26.007288, 46.671066, 101.80891, 26.007488, 46.660587, 101.85214, 26.007689, 46.650112, 101.89537, 26.007889, 46.639633, 101.93858, 26.00809, 46.629158, 101.98179, 26.008291, 46.618683, 102.02498, 26.008492, 46.608208, 102.06816, 26.008694, 46.597733, 102.111336, 26.008896, 46.587257, 102.15449, 26.0091, 46.576786, 102.19764, 26.009302, 46.566315, 102.24077, 26.009506, 46.555843, 102.28389, 26.00971, 46.545372, 102.327, 26.009914, 46.534904, 102.3701, 26.010118, 46.524437, 102.413185, 26.010324, 46.51397, 102.45626, 26.01053, 46.5035, 102.49932, 26.010736, 46.493034, 102.542366, 26.010942, 46.48257, 102.5854, 26.011148, 46.472107, 102.628426, 26.011356, 46.461643, 102.67144, 26.011564, 46.451183, 102.71444, 26.011772, 46.44072, 102.75742, 26.01198, 46.43026, 102.80039, 26.012188, 46.419804, 102.84335, 26.012398, 46.409344, 102.8863, 26.012608, 46.398888, 102.92924, 26.012817, 46.38843, 102.97215, 26.013027, 46.37798, 103.01506, 26.013237, 46.367523, 103.05795, 26.013449, 46.35707, 103.10084, 26.01366, 46.346622, 103.1437, 26.013872, 46.33617, 103.186554, 26.014084, 46.32572, 103.22939, 26.014297, 46.315273, 103.27222, 26.01451, 46.30483, 103.31503, 26.014723, 46.294384, 103.35783, 26.014936, 46.28394, 103.40061, 26.015152, 46.273495, 103.44338, 26.015366, 46.263054, 103.48614, 26.015581, 46.252613, 103.52888, 26.015797, 46.242176, 103.5716, 26.016012, 46.23174, 103.61432, 26.016228, 46.221302, 103.65701, 26.016445, 46.21087, 103.6997, 26.016663, 46.20043, 103.74237, 26.01688, 46.190002, 103.78502, 26.017097, 46.17957, 103.82766, 26.017315, 46.16914, 103.870285, 26.017534, 46.158714, 103.912895, 26.017754, 46.148285, 103.95549, 26.017973, 46.137863, 103.99807, 26.018192, 46.127438, 104.040634, 26.018414, 46.117016, 104.08318, 26.018633, 46.106594, 104.12572, 26.018854, 46.096176, 104.168236, 26.019075, 46.08576, 104.21074, 26.019299, 46.07534, 104.25322, 26.01952, 46.064926, 104.29569, 26.019743, 46.054516, 104.33815, 26.019966, 46.0441, 104.38059, 26.02019, 46.033695, 104.42301, 26.020414, 46.023285, 104.46542, 26.020638, 46.01288, 104.50781, 26.020863, 46.002476, 104.550186, 26.021088, 45.99207, 104.59255, 26.021313, 45.98167, 104.634895, 26.02154, 45.971268, 104.677216, 26.021767, 45.960873, 104.71953, 26.021994, 45.950474, 104.761826, 26.02222, 45.94008, 104.8041, 26.022448, 45.929688, 104.84636, 26.022676, 45.919296, 104.8886, 26.022903, 45.90891, 104.93083, 26.023132, 45.89852, 104.973045, 26.023363, 45.888134, 105.015236, 26.023592, 45.87775, 105.05741, 26.023823, 45.867367, 105.09957, 26.024054, 45.856987, 105.141716, 26.024284, 45.84661, 105.18384, 26.024515, 45.836235, 105.225945, 26.024746, 45.82586, 105.268036, 26.024979, 45.815487, 105.310104, 26.025211, 45.805115, 105.35216, 26.025444, 45.794746, 105.394196, 26.025679, 45.78438, 105.43622, 26.025911, 45.774017, 105.47822, 26.026146, 45.763653, 105.5202, 26.02638, 45.753292, 105.562164, 26.026617, 45.742935, 105.60411, 26.026852, 45.73258, 105.64604, 26.027088, 45.722225, 105.68795, 26.027325, 45.711872, 105.72984, 26.027561, 45.701523, 105.77172, 26.027798, 45.691174, 105.813576, 26.028036, 45.68083, 105.855415, 26.028275, 45.670483, 105.89723, 26.028513, 45.66014, 105.939026, 26.028751, 45.649803, 105.98081, 26.02899, 45.639465, 106.022575, 26.02923, 45.629128, 106.064316, 26.02947, 45.618797, 106.10604, 26.02971, 45.608467, 106.14774, 26.029953, 45.598137, 106.18943, 26.030193, 45.58781, 106.231094, 26.030436, 45.577488, 106.27274, 26.030678, 45.567165, 106.31437, 26.03092, 45.556847, 106.35598, 26.031164, 45.54653, 106.39757, 26.031408, 45.536217, 106.43913, 26.031652, 45.5259, 106.48068, 26.031897, 45.515594, 106.52221, 26.03214, 45.505287, 106.56372, 26.032387, 45.49498, 106.60521, 26.032633, 45.48468, 106.64668, 26.032879, 45.474377, 106.68813, 26.033125, 45.46408, 106.72956, 26.033373, 45.453785, 106.770966, 26.033619, 45.443493, 106.812355, 26.033867, 45.4332, 106.85372, 26.034117, 45.422916, 106.89507, 26.034365, 45.41263, 106.93639, 26.034615, 45.402348, 106.9777, 26.034864, 45.392067, 107.01899, 26.035114, 45.38179, 107.06025, 26.035364, 45.371513, 107.101494, 26.035616, 45.36124, 107.142715, 26.035866, 45.35097, 107.18392, 26.03612, 45.340706, 107.2251, 26.036371, 45.33044, 107.26626, 26.036623, 45.32018, 107.307396, 26.036877, 45.30992, 107.34851, 26.03713, 45.299664, 107.3896, 26.037384, 45.28941, 107.43068, 26.03764, 45.27916, 107.47173, 26.037893, 45.268913, 107.512764, 26.038149, 45.258667, 107.55377, 26.038404, 45.248425, 107.59476, 26.038662, 45.238186, 107.63572, 26.038918, 45.227947, 107.67666, 26.039175, 45.217712, 107.71758, 26.039433, 45.20748, 107.75848, 26.03969, 45.197254, 107.799355, 26.03995, 45.187027, 107.84021, 26.040207, 45.176804, 107.881035, 26.040466, 45.166584, 107.921844, 26.040728, 45.15637, 107.96263, 26.040987, 45.146156, 108.003395, 26.041248, 45.135944, 108.044136, 26.04151, 45.125736, 108.084854, 26.04177, 45.115532, 108.12555, 26.042032, 45.105328, 108.16622, 26.042295, 45.09513, 108.20687, 26.042557, 45.084934, 108.24749, 26.042822, 45.07474, 108.28809, 26.043085, 45.064552, 108.328674, 26.043348, 45.054363, 108.36923, 26.043613, 45.04418, 108.40976, 26.043879, 45.034, 108.45027, 26.044144, 45.023823, 108.49075, 26.04441, 45.01365, 108.53122, 26.044678, 45.00348, 108.571655, 26.044945, 44.99331, 108.61207, 26.045212, 44.983143, 108.65246, 26.045479, 44.972984, 108.692825, 26.045748, 44.962826, 108.73316, 26.046017, 44.95267, 108.77348, 26.046286, 44.942516, 108.813774, 26.046555, 44.93237, 108.85404, 26.046825, 44.922222, 108.89429, 26.047096, 44.912083, 108.93451, 26.047367, 44.901943, 108.97471, 26.047638, 44.891808, 109.01488, 26.04791, 44.881676, 109.05502, 26.048182, 44.871548, 109.095146, 26.048454, 44.86142, 109.140816, 26.048767, 44.84989, 109.19856, 26.049162, 44.835308, 109.256256, 26.049557, 44.820732, 109.313896, 26.049953, 44.806164, 109.37149, 26.050352, 44.791603, 109.42903, 26.05075, 44.777046, 109.48652, 26.05115, 44.7625, 109.54395, 26.05155, 44.74796, 109.60134, 26.051952, 44.733425, 109.65867, 26.052355, 44.7189, 109.71596, 26.05276, 44.704376, 109.773186, 26.053165, 44.689865, 109.83037, 26.053572, 44.675358, 109.887505, 26.053978, 44.66086, 109.94459, 26.054386, 44.646366, 110.00162, 26.054796, 44.63188, 110.05859, 26.055208, 44.6174, 110.115524, 26.05562, 44.602932, 110.17241, 26.056032, 44.588467, 110.22924, 26.056448, 44.57401, 110.28602, 26.056864, 44.559555, 110.34275, 26.05728, 44.545113, 110.39943, 26.0577, 44.530674, 110.45606, 26.058119, 44.516243, 110.51265, 26.058538, 44.501816, 110.569176, 26.058962, 44.4874, 110.62566, 26.059385, 44.47299, 110.6821, 26.05981, 44.458584, 110.73849, 26.060236, 44.444187, 110.79482, 26.060663, 44.429794, 110.851105, 26.061092, 44.415413, 110.90735, 26.061523, 44.401035, 110.96354, 26.061954, 44.38666, 111.01968, 26.06239, 44.3723, 111.075775, 26.062824, 44.35794, 111.13182, 26.06326, 44.34359, 111.18781, 26.063698, 44.329243, 111.24377, 26.064137, 44.314907, 111.29967, 26.064577, 44.300575, 111.355515, 26.06502, 44.286247, 111.41132, 26.065464, 44.27193, 111.46708, 26.065908, 44.257618, 111.52279, 26.066355, 44.243313, 111.57845, 26.066805, 44.229015, 111.63406, 26.067255, 44.21472, 111.68963, 26.067707, 44.200436, 111.74515, 26.06816, 44.186153, 111.80062, 26.068615, 44.171883, 111.85605, 26.06907, 44.157616, 111.91143, 26.06953, 44.143353, 111.96676, 26.06999, 44.1291, 112.02204, 26.070452, 44.114853, 112.07728, 26.070915, 44.10061, 112.13247, 26.07138, 44.086376, 112.187614, 26.071848, 44.072147, 112.242714, 26.072317, 44.057922, 112.29777, 26.072786, 44.04371, 112.352776, 26.07326, 44.0295, 112.40774, 26.073734, 44.015293, 112.46265, 26.07421, 44.001095, 112.51752, 26.074688, 43.986904, 112.57234, 26.075167, 43.97272, 112.62712, 26.07565, 43.95854, 112.68185, 26.076132, 43.94437, 112.736534, 26.076618, 43.930202, 112.791176, 26.077106, 43.916042, 112.84577, 26.077595, 43.901886, 112.90032, 26.078087, 43.88774, 112.95483, 26.078579, 43.873596, 113.009285, 26.079075, 43.859463, 113.0637, 26.079573, 43.845333, 113.11807, 26.08007, 43.831207, 113.17239, 26.080572, 43.817093, 113.22668, 26.081076, 43.80298, 113.280914, 26.081581, 43.788876, 113.335106, 26.082088, 43.774776, 113.38925, 26.082598, 43.76068, 113.44336, 26.08311, 43.746593, 113.49741, 26.083624, 43.732513, 113.55143, 26.08414, 43.718437, 113.6054, 26.084658, 43.70437, 113.65933, 26.085178, 43.690304, 113.71321, 26.085701, 43.676247, 113.76705, 26.086226, 43.662197, 113.820854, 26.086752, 43.64815, 113.8746, 26.087282, 43.63411, 113.928314, 26.087812, 43.62008, 113.98198, 26.088346, 43.60605, 114.03561, 26.088882, 43.592026, 114.08919, 26.08942, 43.57801, 114.14272, 26.089962, 43.564, 114.19622, 26.090504, 43.549995, 114.24967, 26.09105, 43.535995, 114.303085, 26.091597, 43.522003, 114.35645, 26.092146, 43.508015, 114.409775, 26.0927, 43.494034, 114.46306, 26.093254, 43.48006, 114.5163, 26.093811, 43.466087, 114.569496, 26.09437, 43.452126, 114.62266, 26.094933, 43.438168, 114.675766, 26.095497, 43.424213, 114.72884, 26.096064, 43.410267, 114.781876, 26.096632, 43.396324, 114.83486, 26.097204, 43.38239, 114.88781, 26.097778, 43.368458, 114.94072, 26.098356, 43.354534, 114.99358, 26.098936, 43.340614, 115.0464, 26.099518, 43.326702, 115.09919, 26.100101, 43.312794, 115.15193, 26.100689, 43.29889, 115.20463, 26.101278, 43.284992, 115.25729, 26.101871, 43.271103, 115.309906, 26.102467, 43.257217, 115.36249, 26.103064, 43.243336, 115.41502, 26.103664, 43.22946, 115.46752, 26.104267, 43.21559, 115.51998, 26.104874, 43.20173, 115.572395, 26.105482, 43.18787, 115.62478, 26.106094, 43.174015, 115.67711, 26.106709, 43.160168, 115.72941, 26.107325, 43.146328, 115.78167, 26.107944, 43.132492, 115.833885, 26.108566, 43.11866, 115.88606, 26.109192, 43.10483, 115.9382, 26.10982, 43.09101, 115.990295, 26.11045, 43.077198, 116.04236, 26.111084, 43.06339, 116.094376, 26.111721, 43.049583, 116.14636, 26.11236, 43.035786, 116.1983, 26.113003, 43.021988, 116.250206, 26.113647, 43.0082, 116.30207, 26.114296, 42.99442, 116.3539, 26.114946, 42.98064, 116.405685, 26.1156, 42.966866, 116.45743, 26.116259, 42.9531, 116.50914, 26.116919, 42.939335, 116.560814, 26.11758, 42.92558, 116.61244, 26.118246, 42.911827, 116.66404, 26.118916, 42.89808, 116.7156, 26.119589, 42.88434, 116.76712, 26.120264, 42.8706, 116.818596, 26.120941, 42.85687, 116.87004, 26.121622, 42.843143, 116.92145, 26.122307, 42.829422, 116.97282, 26.122995, 42.815704, 117.02415, 26.123686, 42.801994, 117.07544, 26.12438, 42.78829, 117.1267, 26.125076, 42.774586, 117.17792, 26.125778, 42.76089, 117.2291, 26.12648, 42.7472, 117.28024, 26.127188, 42.733513, 117.33135, 26.127897, 42.719833, 117.38242, 26.12861, 42.706158, 117.43346, 26.129328, 42.692486, 117.48446, 26.130047, 42.678818, 117.53542, 26.13077, 42.665157, 117.58635, 26.131496, 42.6515, 117.63724, 26.132225, 42.63785, 117.68809, 26.13296, 42.624203, 117.73891, 26.133696, 42.61056, 117.78969, 26.134436, 42.596924, 117.84043, 26.135178, 42.583294, 117.89114, 26.135925, 42.569668, 117.94182, 26.136675, 42.556046, 117.992455, 26.137428, 42.542427, 118.04306, 26.138186, 42.528812, 118.09362, 26.138945, 42.515205, 118.14416, 26.13971, 42.501602, 118.19466, 26.140476, 42.488007, 118.24512, 26.141247, 42.47441, 118.29554, 26.142021, 42.460823, 118.34593, 26.1428, 42.44724, 118.39629, 26.14358, 42.43366, 118.44662, 26.144365, 42.420082, 118.4969, 26.145153, 42.406513, 118.54716, 26.145947, 42.39295, 118.597374, 26.146742, 42.379387, 118.64756, 26.147541, 42.36583, 118.69771, 26.148344, 42.35228, 118.747826, 26.14915, 42.338734, 118.79791, 26.149961, 42.32519, 118.84796, 26.150776, 42.311653, 118.89797, 26.151592, 42.29812, 118.94795, 26.152414, 42.28459, 118.9979, 26.15324, 42.271065, 119.04782, 26.154068, 42.257545, 119.0977, 26.154902, 42.24403, 119.147545, 26.155737, 42.230522, 119.197365, 26.156578, 42.217014, 119.24714, 26.157423, 42.203514, 119.29689, 26.15827, 42.190014, 119.3466, 26.159122, 42.17652, 119.396286, 26.159977, 42.163036, 119.44594, 26.160837, 42.14955, 119.49556, 26.161701, 42.13607, 119.54514, 26.162567, 42.122597, 119.594696, 26.163439, 42.109123, 119.64421, 26.164314, 42.095657, 119.6937, 26.165194, 42.082195, 119.74316, 26.166077, 42.068737, 119.79258, 26.166964, 42.055286, 119.84197, 26.167854, 42.041836, 119.891335, 26.168749, 42.028393, 119.94067, 26.16965, 42.01495, 119.98996, 26.170551, 42.001514, 120.03922, 26.17146, 41.988083, 120.08846, 26.172369, 41.974655, 120.137665, 26.173285, 41.96123, 120.18684, 26.174204, 41.94781, 120.23598, 26.175129, 41.934395, 120.28508, 26.176056, 41.920986, 120.33416, 26.176989, 41.907578, 120.38321, 26.177923, 41.894176, 120.43223, 26.178864, 41.880775, 120.48122, 26.179808, 41.867382, 120.53017, 26.180758, 41.853992, 120.579094, 26.18171, 41.840607, 120.62799, 26.182667, 41.82722, 120.67686, 26.183628, 41.813843, 120.72569, 26.184593, 41.800472, 120.7745, 26.185564, 41.7871, 120.82327, 26.186537, 41.773735, 120.87202, 26.187515, 41.760372, 120.92073, 26.188498, 41.747013, 120.96941, 26.189486, 41.73366, 121.018074, 26.190477, 41.72031, 121.066696, 26.191473, 41.706963, 121.115295, 26.192472, 41.693623, 121.163864, 26.193478, 41.680283, 121.2124, 26.194487, 41.66695, 121.26092, 26.1955, 41.653618, 121.309395, 26.196518, 41.640293, 121.35785, 26.19754, 41.62697, 121.40627, 26.198568, 41.61365, 121.454666, 26.199598, 41.600334, 121.50304, 26.200634, 41.587025, 121.55137, 26.201675, 41.57372, 121.59968, 26.20272, 41.560413, 121.647964, 26.20377, 41.547115, 121.69621, 26.204824, 41.533817, 121.74444, 26.205883, 41.520527, 121.79264, 26.206945, 41.507236, 121.840805, 26.208014, 41.493954, 121.888954, 26.209085, 41.48067, 121.937065, 26.210163, 41.467396, 121.98515, 26.211245, 41.45412, 122.03321, 26.212332, 41.440853, 122.081245, 26.213423, 41.427586, 122.12925, 26.21452, 41.41432, 122.17722, 26.21562, 41.401062, 122.225174, 26.216724, 41.38781, 122.2731, 26.217834, 41.374557, 122.321, 26.21895, 41.36131, 122.368866, 26.22007, 41.348064, 122.41671, 26.221193, 41.334824, 122.46452, 26.222322, 41.321587, 122.512314, 26.223457, 41.308353, 122.56008, 26.224596, 41.295124, 122.60782, 26.22574, 41.281895, 122.65553, 26.226889, 41.268673, 122.70322, 26.228043, 41.25545, 122.75088, 26.2292, 41.242237, 122.79851, 26.230364, 41.229023, 122.846115, 26.231533, 41.215813, 122.8937, 26.232706, 41.20261, 122.94125, 26.233885, 41.189407, 122.98879, 26.235067, 41.17621, 123.03629, 26.236256, 41.16301, 123.08378, 26.23745, 41.14982, 123.13123, 26.238647, 41.13663, 123.178665, 26.239851, 41.123444, 123.22607, 26.24106, 41.11026, 123.273445, 26.242273, 41.097084, 123.3208, 26.243492, 41.083908, 123.36813, 26.244715, 41.070736, 123.41544, 26.245945, 41.057568, 123.46272, 26.247177, 41.0444, 123.50998, 26.248417, 41.03124, 123.55722, 26.24966, 41.018078, 123.60442, 26.250912, 41.00492, 123.65161, 26.252165, 40.991768, 123.69878, 26.253426, 40.97862, 123.74591, 26.25469, 40.965473, 123.79302, 26.25596, 40.95233, 123.84012, 26.257236, 40.93919, 123.887184, 26.258516, 40.926052, 123.93423, 26.259804, 40.912918, 123.98125, 26.261095, 40.899788, 124.028244, 26.262392, 40.88666, 124.07522, 26.263693, 40.873535, 124.12216, 26.265001, 40.860416, 124.16909, 26.266314, 40.847298, 124.215996, 26.267632, 40.834183, 124.26288, 26.268955, 40.821068, 124.30974, 26.270285, 40.80796, 124.356575, 26.271618, 40.794853, 124.40339, 26.272959, 40.78175, 124.45018, 26.274303, 40.76865, 124.49695, 26.275654, 40.755554, 124.54369, 26.277012, 40.74246, 124.59042, 26.278372, 40.729366, 124.63712, 26.27974, 40.716278, 124.68381, 26.281113, 40.703194, 124.73047, 26.282492, 40.69011, 124.7771, 26.283875, 40.677032, 124.82372, 26.285265, 40.663956, 124.870316, 26.28666, 40.65088, 124.916885, 26.28806, 40.63781, 124.96344, 26.289467, 40.62474, 125.00997, 26.290878, 40.611675, 125.05648, 26.292295, 40.598614, 125.10297, 26.293718, 40.585552, 125.14944, 26.295149, 40.572495, 125.195885, 26.296583, 40.55944, 125.24231, 26.298023, 40.54639, 125.28872, 26.299469, 40.53334, 125.3351, 26.30092, 40.520294, 125.38146, 26.302378, 40.50725, 125.42781, 26.303843, 40.49421, 125.47414, 26.305311, 40.48117, 125.52044, 26.306786, 40.468136, 125.56673, 26.308266, 40.455105, 125.61299, 26.309753, 40.442074, 125.65923, 26.311245, 40.429047, 125.70546, 26.312744, 40.41602, 125.75166, 26.314249, 40.403, 125.79785, 26.315758, 40.38998, 125.84402, 26.317274, 40.37696, 125.89016, 26.318796, 40.363945, 125.93629, 26.320324, 40.350933, 125.9824, 26.321857, 40.337925, 126.02849, 26.323397, 40.324917, 126.07456, 26.324944, 40.311913, 126.12061, 26.326494, 40.298912, 126.16664, 26.328053, 40.28591, 126.21266, 26.329617, 40.272915, 126.25865, 26.331186, 40.259922, 126.304634, 26.332762, 40.24693, 126.35059, 26.334345, 40.23394, 126.39653, 26.335932, 40.22095, 126.44246, 26.337526, 40.207966, 126.488365, 26.339127, 40.194984, 126.53425, 26.340733, 40.182003, 126.58012, 26.342346, 40.169025, 126.62597, 26.343966, 40.156048, 126.67181, 26.34559, 40.143078, 126.71762, 26.347221, 40.130104, 126.76342, 26.348858, 40.117138, 126.809204, 26.350502, 40.10417, 126.854965, 26.352152, 40.091206, 126.90071, 26.353807, 40.078243, 126.94644, 26.35547, 40.065285, 126.99216, 26.35714, 40.052326, 127.03786, 26.358814, 40.03937, 127.083534, 26.360495, 40.02642, 127.129196, 26.362183, 40.01347, 127.17484, 26.363876, 40.00052, 127.220474, 26.365578, 39.98757, 127.26609, 26.367285, 39.97463, 127.31169, 26.368998, 39.961685, 127.35727, 26.370716, 39.948746, 127.40283, 26.372442, 39.93581, 127.44839, 26.374176, 39.922874, 127.49392, 26.375914, 39.90994, 127.53944, 26.377659, 39.897007, 127.58494, 26.379412, 39.88408, 127.630424, 26.38117, 39.87115, 127.675896, 26.382935, 39.858223, 127.72135, 26.384706, 39.8453, 127.76679, 26.386484, 39.83238, 127.81222, 26.388268, 39.819458, 127.857635, 26.390059, 39.80654, 127.90303, 26.391857, 39.793625, 127.94841, 26.393661, 39.780712, 127.993774, 26.395472, 39.7678, 128.03912, 26.39729, 39.75489, 128.08446, 26.399115, 39.74198, 128.12979, 26.400946, 39.729076, 128.1751, 26.402782, 39.71617, 128.22038, 26.404627, 39.70327, 128.26567, 26.406477, 39.69037, 128.31093, 26.408335, 39.67747, 128.35619, 26.4102, 39.664574, 128.40143, 26.412071, 39.651676, 128.44666, 26.41395, 39.638783, 128.49187, 26.415834, 39.625893, 128.53706, 26.417727, 39.613003, 128.58224, 26.419624, 39.600113, 128.62741, 26.42153, 39.587227, 128.67256, 26.42344, 39.574345, 128.71771, 26.42536, 39.56146, 128.76285, 26.427286, 39.54858, 128.80797, 26.429218, 39.535698, 128.85307, 26.431158, 39.52282, 128.89816, 26.433105, 39.509945, 128.94324, 26.435059, 39.49707, 128.98831, 26.43702, 39.484196, 129.03336, 26.438988, 39.471325, 129.0784, 26.440962, 39.458458, 129.12343, 26.442944, 39.445587, 129.16846, 26.444931, 39.43272, 129.21346, 26.446926, 39.419857, 129.25845, 26.448929, 39.406994, 129.30344, 26.45094, 39.39413, 129.3484, 26.452955, 39.38127, 129.39336, 26.454979, 39.368412, 129.43831, 26.45701, 39.355553, 129.48325, 26.45905, 39.342697, 129.52817, 26.461094, 39.32984, 129.57307, 26.463146, 39.31699, 129.61798, 26.465206, 39.30414, 129.66287, 26.467272, 39.291286, 129.70775, 26.469347, 39.27844, 129.75262, 26.471428, 39.26559, 129.79747, 26.473516, 39.252743, 129.84233, 26.475613, 39.2399, 129.88716, 26.477715, 39.227055, 129.93199, 26.479824, 39.214214, 129.9768, 26.481943, 39.201374, 130.0216, 26.484068, 39.188534, 130.0664, 26.486198, 39.175697, 130.11119, 26.488338, 39.162857, 130.15596, 26.490486, 39.150024, 130.20073, 26.49264, 39.137188, 130.24548, 26.4948, 39.124355, 130.29024, 26.49697, 39.111523, 130.33496, 26.499147, 39.098694, 130.3797, 26.50133, 39.08586, 130.42441, 26.503521, 39.073036, 130.46912, 26.50572, 39.060207, 130.51382, 26.507927, 39.047382, 130.5585, 26.51014, 39.034557, 130.6032, 26.512362, 39.021732, 130.64786, 26.51459, 39.00891, 130.69252, 26.516827, 38.99609, 130.73718, 26.51907, 38.98327, 130.78183, 26.521322, 38.970448, 130.82646, 26.52358, 38.95763, 130.8711, 26.525846, 38.944813, 130.91571, 26.528122, 38.931995, 130.96033, 26.530403, 38.91918, 131.00493, 26.532692, 38.90637, 131.04953, 26.53499, 38.893555, 131.09412, 26.537294, 38.88074, 131.1387, 26.539606, 38.86793, 131.18327, 26.541927, 38.855118, 131.22783, 26.544254, 38.84231, 131.2724, 26.54659, 38.829502, 131.31694, 26.548933, 38.816692, 131.36148, 26.551285, 38.803886, 131.40602, 26.553644, 38.79108, 131.45055, 26.556011, 38.77828, 131.49507, 26.558386, 38.765472, 131.53958, 26.560768, 38.75267, 131.58409, 26.563158, 38.73987, 131.6286, 26.565556, 38.727066, 131.6731, 26.56796, 38.714264, 131.71758, 26.570375, 38.701466, 131.76207, 26.572798, 38.688663, 131.80653, 26.575226, 38.675865, 131.85101, 26.577663, 38.663067, 131.89548, 26.58011, 38.650272, 131.93993, 26.582563, 38.637474, 131.98438, 26.585024, 38.62468, 132.02882, 26.587494, 38.611885, 132.07327, 26.589972, 38.59909, 132.1177, 26.592457, 38.586296, 132.16212, 26.59495, 38.5735, 132.20656, 26.597452, 38.56071, 132.25098, 26.599962, 38.54792, 132.29538, 26.60248, 38.53513, 132.3398, 26.605005, 38.52234, 132.3842, 26.607538, 38.50955, 132.42859, 26.61008, 38.496758, 132.47298, 26.61263, 38.48397, 132.51738, 26.61519, 38.47118, 132.56175, 26.617756, 38.458393, 132.60614, 26.62033, 38.445606, 132.65051, 26.622913, 38.43282, 132.69489, 26.625505, 38.420033, 132.73924, 26.628105, 38.407246, 132.7836, 26.630713, 38.394463, 132.82797, 26.633327, 38.381676, 132.87231, 26.635952, 38.368893, 132.91667, 26.638584, 38.35611, 132.96101, 26.641226, 38.343323, 133.00536, 26.643875, 38.33054, 133.0497, 26.646532, 38.317757, 133.09404, 26.649199, 38.304974, 133.13837, 26.651873, 38.292194, 133.1827, 26.654554, 38.27941, 133.22702, 26.657246, 38.26663, 133.27135, 26.659945, 38.25385, 133.31566, 26.662653, 38.241066, 133.35999, 26.665369, 38.228287, 133.4043, 26.668095, 38.215508, 133.44861, 26.670828, 38.202724, 133.49292, 26.673569, 38.189945, 133.53722, 26.67632, 38.177166, 133.58153, 26.67908, 38.164387, 133.62582, 26.681847, 38.151608, 133.67014, 26.684622, 38.13883, 133.71443, 26.687407, 38.12605, 133.75873, 26.690199, 38.11327, 133.80302, 26.693, 38.10049, 133.8473, 26.69581, 38.08771, 133.8916, 26.69863, 38.074936, 133.93588, 26.701458, 38.062157, 133.98018, 26.704294, 38.049377, 134.02446, 26.707138, 38.0366, 134.06876, 26.709991, 38.023823, 134.11304, 26.712854, 38.011044, 134.15732, 26.715725, 37.998264, 134.2016, 26.718605, 37.985485, 134.24588, 26.721495, 37.97271, 134.29016, 26.724392, 37.95993, 134.33444, 26.727297, 37.94715, 134.37872, 26.730211, 37.934376, 134.423, 26.733135, 37.921597, 134.46727, 26.736069, 37.908817, 134.51155, 26.73901, 37.896038, 134.55583, 26.74196, 37.883263, 134.60011, 26.744919, 37.870483, 134.6444, 26.747887, 37.857704, 134.68866, 26.750864, 37.844925, 134.73294, 26.753849, 37.832146, 134.77722, 26.756844, 37.819366, 134.8215, 26.759848, 37.806587, 134.86578, 26.762861, 37.793808, 134.91006, 26.765882, 37.78103, 134.95435, 26.768913, 37.76825, 134.99863, 26.771952, 37.755466, 135.04291, 26.775002, 37.742687, 135.08719, 26.778059, 37.729908, 135.13147, 26.781126, 37.717125, 135.17577, 26.7842, 37.704346, 135.22005, 26.787287, 37.691563, 135.26434, 26.79038, 37.67878, 135.30862, 26.793484, 37.666, 135.35292, 26.796597, 37.653217, 135.39722, 26.799717, 37.640434, 135.44151, 26.802849, 37.62765, 135.48581, 26.805988, 37.61487, 135.5301, 26.809137, 37.60208, 135.5744, 26.812294, 37.5893, 135.61871, 26.815462, 37.57651, 135.66301, 26.81864, 37.56373, 135.70732, 26.821825, 37.55094, 135.75163, 26.82502, 37.538155, 135.79594, 26.828224, 37.525368, 135.84027, 26.831438, 37.51258, 135.88458, 26.834661, 37.499794, 135.92891, 26.837894, 37.487007, 135.97324, 26.841135, 37.474216, 136.01756, 26.844387, 37.461426, 136.06189, 26.847647, 37.44864, 136.10622, 26.850918, 37.43585, 136.15056, 26.854197, 37.423058, 136.1949, 26.857485, 37.410263, 136.23924, 26.860783, 37.397472, 136.2836, 26.864092, 37.384678, 136.32796, 26.867409, 37.371887, 136.3723, 26.870735, 37.359093, 136.41667, 26.874071, 37.3463, 136.46103, 26.877417, 37.3335, 136.5054, 26.880772, 37.320705, 136.54977, 26.884136, 37.307907, 136.59415, 26.88751, 37.29511, 136.63853, 26.890894, 37.28231, 136.68292, 26.894287, 37.269512, 136.72731, 26.89769, 37.256714, 136.77171, 26.901104, 37.24391, 136.8161, 26.904526, 37.23111, 136.86052, 26.907957, 37.218307, 136.90492, 26.911398, 37.205505, 136.94934, 26.91485, 37.1927, 136.99376, 26.91831, 37.179893, 137.0382, 26.921782, 37.167088, 137.08263, 26.925262, 37.15428, 137.12706, 26.928753, 37.141476, 137.17151, 26.932253, 37.128666, 137.21596, 26.935762, 37.115856, 137.2604, 26.939281, 37.103046, 137.30487, 26.94281, 37.090237, 137.34933, 26.94635, 37.077423, 137.39381, 26.949898, 37.06461, 137.4383, 26.953457, 37.051796, 137.48277, 26.957026, 37.038982, 137.52727, 26.960604, 37.026165, 137.57176, 26.964193, 37.013348, 137.61627, 26.96779, 37.00053, 137.66078, 26.9714, 36.98771, 137.7053, 26.975018, 36.97489, 137.74983, 26.978645, 36.962067, 137.79437, 26.982283, 36.949245, 137.83891, 26.985931, 36.93642, 137.88345, 26.98959, 36.9236, 137.92801, 26.993258, 36.91077, 137.97258, 26.996937, 36.897945, 138.01715, 27.000624, 36.885117, 138.06172, 27.004322, 36.872288, 138.10631, 27.00803, 36.859455, 138.15091, 27.01175, 36.846622, 138.19551, 27.015478, 36.83379, 138.24011, 27.019217, 36.820957, 138.28473, 27.022964, 36.80812, 138.32936, 27.026724, 36.795284, 138.374, 27.030493, 36.782448, 138.41864, 27.034271, 36.769608, 138.46329, 27.038061, 36.756767, 138.50795, 27.04186, 36.743923, 138.55261, 27.045671, 36.73108, 138.59729, 27.049492, 36.718235, 138.64198, 27.053322, 36.70539, 138.68668, 27.057163, 36.692543, 138.73138, 27.061014, 36.679695, 138.7761, 27.064875, 36.666843, 138.82082, 27.068747, 36.65399, 138.86555, 27.072628, 36.64114, 138.9103, 27.07652, 36.628284, 138.95505, 27.080423, 36.61543, 138.99982, 27.084335, 36.60257, 139.04459, 27.088259, 36.589714, 139.08937, 27.092194, 36.57685, 139.13416, 27.096138, 36.56399, 139.17896, 27.100092, 36.55113, 139.22377, 27.104057, 36.53826, 139.2686, 27.108034, 36.525394, 139.31343, 27.112019, 36.512527, 139.35828, 27.116016, 36.499657, 139.40312, 27.120024, 36.486786, 139.448, 27.12404, 36.473915, 139.49287, 27.128069, 36.46104, 139.53775, 27.132109, 36.448162, 139.58266, 27.136158, 36.435284, 139.62756, 27.140217, 36.422405, 139.67249, 27.144287, 36.409523, 139.7174, 27.148369, 36.39664, 139.76236, 27.15246, 36.38376, 139.80731, 27.156563, 36.370872, 139.85228, 27.160677, 36.357983, 139.89725, 27.1648, 36.345093, 139.94225, 27.168936, 36.332203, 139.98724, 27.17308, 36.31931, 140.03226, 27.177237, 36.30641, 140.07729, 27.181402, 36.293518, 140.12233, 27.185581, 36.280617, 140.16737, 27.189768, 36.26772, 140.21243, 27.193968, 36.254814, 140.2575, 27.198177, 36.241913, 140.3026, 27.202398, 36.229004, 140.3477, 27.20663, 36.2161, 140.39282, 27.210873, 36.203186, 140.43794, 27.215126, 36.190277, 140.48308, 27.219389, 36.17736, 140.52823, 27.223665, 36.164448, 140.5734, 27.227951, 36.151527, 140.61858, 27.232248, 36.13861, 140.66377, 27.236555, 36.125687, 140.70898, 27.240873, 36.112766, 140.7542, 27.245203, 36.09984, 140.79942, 27.249544, 36.08691, 140.84468, 27.253897, 36.073982, 140.88994, 27.258259, 36.06105, 140.93521, 27.262632, 36.04812, 140.9805, 27.267017, 36.035183, 141.0258, 27.271414, 36.022243, 141.07112, 27.27582, 36.009304, 141.11646, 27.28024, 35.99636, 141.1618, 27.284668, 35.983418, 141.20717, 27.289108, 35.97047, 141.25255, 27.29356, 35.957523, 141.29793, 27.298023, 35.944572, 141.34334, 27.302496, 35.93162, 141.38876, 27.306982, 35.918667, 141.43419, 27.311478, 35.90571, 141.47964, 27.315985, 35.89275, 141.52512, 27.320503, 35.879787, 141.57059, 27.325033, 35.86682, 141.61609, 27.329575, 35.853855, 141.6616, 27.334127, 35.84089, 141.70714, 27.33869, 35.82792, 141.75269, 27.343266, 35.814945, 141.79823, 27.347853, 35.801968, 141.84381, 27.35245, 35.78899, 141.8894, 27.35706, 35.776012, 141.93501, 27.36168, 35.76303, 141.9844, 27.366693, 35.748974, 142.03557, 27.3719, 35.734417, 142.08675, 27.377121, 35.719852, 142.13795, 27.382357, 35.705288, 142.18918, 27.387606, 35.690723, 142.24043, 27.392868, 35.67615, 142.29169, 27.398146, 35.66158, 142.34297, 27.403439, 35.647003, 142.39427, 27.408743, 35.632427, 142.4456, 27.414064, 35.617844, 142.49695, 27.419397, 35.60326, 142.5483, 27.424746, 35.588673, 142.59969, 27.430107, 35.574085, 142.65108, 27.435482, 35.559494, 142.70248, 27.440872, 35.5449, 142.75392, 27.446274, 35.5303, 142.80537, 27.45169, 35.5157, 142.85684, 27.457123, 35.5011, 142.90833, 27.462566, 35.486496, 142.95984, 27.468025, 35.471886, 143.01135, 27.473497, 35.45728, 143.0629, 27.478983, 35.442665, 143.11446, 27.484482, 35.42805, 143.16603, 27.489994, 35.413433, 143.21762, 27.49552, 35.398815, 143.26923, 27.501059, 35.384193, 143.32085, 27.506613, 35.36957, 143.37248, 27.512178, 35.354946, 143.42413, 27.51776, 35.340317, 143.47581, 27.523352, 35.325687, 143.5275, 27.528957, 35.311054, 143.5792, 27.534578, 35.29642, 143.63092, 27.54021, 35.281784, 143.68265, 27.545858, 35.267143, 143.7344, 27.551517, 35.252502, 143.78616, 27.55719, 35.23786, 143.83794, 27.562876, 35.223217, 143.88974, 27.568575, 35.20857, 143.94154, 27.574286, 35.19392, 143.99336, 27.580011, 35.179268, 144.0452, 27.585749, 35.164616, 144.09705, 27.5915, 35.149963, 144.14891, 27.597263, 35.135307, 144.20079, 27.60304, 35.120647, 144.25269, 27.60883, 35.105988, 144.30458, 27.614634, 35.091328, 144.3565, 27.620447, 35.076664, 144.40843, 27.626276, 35.062, 144.46037, 27.632116, 35.047333, 144.51233, 27.63797, 35.032665, 144.5643, 27.643835, 35.017994, 144.61629, 27.649715, 35.003323, 144.66827, 27.655605, 34.98865, 144.72028, 27.66151, 34.973976, 144.7723, 27.667425, 34.9593, 144.82433, 27.673355, 34.944622, 144.87637, 27.679296, 34.929947, 144.92842, 27.68525, 34.915264, 144.98048, 27.691216, 34.900585, 145.03256, 27.697195, 34.885902, 145.08464, 27.703186, 34.871216, 145.13675, 27.709188, 34.85653, 145.18886, 27.715204, 34.841843, 145.24097, 27.721231, 34.827156, 145.29309, 27.72727, 34.812466, 145.34523, 27.733322, 34.797775, 145.39738, 27.739388, 34.783085, 145.44954, 27.745462, 34.768394, 145.50171, 27.75155, 34.7537, 145.5539, 27.757652, 34.739006, 145.60608, 27.763763, 34.724308, 145.65828, 27.769888, 34.709614, 145.71048, 27.776024, 34.694916, 145.7627, 27.782173, 34.680214, 145.81491, 27.788332, 34.665516, 145.86714, 27.794504, 34.650814, 145.91939, 27.800688, 34.636112, 145.97163, 27.806883, 34.62141, 146.0239, 27.81309, 34.60671, 146.07616, 27.819307, 34.592003, 146.12843, 27.825539, 34.5773, 146.18071, 27.831781, 34.562595, 146.233, 27.838034, 34.54789, 146.2853, 27.8443, 34.53318, 146.33759, 27.850576, 34.518475, 146.3899, 27.856865, 34.503765, 146.44221, 27.863163, 34.48906, 146.49454, 27.869474, 34.47435, 146.54686, 27.875797, 34.45964, 146.5992, 27.882132, 34.444927, 146.65155, 27.888475, 34.430218, 146.70389, 27.894833, 34.41551, 146.75624, 27.901201, 34.400795, 146.80861, 27.90758, 34.386086, 146.86096, 27.913969, 34.371372, 146.91333, 27.92037, 34.35666, 146.96571, 27.926783, 34.341946, 147.0181, 27.933207, 34.327232, 147.07048, 27.939642, 34.31252, 147.12286, 27.946087, 34.297806, 147.17526, 27.952543, 34.283092, 147.22766, 27.959011, 34.26838, 147.28006, 27.96549, 34.253662, 147.33247, 27.97198, 34.23895, 147.38489, 27.97848, 34.224236, 147.4373, 27.984991, 34.209522, 147.48972, 27.991512, 34.194805, 147.54214, 27.998045, 34.18009, 147.59456, 28.00459, 34.16538, 147.64699, 28.011143, 34.15066, 147.69943, 28.017708, 34.13595, 147.75186, 28.024282, 34.121235, 147.8043, 28.030869, 34.10652, 147.85674, 28.037464, 34.091805, 147.90918, 28.044071, 34.07709, 147.96162, 28.05069, 34.062378, 148.01407, 28.057318, 34.047665, 148.06651, 28.063955, 34.03295, 148.11897, 28.070604, 34.01824, 148.17142, 28.077265, 34.00353, 148.22388, 28.083933, 33.988815, 148.27634, 28.090614, 33.974106, 148.32878, 28.097303, 33.959393, 148.38124, 28.104004, 33.944683, 148.4337, 28.110714, 33.929974, 148.48616, 28.117435, 33.915264, 148.53862, 28.124166, 33.900555, 148.59108, 28.130907, 33.885845, 148.64352, 28.137657, 33.871136, 148.69598, 28.144419, 33.85643, 148.74844, 28.15119, 33.841724, 148.8009, 28.15797, 33.82702, 148.85336, 28.164762, 33.812313, 148.90582, 28.171562, 33.797607, 148.95828, 28.178373, 33.7829, 149.01073, 28.185194, 33.7682, 149.06319, 28.192024, 33.753498, 149.11563, 28.198864, 33.738796, 149.16809, 28.205715, 33.724094, 149.22054, 28.212574, 33.709396, 149.27298, 28.219442, 33.6947, 149.32544, 28.226322, 33.68, 149.37788, 28.23321, 33.665302, 149.43031, 28.240108, 33.650608, 149.48276, 28.247015, 33.635914, 149.53519, 28.253933, 33.62122, 149.58763, 28.260859, 33.606525, 149.64006, 28.267796, 33.591835, 149.69249, 28.27474, 33.577145, 149.7449, 28.281696, 33.562454, 149.79733, 28.28866, 33.547768, 149.84975, 28.295633, 33.53308, 149.90216, 28.302616, 33.518394, 149.95457, 28.309607, 33.50371, 150.00697, 28.316608, 33.48903, 150.05939, 28.323618, 33.474346, 150.11179, 28.330637, 33.459667, 150.16417, 28.337666, 33.44499, 150.21657, 28.344704, 33.43031, 150.26895, 28.35175, 33.415634, 150.32132, 28.358807, 33.40096, 150.3737, 28.36587, 33.386288, 150.42607, 28.372944, 33.371616, 150.47842, 28.380026, 33.356945, 150.53078, 28.387117, 33.342278, 150.58313, 28.394217, 33.327614, 150.63548, 28.401327, 33.312946, 150.68782, 28.408443, 33.298283, 150.74016, 28.41557, 33.283623, 150.79248, 28.422705, 33.268963, 150.8448, 28.42985, 33.254303, 150.89711, 28.437002, 33.239647, 150.94942, 28.444162, 33.224995, 151.00172, 28.451332, 33.210342, 151.05402, 28.45851, 33.19569, 151.1063, 28.465696, 33.18104, 151.15857, 28.47289, 33.166397, 151.21085, 28.480095, 33.151752, 151.2631, 28.487307, 33.137108, 151.31535, 28.494528, 33.122467, 151.3676, 28.501757, 33.10783, 151.41985, 28.508993, 33.093193, 151.47208, 28.516237, 33.078556, 151.52429, 28.52349, 33.063927, 151.5765, 28.530752, 33.049294, 151.62871, 28.538023, 33.034668, 151.6809, 28.545301, 33.020042, 151.73308, 28.552588, 33.005417, 151.78526, 28.559881, 32.990795, 151.83742, 28.567183, 32.976177, 151.88957, 28.574493, 32.96156, 151.94173, 28.581812, 32.946945, 151.99385, 28.589136, 32.932335, 152.04597, 28.596472, 32.917725, 152.0981, 28.603813, 32.90312, 152.15019, 28.611162, 32.88851, 152.20229, 28.61852, 32.87391, 152.25438, 28.625885, 32.85931, 152.30644, 28.633259, 32.844715, 152.3585, 28.640638, 32.83012, 152.41055, 28.648027, 32.81553, 152.46259, 28.655422, 32.800938, 152.51462, 28.662827, 32.78635, 152.56664, 28.670238, 32.771767, 152.61864, 28.677656, 32.757187, 152.67062, 28.685083, 32.742607, 152.7226, 28.692516, 32.72803, 152.77457, 28.699957, 32.71346, 152.82652, 28.707405, 32.69889, 152.87845, 28.71486, 32.684322, 152.93037, 28.722324, 32.669758, 152.9823, 28.729795, 32.655197, 153.0342, 28.737274, 32.640636, 153.08607, 28.744759, 32.626083, 153.13795, 28.75225, 32.61153, 153.18982, 28.75975, 32.59698, 153.24165, 28.767256, 32.582436, 153.29349, 28.77477, 32.56789, 153.3453, 28.782291, 32.55335, 153.39711, 28.78982, 32.538815, 153.4489, 28.797354, 32.52428, 153.50067, 28.804895, 32.50975, 153.55243, 28.812445, 32.49522, 153.60417, 28.82, 32.480698, 153.6559, 28.827562, 32.466175, 153.70761, 28.83513, 32.45166, 153.75931, 28.842707, 32.437145, 153.81099, 28.85029, 32.422634, 153.86266, 28.85788, 32.408127, 153.9143, 28.865477, 32.393623, 153.96594, 28.87308, 32.37912, 154.01756, 28.88069, 32.364624, 154.06915, 28.888306, 32.350132, 154.12074, 28.895927, 32.33564, 154.17232, 28.903557, 32.32115, 154.22386, 28.911194, 32.30667, 154.27539, 28.918837, 32.29219, 154.3269, 28.926485, 32.277714, 154.3784, 28.93414, 32.263245, 154.42989, 28.941801, 32.248775, 154.48135, 28.949469, 32.23431, 154.5328, 28.957144, 32.21985, 154.58423, 28.964825, 32.20539, 154.63564, 28.972511, 32.19094, 154.68703, 28.980204, 32.17649, 154.7384, 28.987904, 32.162045, 154.78975, 28.995607, 32.147602, 154.84108, 29.003319, 32.133163, 154.8924, 29.011036, 32.118732, 154.9437, 29.01876, 32.1043, 154.99498, 29.02649, 32.089874, 155.04623, 29.034225, 32.075455, 155.09747, 29.041967, 32.061035, 155.1487, 29.049713, 32.046623, 155.19989, 29.057467, 32.03221, 155.25107, 29.065226, 32.017807, 155.30223, 29.07299, 32.003407, 155.35336, 29.080761, 31.98901, 155.40448, 29.088537, 31.974617, 155.45557, 29.096321, 31.960228, 155.50665, 29.104109, 31.945845, 155.55771, 29.111902, 31.931465, 155.60873, 29.1197, 31.91709, 155.65974, 29.127504, 31.902718, 155.71074, 29.135315, 31.888351, 155.7617, 29.143131, 31.87399, 155.81265, 29.150951, 31.85963, 155.86357, 29.15878, 31.845278, 155.91447, 29.16661, 31.830929, 155.96535, 29.174448, 31.816584, 156.0162, 29.182291, 31.802244, 156.06705, 29.190138, 31.78791, 156.11786, 29.197992, 31.773579, 156.16864, 29.20585, 31.759253, 156.2194, 29.213715, 31.744932, 156.27016, 29.221582, 31.730616, 156.32086, 29.229456, 31.716305, 156.37157, 29.237335, 31.701998, 156.42224, 29.24522, 31.687695, 156.47289, 29.253109, 31.673397, 156.5235, 29.261003, 31.659105, 156.5741, 29.268904, 31.644817, 156.62468, 29.276808, 31.630535, 156.67522, 29.284716, 31.616257, 156.72575, 29.292631, 31.601984, 156.77625, 29.300549, 31.587717, 156.82672, 29.308474, 31.573454, 156.87717, 29.3164, 31.559196, 156.9276, 29.324335, 31.544943, 156.978, 29.332272, 31.530695, 157.02837, 29.340216, 31.516453, 157.07872, 29.348162, 31.502216, 157.12903, 29.356113, 31.487984, 157.17932, 29.36407, 31.473757, 157.2296, 29.372032, 31.459536, 157.27983, 29.379997, 31.44532, 157.33005, 29.387966, 31.431108, 157.38023, 29.39594, 31.416903, 157.4304, 29.40392, 31.402702, 157.48053, 29.411903, 31.388508, 157.53064, 29.419891, 31.374317, 157.58072, 29.427883, 31.360134, 157.63077, 29.435879, 31.345955, 157.6808, 29.44388, 31.331781, 157.73079, 29.451883, 31.317614, 157.78076, 29.459892, 31.303452, 157.8307, 29.467905, 31.289295, 157.88062, 29.475922, 31.275145, 157.9305, 29.483944, 31.261, 157.98035, 29.491968, 31.24686, 158.03017, 29.499998, 31.232725, 158.07996, 29.508032, 31.218597, 158.12973, 29.516068, 31.204475, 158.17946, 29.524109, 31.19036, 158.22917, 29.532154, 31.176247, 158.27885, 29.540203, 31.162142, 158.32849, 29.548256, 31.148043, 158.37811, 29.55631, 31.13395, 158.4277, 29.564371, 31.119864, 158.47726, 29.572435, 31.105782, 158.52678, 29.580503, 31.091705, 158.57628, 29.588573, 31.077637, 158.62575, 29.59665, 31.063572, 158.67519, 29.604727, 31.049515, 158.72458, 29.612808, 31.035463, 158.77396, 29.620893, 31.02142, 158.82329, 29.628983, 31.00738, 158.8726, 29.637075, 30.993347, 158.92188, 29.64517, 30.97932, 158.97113, 29.65327, 30.9653, 159.02034, 29.661373, 30.951286, 159.06952, 29.669477, 30.937279, 159.11867, 29.677588, 30.923277, 159.16779, 29.6857, 30.90928, 159.21686, 29.693815, 30.895292, 159.26591, 29.701935, 30.88131, 159.31493, 29.710056, 30.867334, 159.3639, 29.718182, 30.853363, 159.41286, 29.726309, 30.839401, 159.46178, 29.73444, 30.825443, 159.51067, 29.742575, 30.811495, 159.55951, 29.750711, 30.79755, 159.60832, 29.75885, 30.783613, 159.6571, 29.766994, 30.769684, 159.70586, 29.77514, 30.75576, 159.75456, 29.783289, 30.741842, 159.80324, 29.79144, 30.727932, 159.85188, 29.799595, 30.714027, 159.90048, 29.80775, 30.700132, 159.94907, 29.81591, 30.686241, 159.99759, 29.824074, 30.672358, 160.0461, 29.83224, 30.658482, 160.09456, 29.840406, 30.644611, 160.14299, 29.848576, 30.630749, 160.19139, 29.856749, 30.616894, 160.23975, 29.864925, 30.603045, 160.28807, 29.873102, 30.589203, 160.33635, 29.881283, 30.575369, 160.3846, 29.889465, 30.56154, 160.43282, 29.89765, 30.54772, 160.48099, 29.905838, 30.533907, 160.52913, 29.914028, 30.5201, 160.57722, 29.92222, 30.5063, 160.62529, 29.930414, 30.492508, 160.67331, 29.93861, 30.478724, 160.7213, 29.94681, 30.464947, 160.76926, 29.95501, 30.451176, 160.81717, 29.963213, 30.437412, 160.86504, 29.971418, 30.423656, 160.91287, 29.979626, 30.409908, 160.96066, 29.987835, 30.396168, 161.00842, 29.996046, 30.382433, 161.05615, 30.00426, 30.368708, 161.10382, 30.012474, 30.354988, 161.15147, 30.02069, 30.341276, 161.19907, 30.02891, 30.327574, 161.24663, 30.03713, 30.313877, 161.29416, 30.045351, 30.300188, 161.34164, 30.053576, 30.286507, 161.38908, 30.061802, 30.272833, 161.4365, 30.070028, 30.259169, 161.48386, 30.078259, 30.24551, 161.53117, 30.086489, 30.23186, 161.57846, 30.09472, 30.218216, 161.6257, 30.102955, 30.204582, 161.6729, 30.11119, 30.190954, 161.72006, 30.119427, 30.177336, 161.76717, 30.127666, 30.163723, 161.81425, 30.135906, 30.15012, 161.86128, 30.144146, 30.136524, 161.90828, 30.15239, 30.122936, 161.95523, 30.160633, 30.109358, 162.00214, 30.168879, 30.095785, 162.04901, 30.177124, 30.082222, 162.09583, 30.185371, 30.068666, 162.14261, 30.19362, 30.055119, 162.18936, 30.20187, 30.041578, 162.23605, 30.210121, 30.028048, 162.2827, 30.218374, 30.014524, 162.32932, 30.226627, 30.001009, 162.37589, 30.23488, 29.987501, 162.42241, 30.243135, 29.974003, 162.46889, 30.251392, 29.960512, 162.51532, 30.25965, 29.947031, 162.56172, 30.267908, 29.933558, 162.60806, 30.276167, 29.920092, 162.65437, 30.284426, 29.906635, 162.70064, 30.292686, 29.893187, 162.74686, 30.300947, 29.879745, 162.79301, 30.30921, 29.866314, 162.83914, 30.317472, 29.852892, 162.88522, 30.325735, 29.839478, 162.93126, 30.334, 29.82607, 162.97725, 30.342264, 29.812674, 163.0232, 30.350529, 29.799284, 163.06909, 30.358793, 29.785904, 163.11496, 30.36706, 29.772533, 163.16077, 30.375326, 29.75917, 163.20653, 30.383593, 29.745815, 163.25224, 30.391861, 29.73247, 163.2979, 30.400127, 29.719133, 163.34352, 30.408396, 29.705805, 163.3891, 30.416664, 29.692486, 163.43463, 30.424932, 29.679176, 163.48012, 30.4332, 29.665874, 163.52554, 30.441471, 29.652582, 163.57092, 30.44974, 29.6393, 163.61627, 30.458008, 29.626024, 163.66156, 30.466278, 29.612759, 163.7068, 30.474546, 29.599503, 163.752, 30.482817, 29.586256, 163.79715, 30.491085, 29.573017, 163.84224, 30.499355, 29.559788, 163.8873, 30.507624, 29.546568, 163.9323, 30.515894, 29.533358, 163.97725, 30.524162, 29.520155, 164.02216, 30.53243, 29.506964, 164.067, 30.540699, 29.49378, 164.1118, 30.548967, 29.480606, 164.15656, 30.557236, 29.467442, 164.20126, 30.565504, 29.454287, 164.24593, 30.57377, 29.441141, 164.29053, 30.582039, 29.428003, 164.33508, 30.590305, 29.414877, 164.3796, 30.598572, 29.40176, 164.42404, 30.606836, 29.38865, 164.46844, 30.615103, 29.375553, 164.5128, 30.623367, 29.362463, 164.5571, 30.63163, 29.349384, 164.60135, 30.639894, 29.336313, 164.64555, 30.648157, 29.323254, 164.6897, 30.65642, 29.310204, 164.7338, 30.66468, 29.297161, 164.77785, 30.672941, 29.28413, 164.82184, 30.681202, 29.271109, 164.86578, 30.68946, 29.258097, 164.90967, 30.697718, 29.245094, 164.9535, 30.705976, 29.232103, 164.99728, 30.714231, 29.21912, 165.04102, 30.722488, 29.206148, 165.0847, 30.730742, 29.193186, 165.12833, 30.738997, 29.180233, 165.17189, 30.747248, 29.16729, 165.21541, 30.7555, 29.154358, 165.25888, 30.76375, 29.141434, 165.30229, 30.772, 29.128521, 165.34564, 30.780247, 29.11562, 165.38895, 30.788494, 29.102726, 165.4322, 30.79674, 29.089844, 165.4754, 30.804985, 29.076971, 165.51854, 30.813227, 29.06411, 165.56163, 30.821468, 29.051258, 165.60466, 30.82971, 29.038416, 165.64763, 30.837948, 29.025585, 165.69055, 30.846186, 29.012764, 165.73341, 30.854422, 28.999952, 165.77623, 30.862656, 28.987152, 165.81898, 30.87089, 28.974361, 165.86168, 30.87912, 28.961582, 165.90433, 30.88735, 28.948814, 165.94691, 30.895578, 28.936054, 165.98944, 30.903805, 28.923306, 166.03192, 30.91203, 28.910568, 166.07434, 30.920252, 28.89784, 166.1167, 30.928473, 28.885124, 166.15901, 30.936693, 28.87242, 166.20125, 30.94491, 28.859724, 166.24344, 30.953125, 28.847038, 166.28558, 30.96134, 28.834364, 166.32765, 30.969551, 28.821701, 166.36967, 30.977762, 28.809048, 166.41164, 30.98597, 28.796406, 166.45354, 30.994175, 28.783775, 166.49538, 31.002378, 28.771154, 166.53717, 31.01058, 28.758545, 166.57889, 31.01878, 28.745947, 166.62056, 31.026978, 28.733358, 166.66217, 31.035172, 28.720783, 166.70372, 31.043365, 28.708218, 166.74521, 31.051556, 28.695662, 166.78665, 31.059744, 28.683119, 166.82802, 31.06793, 28.670586, 166.86934, 31.076115, 28.658064, 166.91058, 31.084295, 28.645554, 166.95178, 31.092474, 28.633055, 166.99292, 31.10065, 28.620565, 167.034, 31.108824, 28.60809, 167.07501, 31.116995, 28.595623, 167.11595, 31.125164, 28.583168, 167.15685, 31.13333, 28.570724, 167.19768, 31.141493, 28.558292, 167.23845, 31.149654, 28.545872, 167.27916, 31.157812, 28.533463, 167.31981, 31.165968, 28.521065, 167.3604, 31.17412, 28.508678, 167.40092, 31.18227, 28.496304, 167.44139, 31.190416, 28.48394, 167.48178, 31.19856, 28.471588, 167.52213, 31.206701, 28.459248, 167.5624, 31.21484, 28.446918, 167.60262, 31.222975, 28.4346, 167.64276, 31.231108, 28.422295, 167.68286, 31.239237, 28.41, 167.72289, 31.247362, 28.397718, 167.76285, 31.255486, 28.385447, 167.80275, 31.263605, 28.373188, 167.84258, 31.271723, 28.36094, 167.88235, 31.279837, 28.348705, 167.92206, 31.287947, 28.336481, 167.9617, 31.296053, 28.32427, 168.00128, 31.304157, 28.312069, 168.0408, 31.312258, 28.299881, 168.08026, 31.320354, 28.287704, 168.11964, 31.328447, 28.27554, 168.15897, 31.336538, 28.263388, 168.19823, 31.344625, 28.251247, 168.23741, 31.352709, 28.239119, 168.27655, 31.360788, 28.227003, 168.31561, 31.368864, 28.2149, 168.35461, 31.376936, 28.202806, 168.39354, 31.385006, 28.190727, 168.4324, 31.39307, 28.17866, 168.4712, 31.401133, 28.166603, 168.50993, 31.40919, 28.15456, 168.5486, 31.417244, 28.142529, 168.5872, 31.425293, 28.13051, 168.62575, 31.43334, 28.118504, 168.66422, 31.441383, 28.106508, 168.7026, 31.44942, 28.094526, 168.74095, 31.457457, 28.082558, 168.7792, 31.465487, 28.0706, 168.81741, 31.473513, 28.058657, 168.85555, 31.481535, 28.046724, 168.8936, 31.489553, 28.034803, 168.93161, 31.497568, 28.022898, 168.96953, 31.505579, 28.011003, 169.00739, 31.513586, 27.99912, 169.04518, 31.521587, 27.987251, 169.0829, 31.529585, 27.975395, 169.12056, 31.537579, 27.96355, 169.15814, 31.545568, 27.95172, 169.19566, 31.553553, 27.939901, 169.23311, 31.561533, 27.928095, 169.2705, 31.56951, 27.916302, 169.3078, 31.57748, 27.904522, 169.34503, 31.585447, 27.892756, 169.3822, 31.59341, 27.881, 169.4193, 31.601368, 27.869259, 169.45633, 31.609322, 27.85753, 169.49329, 31.617271, 27.845814, 169.53018, 31.625216, 27.834112, 169.567, 31.633156, 27.822422, 169.60374, 31.64109, 27.810745, 169.64043, 31.649021, 27.799082, 169.67703, 31.656946, 27.787432, 169.71356, 31.664867, 27.775793, 169.75002, 31.672783, 27.76417, 169.7864, 31.680693, 27.752558, 169.82274, 31.688599, 27.740961, 169.85898, 31.6965, 27.729376, 169.89516, 31.704397, 27.717804, 169.93126, 31.712288, 27.706245, 169.96729, 31.720175, 27.694702, 170.00325, 31.728056, 27.68317, 170.03914, 31.735931, 27.671652, 170.07495, 31.743803, 27.660147, 170.11069, 31.751667, 27.648657, 170.14635, 31.75953, 27.637178, 170.18195, 31.767384, 27.625713, 170.21747, 31.775234, 27.614264, 170.25291, 31.78308, 27.602827, 170.28828, 31.790918, 27.591402, 170.32358, 31.798752, 27.579992, 170.35881, 31.80658, 27.568596, 170.39395, 31.814404, 27.557213, 170.42903, 31.822222, 27.545845, 170.46404, 31.830034, 27.534489, 170.49896, 31.837841, 27.523148, 170.53381, 31.845642, 27.51182, 170.56859, 31.853437, 27.500505, 170.60329, 31.861227, 27.489204, 170.63792, 31.86901, 27.477919, 170.67247, 31.87679, 27.466646, 170.70694, 31.884562, 27.455387, 170.74135, 31.89233, 27.444143, 170.77567, 31.900091, 27.432913, 170.8099, 31.907846, 27.421696, 170.84409, 31.915596, 27.410492, 170.87817, 31.92334, 27.399303, 170.91219, 31.931076, 27.38813, 170.94614, 31.938808, 27.376968, 170.98, 31.946535, 27.365824, 171.0219, 31.956108, 27.352018, 171.11296, 31.976982, 27.321947, 171.20348, 31.997812, 27.291979, 171.29341, 32.018597, 27.262114, 171.3828, 32.039337, 27.232353, 171.47163, 32.060036, 27.202694, 171.55989, 32.080685, 27.173136, 171.64761, 32.10129, 27.14368, 171.73477, 32.121853, 27.114325, 171.8214, 32.14237, 27.08507, 171.90746, 32.162838, 27.055916, 171.99297, 32.18326, 27.026861, 172.07794, 32.20364, 26.997908, 172.16238, 32.223972, 26.969051, 172.24626, 32.24426, 26.940292, 172.32962, 32.2645, 26.911634, 172.41243, 32.2847, 26.883072, 172.49472, 32.304848, 26.854609, 172.57648, 32.324947, 26.82624, 172.65768, 32.345005, 26.79797, 172.73839, 32.365017, 26.769794, 172.81854, 32.38498, 26.741714, 172.8982, 32.404896, 26.71373, 172.97731, 32.424767, 26.68584, 173.05591, 32.44459, 26.658045, 173.13399, 32.464367, 26.630344, 173.21155, 32.484097, 26.602736, 173.2886, 32.50378, 26.575222, 173.36514, 32.523415, 26.5478, 173.44116, 32.543003, 26.52047, 173.5167, 32.562542, 26.493233, 173.5917, 32.582035, 26.466085, 173.66621, 32.601482, 26.43903, 173.74022, 32.620876, 26.412066, 173.81374, 32.64023, 26.38519, 173.88675, 32.65953, 26.358404, 173.95926, 32.678783, 26.331709, 174.03128, 32.697987, 26.305101, 174.10281, 32.717144, 26.278584, 174.17384, 32.73625, 26.252153, 174.2444, 32.755314, 26.225811, 174.31447, 32.774326, 26.199554, 174.38405, 32.79329, 26.173386, 174.45314, 32.812202, 26.147303, 174.52176, 32.831066, 26.121307, 174.5899, 32.849884, 26.095396, 174.65758, 32.86865, 26.06957, 174.72476, 32.887367, 26.043829, 174.79149, 32.906036, 26.018171, 174.85774, 32.924656, 25.9926, 174.92352, 32.943222, 25.96711, 174.98885, 32.961742, 25.941702, 175.0537, 32.980213, 25.916378, 175.11809, 32.998634, 25.891136, 175.18202, 33.017006, 25.865976, 175.2455, 33.035324, 25.840899, 175.30852, 33.053593, 25.8159, 175.3711, 33.071815, 25.790983, 175.43321, 33.089985, 25.766146, 175.49487, 33.108105, 25.741388, 175.55609, 33.12617, 25.71671, 175.61687, 33.144188, 25.69211, 175.6772, 33.162155, 25.66759, 175.73708, 33.180073, 25.643147, 175.79654, 33.197937, 25.61878, 175.85555, 33.21575, 25.594492, 175.91412, 33.233513, 25.57028, 175.97226, 33.251225, 25.546144, 176.02998, 33.268887, 25.522085, 176.08727, 33.286495, 25.498102, 176.14412, 33.30405, 25.474192, 176.20055, 33.321556, 25.450357, 176.25655, 33.339012, 25.426598, 176.31213, 33.35641, 25.40291, 176.36731, 33.37376, 25.379297, 176.42206, 33.39106, 25.355759, 176.47638, 33.408306, 25.33229, 176.5303, 33.4255, 25.308895, 176.58382, 33.44264, 25.285572, 176.63692, 33.45973, 25.262318, 176.6896, 33.47676, 25.239138, 176.7419, 33.493744, 25.216026, 176.7938, 33.510674, 25.192984, 176.84528, 33.52755, 25.170013, 176.89636, 33.544376, 25.14711, 176.94705, 33.561146, 25.124277, 176.99734, 33.57786, 25.101511, 177.04724, 33.59453, 25.078814, 177.09676, 33.611137, 25.056183, 177.14587, 33.627693, 25.03362, 177.19461, 33.6442, 25.011124, 177.24295, 33.66065, 24.988695, 177.29092, 33.677044, 24.96633, 177.3385, 33.693386, 24.94403, 177.38571, 33.70967, 24.921797, 177.43254, 33.725906, 24.899628, 177.479, 33.742085, 24.877523, 177.52509, 33.75821, 24.855482, 177.57079, 33.77428, 24.833504, 177.61613, 33.790295, 24.811588, 177.66112, 33.806255, 24.789736, 177.70572, 33.822163, 24.767944, 177.74997, 33.838013, 24.746216, 177.79385, 33.85381, 24.724546, 177.83739, 33.869553, 24.70294, 177.88055, 33.885235, 24.681393, 177.92339, 33.900867, 24.659906, 177.96585, 33.916443, 24.63848, 178.00797, 33.93196, 24.617111, 178.04973, 33.947426, 24.5958, 178.09114, 33.962833, 24.574549, 178.13222, 33.978188, 24.553356, 178.17296, 33.99348, 24.53222, 178.21335, 34.008724, 24.51114, 178.2534, 34.023907, 24.490118, 178.29312, 34.039036, 24.469152, 178.3325, 34.054108, 24.448242, 178.37155, 34.069122, 24.427385, 178.41028, 34.08408, 24.406586, 178.44867, 34.09898, 24.38584, 178.48674, 34.113827, 24.365149, 178.52448, 34.128613, 24.34451, 178.5619, 34.143345, 24.323925, 178.599, 34.15802, 24.303392, 178.63577, 34.172638, 24.282913, 178.67224, 34.187195, 24.262486, 178.70839, 34.2017, 24.24211, 178.74423, 34.21614, 24.221785, 178.77975, 34.23053, 24.20151, 178.81499, 34.244858, 24.181286, 178.8499, 34.25913, 24.161112, 178.8845, 34.273342, 24.140987, 178.91881, 34.2875, 24.12091, 178.95282, 34.301598, 24.100883, 178.98653, 34.315636, 24.080904, 179.01994, 34.329617, 24.060974, 179.05307, 34.34354, 24.04109, 179.08589, 34.357403, 24.021254, 179.11842, 34.37121, 24.001463, 179.15068, 34.384956, 23.981718, 179.18265, 34.398643, 23.962019, 179.21432, 34.41227, 23.942366, 179.24571, 34.425842, 23.922758, 179.27684, 34.43935, 23.903194, 179.30768, 34.4528, 23.883675, 179.33824, 34.466194, 23.864197, 179.36853, 34.479527, 23.844765, 179.39854, 34.492798, 23.825373, 179.4283, 34.506012, 23.806025, 179.45778, 34.519165, 23.786718, 179.487, 34.53226, 23.767454, 179.51595, 34.54529, 23.74823, 179.54463, 34.558266, 23.729046, 179.57306, 34.57118, 23.709904, 179.60124, 34.58403, 23.6908, 179.62915, 34.596825, 23.671738, 179.65681, 34.609554, 23.652712, 179.68423, 34.622227, 23.633726, 179.7114, 34.63484, 23.614777, 179.73831, 34.64739, 23.595867, 179.76497, 34.659878, 23.576994, 179.7914, 34.672306, 23.558157, 179.81758, 34.68467, 23.539358, 179.84352, 34.696976, 23.520594, 179.86923, 34.70922, 23.501865, 179.8947, 34.721405, 23.483173, 179.91994, 34.733524, 23.464514, 179.94495, 34.745583, 23.44589, 179.96973, 34.757584, 23.4273, 179.99428, 34.769516, 23.408743, 180.0186, 34.78139, 23.39022, 180.0427, 34.793205, 23.371729, 180.06657, 34.804955, 23.353271, 180.09024, 34.81664, 23.334845, 180.11368, 34.828266, 23.31645, 180.1369, 34.83983, 23.298084, 180.15993, 34.85133, 23.27975, 180.18272, 34.862766, 23.261448, 180.20532, 34.87414, 23.243174, 180.2277, 34.885452, 23.22493, 180.2499, 34.8967, 23.206715, 180.27187, 34.907887, 23.188526, 180.29364, 34.91901, 23.170368, 180.31522, 34.93007, 23.152237, 180.3366, 34.941063, 23.134132, 180.35779, 34.951996, 23.116055, 180.37878, 34.962864, 23.098003, 180.39958, 34.973667, 23.079979, 180.4202, 34.98441, 23.06198, 180.44061, 34.995087, 23.044004, 180.46086, 35.0057, 23.026054, 180.48091, 35.016247, 23.00813, 180.5008, 35.026733, 22.990229, 180.5205, 35.037155, 22.97235, 180.54001, 35.04751, 22.954494, 180.55936, 35.0578, 22.936663, 180.57852, 35.068027, 22.918852, 180.59753, 35.07819, 22.901064, 180.61636, 35.088287, 22.883297, 180.63503, 35.09832, 22.86555, 180.65353, 35.108284, 22.847824, 180.67186, 35.118187, 22.830118, 180.69005, 35.128025, 22.812431, 180.70807, 35.137794, 22.794765, 180.72592, 35.1475, 22.777117, 180.74364, 35.15714, 22.759487, 180.76118, 35.166714, 22.741877, 180.7786, 35.176224, 22.724283, 180.79585, 35.185665, 22.706705, 180.81296, 35.19504, 22.689146, 180.82993, 35.204353, 22.671602, 180.84674, 35.2136, 22.654074, 180.86342, 35.22278, 22.63656, 180.87996, 35.231888, 22.619064, 180.89636, 35.240932, 22.601582, 180.91264, 35.249912, 22.584112, 180.92877, 35.258823, 22.566658, 180.9448, 35.26767, 22.549215, 180.96066, 35.276447, 22.531788, 180.97643, 35.285156, 22.514372, 180.99205, 35.2938, 22.496967, 181.00755, 35.30238, 22.479576, 181.02293, 35.310886, 22.462194, 181.03821, 35.31933, 22.444824, 181.05336, 35.327705, 22.427465, 181.06839, 35.33601, 22.410116, 181.08333, 35.34425, 22.392776, 181.15024, 35.381104, 22.31352, 181.21558, 35.416965, 22.233559, 181.27864, 35.451466, 22.15376, 181.33945, 35.484642, 22.074118, 181.39806, 35.516544, 21.994608, 181.45448, 35.547215, 21.91522, 181.50876, 35.5767, 21.83594, 181.56096, 35.605038, 21.756748, 181.61108, 35.63228, 21.677633, 181.6592, 35.658466, 21.59858, 181.70532, 35.683647, 21.519571, 181.7495, 35.707863, 21.440594, 181.79176, 35.73116, 21.36163, 181.83217, 35.75358, 21.282667, 181.87073, 35.77517, 21.203691, 181.9075, 35.79597, 21.124683, 181.9425, 35.816032, 21.045631, 181.9758, 35.8354, 20.966518, 182.00742, 35.85411, 20.887331, 182.03738, 35.872215, 20.808054, 182.06573, 35.889755, 20.72867, 182.09253, 35.90678, 20.649166, 182.1178, 35.92333, 20.569527, 182.14157, 35.939445, 20.489737, 182.16388, 35.95518, 20.409779, 182.18478, 35.970573, 20.329641, 182.2043, 35.985672, 20.249308, 182.22249, 36.000515, 20.168764, 182.23936, 36.015156, 20.087992, 182.25497, 36.029633, 20.006979, 182.26936, 36.04399, 19.92571, 182.28256, 36.058277, 19.84417, 182.2946, 36.072536, 19.762342, 182.30554, 36.08681, 19.680212, 182.31538, 36.101143, 19.597765, 182.3242, 36.11558, 19.514986, 182.33203, 36.130173, 19.43186, 182.33888, 36.144955, 19.348373, 182.34482, 36.159977, 19.264507, 182.34985, 36.17528, 19.180248, 182.35405, 36.190918, 19.095583, 182.35744, 36.20692, 19.010494, 182.36005, 36.223347, 18.924969, 182.36192, 36.24023, 18.83899, 182.36311, 36.25762, 18.75254, 182.36363, 36.275562, 18.665611, 182.36353, 36.294098, 18.578182, 182.36285, 36.313274, 18.49024, 182.36163, 36.332882, 18.402891, 182.36009, 36.35134, 18.322882, 182.35811, 36.370365, 18.24245, 182.35567, 36.38993, 18.161612, 182.35275, 36.41002, 18.080378, 182.34933, 36.43061, 17.998764, 182.34541, 36.451683, 17.916786, 182.34094, 36.473217, 17.834455, 182.3359, 36.495197, 17.751787, 182.3303, 36.517597, 17.668795, 182.3241, 36.540405, 17.585493, 182.31728, 36.56359, 17.501896, 182.30981, 36.587143, 17.418018, 182.3017, 36.611034, 17.333874, 182.29291, 36.63525, 17.249475, 182.2834, 36.65977, 17.164837, 182.2732, 36.684574, 17.079975, 182.26224, 36.709637, 16.994902, 182.25052, 36.734947, 16.909634, 182.23804, 36.76048, 16.82418, 182.22475, 36.786213, 16.73856, 182.21063, 36.81213, 16.652784, 182.19568, 36.838215, 16.566868, 182.17987, 36.864437, 16.480827, 182.16318, 36.890785, 16.394672, 182.14558, 36.91724, 16.30842, 182.12708, 36.943775, 16.222084, 182.10764, 36.97037, 16.13568, 182.08722, 36.997013, 16.049217, 182.06583, 37.02368, 15.962713, 182.04343, 37.05035, 15.876182, 182.02002, 37.077003, 15.789638, 181.99556, 37.10362, 15.703094, 181.97005, 37.13018, 15.616564, 181.94345, 37.156666, 15.530064, 181.91576, 37.183052, 15.443605, 181.88693, 37.209324, 15.357205, 181.85698, 37.235462, 15.270875, 181.82585, 37.26144, 15.18463, 181.79355, 37.287247, 15.098485, 181.76004, 37.312855, 15.012453, 181.72531, 37.338245, 14.926549, 181.68935, 37.363403, 14.840786, 181.65211, 37.3883, 14.755178, 181.6136, 37.412926, 14.669741, 181.57378, 37.437256, 14.584486, 181.53264, 37.46127, 14.499431, 181.49016, 37.484947, 14.414586, 181.4463, 37.508266, 14.3299675, 181.40108, 37.53121, 14.24559, 181.35445, 37.553764, 14.161467, 181.3064, 37.575897, 14.077611, 181.2569, 37.5976, 13.994038, 181.20593, 37.618843, 13.910762, 181.15347, 37.63961, 13.827796, 181.1264, 37.649918, 13.785991, 181.1061, 37.657475, 13.755068, 181.08556, 37.664963, 13.724194, 181.06482, 37.672382, 13.693368, 181.04385, 37.679733, 13.662591, 181.02266, 37.68702, 13.631866, 181.00124, 37.694237, 13.601192, 180.9796, 37.70139, 13.570573, 180.95772, 37.708477, 13.540006, 180.93561, 37.7155, 13.509495, 180.91327, 37.722458, 13.479039, 180.89069, 37.72935, 13.44864, 180.86787, 37.736183, 13.4183, 180.8448, 37.742954, 13.388019, 180.82149, 37.74966, 13.357797, 180.79794, 37.75631, 13.327637, 180.77414, 37.762894, 13.297539, 180.75008, 37.76942, 13.267504, 180.72577, 37.77589, 13.237533, 180.70119, 37.7823, 13.207627, 180.67636, 37.788647, 13.177788, 180.65128, 37.79494, 13.148016, 180.62592, 37.801178, 13.118312, 180.6003, 37.807358, 13.088677, 180.5744, 37.813484, 13.059113, 180.54825, 37.819553, 13.02962, 180.5218, 37.82557, 13.000199, 180.49509, 37.83153, 12.970853, 180.4681, 37.83744, 12.94158, 180.44083, 37.8433, 12.912383, 180.41327, 37.849102, 12.883263, 180.38542, 37.85486, 12.854219, 180.35728, 37.86056, 12.825254, 180.32887, 37.86621, 12.79637, 180.30016, 37.871815, 12.767565, 180.27113, 37.87737, 12.738842, 180.24182, 37.882877, 12.710202, 180.21222, 37.888336, 12.681645, 180.1823, 37.893745, 12.653173, 180.15208, 37.899113, 12.624787, 180.12155, 37.90443, 12.596488, 180.09071, 37.909706, 12.568275, 180.05956, 37.914936, 12.540153, 180.02809, 37.92012, 12.51212, 179.9963, 37.925266, 12.484178, 179.9642, 37.930363, 12.456327, 179.93176, 37.93542, 12.42857, 179.89902, 37.940437, 12.400906, 179.86594, 37.945415, 12.373337, 179.83252, 37.950348, 12.345864, 179.79878, 37.955246, 12.318488, 179.7647, 37.960102, 12.291211, 179.73029, 37.96492, 12.264032, 179.69553, 37.9697, 12.236954, 179.66043, 37.97444, 12.209976, 179.625, 37.97915, 12.183101, 179.5892, 37.983818, 12.156328, 179.55307, 37.988453, 12.12966, 179.51657, 37.993053, 12.103097, 179.47974, 37.99762, 12.07664, 179.44254, 38.00215, 12.05029, 179.40498, 38.00665, 12.024049, 179.36705, 38.011116, 11.997917, 179.32877, 38.015553, 11.971895, 179.29012, 38.01996, 11.945985, 179.2511, 38.02433, 11.920187, 179.21172, 38.028675, 11.894502, 179.17195, 38.03299, 11.868932, 179.1318, 38.037273, 11.843477, 179.0913, 38.04153, 11.818138, 179.05038, 38.04576, 11.792917, 179.00911, 38.049965, 11.767816, 178.96744, 38.054142, 11.742832, 178.92538, 38.058292, 11.71797, 178.88293, 38.06242, 11.69323, 178.84009, 38.06652, 11.668612, 178.79686, 38.0706, 11.644116, 178.75322, 38.074654, 11.619747, 178.70918, 38.07869, 11.595503, 178.66475, 38.0827, 11.571385, 178.6199, 38.08669, 11.547396, 178.57466, 38.090656, 11.523535, 178.529, 38.094604, 11.499804, 178.48293, 38.098534, 11.476203, 178.43645, 38.102444, 11.452735, 178.38954, 38.106335, 11.429399, 178.34221, 38.110207, 11.406198, 178.29446, 38.114063, 11.38313, 178.24629, 38.117905, 11.360199, 178.1977, 38.121727, 11.337405, 178.14867, 38.125538, 11.31475, 178.09921, 38.129333, 11.2922325, 178.04932, 38.133114, 11.2698555, 177.999, 38.13688, 11.24762, 177.94823, 38.140633, 11.225526, 177.89702, 38.144375, 11.203575, 177.84535, 38.148106, 11.181768, 177.79326, 38.151825, 11.160107, 177.7407, 38.155533, 11.138592, 177.6877, 38.159233, 11.117224, 177.63425, 38.16292, 11.096004, 177.58034, 38.166603, 11.074933, 177.52597, 38.170277, 11.054012, 177.47115, 38.173943, 11.033244, 177.41585, 38.177605, 11.012627, 177.36009, 38.181255, 10.992164, 177.30386, 38.184902, 10.971855, 177.24716, 38.188545, 10.951701, 177.18999, 38.192184, 10.9317045, 177.13234, 38.19582, 10.911864, 177.07422, 38.19945, 10.892183, 177.01561, 38.203083, 10.872662, 176.95653, 38.20671, 10.853301, 176.89694, 38.210335, 10.834101, 176.83688, 38.213963, 10.815064, 176.77634, 38.217587, 10.79619, 176.71529, 38.221214, 10.777482, 176.65375, 38.224842, 10.758939, 176.59172, 38.22847, 10.740562, 176.52917, 38.2321, 10.722354, 176.46614, 38.235737, 10.704314, 176.4026, 38.239376, 10.686443, 176.33855, 38.24302, 10.668744, 176.27399, 38.246666, 10.6512165, 176.20892, 38.25032, 10.633862, 176.14333, 38.25398, 10.616681, 176.07722, 38.257645, 10.599674, 176.0106, 38.26132, 10.582845, 175.94347, 38.265, 10.566192, 175.8758, 38.268692, 10.549716, 175.8076, 38.27239, 10.53342, 175.73888, 38.276096, 10.517303, 175.66962, 38.279816, 10.5013685, 175.59984, 38.283546, 10.485615, 175.52951, 38.28729, 10.470045, 175.45865, 38.291042, 10.4546585, 175.38724, 38.294807, 10.439458, 175.31529, 38.298588, 10.424443, 175.2428, 38.302383, 10.4096155, 175.16975, 38.30619, 10.394977, 175.09616, 38.310017, 10.380527, 175.02202, 38.313854, 10.366266, 174.94731, 38.31771, 10.352198, 174.87206, 38.321587, 10.338322, 174.79623, 38.325478, 10.324638, 174.7404, 38.328335, 10.314749, 174.69339, 38.330738, 10.306544, 174.64618, 38.33315, 10.298412, 174.59875, 38.335564, 10.290352, 174.55112, 38.337986, 10.282365, 174.5033, 38.340416, 10.274448, 174.45526, 38.34285, 10.266603, 174.40704, 38.345295, 10.258829, 174.35863, 38.34774, 10.251126, 174.31001, 38.350197, 10.243494, 174.2612, 38.352657, 10.235931, 174.21222, 38.35512, 10.228438, 174.16304, 38.357597, 10.221015, 174.11368, 38.360073, 10.213661, 174.06413, 38.36256, 10.206375, 174.0144, 38.365047, 10.199159, 173.96451, 38.367542, 10.19201, 173.91443, 38.370045, 10.184929, 173.86417, 38.37255, 10.177917, 173.81375, 38.37506, 10.17097, 173.76315, 38.37758, 10.164091, 173.7124, 38.3801, 10.157279, 173.66148, 38.38263, 10.150533, 173.6104, 38.385162, 10.143852, 173.55914, 38.3877, 10.1372385, 173.50775, 38.39024, 10.13069, 173.45619, 38.392788, 10.124206, 173.40448, 38.395336, 10.117786, 173.35262, 38.397892, 10.111431, 173.3006, 38.40045, 10.105141, 173.24843, 38.40302, 10.098913, 173.19612, 38.405586, 10.092751, 173.14368, 38.40816, 10.08665, 173.0911, 38.410736, 10.080612, 173.03836, 38.41332, 10.074637, 172.9855, 38.415905, 10.068725, 172.9325, 38.41849, 10.062874, 172.87936, 38.421085, 10.057084, 172.82611, 38.42368, 10.051356, 172.77272, 38.42628, 10.04569, 172.71921, 38.428886, 10.040083, 172.66557, 38.43149, 10.034536, 172.61182, 38.4341, 10.029051, 172.55794, 38.436714, 10.023624, 172.50395, 38.43933, 10.018257, 172.44984, 38.44195, 10.012949, 172.39561, 38.444572, 10.0077, 172.3413, 38.4472, 10.002509, 172.28685, 38.44983, 9.9973755, 172.23232, 38.452457, 9.992301, 172.17766, 38.455093, 9.987284, 172.12291, 38.45773, 9.982323, 172.06807, 38.46037, 9.97742, 172.01312, 38.46301, 9.972572, 171.95808, 38.465652, 9.967782, 171.90295, 38.4683, 9.963047, 171.84772, 38.470947, 9.958367, 171.7924, 38.473595, 9.953743, 171.73701, 38.476246, 9.949174, 171.68153, 38.4789, 9.94466, 171.62596, 38.481556, 9.9402, 171.57033, 38.484215, 9.935793, 171.5146, 38.486874, 9.931441, 171.4588, 38.489532, 9.927142, 171.40294, 38.492195, 9.922895, 171.347, 38.494858, 9.918702, 171.29099, 38.49752, 9.914561, 171.23491, 38.500187, 9.910473, 171.17877, 38.502853, 9.906436, 171.12257, 38.50552, 9.902451, 171.0663, 38.508186, 9.898516, 171.00998, 38.510857, 9.894632, 170.95361, 38.513527, 9.8907995, 170.89717, 38.516197, 9.887016, 170.8407, 38.518867, 9.883284, 170.78416, 38.521538, 9.879601, 170.72758, 38.52421, 9.875966, 170.67096, 38.526882, 9.872381, 170.6143, 38.529556, 9.868845, 170.55759, 38.532227, 9.865356, 170.50084, 38.5349, 9.861917, 170.44406, 38.537575, 9.858524, 170.38725, 38.540245, 9.855179, 170.3304, 38.542915, 9.851881, 170.27353, 38.54559, 9.84863, 170.21663, 38.54826, 9.845425, 170.1597, 38.55093, 9.842266, 170.10275, 38.5536, 9.839153, 170.04578, 38.55627, 9.836085, 169.98878, 38.55894, 9.833063, 169.93178, 38.561607, 9.830086, 169.87476, 38.564274, 9.827153, 169.81772, 38.56694, 9.824265, 169.76068, 38.569607, 9.82142, 169.70363, 38.57227, 9.818618, 169.64656, 38.574932, 9.815861, 169.58951, 38.577595, 9.813146, 169.53244, 38.580254, 9.8104725, 169.47537, 38.582912, 9.807843, 169.41832, 38.585567, 9.805255, 169.36127, 38.588223, 9.802709, 169.30421, 38.590878, 9.800203, 169.24718, 38.59353, 9.79774, 169.19016, 38.596176, 9.795317, 169.13315, 38.598824, 9.792933, 169.07616, 38.601467, 9.790591, 169.01918, 38.60411, 9.788288, 168.96222, 38.606754, 9.786025, 168.90529, 38.60939, 9.783801, 168.84837, 38.612026, 9.781615, 168.79149, 38.61466, 9.779469, 168.73463, 38.61729, 9.77736, 168.67783, 38.61992, 9.77529, 168.62103, 38.622543, 9.773256, 168.56429, 38.625164, 9.771261, 168.50757, 38.627785, 9.769302, 168.4509, 38.630398, 9.76738, 168.39426, 38.63301, 9.765494, 168.33768, 38.63562, 9.763644, 168.28113, 38.638226, 9.76183, 168.22464, 38.64083, 9.760052, 168.1682, 38.64343, 9.758307, 168.1118, 38.646023, 9.756598, 168.05548, 38.648617, 9.754924, 167.99919, 38.651203, 9.7532835, 167.94298, 38.65379, 9.7516775, 167.88683, 38.65637, 9.750104, 167.83073, 38.658943, 9.748564, 167.77472, 38.66152, 9.747057, 167.71877, 38.664085, 9.745583, 167.66287, 38.66665, 9.74414, 167.60706, 38.66921, 9.74273, 167.55132, 38.67176, 9.741351, 167.49567, 38.674313, 9.740004, 167.44008, 38.676857, 9.738687, 167.38458, 38.679398, 9.737401, 167.32916, 38.681934, 9.736145, 167.27383, 38.684464, 9.73492, 167.2186, 38.68699, 9.733724, 167.16344, 38.68951, 9.732557, 167.10838, 38.692028, 9.73142, 167.0534, 38.69454, 9.730311, 166.99855, 38.697044, 9.729231, 166.94377, 38.699543, 9.728179, 166.8891, 38.702038, 9.727155, 166.83453, 38.704525, 9.726157, 166.78008, 38.70701, 9.725188, 166.72572, 38.709484, 9.724245, 166.67148, 38.711956, 9.723329, 166.61736, 38.71442, 9.722439, 166.56332, 38.71688, 9.721575, 166.50943, 38.719334, 9.7207365, 166.45564, 38.72178, 9.719923, 166.40198, 38.72422, 9.719134, 166.34845, 38.726654, 9.71837, 166.29503, 38.729084, 9.717631, 166.24174, 38.731503, 9.716916, 166.18858, 38.733917, 9.716225, 166.13556, 38.736324, 9.715556, 166.08266, 38.738728, 9.714911, 166.0299, 38.74112, 9.714289, 165.9773, 38.743507, 9.713689, 165.9248, 38.745888, 9.713111, 165.87247, 38.74826, 9.712555, 165.82028, 38.750626, 9.712021, 165.76823, 38.752983, 9.711508, 165.71634, 38.755333, 9.711015, 165.6646, 38.75768, 9.710544, 165.613, 38.760014, 9.710092, 165.56157, 38.76234, 9.70966, 165.51028, 38.76466, 9.709248, 165.45917, 38.76697, 9.708855, 165.4082, 38.769276, 9.708481, 165.3574, 38.771572, 9.708125, 165.3068, 38.77386, 9.707788, 165.25633, 38.776142, 9.70747, 165.20604, 38.77841, 9.707169, 165.15593, 38.780678, 9.706884, 165.10599, 38.782932, 9.706618, 165.05621, 38.78518, 9.706368, 165.00664, 38.787415, 9.706135, 164.95723, 38.789642, 9.705917, 164.90802, 38.791862, 9.705715, 164.85898, 38.794075, 9.705529, 164.81013, 38.796276, 9.7053585, 164.76149, 38.79847, 9.705202, 164.71303, 38.800655, 9.705061, 164.66476, 38.80283, 9.704934, 164.61668, 38.804993, 9.704821, 164.56882, 38.80715, 9.7047205, 164.52115, 38.809296, 9.704635, 164.47368, 38.81143, 9.704561, 164.42642, 38.81356, 9.7045, 164.37936, 38.815678, 9.704452, 164.33252, 38.817787, 9.704415, 164.28589, 38.81988, 9.704391, 164.23947, 38.82197, 9.704377, 164.19327, 38.824047, 9.704374, 164.1473, 38.826115, 9.704383, 164.10153, 38.82817, 9.704402, 164.05598, 38.83022, 9.704432, 164.01067, 38.832253, 9.70447, 163.96559, 38.83428, 9.704518, 163.92073, 38.836296, 9.7045765, 163.8761, 38.8383, 9.704642, 163.83171, 38.84029, 9.704718, 163.78755, 38.842274, 9.704801, 163.74364, 38.844246, 9.704892, 163.69997, 38.846207, 9.70499, 163.65652, 38.848156, 9.705097, 163.61333, 38.850094, 9.70521, 163.57039, 38.85202, 9.70533, 163.5277, 38.853935, 9.705456, 163.48526, 38.85584, 9.705587, 163.44307, 38.85773, 9.705726, 163.40112, 38.85961, 9.705869, 163.35945, 38.86148, 9.706017, 163.31804, 38.863335, 9.70617, 163.27689, 38.86518, 9.706327, 163.236, 38.867016, 9.706489, 163.19537, 38.868835, 9.706655, 163.15501, 38.870644, 9.706823, 163.11493, 38.87244, 9.706995, 163.07512, 38.87422, 9.7071705, 163.03558, 38.875996, 9.707348, 162.99632, 38.877754, 9.707528, 162.95734, 38.8795, 9.707709, 162.91864, 38.881233, 9.707892, 162.88023, 38.882954, 9.708077, 162.8421, 38.884663, 9.708263, 162.80426, 38.886356, 9.708449, 162.76671, 38.88804, 9.708636, 162.72946, 38.889706, 9.708822, 162.69249, 38.89136, 9.709009, 162.65584, 38.893005, 9.709195, 162.61946, 38.89463, 9.709379, 162.5834, 38.896248, 9.709563, 159.74994, 39.023136, 9.723994)
+
+[node name="Actors" type="Node3D" parent="." unique_id=1105664592]
+
+[node name="apos_0000_43a0" type="Marker3D" parent="Actors" unique_id=390556175]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1467.6666, 390.40833, -1731.6127)
+script = ExtResource("10_kotwf")
+source_id = &"apos_0000"
+actor_type = 17312
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0001_d40a" type="Marker3D" parent="Actors" unique_id=1544452263]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1471.1272, 390.40833, -1901.1563)
+script = ExtResource("10_kotwf")
+source_index = 1
+source_id = &"apos_0001"
+actor_type = 54282
+parameters = PackedInt32Array(1, 0, 0, 0)
+parameter_bytes = PackedByteArray(12, 0, 0, 0)
+
+[node name="apos_0002_0e3d" type="Marker3D" parent="Actors" unique_id=610869143]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1474.5869, 390.40833, -2060.3186)
+script = ExtResource("10_kotwf")
+source_index = 2
+source_id = &"apos_0002"
+actor_type = 3645
+parameters = PackedInt32Array(0, 4, 1, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 2
+
+[node name="apos_0003_bc3f" type="Marker3D" parent="Actors" unique_id=986801835]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1478.0468, 390.40833, -2188.341)
+script = ExtResource("10_kotwf")
+source_index = 3
+source_id = &"apos_0003"
+actor_type = 48191
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 4
+
+[node name="apos_0004_bc3f" type="Marker3D" parent="Actors" unique_id=859384472]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3975.377, 473.0083, -3667.6472)
+script = ExtResource("10_kotwf")
+source_index = 4
+source_id = &"apos_0004"
+actor_type = 48191
+parameters = PackedInt32Array(2, 2, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0005_bc3f" type="Marker3D" parent="Actors" unique_id=1094032143]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3613.6328, 473.0083, -3661.0728)
+script = ExtResource("10_kotwf")
+source_index = 5
+source_id = &"apos_0005"
+actor_type = 48191
+parameters = PackedInt32Array(3, 3, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0006_bc3f" type="Marker3D" parent="Actors" unique_id=364888522]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3250.085, 473.0083, -3683.0408)
+script = ExtResource("10_kotwf")
+source_index = 6
+source_id = &"apos_0006"
+actor_type = 48191
+parameters = PackedInt32Array(4, 4, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0007_bc3f" type="Marker3D" parent="Actors" unique_id=1637173822]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2895.4395, 473.0083, -3660.4883)
+script = ExtResource("10_kotwf")
+source_index = 7
+source_id = &"apos_0007"
+actor_type = 48191
+parameters = PackedInt32Array(5, 5, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0008_bc3f" type="Marker3D" parent="Actors" unique_id=689739861]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2258.2285, 473.0083, -3692.3567)
+script = ExtResource("10_kotwf")
+source_index = 8
+source_id = &"apos_0008"
+actor_type = 48191
+parameters = PackedInt32Array(6, 6, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0009_bc3f" type="Marker3D" parent="Actors" unique_id=959841739]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1905.5936, 473.0083, -3661.6086)
+script = ExtResource("10_kotwf")
+source_index = 9
+source_id = &"apos_0009"
+actor_type = 48191
+parameters = PackedInt32Array(7, 7, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0010_bc3f" type="Marker3D" parent="Actors" unique_id=874818796]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1539.0015, 473.0083, -3700.3445)
+script = ExtResource("10_kotwf")
+source_index = 10
+source_id = &"apos_0010"
+actor_type = 48191
+parameters = PackedInt32Array(8, 8, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0011_bc3f" type="Marker3D" parent="Actors" unique_id=466608985]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1196.6779, 473.0083, -3681.048)
+script = ExtResource("10_kotwf")
+source_index = 11
+source_id = &"apos_0011"
+actor_type = 48191
+parameters = PackedInt32Array(9, 9, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0012_bc3f" type="Marker3D" parent="Actors" unique_id=1920673361]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -864.64624, 473.0083, -3701.047)
+script = ExtResource("10_kotwf")
+source_index = 12
+source_id = &"apos_0012"
+actor_type = 48191
+parameters = PackedInt32Array(10, 10, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0013_bc3f" type="Marker3D" parent="Actors" unique_id=428734925]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -512.627, 473.0083, -3710.7434)
+script = ExtResource("10_kotwf")
+source_index = 13
+source_id = &"apos_0013"
+actor_type = 48191
+parameters = PackedInt32Array(11, 11, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0014_bc3f" type="Marker3D" parent="Actors" unique_id=2046705244]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -181.30424, 473.0083, -3715.2231)
+script = ExtResource("10_kotwf")
+source_index = 14
+source_id = &"apos_0014"
+actor_type = 48191
+parameters = PackedInt32Array(12, 12, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0015_bc3f" type="Marker3D" parent="Actors" unique_id=369588690]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 79.324, 473.0083, -3727.4604)
+script = ExtResource("10_kotwf")
+source_index = 15
+source_id = &"apos_0015"
+actor_type = 48191
+parameters = PackedInt32Array(13, 13, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0016_6de3" type="Marker3D" parent="Actors" unique_id=2009000829]
+transform = Transform3D(-0.9396926, 0.3420202, 0, 0.3420202, 0.9396926, 0, 0, 0, -1, -695.7774, -61.51565, -1216.7267)
+script = ExtResource("10_kotwf")
+source_index = 16
+source_id = &"apos_0016"
+actor_type = 28131
+parent_id = &"apos_0027"
+parameters = PackedInt32Array(80, 16640, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0016_6de3" unique_id=1240085107]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0017_6de3" type="Marker3D" parent="Actors" unique_id=1269451550]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -545.50073, -113.591, -1215.3821)
+script = ExtResource("10_kotwf")
+source_index = 17
+source_id = &"apos_0017"
+actor_type = 28131
+parent_id = &"apos_0028"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0017_6de3" unique_id=875461162]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0018_6de3" type="Marker3D" parent="Actors" unique_id=370949433]
+transform = Transform3D(-0.97696227, 0.00800632, -0.21326186, -0.17441183, 0.5459188, 0.81948346, 0.12298471, 0.83779985, -0.5319457, -117.21968, -230.19371, -1824.2646)
+script = ExtResource("10_kotwf")
+source_index = 18
+source_id = &"apos_0018"
+actor_type = 28131
+parent_id = &"apos_0071"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0018_6de3" unique_id=1502342304]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0019_6de3" type="Marker3D" parent="Actors" unique_id=1414673887]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3514.7673, -81.197495, -4582.3027)
+script = ExtResource("10_kotwf")
+source_index = 19
+source_id = &"apos_0019"
+actor_type = 28131
+parent_id = &"apos_0030"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0019_6de3" unique_id=2029597533]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0020_6de3" type="Marker3D" parent="Actors" unique_id=1897499050]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3524.284, -77.661606, -4574.357)
+script = ExtResource("10_kotwf")
+source_index = 20
+source_id = &"apos_0020"
+actor_type = 28131
+parent_id = &"apos_0031"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0020_6de3" unique_id=1064312828]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0021_6de3" type="Marker3D" parent="Actors" unique_id=1455742511]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3508.2012, -81.17955, -4584.4604)
+script = ExtResource("10_kotwf")
+source_index = 21
+source_id = &"apos_0021"
+actor_type = 28131
+parent_id = &"apos_0032"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0021_6de3" unique_id=186815450]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0022_6de3" type="Marker3D" parent="Actors" unique_id=1364008392]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3511.5173, -80.96811, -4583.162)
+script = ExtResource("10_kotwf")
+source_index = 22
+source_id = &"apos_0022"
+actor_type = 28131
+parent_id = &"apos_0033"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0022_6de3" unique_id=639444984]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0023_6de3" type="Marker3D" parent="Actors" unique_id=587886924]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3528.268, -80.60288, -4590.275)
+script = ExtResource("10_kotwf")
+source_index = 23
+source_id = &"apos_0023"
+actor_type = 28131
+parent_id = &"apos_0034"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0023_6de3" unique_id=853001719]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0024_6de3" type="Marker3D" parent="Actors" unique_id=1921828198]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3523.6897, -80.07028, -4587.8276)
+script = ExtResource("10_kotwf")
+source_index = 24
+source_id = &"apos_0024"
+actor_type = 28131
+parent_id = &"apos_0035"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0024_6de3" unique_id=81337799]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0025_6de3" type="Marker3D" parent="Actors" unique_id=29570930]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3514.385, -80.51191, -4581.8164)
+script = ExtResource("10_kotwf")
+source_index = 25
+source_id = &"apos_0025"
+actor_type = 28131
+parent_id = &"apos_0036"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0025_6de3" unique_id=762502139]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0026_6de3" type="Marker3D" parent="Actors" unique_id=744332113]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3517.4575, -80.24455, -4582.9805)
+script = ExtResource("10_kotwf")
+source_index = 26
+source_id = &"apos_0026"
+actor_type = 28131
+parent_id = &"apos_0037"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 73
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0026_6de3" unique_id=1743381853]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0027_df05" type="Marker3D" parent="Actors" unique_id=798186245]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -557.43823, -115.25902, -1216.6891)
+script = ExtResource("10_kotwf")
+source_index = 27
+source_id = &"apos_0027"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0028_df05" type="Marker3D" parent="Actors" unique_id=1647023355]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -545.96106, -113.646484, -1215.1696)
+script = ExtResource("10_kotwf")
+source_index = 28
+source_id = &"apos_0028"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0029_df05" type="Marker3D" parent="Actors" unique_id=840431811]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -106.11956, -206.72336, -1800.7926)
+script = ExtResource("10_kotwf")
+source_index = 29
+source_id = &"apos_0029"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0030_df05" type="Marker3D" parent="Actors" unique_id=2048520159]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3516.662, -81.05192, -4582.59)
+script = ExtResource("10_kotwf")
+source_index = 30
+source_id = &"apos_0030"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0031_df05" type="Marker3D" parent="Actors" unique_id=1823192841]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3523.9695, -77.75664, -4574.7065)
+script = ExtResource("10_kotwf")
+source_index = 31
+source_id = &"apos_0031"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0032_df05" type="Marker3D" parent="Actors" unique_id=1588523026]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3508.6975, -81.15718, -4584.502)
+script = ExtResource("10_kotwf")
+source_index = 32
+source_id = &"apos_0032"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0033_df05" type="Marker3D" parent="Actors" unique_id=635735546]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.014, -81.03485, -4583.1816)
+script = ExtResource("10_kotwf")
+source_index = 33
+source_id = &"apos_0033"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0034_df05" type="Marker3D" parent="Actors" unique_id=1573648468]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3527.941, -80.67412, -4589.9155)
+script = ExtResource("10_kotwf")
+source_index = 34
+source_id = &"apos_0034"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0035_df05" type="Marker3D" parent="Actors" unique_id=1464296660]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3523.382, -80.155075, -4587.4287)
+script = ExtResource("10_kotwf")
+source_index = 35
+source_id = &"apos_0035"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0036_df05" type="Marker3D" parent="Actors" unique_id=1356438759]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3514.872, -80.53672, -4582.002)
+script = ExtResource("10_kotwf")
+source_index = 36
+source_id = &"apos_0036"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0037_df05" type="Marker3D" parent="Actors" unique_id=1416449685]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3517.9663, -80.25165, -4582.9814)
+script = ExtResource("10_kotwf")
+source_index = 37
+source_id = &"apos_0037"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0038_9a02" type="Marker3D" parent="Actors" unique_id=869036143]
+transform = Transform3D(5.9005566e-07, 0, 1, 0, 1, 0, -1, 0, 5.9005566e-07, -548.9246, -114.80973, -1213.9763)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 38
+model_data_path = "res://generated/skeletons/dino_cs-dinocs_sh2_3/dino_cs-dinocs_sh2_3.json"
+source_id = &"apos_0038"
+actor_type = 39426
+parameters = PackedInt32Array(1, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0038_9a02" unique_id=1784585972 instance=ExtResource("11_m0uak")]
+
+[node name="apos_0039_9a02" type="Marker3D" parent="Actors" unique_id=1683086043]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7466, -84.35273, -4582.9404)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 39
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh7/dino_cs-dinocssh7.json"
+source_id = &"apos_0039"
+actor_type = 39426
+parameters = PackedInt32Array(2, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0039_9a02" unique_id=465685358 instance=ExtResource("12_pmc6u")]
+
+[node name="apos_0040_9a02" type="Marker3D" parent="Actors" unique_id=488188867]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7585, -84.34455, -4583.311)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 40
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh8/dino_cs-dinocssh8.json"
+source_id = &"apos_0040"
+actor_type = 39426
+parameters = PackedInt32Array(3, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0040_9a02" unique_id=1641519274 instance=ExtResource("13_77y0p")]
+
+[node name="apos_0041_9a02" type="Marker3D" parent="Actors" unique_id=592742074]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7664, -84.35638, -4582.809)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 41
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh9/dino_cs-dinocssh9.json"
+source_id = &"apos_0041"
+actor_type = 39426
+parameters = PackedInt32Array(4, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0041_9a02" unique_id=951274936 instance=ExtResource("14_fu4ab")]
+
+[node name="apos_0042_9a02" type="Marker3D" parent="Actors" unique_id=417597285]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7542, -84.34364, -4583.1255)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 42
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh10/dino_cs-dinocssh10.json"
+source_id = &"apos_0042"
+actor_type = 39426
+parent_id = &"apos_0089"
+parameters = PackedInt32Array(5, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 23808
+
+[node name="Model" type="Node3D" parent="Actors/apos_0042_9a02" unique_id=170078668 instance=ExtResource("15_2qx43")]
+
+[node name="apos_0043_9a02" type="Marker3D" parent="Actors" unique_id=1440832121]
+transform = Transform3D(5.0576205e-07, 0, -1, 0, 1, 0, 1, 0, 5.0576205e-07, 3518.7517, -84.343414, -4583.232)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 43
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh11/dino_cs-dinocssh11.json"
+source_id = &"apos_0043"
+actor_type = 39426
+parameters = PackedInt32Array(6, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 11520
+
+[node name="Model" type="Node3D" parent="Actors/apos_0043_9a02" unique_id=1168590790 instance=ExtResource("16_crvay")]
+
+[node name="apos_0044_9a02" type="Marker3D" parent="Actors" unique_id=984443122]
+transform = Transform3D(8.4293663e-07, 0, -1, 0, 1, 0, 1, 0, 8.4293663e-07, 3518.799, -84.35462, -4583.6104)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 44
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh12/dino_cs-dinocssh12.json"
+source_id = &"apos_0044"
+actor_type = 39426
+parameters = PackedInt32Array(7, 76, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0044_9a02" unique_id=903339652 instance=ExtResource("17_ihbl1")]
+
+[node name="apos_0045_9a02" type="Marker3D" parent="Actors" unique_id=2078989974]
+transform = Transform3D(-1, 0, -1.6176799e-07, 0, 1, 0, 1.6176799e-07, 0, -1, 3518.7542, -84.345055, -4583.456)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 45
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh13/dino_cs-dinocssh13.json"
+source_id = &"apos_0045"
+actor_type = 39426
+parameters = PackedInt32Array(8, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 19712
+
+[node name="Model" type="Node3D" parent="Actors/apos_0045_9a02" unique_id=1934880803 instance=ExtResource("18_ortvv")]
+
+[node name="apos_0046_9a02" type="Marker3D" parent="Actors" unique_id=1654601029]
+transform = Transform3D(1, 0, -1.9265457e-08, 0, 1, 0, 1.9265457e-08, 0, 1, 3532.1294, -84.417366, -4583.17)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 46
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh14/dino_cs-dinocssh14.json"
+source_id = &"apos_0046"
+actor_type = 39426
+parameters = PackedInt32Array(9, 38, 128, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 11520
+
+[node name="Model" type="Node3D" parent="Actors/apos_0046_9a02" unique_id=1490795932 instance=ExtResource("19_wm2r2")]
+
+[node name="apos_0047_6de3" type="Marker3D" parent="Actors" unique_id=363121841]
+transform = Transform3D(-0.027757542, -0.0682713, -0.9972806, 3.727598e-09, 0.997665, -0.06829762, 0.99961466, -0.0018957778, -0.027692728, 2525.8423, 2009.9247, -2439.2207)
+script = ExtResource("10_kotwf")
+source_index = 47
+source_id = &"apos_0047"
+actor_type = 28131
+parent_id = &"apos_0067"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 74
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0047_6de3" unique_id=1470301178]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0048_9a02" type="Marker3D" parent="Actors" unique_id=1448655616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2396.973, 1969.0563, -2431.2014)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 48
+model_data_path = "res://generated/skeletons/dino_cs-dinocssh5/dino_cs-dinocssh5.json"
+source_id = &"apos_0048"
+actor_type = 39426
+parent_id = &"apos_0088"
+parameters = PackedInt32Array(10, 64, 1280, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 23808
+
+[node name="Model" type="Node3D" parent="Actors/apos_0048_9a02" unique_id=1920512271 instance=ExtResource("20_ouq7d")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="apos_0049_b679" type="Marker3D" parent="Actors" unique_id=920364040]
+transform = Transform3D(-0.17364731, -0.9848079, 0, -0.9848079, 0.17364731, 0, 0, 0, -1, 3550.3704, -80.25165, -4583.6157)
+script = ExtResource("10_kotwf")
+source_index = 49
+dynamic_section = NodePath("Geometry/dynamic_0000")
+source_id = &"apos_0049"
+actor_type = 46713
+parameters = PackedInt32Array(0, 7680, 300, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+flags = 1
+
+[node name="apos_0050_0b4f" type="Marker3D" parent="Actors" unique_id=1677396297]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.5652, -81.03612, -4586.277)
+script = ExtResource("10_kotwf")
+source_index = 50
+dynamic_section = NodePath("Geometry/dynamic_0001")
+source_id = &"apos_0050"
+actor_type = 2895
+parameters = PackedInt32Array(1, 3, 3, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+flags = 1
+
+[node name="apos_0051_88e1" type="Marker3D" parent="Actors" unique_id=2117253137]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3510.2896, -81.83878, -4582.8237)
+script = ExtResource("10_kotwf")
+source_index = 51
+dynamic_section = NodePath("Geometry/dynamic_0002")
+source_id = &"apos_0051"
+actor_type = 35041
+parameters = PackedInt32Array(2, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+
+[node name="apos_0052_88e1" type="Marker3D" parent="Actors" unique_id=349754370]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3510.2896, -81.83878, -4581.73)
+script = ExtResource("10_kotwf")
+source_index = 52
+dynamic_section = NodePath("Geometry/dynamic_0003")
+source_id = &"apos_0052"
+actor_type = 35041
+parameters = PackedInt32Array(3, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+
+[node name="apos_0053_ecb1" type="Marker3D" parent="Actors" unique_id=1480227223]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3522.7644, -83.22917, -4583.049)
+script = ExtResource("10_kotwf")
+source_index = 53
+source_id = &"apos_0053"
+actor_type = 60593
+parameters = PackedInt32Array(16, 30, 1, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="apos_0054_e4cc" type="Marker3D" parent="Actors" unique_id=1149158165]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.6453, -87.09026, -4585.9824)
+script = ExtResource("10_kotwf")
+source_index = 54
+dynamic_section = NodePath("Geometry/dynamic_0004")
+source_id = &"apos_0054"
+actor_type = 58572
+parameters = PackedInt32Array(4, 3840, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="apos_0055_88e1" type="Marker3D" parent="Actors" unique_id=643018981]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.519, -80.45479, -4587.0137)
+script = ExtResource("10_kotwf")
+source_index = 55
+dynamic_section = NodePath("Geometry/dynamic_0005")
+source_id = &"apos_0055"
+actor_type = 35041
+parent_id = &"apos_0054"
+parameters = PackedInt32Array(5, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+flags = 4
+
+[node name="apos_0056_88e1" type="Marker3D" parent="Actors" unique_id=1027566399]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.519, -80.85544, -4587.0137)
+script = ExtResource("10_kotwf")
+source_index = 56
+dynamic_section = NodePath("Geometry/dynamic_0006")
+source_id = &"apos_0056"
+actor_type = 35041
+parent_id = &"apos_0054"
+parameters = PackedInt32Array(6, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+flags = 4
+
+[node name="apos_0057_88e1" type="Marker3D" parent="Actors" unique_id=456295359]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.519, -81.203835, -4587.0313)
+script = ExtResource("10_kotwf")
+source_index = 57
+dynamic_section = NodePath("Geometry/dynamic_0007")
+source_id = &"apos_0057"
+actor_type = 35041
+parent_id = &"apos_0054"
+parameters = PackedInt32Array(7, 0, 0, 0)
+parameter_bytes = PackedByteArray(8, 0, 0, 0)
+flags = 4
+
+[node name="apos_0058_ecb1" type="Marker3D" parent="Actors" unique_id=945359349]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -548.91656, -114.84145, -1213.9888)
+script = ExtResource("10_kotwf")
+source_index = 58
+source_id = &"apos_0058"
+actor_type = 60593
+parameters = PackedInt32Array(2, 120, 64, 0)
+parameter_bytes = PackedByteArray(6, 2, 17, 0)
+
+[node name="apos_0059_e4cc" type="Marker3D" parent="Actors" unique_id=938196579]
+transform = Transform3D(-1, 3.2635622e-08, -1.6856674e-08, 3.2635622e-08, 1, 5.790075e-08, 1.6856676e-08, 5.790075e-08, -1, -117.20527, -229.75104, -1824.273)
+script = ExtResource("10_kotwf")
+source_index = 59
+dynamic_section = NodePath("Geometry/dynamic_0008")
+source_id = &"apos_0059"
+actor_type = 58572
+parameters = PackedInt32Array(8, -2560, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="apos_0060_e4cc" type="Marker3D" parent="Actors" unique_id=451404544]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -117.20464, -230.26653, -1824.2883)
+script = ExtResource("10_kotwf")
+source_index = 60
+dynamic_section = NodePath("Geometry/dynamic_0009")
+source_id = &"apos_0060"
+actor_type = 58572
+parameters = PackedInt32Array(9, 5120, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="apos_0061_e4cc" type="Marker3D" parent="Actors" unique_id=609913223]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -117.20464, -230.07068, -1824.2883)
+script = ExtResource("10_kotwf")
+source_index = 61
+dynamic_section = NodePath("Geometry/dynamic_0010")
+source_id = &"apos_0061"
+actor_type = 58572
+parameters = PackedInt32Array(10, 6400, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="apos_0062_b679" type="Marker3D" parent="Actors" unique_id=946047160]
+transform = Transform3D(0.7183881, 0.14707173, -0.679918, -0.013401848, 0.98014027, 0.1978521, 0.6955134, -0.13302244, 0.7060921, -94.541565, -219.06581, -1801.7031)
+script = ExtResource("10_kotwf")
+source_index = 62
+dynamic_section = NodePath("Geometry/dynamic_0011")
+source_id = &"apos_0062"
+actor_type = 46713
+parameters = PackedInt32Array(11, 25600, 450, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+
+[node name="apos_0063_df05" type="Marker3D" parent="Actors" unique_id=748485808]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2409.9766, 1972.3414, -2375.0745)
+script = ExtResource("10_kotwf")
+source_index = 63
+source_id = &"apos_0063"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0064_df05" type="Marker3D" parent="Actors" unique_id=1276180899]
+transform = Transform3D(0.06414901, 0, -0.9979403, 0, 1, 0, 0.9979403, 0, 0.06414901, 2410.4937, 1972.3414, -2375.1057)
+script = ExtResource("10_kotwf")
+source_index = 64
+source_id = &"apos_0064"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0065_df05" type="Marker3D" parent="Actors" unique_id=847149379]
+transform = Transform3D(-1, 0, 7.402034e-10, 0, 1, 0, -7.402034e-10, 0, -1, 2242.9063, 1972.339, -2427.1775)
+script = ExtResource("10_kotwf")
+source_index = 65
+source_id = &"apos_0065"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0066_df05" type="Marker3D" parent="Actors" unique_id=1136694257]
+transform = Transform3D(0.06555769, 0, -0.9978488, 0, 1, 0, 0.9978488, 0, 0.06555769, 2465.9875, 1972.341, -2406.1174)
+script = ExtResource("10_kotwf")
+source_index = 66
+source_id = &"apos_0066"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0067_9871" type="Marker3D" parent="Actors" unique_id=1744299848]
+transform = Transform3D(-0.027824225, -0.06806652, -0.9972927, -1.4010867e-09, 0.997679, -0.06809288, 0.9996128, -0.0018946304, -0.027759645, 2525.8425, 2009.9073, -2439.215)
+script = ExtResource("10_kotwf")
+source_index = 67
+source_id = &"apos_0067"
+actor_type = 39025
+parameters = PackedInt32Array(14, 0, 0, 0)
+parameter_bytes = PackedByteArray(12, 1, 18, 0)
+
+[node name="apos_0068_bc3f" type="Marker3D" parent="Actors" unique_id=1126460210]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2506.4421, 473.0083, -3695.3516)
+script = ExtResource("10_kotwf")
+source_index = 68
+source_id = &"apos_0068"
+actor_type = 48191
+parameters = PackedInt32Array(15, 15, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0069_9a02" type="Marker3D" parent="Actors" unique_id=512285851]
+transform = Transform3D(3.4560358e-06, 0, -1, 0, 1, 0, 1, 0, 3.4560358e-06, 161.27449, 24.029825, 9.793167)
+visible = false
+script = ExtResource("10_kotwf")
+source_index = 69
+model_data_path = "res://generated/skeletons/dino_cs-dinocsextra/dino_cs-dinocsextra.json"
+source_id = &"apos_0069"
+actor_type = 39426
+parameters = PackedInt32Array(11, 42, 256, 0)
+parameter_bytes = PackedByteArray(16, 1, 0, 0)
+flags = 11520
+
+[node name="Model" type="Node3D" parent="Actors/apos_0069_9a02" unique_id=332356847 instance=ExtResource("21_ev5rj")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="apos_0070_e4cc" type="Marker3D" parent="Actors" unique_id=2085925265]
+transform = Transform3D(-0.99619466, 0.08715585, 0, 0.08715585, 0.99619466, 0, 0, 0, -1, -117.25608, -230.08644, -1824.2479)
+script = ExtResource("10_kotwf")
+source_index = 70
+dynamic_section = NodePath("Geometry/dynamic_0012")
+source_id = &"apos_0070"
+actor_type = 58572
+parameters = PackedInt32Array(12, 1280, 0, 0)
+parameter_bytes = PackedByteArray(8, 18, 0, 0)
+flags = 4
+
+[node name="apos_0071_494f" type="Marker3D" parent="Actors" unique_id=570189917]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, -91.40364, -224.72946, -1840.8696)
+script = ExtResource("10_kotwf")
+source_index = 71
+source_id = &"apos_0071"
+actor_type = 18767
+parent_id = &"apos_0070"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0072_b679" type="Marker3D" parent="Actors" unique_id=411316271]
+transform = Transform3D(0.24313898, -0.18873677, 0.9514525, -0.0134018045, 0.9801402, 0.19785222, -0.9698989, -0.06085677, 0.2357809, -117.31379, -219.16435, -1853.8411)
+script = ExtResource("10_kotwf")
+source_index = 72
+dynamic_section = NodePath("Geometry/dynamic_0013")
+source_id = &"apos_0072"
+actor_type = 46713
+parameters = PackedInt32Array(13, 25600, 450, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+
+[node name="apos_0073_b679" type="Marker3D" parent="Actors" unique_id=1923349709]
+transform = Transform3D(0.71838975, 0.14707154, -0.67991626, -0.013401825, 0.9801402, 0.1978523, 0.6955117, -0.13302295, 0.7060937, -89.94606, -222.54095, -1786.3169)
+script = ExtResource("10_kotwf")
+source_index = 73
+dynamic_section = NodePath("Geometry/dynamic_0014")
+source_id = &"apos_0073"
+actor_type = 46713
+parameters = PackedInt32Array(14, 25600, 450, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+
+[node name="apos_0074_b679" type="Marker3D" parent="Actors" unique_id=1385407611]
+transform = Transform3D(-0.27438864, -0.19387864, 0.9418715, -0.013401755, 0.9801403, 0.19785179, -0.9615255, 0.041665554, -0.27153766, -130.58603, -222.54095, -1845.5366)
+script = ExtResource("10_kotwf")
+source_index = 74
+dynamic_section = NodePath("Geometry/dynamic_0015")
+source_id = &"apos_0074"
+actor_type = 46713
+parameters = PackedInt32Array(15, 25600, 450, 0)
+parameter_bytes = PackedByteArray(8, 9, 2, 2)
+
+[node name="apos_0075_6d0b" type="Marker3D" parent="Actors" unique_id=1160818834]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.5803, -82.086845, -4585.8706)
+script = ExtResource("10_kotwf")
+source_index = 75
+source_id = &"apos_0075"
+actor_type = 27915
+parameters = PackedInt32Array(0, 2, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0076_6d0b" type="Marker3D" parent="Actors" unique_id=2071482373]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.5415, -82.978355, -4585.8706)
+script = ExtResource("10_kotwf")
+source_index = 76
+source_id = &"apos_0076"
+actor_type = 27915
+parameters = PackedInt32Array(0, 2, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0077_6d0b" type="Marker3D" parent="Actors" unique_id=287319141]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3512.564, -83.92047, -4585.8706)
+script = ExtResource("10_kotwf")
+source_index = 77
+source_id = &"apos_0077"
+actor_type = 27915
+parameters = PackedInt32Array(0, 2, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0078_6d0b" type="Marker3D" parent="Actors" unique_id=116665835]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -92.43126, -218.8435, -1801.6049)
+script = ExtResource("10_kotwf")
+source_index = 78
+source_id = &"apos_0078"
+actor_type = 27915
+parent_id = &"apos_0062"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0079_6d0b" type="Marker3D" parent="Actors" unique_id=1951535096]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -90.458305, -224.60378, -1786.1122)
+script = ExtResource("10_kotwf")
+source_index = 79
+source_id = &"apos_0079"
+actor_type = 27915
+parent_id = &"apos_0073"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0080_6d0b" type="Marker3D" parent="Actors" unique_id=968994308]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -116.876816, -218.8435, -1855.1759)
+script = ExtResource("10_kotwf")
+source_index = 80
+source_id = &"apos_0080"
+actor_type = 27915
+parent_id = &"apos_0072"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0081_6d0b" type="Marker3D" parent="Actors" unique_id=783271081]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -131.5759, -219.83054, -1850.0991)
+script = ExtResource("10_kotwf")
+source_index = 81
+source_id = &"apos_0081"
+actor_type = 27915
+parent_id = &"apos_0074"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0082_6d0b" type="Marker3D" parent="Actors" unique_id=1139448086]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -77.05126, -217.74722, -1837.8594)
+script = ExtResource("10_kotwf")
+source_index = 82
+source_id = &"apos_0082"
+actor_type = 27915
+parent_id = &"apos_0018"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0083_6d0b" type="Marker3D" parent="Actors" unique_id=1605709182]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -82.33127, -227.4202, -1848.6047)
+script = ExtResource("10_kotwf")
+source_index = 83
+source_id = &"apos_0083"
+actor_type = 27915
+parent_id = &"apos_0061"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0084_6d0b" type="Marker3D" parent="Actors" unique_id=1673043988]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -77.05126, -221.4506, -1842.7751)
+script = ExtResource("10_kotwf")
+source_index = 84
+source_id = &"apos_0084"
+actor_type = 27915
+parent_id = &"apos_0060"
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+
+[node name="apos_0085_6d0b" type="Marker3D" parent="Actors" unique_id=42675341]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2407.3325, 1975.0398, -2436.0432)
+script = ExtResource("10_kotwf")
+source_index = 85
+source_id = &"apos_0085"
+actor_type = 27915
+parameters = PackedInt32Array(0, 4, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 8
+
+[node name="apos_0086_6d0b" type="Marker3D" parent="Actors" unique_id=1803710099]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2407.8564, 1975.0398, -2433.7314)
+script = ExtResource("10_kotwf")
+source_index = 86
+source_id = &"apos_0086"
+actor_type = 27915
+parameters = PackedInt32Array(0, 4, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 8
+
+[node name="apos_0087_6d0b" type="Marker3D" parent="Actors" unique_id=850648640]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7734, -84.34386, -4583.1187)
+script = ExtResource("10_kotwf")
+source_index = 87
+source_id = &"apos_0087"
+actor_type = 27915
+parameters = PackedInt32Array(0, 4, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 8
+
+[node name="apos_0088_bc3f" type="Marker3D" parent="Actors" unique_id=2066339802]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2400.4739, 1969.0793, -2433.7422)
+script = ExtResource("10_kotwf")
+source_index = 88
+source_id = &"apos_0088"
+actor_type = 48191
+parameters = PackedInt32Array(16, 16, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+flags = 16
+
+[node name="apos_0089_bc3f" type="Marker3D" parent="Actors" unique_id=1420597613]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3518.7869, -84.34251, -4583.1187)
+script = ExtResource("10_kotwf")
+source_index = 89
+source_id = &"apos_0089"
+actor_type = 48191
+parameters = PackedInt32Array(17, 17, 0, 0)
+parameter_bytes = PackedByteArray(12, 12, 0, 0)
+
+[node name="apos_0090_1a43" type="Marker3D" parent="Actors" unique_id=1901675605]
+transform = Transform3D(-0.22176443, -0.052868694, 0.97366595, -2.8908687e-09, 0.9985291, 0.054218728, -0.9751003, 0.012023782, -0.22143823, 64.05228, 25.929056, 55.362537)
+script = ExtResource("10_kotwf")
+source_index = 90
+dynamic_section = NodePath("Geometry/dynamic_0016")
+source_id = &"apos_0090"
+actor_type = 6723
+parameters = PackedInt32Array(16, 0, 12, 1280)
+parameter_bytes = PackedByteArray(8, 5, 1, 11)
+flags = 82
+
+[node name="apos_0091_9871" type="Marker3D" parent="Actors" unique_id=157750284]
+transform = Transform3D(-0.5482634, 0, 0.83630574, 0, 1, 0, -0.83630574, 0, -0.5482634, 64.34922, 25.964724, 55.31339)
+script = ExtResource("10_kotwf")
+source_index = 91
+source_id = &"apos_0091"
+actor_type = 39025
+parameters = PackedInt32Array(18, 12800, 64000, 0)
+parameter_bytes = PackedByteArray(12, 1, 18, 0)
+
+[node name="apos_0092_6de3" type="Marker3D" parent="Actors" unique_id=44981783]
+transform = Transform3D(-0.550433, 0, 0.8348794, 0, 1, 0, -0.8348794, 0, -0.550433, 64.231926, 25.964724, 55.528416)
+script = ExtResource("10_kotwf")
+source_index = 92
+source_id = &"apos_0092"
+actor_type = 28131
+parent_id = &"apos_0091"
+parameters = PackedInt32Array(0, 0, 128, 0)
+parameter_bytes = PackedByteArray(2, 9, 0, 0)
+flags = 74
+
+[node name="Shot" type="Camera3D" parent="Actors/apos_0092_6de3" unique_id=450320927]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+fov = 41.11209
+near = 0.2
+far = 20000.0
+
+[node name="apos_0093_df05" type="Marker3D" parent="Actors" unique_id=1994567050]
+transform = Transform3D(1, 0, -1.9265457e-08, 0, 1, 0, 1.9265457e-08, 0, 1, 160.99039, 39.548126, 9.688534)
+script = ExtResource("10_kotwf")
+source_index = 93
+source_id = &"apos_0093"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0094_6d0b" type="Marker3D" parent="Actors" unique_id=416810105]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -682.16223, -65.16461, -1216.276)
+script = ExtResource("10_kotwf")
+source_index = 94
+source_id = &"apos_0094"
+actor_type = 27915
+parent_id = &"apos_0016"
+parameters = PackedInt32Array(0, 4, 0, 0)
+parameter_bytes = PackedByteArray(0, 6, 0, 0)
+flags = 8
+
+[node name="apos_0095_df05" type="Marker3D" parent="Actors" unique_id=952700407]
+transform = Transform3D(-1, 0, 7.402034e-10, 0, 1, 0, -7.402034e-10, 0, -1, 2396.687, 1998.6155, -2438.0615)
+script = ExtResource("10_kotwf")
+source_index = 95
+source_id = &"apos_0095"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="apos_0096_df05" type="Marker3D" parent="Actors" unique_id=1368286679]
+transform = Transform3D(-1, 0, 7.402034e-10, 0, 1, 0, -7.402034e-10, 0, -1, 2216.963, 2112.855, -2426.8599)
+script = ExtResource("10_kotwf")
+source_index = 96
+source_id = &"apos_0096"
+actor_type = 57093
+parameters = PackedInt32Array(0, 0, 0, 0)
+parameter_bytes = PackedByteArray(0, 0, 0, 0)
+
+[node name="Presentation" type="CanvasLayer" parent="." unique_id=2016159939]
+
+[node name="Blank" type="ColorRect" parent="Presentation" unique_id=1795766166]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Subtitle" type="Label" parent="Presentation" unique_id=695720936]
+visible = false
+anchors_preset = -1
+anchor_left = 0.09375
+anchor_top = 0.7875
+anchor_right = 0.8828125
+anchor_bottom = 0.93333334
+theme_override_colors/font_color = Color(1, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+
+[node name="VoiceOutput" type="AudioStreamPlayer" parent="." unique_id=1681422177]
+
+[node name="GeometryParts" parent="." instance=ExtResource("editable_geometry_parts")]
+
+[editable path="GeometryParts"]

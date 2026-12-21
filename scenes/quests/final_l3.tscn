@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_items.gd" id="1_qm7o7"]
+[ext_resource type="Script" path="res://scripts/quests/quest_actor.gd" id="2_abqtl"]
+
+[ext_resource type="PackedScene" path="res://generated/models/items-vaultkey/items-vaultkey.glb" id="retirement_quest"]
+
+[node name="Quests" type="Node3D" unique_id=1249245733]
+script = ExtResource("1_qm7o7")
+
+[node name="Quest_apos_0149" type="Node3D" parent="." unique_id=598795534]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -40.39453, 121.354774, -22.104675)
+script = ExtResource("2_abqtl")
+source_id = &"apos_0149"
+actor_type = 17430
+item_id = 49
+persistent_id = 5
+flags = 79
+parameters = PackedInt32Array(640, 49, 21, 111)
+
+[node name="Quest_apos_0153" type="Node3D" parent="." unique_id=48091190]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.283421, 121.354774, 4.631435)
+script = ExtResource("2_abqtl")
+source_id = &"apos_0153"
+actor_type = 17430
+item_id = 52
+persistent_id = 7
+flags = 79
+parameters = PackedInt32Array(640, 52, 44, 111)
+
+[node name="Quest_apos_0158" type="Node3D" parent="." unique_id=237373281]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28.966587, 121.354774, -23.455788)
+script = ExtResource("2_abqtl")
+source_id = &"apos_0158"
+actor_type = 17430
+item_id = 53
+persistent_id = 9
+flags = 79
+parameters = PackedInt32Array(640, 53, 24, 111)
+
+[node name="Quest_apos_0161" type="Node3D" parent="." unique_id=1348123267]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 69.105484, 121.354774, 4.8775463)
+script = ExtResource("2_abqtl")
+source_id = &"apos_0161"
+actor_type = 17430
+item_id = 54
+persistent_id = 11
+flags = 79
+parameters = PackedInt32Array(640, 54, 25, 111)
+
+[node name="KeyOf_apos_0089" type="Node3D" parent="."]
+visible = false
+script = ExtResource("2_abqtl")
+source_id = &"key_of_apos_0089"
+parent_id = &"apos_0160"
+actor_type = 2754
+item_id = 54
+persistent_id = 0
+flags = 8
+parameters = PackedInt32Array(54, 0, 0, 0)
+spawn_on_retirement = true
+
+[node name="Model" parent="KeyOf_apos_0089" instance=ExtResource("retirement_quest")]
+
+[node name="KeyOf_apos_0090" type="Node3D" parent="."]
+visible = false
+script = ExtResource("2_abqtl")
+source_id = &"key_of_apos_0090"
+parent_id = &"apos_0157"
+actor_type = 2754
+item_id = 53
+persistent_id = 1
+flags = 8
+parameters = PackedInt32Array(53, 0, 0, 0)
+spawn_on_retirement = true
+
+[node name="Model" parent="KeyOf_apos_0090" instance=ExtResource("retirement_quest")]
+
+[node name="KeyOf_apos_0091" type="Node3D" parent="."]
+visible = false
+script = ExtResource("2_abqtl")
+source_id = &"key_of_apos_0091"
+parent_id = &"apos_0152"
+actor_type = 2754
+item_id = 52
+persistent_id = 2
+flags = 8
+parameters = PackedInt32Array(52, 0, 0, 0)
+spawn_on_retirement = true
+
+[node name="Model" parent="KeyOf_apos_0091" instance=ExtResource("retirement_quest")]
+
+[node name="KeyOf_apos_0092" type="Node3D" parent="."]
+visible = false
+script = ExtResource("2_abqtl")
+source_id = &"key_of_apos_0092"
+parent_id = &"apos_0148"
+actor_type = 2754
+item_id = 49
+persistent_id = 3
+flags = 8
+parameters = PackedInt32Array(49, 0, 0, 0)
+spawn_on_retirement = true
+
+[node name="Model" parent="KeyOf_apos_0092" instance=ExtResource("retirement_quest")]

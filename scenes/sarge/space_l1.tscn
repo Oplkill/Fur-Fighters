@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/sarge_trial.gd" id="trial"]
+[ext_resource type="PackedScene" path="res://generated/sarge/sarge/sarge.glb" id="sarge"]
+
+[node name="SargeTrial" type="Node3D"]
+script = ExtResource("trial")
+model = ExtResource("sarge")
+demonstrator_id = &"apos_0658"
+control_id = &"apos_0664"
+comparator_id = &"apos_0669"
+finale_id = &"apos_0795"
+barrier_id = &"apos_0796"
+presentation_tracks = PackedInt32Array(64, 65, 66, 67, 68, 69)
+has_hub_presentation = false
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Effects"
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Caption" type="Label" parent="Interface"]
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -38.0
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="Interface"]
+visible = false
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 58.0
+horizontal_alignment = 1
+mouse_filter = 2
+text = "PORT_SARGE_INPUT"

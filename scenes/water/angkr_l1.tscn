@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="1_6ov1x"]
+[ext_resource type="Shader" path="res://scripts/water_surface.gdshader" id="2_duvb5"]
+[ext_resource type="Texture2D" path="res://generated/water/angkr_l1/apos_0005.png" id="3_uah31"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7xwk4"]
+render_priority = 0
+shader = ExtResource("2_duvb5")
+shader_parameter/surface_texture = ExtResource("3_uah31")
+shader_parameter/surface_opacity = 0.7529411764705882
+shader_parameter/wave_strength = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_504wf"]
+material = SubResource("ShaderMaterial_7xwk4")
+size = Vector2(6, 6)
+center_offset = Vector3(3, 0, 3)
+
+[node name="Water" type="Node3D" unique_id=423710058]
+
+[node name="Water_apos_0005" type="Node3D" parent="." unique_id=14982979]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 200.09921, 4.840543, 358.6156)
+script = ExtResource("1_6ov1x")
+source_id = &"apos_0005"
+footprint = Vector2(6, 6)
+water_tag = 2951680
+
+[node name="Surface" type="MeshInstance3D" parent="Water_apos_0005" unique_id=1171247199]
+mesh = SubResource("PlaneMesh_504wf")
+
+[node name="Water_apos_0025" type="Node3D" parent="." unique_id=1875323885]
+transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, 52.9458, -17.550844, 14.208689)
+script = ExtResource("1_6ov1x")
+source_id = &"apos_0025"
+footprint = Vector2(140, 140)
+water_tag = 2951680
+
+[node name="Water_apos_0054" type="Node3D" parent="." unique_id=1424278445]
+transform = Transform3D(-0.9396926, 0, -0.34202024, 0, 1, 0, 0.34202024, 0, -0.9396926, -19.900375, -3.12, 197.09782)
+script = ExtResource("1_6ov1x")
+source_id = &"apos_0054"
+footprint = Vector2(220, 800)
+water_tag = 2951680
+
+[node name="Water_apos_0055" type="Node3D" parent="." unique_id=503203887]
+transform = Transform3D(-1, 0, -5.7904128e-08, 0, 1, 0, 5.7904128e-08, 0, -1, 266.34836, -3.12, 83.78099)
+script = ExtResource("1_6ov1x")
+source_id = &"apos_0055"
+footprint = Vector2(220, 300)
+water_tag = 2951680
