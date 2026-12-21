@@ -1,5 +1,10 @@
 # Fur Fighters — Godot Port
 
+## How to run
+Download **Godot Engine** from Steam or their website. (Steam better because it always auto-updates)
+Download and unzip asset resources in project folder.
+Press F5 to run the game.
+
 ## Running and Editing
 
 Imported game assets are in `generated/`. To share the assets, run `python3 scripts/pack_game_resources.py`. Rebuild any archives created before the directory structure changed.
