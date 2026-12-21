@@ -2,7 +2,9 @@
 
 ## How to run
 Download **Godot Engine** from Steam or their website. (Steam better because it always auto-updates)
+
 Download and unzip asset resources in project folder.
+
 Press F5 to run the game.
 
 ## Running and Editing
