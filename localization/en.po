@@ -148,6 +148,33 @@ msgstr "Back"
 msgid "PORT_ARENA_LEAVE"
 msgstr "Leave room"
 
+msgid "PORT_ARENA_BOTS"
+msgstr "Bots"
+
+msgid "PORT_ARENA_BOT_NAME"
+msgstr "Bot name"
+
+msgid "PORT_ARENA_BOT_SKILL"
+msgstr "Skill"
+
+msgid "PORT_ARENA_BOT_EASY"
+msgstr "Easy"
+
+msgid "PORT_ARENA_BOT_NORMAL"
+msgstr "Normal"
+
+msgid "PORT_ARENA_BOT_HARD"
+msgstr "Hard"
+
+msgid "PORT_ARENA_BOT_ADD"
+msgstr "Add bot"
+
+msgid "PORT_ARENA_BOT_REMOVE"
+msgstr "Remove bot"
+
+msgid "PORT_ARENA_BOT_DEFAULT"
+msgstr "Bot {number}"
+
 msgid "PORT_ARENA_READY"
 msgstr "Ready"
 
@@ -174,6 +201,9 @@ msgstr "The connection ended."
 
 msgid "PORT_ARENA_TIME"
 msgstr "Time left {seconds} s"
+
+msgid "PORT_ARENA_TIME_UNLIMITED"
+msgstr "Time left ∞"
 
 msgid "PORT_ARENA_WINNER"
 msgstr "{name} wins"
@@ -277,6 +307,12 @@ msgstr "Cancel"
 msgid "PORT_SETTINGS_APPLY"
 msgstr "Apply"
 
+msgid "PORT_SETTINGS_OPEN_FOLDER"
+msgstr "Open config folder"
+
+msgid "PORT_SETTINGS_FOLDER_ERROR"
+msgstr "Could not create or open the config folder."
+
 msgid "PORT_SETTINGS_PRESS_INPUT"
 msgstr "Press a key or button, or move a stick"
 
@@ -314,10 +350,10 @@ msgid "PORT_BIND_PORT_CYCLE_WEAPON_DOWN"
 msgstr "Next weapon"
 
 msgid "PORT_ARENA_DURATION"
-msgstr "Match length (minutes)"
+msgstr "Match length (minutes, 0 = unlimited)"
 
 msgid "PORT_ARENA_SCORE_LIMIT"
-msgstr "Score limit"
+msgstr "Score limit (0 = unlimited)"
 
 msgid "PORT_ARENA_AMMO_X5"
 msgstr "Ammunition ×5"
@@ -537,6 +573,9 @@ msgstr "Slowest: %s %.1f ms"
 
 msgid "PORT_PERF_WORST"
 msgstr "Worst %.1f ms | RSS %s | F3 hide"
+
+msgid "PORT_PERF_PING"
+msgstr "Ping: %.0f ms"
 
 msgid "PORT_PERF_LOG"
 msgstr "Frame timings: performance.jsonl (1/sec)"

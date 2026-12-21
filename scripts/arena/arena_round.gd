@@ -12,14 +12,14 @@ var finished := false
 ## limit.
 func _init(participants: Array[int], seconds: float, limit: int) -> void:
 	time_left = maxf(seconds, 0.0)
-	score_limit = maxi(1, limit)
+	score_limit = maxi(0, limit)
 	for peer in participants:
 		scores[peer] = 0
 
 
 ## Advance the arena round for the supplied frame interval.
 func advance(delta: float) -> void:
-	if not finished:
+	if not finished and time_left > 0.0:
 		time_left = maxf(0.0, time_left - delta)
 		finished = time_left == 0.0
 
@@ -32,7 +32,13 @@ func death(victim: int, attacker: int) -> void:
 		scores[victim] -= 1
 		return
 	scores[attacker] += 1
-	finished = scores[attacker] >= score_limit
+	finished = score_limit > 0 and scores[attacker] >= score_limit
+
+
+## Add a participant who joined after the round began.
+func add_peer(peer: int) -> void:
+	if not scores.has(peer):
+		scores[peer] = 0
 
 
 ## Remove the peer.

@@ -66,6 +66,8 @@ func _ready() -> void:
 	var footer := HBoxContainer.new()
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	content.add_child(footer)
+	var config_button := _button(footer, "PORT_SETTINGS_OPEN_FOLDER", _open_config_folder)
+	config_button.tooltip_text = ProjectSettings.globalize_path(Settings.PATH)
 	_button(footer, "PORT_SETTINGS_CANCEL", cancel)
 	_button(footer, "PORT_SETTINGS_APPLY", _commit).theme_type_variation = &"ActionButton"
 	_controls = ControlsPage.new()
@@ -162,6 +164,17 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		cancel()
+
+
+## Create the editable config when needed and reveal its containing folder.
+func _open_config_folder() -> void:
+	var folder := ProjectSettings.globalize_path(Settings.PATH.get_base_dir())
+	var result := DirAccess.make_dir_recursive_absolute(folder)
+	if result == OK and not FileAccess.file_exists(Settings.PATH):
+		result = Settings.write(Settings.read())
+	if result == OK:
+		result = OS.shell_open(folder)
+	_status.text = "" if result == OK else tr(&"PORT_SETTINGS_FOLDER_ERROR")
 
 
 ## Update fullscreen, locale, and text.

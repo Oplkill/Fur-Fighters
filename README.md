@@ -44,6 +44,24 @@ Audio, display, controls, and language settings are available from the main and 
 
 To translate a line, add its `translation_key` from the JSON to the PO catalog for the target language. Register new PO catalogs in Godot's translation list. For each line, the game checks the regional catalog first, then the base language, then the English entry. For multi-page dialogue, separate the translated pages with blank lines. The original codes, voice cue order, and timing remain in the FPP files. Older map text that current scripts do not display is stored under its original numeric IDs in `localization/legacy_text/`.
 
+## Settings file
+
+The port stores its audio, video, controls, interface, and arena settings in `user://settings.cfg`. This is a plain-text Godot `ConfigFile` that can be edited with a text editor while the game is closed. In the game, open **Settings → Open config folder** to reveal the actual location; the button tooltip also shows the full file path.
+
+This project enables Godot's custom user directory with the name `fur-fighters-ge`. Typical file locations are:
+
+| Platform | Location |
+| --- | --- |
+| Linux | `~/.local/share/fur-fighters-ge/settings.cfg` |
+| Linux with `XDG_DATA_HOME` set | `$XDG_DATA_HOME/fur-fighters-ge/settings.cfg` |
+| Windows | `%APPDATA%\fur-fighters-ge\settings.cfg` |
+| macOS | `~/Library/Application Support/fur-fighters-ge/settings.cfg` |
+| Android | `user://settings.cfg` inside the app's private files directory, typically under `/data/user/0/<package>/files/` |
+
+Android's exact path depends on the exported package and OS version. Its private storage normally cannot be opened by other apps or a regular file manager. Desktop paths can also differ for sandboxed or specially packaged builds, so the in-game **Open config folder** button is the most reliable way to find the file.
+
+The original game's `settings.txt` is a separate legacy configuration and is not read or modified by this port.
+
 ## Builds
 
 Run from the project root.

@@ -1,6 +1,9 @@
 extends Control
 ## Arena setup, connection status, lobby roster and round score display.
 
+const Settings := preload("res://scripts/game_settings.gd")
+const OptionsPanel := preload("res://scripts/options_panel.gd")
+
 ## Requests return from the owning scene.
 signal return_requested
 
@@ -21,6 +24,16 @@ signal return_requested
 @onready var ready_box: CheckButton = $Center/Panel/Content/Round/Ready
 @onready var start: Button = $Center/Panel/Content/Round/Start
 @onready var hud: Label = $Overlay/Board/Score
+@onready var pause_shade: ColorRect = $Overlay/PauseShade
+@onready var pause_menu: PanelContainer = $Overlay/PauseMenu
+@onready var settings_panel: OptionsPanel = $Overlay/Options
+@onready var bots_menu: PanelContainer = $Overlay/BotsMenu
+@onready var bot_list: ItemList = $Overlay/BotsMenu/Content/List
+@onready var bot_name: LineEdit = $Overlay/BotsMenu/Content/Fields/Name
+@onready var bot_character: OptionButton = $Overlay/BotsMenu/Content/Fields/Character
+@onready var bot_skill: OptionButton = $Overlay/BotsMenu/Content/Fields/Skill
+
+var _selected_bot := 0
 
 
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
@@ -36,9 +49,28 @@ func _ready() -> void:
 				map.set_item_metadata(map.item_count - 1, StringName(key))
 	for index in 6:
 		character.add_item(tr(StringName("PORT_CHAR_%d" % index)))
+		bot_character.add_item(tr(StringName("PORT_CHAR_%d" % index)))
+	for skill in 3:
+		bot_skill.add_item(tr([&"PORT_ARENA_BOT_EASY", &"PORT_ARENA_BOT_NORMAL", &"PORT_ARENA_BOT_HARD"][skill]))
+	bot_skill.select(1)
 	if map.item_count > 0:
 		map.select(0)
 	character.select(0)
+	var saved: Dictionary = Settings.read().arena
+	if not saved.player_name.is_empty():
+		name_entry.text = saved.player_name
+	address.text = saved.address
+	port.value = saved.port
+	duration.value = saved.duration
+	score_limit.value = saved.score_limit
+	$Center/Panel/Content/EquipmentRules/Ammo.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.AMMO_X5))
+	$Center/Panel/Content/EquipmentRules/Keep.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.KEEP))
+	$Center/Panel/Content/EquipmentRules/Fast.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.FAST_RETURN))
+	for index in map.item_count:
+		if map.get_item_metadata(index) == saved.map:
+			map.select(index)
+			break
+	character.select(saved.character)
 	$Center/Panel/Content/Connection/Host.pressed.connect(_host)
 	$Center/Panel/Content/Connection/Join.pressed.connect(_join)
 	$Center/Panel/Content/Connection/Back.pressed.connect(func() -> void: return_requested.emit())
@@ -49,12 +81,34 @@ func _ready() -> void:
 	arena.phase_changed.connect(_update_phase)
 	arena.round_changed.connect(_update_round)
 	arena.disconnected.connect(_on_disconnected)
+	$Overlay/PauseMenu/Content/Resume.pressed.connect(_resume)
+	$Overlay/PauseMenu/Content/Settings.pressed.connect(_open_options)
+	$Overlay/PauseMenu/Content/Bots.pressed.connect(_open_bots)
+	$Overlay/PauseMenu/Content/Leave.pressed.connect(func() -> void: return_requested.emit())
+	$Overlay/BotsMenu/Content/Actions/Add.pressed.connect(_add_bot)
+	$Overlay/BotsMenu/Content/Actions/Apply.pressed.connect(_update_bot)
+	$Overlay/BotsMenu/Content/Actions/Remove.pressed.connect(_remove_bot)
+	$Overlay/BotsMenu/Content/Back.pressed.connect(_close_bots)
+	bot_list.item_selected.connect(_select_bot)
+	settings_panel.saved.connect(_apply_saved_options)
+	settings_panel.closed.connect(_close_options)
+	name_entry.text_changed.connect(_save_preferences)
+	address.text_changed.connect(_save_preferences)
+	port.value_changed.connect(_save_preferences)
+	map.item_selected.connect(_save_preferences)
+	character.item_selected.connect(_save_preferences)
+	duration.value_changed.connect(_save_preferences)
+	score_limit.value_changed.connect(_save_preferences)
+	for rule: CheckBox in [$Center/Panel/Content/EquipmentRules/Ammo,
+			$Center/Panel/Content/EquipmentRules/Keep, $Center/Panel/Content/EquipmentRules/Fast]:
+		rule.toggled.connect(_save_preferences)
 
 
 ## Open a room using the selected arena, player entry and equipment rules.
 func _host() -> void:
 	if map.selected < 0:
 		return
+	_save_preferences()
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules())
 	if result == OK:
@@ -65,11 +119,28 @@ func _host() -> void:
 
 ## Connect to the address and port entered in the lobby form.
 func _join() -> void:
+	_save_preferences()
 	var result := arena.join(address.text, int(port.value), name_entry.text, character.selected)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_CONNECTING")
 	else:
 		status.text = tr(&"PORT_ARENA_JOIN_FAILED")
+
+
+## Preserve the lobby identity and most recently selected arena.
+func _save_preferences(_changed: Variant = null) -> void:
+	var state := Settings.read()
+	state.arena = {
+		"player_name": name_entry.text,
+		"address": address.text,
+		"port": int(port.value),
+		"map": map.get_item_metadata(map.selected) if map.selected >= 0 else &"",
+		"character": character.selected,
+		"duration": int(duration.value),
+		"score_limit": int(score_limit.value),
+		"rules": _rules(),
+	}
+	Settings.write(state)
 
 
 ## Switch from the connection form to the lobby roster and round controls.
@@ -98,7 +169,7 @@ func _rules() -> int:
 ## Refresh the player list and gate the host start button on participant readiness.
 func _update_roster(roster: Dictionary) -> void:
 	roster_list.clear()
-	var all_ready := roster.size() >= 2
+	var all_ready := not roster.is_empty()
 	for peer in roster:
 		var item: Dictionary = roster[peer]
 		var readiness := tr(&"PORT_ARENA_READY") if item.ready else tr(&"PORT_ARENA_WAITING")
@@ -112,6 +183,8 @@ func _update_roster(roster: Dictionary) -> void:
 		ready_box.set_pressed_no_signal(roster[allocation].ready)
 	if arena.phase == PortArenaSession.Phase.LOBBY and not roster.is_empty():
 		status.text = tr(&"PORT_ARENA_WAITING")
+	if bots_menu.visible:
+		_refresh_bots()
 
 
 ## Supply the current arena key and local player position for performance diagnostics.
@@ -119,7 +192,125 @@ func _performance_context() -> Dictionary:
 	var player := arena.local_player
 	if arena.phase != PortArenaSession.Phase.PLAYING or not is_instance_valid(player):
 		return {}
-	return {"level": arena._map.arena_key, "position": player.rescue_pose().origin}
+	return {"level": arena._map.arena_key, "position": player.rescue_pose().origin,
+		"ping_ms": arena.round_trip_time()}
+
+
+## Open the arena menu while leaving the authoritative network session running.
+func _pause() -> void:
+	arena.set_input_suspended(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	$Overlay/PauseMenu/Content/Bots.visible = arena.is_host()
+	pause_shade.show()
+	pause_menu.show()
+	$Overlay/PauseMenu/Content/Resume.grab_focus()
+
+
+## Close the arena menu and restore local controls.
+func _resume() -> void:
+	settings_panel.hide()
+	bots_menu.hide()
+	pause_menu.hide()
+	pause_shade.hide()
+	arena.set_input_suspended(false)
+	arena._capture_pointer()
+
+
+## Open shared game settings from the arena menu.
+func _open_options() -> void:
+	pause_menu.hide()
+	settings_panel.open(Settings.read())
+
+
+## Return from shared settings to the arena menu.
+func _close_options() -> void:
+	if arena.phase == PortArenaSession.Phase.PLAYING:
+		pause_menu.show()
+		$Overlay/PauseMenu/Content/Settings.grab_focus()
+
+
+## Apply view changes without replacing the networked player.
+func _apply_saved_options(state: Dictionary) -> void:
+	if is_instance_valid(arena.local_player):
+		arena.local_player.apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity)
+
+
+## Open host-only bot management without stopping the round.
+func _open_bots() -> void:
+	if not arena.is_host():
+		return
+	pause_menu.hide()
+	bots_menu.show()
+	_refresh_bots()
+	bot_name.grab_focus()
+
+
+## Return from bot management to the arena menu.
+func _close_bots() -> void:
+	bots_menu.hide()
+	pause_menu.show()
+	$Overlay/PauseMenu/Content/Bots.grab_focus()
+
+
+## Rebuild the bot list and retain the current selection.
+func _refresh_bots() -> void:
+	var ids: Array[int] = []
+	for id in arena.roster:
+		if arena.roster[id].get("bot", false):
+			ids.append(id)
+	ids.sort()
+	bot_list.clear()
+	var selected_row := -1
+	for id in ids:
+		var row := bot_list.add_item(arena.roster[id].name)
+		bot_list.set_item_metadata(row, id)
+		if id == _selected_bot:
+			selected_row = row
+	if selected_row < 0 and not ids.is_empty():
+		_selected_bot = ids[0]
+		selected_row = 0
+	if selected_row >= 0:
+		bot_list.select(selected_row)
+		_select_bot(selected_row)
+	else:
+		_selected_bot = 0
+		$Overlay/BotsMenu/Content/Actions/Apply.disabled = true
+		$Overlay/BotsMenu/Content/Actions/Remove.disabled = true
+	$Overlay/BotsMenu/Content/Actions/Add.disabled = arena.roster.size() >= PortArenaSession.MAX_PLAYERS
+
+
+## Load the selected bot into the editor fields.
+func _select_bot(index: int) -> void:
+	_selected_bot = int(bot_list.get_item_metadata(index))
+	var entry: Dictionary = arena.roster[_selected_bot]
+	bot_name.text = entry.name
+	bot_character.select(int(entry.character))
+	bot_skill.select(int(entry.get("skill", 1)))
+	$Overlay/BotsMenu/Content/Actions/Apply.disabled = false
+	$Overlay/BotsMenu/Content/Actions/Remove.disabled = false
+
+
+## Add a bot using the current editor fields.
+func _add_bot() -> void:
+	if bot_name.text.strip_edges().is_empty():
+		bot_name.text = tr(&"PORT_ARENA_BOT_DEFAULT").format({"number": bot_list.item_count + 1})
+	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected)
+	if id != 0:
+		_selected_bot = id
+		_refresh_bots()
+
+
+## Apply the editor fields to the selected live bot.
+func _update_bot() -> void:
+	if _selected_bot != 0:
+		arena.update_bot(_selected_bot, bot_name.text, bot_character.selected, bot_skill.selected)
+
+
+## Remove the selected bot from the live round.
+func _remove_bot() -> void:
+	if _selected_bot != 0 and arena.remove_bot(_selected_bot):
+		_selected_bot = 0
+		_refresh_bots()
 
 
 ## Switch visibility between the in-round overlay and the lobby panel.
@@ -129,13 +320,18 @@ func _update_phase(phase: int) -> void:
 	$Backdrop.visible = not playing
 	$Overlay/Board.visible = playing
 	if not playing:
+		settings_panel.hide()
+		bots_menu.hide()
+		pause_menu.hide()
+		pause_shade.hide()
+		arena.set_input_suspended(false)
 		start.text = "PORT_ARENA_REMATCH"
 
 
 ## Refresh the clock and scores, then show the winner or tie in the results phase.
 func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	var lines := PackedStringArray()
-	lines.append(tr(&"PORT_ARENA_TIME").format({"seconds": seconds}))
+	lines.append(tr(&"PORT_ARENA_TIME_UNLIMITED") if seconds < 0 else tr(&"PORT_ARENA_TIME").format({"seconds": seconds}))
 	for peer in scores:
 		if arena.roster.has(peer):
 			lines.append("%s  %d" % [arena.roster[peer].name, scores[peer]])
@@ -150,6 +346,11 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 
 ## Return the interface to a disconnected lobby state.
 func _on_disconnected() -> void:
+	settings_panel.hide()
+	bots_menu.hide()
+	pause_menu.hide()
+	pause_shade.hide()
+	arena.set_input_suspended(false)
 	panel.show()
 	$Backdrop.show()
 	$Overlay/Board.hide()
@@ -161,6 +362,14 @@ func _on_disconnected() -> void:
 
 ## Handle input that was left unconsumed by GUI controls.
 func _unhandled_input(event: InputEvent) -> void:
-	if arena.phase == PortArenaSession.Phase.PLAYING and event.is_action_pressed(&"ui_cancel"):
-		get_viewport().set_input_as_handled()
-		return_requested.emit()
+	if arena.phase != PortArenaSession.Phase.PLAYING or not event.is_action_pressed(&"port_pause"):
+		return
+	get_viewport().set_input_as_handled()
+	if settings_panel.visible:
+		settings_panel.cancel()
+	elif bots_menu.visible:
+		_close_bots()
+	elif pause_menu.visible:
+		_resume()
+	else:
+		_pause()

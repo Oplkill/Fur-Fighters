@@ -16,7 +16,7 @@ enum Phase { LOBBY, PLAYING, RESULTS }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4 }
 
-const PROTOCOL := 3
+const PROTOCOL := 4
 const MAX_PLAYERS := 16
 const SNAPSHOT_INTERVAL := 0.05
 const INPUT_TIMEOUT := 350
@@ -24,6 +24,7 @@ const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const MAPS := "res://scenes/arenas/"
 const PROFILES := "res://generated/characters/profiles/"
 const GameplayPointer := preload("res://scripts/gameplay_pointer.gd")
+const ArenaBot := preload("res://scripts/arena/arena_bot.gd")
 
 var phase := Phase.LOBBY
 var roster: Dictionary[int, Dictionary] = {}
@@ -48,6 +49,8 @@ var _snapshots: Dictionary = {}
 var _step_left := 0.0
 var _previous_fire: Dictionary[int, bool] = {}
 var _spawn_inventory: Dictionary[int, Dictionary] = {}
+var _bots: Dictionary[int, Variant] = {}
+var _next_bot_id := -1
 
 
 ## Connect the multiplayer lifecycle signals before a lobby can host or join.
@@ -74,9 +77,10 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 	_peer = peer
 	_api.multiplayer_peer = peer
 	_arena_key = key
-	_seconds = clampi(seconds, 15, 3600)
-	_score_limit = clampi(limit, 1, 100)
+	_seconds = clampi(seconds, 0, 3600)
+	_score_limit = clampi(limit, 0, 100)
 	_rules = rules & 7
+	_next_bot_id = -1
 	roster[1] = {"name": _name(player_name), "character": character, "slot": 0, "ready": true}
 	_publish_roster()
 	return OK
@@ -102,6 +106,72 @@ func is_host() -> bool:
 	return _peer != null and _api.is_server()
 
 
+## Return the current ENet round-trip time in milliseconds, or -1 while unavailable.
+func round_trip_time() -> float:
+	if _peer == null or _peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return -1.0
+	if is_host():
+		return 0.0
+	var host := _peer.get_peer(1)
+	return host.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME) if host != null else -1.0
+
+
+## Block local controls while an arena menu is open without pausing network simulation.
+func set_input_suspended(suspended: bool) -> void:
+	if not is_instance_valid(local_player):
+		return
+	local_player.arena_input_blocked = suspended
+	if suspended and local_player.combat != null:
+		local_player.combat.hide_reticle()
+
+
+## Add a host-controlled participant to the live round and replicate it to clients.
+func add_bot(player_name: String, character: int, skill := 1) -> int:
+	if not is_host() or phase != Phase.PLAYING or character not in range(6) or roster.size() >= MAX_PLAYERS:
+		return 0
+	var id := _next_bot_id
+	_next_bot_id -= 1
+	var slots := PackedInt32Array()
+	for participant in roster.values():
+		slots.append(int(participant.slot))
+	var slot := 0
+	while slot in slots:
+		slot += 1
+	var entry := {"name": _name(player_name), "character": character, "slot": slot,
+		"ready": true, "bot": true, "skill": clampi(skill, 0, 2)}
+	roster[id] = entry
+	if not _spawn(id):
+		roster.erase(id)
+		return 0
+	_round.add_peer(id)
+	_bot_added.rpc(id, entry)
+	_publish_roster()
+	return id
+
+
+## Change a live bot's display name, character model and reaction skill.
+func update_bot(id: int, player_name: String, character: int, skill: int) -> bool:
+	if not is_host() or phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false) \
+			or character not in range(6):
+		return false
+	if load(PROFILES + "%d.tres" % character) as PortCharacterProfile == null:
+		return false
+	var entry := roster[id].duplicate(true)
+	entry.name = _name(player_name)
+	entry.character = character
+	entry.skill = clampi(skill, 0, 2)
+	_bot_updated.rpc(id, entry)
+	return true
+
+
+## Remove a bot from the round on the host and all clients.
+func remove_bot(id: int) -> bool:
+	if not is_host() or phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false):
+		return false
+	_bot_removed.rpc(id)
+	return true
+
+
 ## Update local readiness on the host or send the requested change to the host.
 func set_ready(value: bool) -> void:
 	if phase == Phase.PLAYING or _peer == null:
@@ -114,7 +184,7 @@ func set_ready(value: bool) -> void:
 
 ## Start a round only when the host can play and the participants are ready.
 func request_start() -> bool:
-	if not is_host() or phase == Phase.PLAYING or roster.size() < 2:
+	if not is_host() or phase == Phase.PLAYING or roster.is_empty():
 		return false
 	for player in roster.values():
 		if not player.ready:
@@ -177,6 +247,49 @@ func _receive_roster(value: Dictionary) -> void:
 	roster_changed.emit(roster)
 
 
+## Create a client-side replica for a bot added after the round began.
+@rpc("authority", "call_remote", "reliable", 0)
+func _bot_added(id: int, entry: Dictionary) -> void:
+	if is_host() or phase != Phase.PLAYING or id >= 0 or actors.has(id) or not entry.get("bot", false):
+		return
+	roster[id] = entry
+	if _spawn(id):
+		_round.add_peer(id)
+		roster_changed.emit(roster)
+	else:
+		roster.erase(id)
+
+
+## Apply host-approved bot settings on every peer.
+@rpc("authority", "call_local", "reliable", 0)
+func _bot_updated(id: int, entry: Dictionary) -> void:
+	if phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false):
+		return
+	var avatar := actors.get(id) as PortCampaignPlayer
+	if avatar != null and int(roster[id].character) != int(entry.character):
+		var profile := load(PROFILES + "%d.tres" % int(entry.character)) as PortCharacterProfile
+		if not avatar.apply_character(profile):
+			return
+		avatar.health = 100
+		avatar.enter(_map.spawn_pose(int(entry.slot)))
+		if is_host():
+			_spawn_inventory[id] = avatar.combat.inventory_state()
+	roster[id] = entry.duplicate(true)
+	if is_host() and _bots.has(id):
+		_bots[id].skill = int(entry.skill)
+	roster_changed.emit(roster)
+
+
+## Remove a bot replica and its score on every peer.
+@rpc("authority", "call_local", "reliable", 0)
+func _bot_removed(id: int) -> void:
+	if phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false):
+		return
+	_remove_player(id)
+	if not is_host() and _round != null:
+		_round.remove_peer(id)
+
+
 ## Initialize the next round from the supplied participants and rules.
 @rpc("authority", "call_local", "reliable", 0)
 func _begin_round(number: int, key: StringName, participants: Dictionary, seconds: int, limit: int, rules: int) -> void:
@@ -213,7 +326,7 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 			_equipment.bind_replica()
 	phase = Phase.PLAYING
 	phase_changed.emit(phase)
-	round_changed.emit(seconds, _round.scores, 0)
+	round_changed.emit(ceili(_round.time_left) if _round.time_left > 0.0 else -1, _round.scores, 0)
 	_capture_pointer()
 
 
@@ -245,6 +358,8 @@ func _spawn(id: int) -> bool:
 	avatar.enter(_map.spawn_pose(int(roster[id].slot)))
 	actors[id] = avatar
 	if is_host():
+		if roster[id].get("bot", false):
+			_bots[id] = ArenaBot.new(id, int(roster[id].get("skill", 1)))
 		_spawn_inventory[id] = avatar.combat.inventory_state()
 		avatar.defeated.connect(_death.bind(id))
 		avatar.ground_jump_accepted.connect(_publish_jump.bind(id))
@@ -304,8 +419,19 @@ func _receive_weapon_choice(command: int) -> void:
 		avatar.apply_weapon_command(command)
 
 
+## Advance bot decisions and recover defeated bots without waiting for player input.
+func _advance_bots(delta: float) -> void:
+	for id in _bots:
+		if not actors.has(id):
+			continue
+		if actors[id].can_recover():
+			_respawn.rpc(id)
+		_bots[id].advance(delta, id, actors)
+
+
 ## Advance the authoritative arena and publish the resulting player, section and score state.
 func _advance_host(delta: float) -> void:
+	_advance_bots(delta)
 	if _map.logic != null:
 		_map.logic.advance(delta, actors)
 	for id in _input_time:
@@ -324,7 +450,7 @@ func _advance_host(delta: float) -> void:
 		for id in actors:
 			data[id] = actors[id].read_arena_pose()
 		var sections := _map.logic.snapshot() if _map.logic != null else {}
-		var remaining := ceili(_round.time_left)
+		var remaining := ceili(_round.time_left) if _round.time_left > 0.0 else -1
 		_snapshots_sent.rpc(_round_number, data, sections, remaining, _round.scores)
 		round_changed.emit(remaining, _round.scores, 0)
 
@@ -422,6 +548,7 @@ func _play_remote_jump(id: int, grunt: bool) -> void:
 ## Remove the player. Release owned nodes.
 func _remove_player(id: int) -> void:
 	roster.erase(id)
+	_bots.erase(id)
 	if actors.has(id):
 		actors[id].queue_free()
 		actors.erase(id)
@@ -446,6 +573,7 @@ func _clear_world() -> void:
 		remove_child(actor)
 		actor.queue_free()
 	actors.clear()
+	_bots.clear()
 	local_player = null
 	_snapshots.clear()
 	_input_seen.clear()
@@ -458,6 +586,7 @@ func _clear_world() -> void:
 ## Apply the pointer policy for a live arena round.
 func _capture_pointer() -> void:
 	if not GameplayPointer.capture_disabled and phase == Phase.PLAYING and get_window().has_focus() \
+			and is_instance_valid(local_player) and not local_player.arena_input_blocked \
 			and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

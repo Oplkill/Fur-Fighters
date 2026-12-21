@@ -1,0 +1,73 @@
+# This is temporar TODO list. 
+
+## Multiplayer / Lobby
+- Splitscreen
+- [x] Bots: host-controlled deathmatch prototype; add/configure/remove via the ESC menu (host-only)
+- Bots: map navigation, obstacle avoidance, and equipment selection
+- `bot.cfg`: bot names, characters, difficulty levels, and saved bot presets
+- NPCs: host-authoritative; target the nearest player; replication of pose, health, animations, and respawning (optionally includes chat—perhaps via an LLM like Ollama—and simple local TTS, maybe using something like SAM)
+- Android splitscreen (face-to-face, etc.)
+- Lobby chat
+- "Address book" for IP addresses (favorite servers)
+- TAB key: scores, pings, map name
+- [x] F3 key: ping (0 for the host; RTT to the host for clients)
+- [x] Bug fix: disconnecting via the ESC menu while in a match
+- [x] Save all lobby settings: name, address, port, arena, character, match duration, score limit, and rules
+- [x] Allow the host to start a round solo
+- Host-side: debug menu/cheat configuration (applies to everyone, with network notifications in the chat)
+- [x] Score limit of 0 and duration of 0: independent, infinite limits
+- Decal limits (e.g., when shooting glass); currently, clients inherit the host's decals (lol)
+- Client-side: disable all animations
+- Collision between players and characters
+- Separate the host and client menus? - Chat, just like in the original—available in the lobby and during gameplay—includes character-typing sounds (can be disabled) and message sending.
+
+## Settings / Interface
+- [x] cfg: editable `settings.cfg` file, with a button to open its containing folder.
+- [x] README: includes the file path for `settings.cfg` on Linux, Windows, macOS, and Android.
+- FPS limit
+- HUD
+- In-game options (FOV adjustment, etc.)
+- Separate FOV settings for third-person and first-person perspectives
+- In-game console and CVars
+- Character selection menu accessible via the F2 key
+- Subtitles with a dark outline
+- ADD MODDING SUPPORT (ICQ, SFX)
+
+## Rendering / Graphics
+- Auto-upscale for textures
+- Detailed textures
+- Fix for authentic weapon textures
+- `cock.dds`
+- Skybox (Fluffriser)
+- First-person weapon models (optional)
+- No volumetric shadows for characters
+- Missing ice effect on the space-themed DM level
+- Fluff Resurrection: textures should be animated
+
+## Gameplay / Physics
+- No explosions; no knockback/repulsion from explosions
+- "Gangsta flying": when flying downward, the camera should tilt down, and the character should appear to be falling
+- Splashes should appear when shooting into water
+
+## Levels / Map Bugs
+- Import issue (Godot 4.8) in "New Quack City" (`newyk_hb`): elevators are broken (need to be rotated)
+- "You Only Fluff Twice" (`final_dm`): jump pads are not working
+- "Raiders of the Lost Fluff": missing skybox and lightning effects
+- "King Solomon Fluff": the button should depress/move inward
+- Character gets stuck between pillars; on the first pillar, the character actually dies. Not present in the original:
+- Add the option to load cutscene-heavy levels without the cutscenes themselves.
+
+## QOL / Modifiers
+- Add water for fish in specific levels.
+- "Live and Let Fluff" QOL: downscale the map (is there an existing plugin for this?) to 0.5x.
+- Play as other characters.
+- Multiplayer mutators: Quake-style movement, rocket jumping (no self-damage + no fall damage), slow motion (with audio).
+- Multiplayer modes: Instagib, Predator, CTF, Zombies, SURVIVAL.
+For instance, we could add a "mini-mode" mutator that spawns an enemy—like a bear with a shotgun—at various locations (using any entity, not just player spawn points). Each time you kill one, a few seconds later (say, 5 seconds), two more could spawn in different spots—a sort of survival mode. Naturally, the host would be able to configure this. Let’s add this to the roadmap for now.
+- Gibbing!
+- Skin support (integrate my pack).
+- The original game included a `settings.txt` file that allowed for weapon balance adjustments. I recall replacing it with a more sensible configuration in my own mod (ZaRR). We’ll need to test this thoroughly once the weapons in the base game have been fixed.
+
+###
+Test the "DC" (Dreamcast) level? The PS2 version also has exclusive content.
+https://youtu.be/aHcmObCvUzI

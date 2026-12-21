@@ -37,6 +37,16 @@ static func read() -> Dictionary:
 		"controller_sensitivity": clampf(float(file.get_value("controls", "controller_sensitivity", 100.0)), 25.0, 250.0),
 		"bindings": bindings if bindings is Dictionary else {},
 		"controller_bindings": controller_bindings if controller_bindings is Dictionary else {},
+		"arena": {
+			"player_name": String(file.get_value("arena", "player_name", "")),
+			"address": String(file.get_value("arena", "address", "127.0.0.1")),
+			"port": clampi(int(file.get_value("arena", "port", 31400)), 1024, 65535),
+			"map": StringName(file.get_value("arena", "map", "")),
+			"character": clampi(int(file.get_value("arena", "character", 0)), 0, 5),
+			"duration": clampi(int(file.get_value("arena", "duration", 10)), 0, 60),
+			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
+			"rules": int(file.get_value("arena", "rules", 0)) & 7,
+		},
 	}
 
 
@@ -58,6 +68,16 @@ static func write(state: Dictionary) -> Error:
 	file.set_value("controls", "bindings", state.bindings)
 	file.set_value("controls", "controller_sensitivity", state.get("controller_sensitivity", 100.0))
 	file.set_value("controls", "controller_bindings", state.get("controller_bindings", {}))
+	var arena: Dictionary = state.get("arena", {})
+	if not arena.is_empty():
+		file.set_value("arena", "player_name", arena.get("player_name", ""))
+		file.set_value("arena", "address", arena.get("address", "127.0.0.1"))
+		file.set_value("arena", "port", clampi(int(arena.get("port", 31400)), 1024, 65535))
+		file.set_value("arena", "map", String(arena.get("map", "")))
+		file.set_value("arena", "character", clampi(int(arena.get("character", 0)), 0, 5))
+		file.set_value("arena", "duration", clampi(int(arena.get("duration", 10)), 0, 60))
+		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
+		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
 	var pending := PATH + ".pending"
 	var result := file.save(pending)
 	if result != OK:

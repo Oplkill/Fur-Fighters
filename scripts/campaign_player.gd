@@ -167,6 +167,7 @@ var _swim := PortSwimState.new()
 var _remote_controls := false
 var _replay_controls := false
 var forward_weapon_input := false
+var arena_input_blocked := false
 var _remote_motion := Vector2.ZERO
 var _remote_buttons := 0
 var _previous_buttons := 0
@@ -262,7 +263,7 @@ func dialogue_accept_held() -> bool:
 
 ## Return whether the campaign player accepts live pointer.
 func accepts_live_pointer() -> bool:
-	return not _replay_controls and GameplayPointer.accepts_input(get_window())
+	return not arena_input_blocked and not _replay_controls and GameplayPointer.accepts_input(get_window())
 
 
 ## Set the arena input. Update remote motion, remote buttons, and yaw.
@@ -278,8 +279,9 @@ func set_arena_input(motion: Vector2, yaw: float, pitch: float, buttons: int) ->
 func read_arena_input(delta := 0.0) -> Array:
 	if delta > 0.0:
 		advance_controller_look(delta)
-	return [Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward"),
-		_yaw, _pitch, _local_buttons()]
+	var motion := Vector2.ZERO if arena_input_blocked else Input.get_vector(
+		&"move_left", &"move_right", &"move_back", &"move_forward")
+	return [motion, _yaw, _pitch, _local_buttons()]
 
 
 ## Read the arena pose.
@@ -321,6 +323,8 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 
 ## Return the local buttons from the current state.
 func _local_buttons() -> int:
+	if arena_input_blocked:
+		return ARENA_FIRST_PERSON if first_person else 0
 	var jump := ARENA_JUMP if Input.is_action_pressed(&"jump") else 0
 	var walk := ARENA_WALK if Input.is_action_pressed(&"port_walk") else 0
 	var can_fire := not GameplayPointer.capture_disabled or accepts_live_pointer()
@@ -512,7 +516,7 @@ func debug_can_move() -> bool:
 	return health > 0 and not _guide and not _authored_guidance and not _authored_camera \
 		and not _authored_talking and _minigame_locks.is_empty() and not _rescuing and _dig_state == DigPhase.IDLE \
 		and _changer_timer <= 0.0 and _frozen_units <= 0.0 and _carrier_clip.is_empty() \
-		and _quest_units <= 0.0 and _flight_duration <= 0.0 and not _local_transfer_hidden
+		and _quest_units <= 0.0 and _flight_duration <= 0.0 and not _local_transfer_hidden and not arena_input_blocked
 
 
 ## Report whether the debug dialogue running condition is satisfied.
@@ -792,6 +796,8 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 
 ## Handle input that was left unconsumed by GUI controls.
 func _unhandled_input(event: InputEvent) -> void:
+	if arena_input_blocked:
+		return
 	if health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _authored_camera or _authored_guidance \
 			or _authored_talking or not _minigame_locks.is_empty() or not _carrier_clip.is_empty() \
 			or _local_transfer_hidden or _quest_units > 0.0:
@@ -816,7 +822,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Advance the controller look. Update yaw and pitch.
 func advance_controller_look(delta: float) -> void:
-	if _remote_controls or health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _guide \
+	if arena_input_blocked or _remote_controls or health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _guide \
 			or _authored_camera or _authored_guidance or _authored_talking or not _minigame_locks.is_empty() \
 			or not _carrier_clip.is_empty() or _local_transfer_hidden or _quest_units > 0.0 or _changer_timer > 0.0:
 		return
@@ -872,7 +878,7 @@ func _physics_process(delta: float) -> void:
 	powerups.advance(units, combat, fire and helpers_can_fire, _pitch, helpers_can_search)
 	var jump_down := bool(buttons & ARENA_JUMP)
 	var jump_pressed := jump_down and not (_previous_buttons & ARENA_JUMP) if _remote_controls \
-		else Input.is_action_just_pressed(&"jump")
+		else not arena_input_blocked and Input.is_action_just_pressed(&"jump")
 	_previous_buttons = buttons
 	_walking = bool(buttons & ARENA_WALK)
 	var was_recoverable := can_recover()
@@ -916,7 +922,10 @@ func _physics_process(delta: float) -> void:
 		_frozen_units = maxf(0.0, _frozen_units - units)
 		if _frozen_units <= 0.0 and _animation != null:
 			_current_clip = &""
-	var requested := _remote_motion if _remote_controls else Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
+	var requested := _remote_motion
+	if not _remote_controls:
+		requested = Vector2.ZERO if arena_input_blocked else Input.get_vector(
+			&"move_left", &"move_right", &"move_back", &"move_forward")
 	var authored_control := _authored_camera or _authored_guidance or _authored_talking or not _minigame_locks.is_empty()
 	if _frozen_units > 0.0 or authored_control:
 		requested = Vector2.ZERO
