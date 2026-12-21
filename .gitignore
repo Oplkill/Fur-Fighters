@@ -1,0 +1,52 @@
+# Local caches, builds, and archives
+/.godot/
+/build/
+/.archive/
+/local_agent_docs/
+__pycache__/
+
+# Imported game assets and binary scene resources
+/generated/
+/localization/imported/
+/localization/legacy_text/
+*.scn
+*.res
+*.glb
+*.gltf
+*.bin
+*.png
+*.wav
+*.ogg
+*.import
+
+# Baked lighting and level snapshots
+/scenes/light_descriptors/
+/tools/level_baselines/
+
+# Text scenes with embedded game mesh or collision arrays
+/scenes/contact_machinery/
+/scenes/contact_springs/
+/scenes/machinery/
+/scenes/movement_supplements/
+/scenes/physical_objects/
+/scenes/pipe_surfaces/
+/scenes/projectile_surfaces/
+/scenes/reel_sections/
+/scenes/rolling_attachments/
+/scenes/rolling_sections/
+/scenes/shared_machinery/
+/scenes/unowned_collision/
+/scenes/vehicle_parts/
+/scenes/vehicle_queries/
+/scenes/vehicle_query_markers/
+/scenes/arena_logic/angkr_d3.tscn
+/scenes/arena_logic/angkr_dm.tscn
+/scenes/arena_logic/final_dm.tscn
+/scenes/arena_logic/newyk_d2.tscn
+/scenes/arena_logic/newyk_dm.tscn
+/scenes/bad_place/flight_queries.tscn
+/scenes/bosses/angkr_bs.tscn
+/scenes/bosses/dam_bs.tscn
+/scenes/bosses/space_bs.tscn
+/scenes/minigames/newyk_l2_basketball.tscn
+/scenes/cinematics/*_media.json
