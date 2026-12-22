@@ -227,7 +227,9 @@ func _apply_interface_options(state: Dictionary) -> void:
 	hud.set_hud_size(state.hud)
 	_position_gameplay_notices()
 	if is_instance_valid(player):
-		player.apply_view_settings(state.fov, state.sensitivity, state.get("controller_sensitivity", 100.0))
+		player.apply_view_settings(state.fov, state.sensitivity, state.get("controller_sensitivity", 100.0),
+			state.get("first_person_fov", 60.0), state.get("view_model", false),
+			state.get("view_model_distance", 100.0))
 
 
 ## Update offset bottom and offset top.

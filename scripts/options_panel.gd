@@ -12,6 +12,7 @@ signal closed
 var _configuration: Dictionary
 var _ranges: Dictionary[String, HSlider] = {}
 var _fullscreen: CheckBox
+var _view_model: CheckBox
 var _language: OptionButton
 var _locales := PackedStringArray()
 var _audio_toggles: Dictionary[String, CheckBox] = {}
@@ -46,6 +47,8 @@ func _ready() -> void:
 	_add_range(table, "sensitivity", "PORT_SETTINGS_SENSITIVITY", 25.0, 250.0)
 	_add_range(table, "controller_sensitivity", "PORT_SETTINGS_CONTROLLER_SENSITIVITY", 25.0, 250.0)
 	_add_range(table, "fov", "PORT_SETTINGS_FOV", 45.0, 110.0)
+	_add_range(table, "first_person_fov", "PORT_SETTINGS_FIRST_PERSON_FOV", 45.0, 110.0)
+	_add_range(table, "view_model_distance", "PORT_SETTINGS_WEAPON_DISTANCE", 50.0, 160.0)
 	_add_range(table, "hud", "PORT_SETTINGS_HUD", 75.0, 160.0)
 	var label := Label.new()
 	label.text = "PORT_SETTINGS_LANGUAGE"
@@ -60,6 +63,9 @@ func _ready() -> void:
 	_fullscreen = CheckBox.new()
 	_fullscreen.text = "PORT_SETTINGS_FULLSCREEN"
 	content.add_child(_fullscreen)
+	_view_model = CheckBox.new()
+	_view_model.text = "PORT_SETTINGS_VIEW_MODEL"
+	content.add_child(_view_model)
 	_controls_button = _button(content, "PORT_SETTINGS_CONTROLS", _open_controls)
 	_status = Label.new()
 	content.add_child(_status)
@@ -84,9 +90,10 @@ func open(state: Dictionary) -> void:
 	_settings_page.show()
 	for field: String in Settings.VOLUMES.values():
 		_ranges[field].value = float(_configuration.audio[field])
-	for field: String in ["sensitivity", "controller_sensitivity", "fov", "hud"]:
+	for field: String in ["sensitivity", "controller_sensitivity", "fov", "first_person_fov", "view_model_distance", "hud"]:
 		_ranges[field].value = float(_configuration[field])
 	_fullscreen.set_pressed_no_signal(_configuration.fullscreen)
+	_view_model.set_pressed_no_signal(_configuration.view_model)
 	_locales = TranslationServer.get_loaded_locales()
 	_locales.sort()
 	_language.clear()
@@ -181,9 +188,10 @@ func _open_config_folder() -> void:
 func _commit() -> void:
 	for field: String in Settings.VOLUMES.values():
 		_configuration.audio[field] = _ranges[field].value
-	for field: String in ["sensitivity", "controller_sensitivity", "fov", "hud"]:
+	for field: String in ["sensitivity", "controller_sensitivity", "fov", "first_person_fov", "view_model_distance", "hud"]:
 		_configuration[field] = _ranges[field].value
 	_configuration.fullscreen = _fullscreen.button_pressed
+	_configuration.view_model = _view_model.button_pressed
 	if _language.selected in range(_locales.size()):
 		_configuration.locale = _locales[_language.selected]
 	for code in _audio_toggles:

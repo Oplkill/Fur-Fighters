@@ -16,6 +16,8 @@ signal melee_finished
 signal projectile_hit(packet: DamagePacket)
 ## Reports a projectile detonation and its world-space blast range.
 signal projectile_detonated(shot: Shot, position: Vector3, radius: float)
+## Reports a projectile crossing a water surface.
+signal water_impacted(position: Vector3, normal: Vector3, tag: int)
 
 const DamagePacket := preload("res://scripts/combat/damage_packet.gd")
 const Abilities := preload("res://scripts/combat/character_combat_abilities.gd")
@@ -26,6 +28,7 @@ const Weapon := preload("res://scripts/combat/weapon.gd")
 const ShotMath := preload("res://scripts/combat/shot_math.gd")
 const Shot := preload("res://scripts/combat/projectile.gd")
 const Reticle := preload("res://scripts/interface/aim_reticle.gd")
+const WaterImpacts := preload("res://scripts/environment/rain_impacts.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
 const CATALOG_PATH := "res://generated/combat/arsenal.json"
 const RIG_PATH := "res://generated/player/manifest.json"
@@ -63,6 +66,8 @@ var total_shots := 0
 var muzzle_position := Vector3.ZERO
 var muzzle_direction := Vector3.FORWARD
 var reticle_camera: Camera3D
+var view_model_enabled := false
+var view_model_distance := 0.85
 var debug_infinite_ammo := false
 var _reticle: Reticle
 var _catalog: Dictionary = {}
@@ -86,6 +91,7 @@ var _melee_flame: CPUParticles3D
 var _weapon_bone := -1
 var _shoulder_bone := -1
 var _mounted: Node3D
+var _view_model: Node3D
 var _sound_assets: Dictionary = {}
 var _sound_voices: Array[Node] = []
 var _seed := ShotMath.new()
@@ -97,6 +103,8 @@ var _last_fire := false
 var _tick_fraction := 0.0
 var _projectiles: Array[Shot] = []
 var _advanced := Advanced.new()
+var _water_impacts := WaterImpacts.new()
+var _last_water_impact := -1000
 var _aim_recipient: Node3D
 var _water_depth: Callable
 var _water_crossing: Callable
@@ -109,7 +117,8 @@ var _beam_material: StandardMaterial3D
 
 
 ## Bind the shooter, player skeleton and combat data before the controller accepts fire input.
-func configure(shooter: CollisionObject3D, player_model: Node3D, character_index: int, world_mask: int = MASK_WORLD, receiver_mask: int = MASK_RECEIVERS) -> Error:
+func configure(shooter: CollisionObject3D, player_model: Node3D, character_index: int, world_mask: int = MASK_WORLD,
+		receiver_mask: int = MASK_RECEIVERS, weapon_balance := false) -> Error:
 	if _shooter != null or not is_inside_tree() or shooter == null or player_model == null or not player_model.is_inside_tree():
 		return ERR_INVALID_PARAMETER
 	if not FileAccess.file_exists(CATALOG_PATH):
@@ -117,6 +126,9 @@ func configure(shooter: CollisionObject3D, player_model: Node3D, character_index
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_PATH))
 	if not data is Dictionary or data.get("format") != "prototype.arsenal.v1":
 		return ERR_FILE_CORRUPT
+	if weapon_balance:
+		data = data.duplicate(true)
+		PortAddons.apply_weapon_balance(data)
 	_catalog = data
 	_definitions = _catalog["weapons"]
 	_shooter = shooter
@@ -130,7 +142,10 @@ func configure(shooter: CollisionObject3D, player_model: Node3D, character_index
 	world_collision_mask = world_mask
 	receiver_collision_mask = receiver_mask
 	_advanced.configure(self, _catalog)
+	if not projectile_detonated.is_connected(_present_detonation):
+		projectile_detonated.connect(_present_detonation)
 	_make_tracers()
+	_water_impacts.bind(self)
 	return OK
 
 
@@ -177,6 +192,7 @@ func rebind_player_model(player_model: Node3D, character_index: int) -> Error:
 	_weapon_bone = weapon_bone
 	_shoulder_bone = shoulder_bone
 	_replace_mount(weapon_model)
+	_replace_view_model(selected_weapon)
 	_mounted.visible = selected_weapon != Weapon.Id.MELEE
 	return OK
 
@@ -243,12 +259,23 @@ func projectile_water_crossing(from: Vector3, finish: Vector3) -> Dictionary:
 	return _water_crossing.call(from, finish) if _water_crossing.is_valid() else {}
 
 
+## Present and publish one projectile water-surface contact.
+func present_water_impact(position: Vector3, normal: Vector3, tag: int) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_water_impact < 100:
+		return
+	_last_water_impact = now
+	_water_impacts.start(position, normal)
+	water_impacted.emit(position, normal, tag)
+
+
 ## Advance the combat controller through one update.
 func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vector3, fire_allowed: bool = true,
 		first_person: bool = false, show_aim: bool = false, melee_only: bool = false) -> void:
 	if not is_instance_valid(_shooter) or _mounted == null:
 		return
 	var units := delta * float(_catalog["simulation_rate"])
+	_water_impacts.advance(units)
 	_tick_fraction += units
 	var ticks := floori(_tick_fraction + 0.0000001)
 	_tick_fraction -= ticks
@@ -268,8 +295,9 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 		_end_melee()
 	elif _melee_active:
 		_advance_melee(units, space)
-	_mounted.visible = not melee and not _melee_active
-	if _mounted.visible:
+	var camera_weapon := _update_view_model(first_person, melee)
+	_mounted.visible = not melee and not _melee_active and not camera_weapon
+	if not melee and not _melee_active:
 		_update_mount(space, aim_origin, direction, weapon, fire_allowed or show_aim, first_person)
 	_update_reticle(space, show_aim, direction)
 	var attack := press if not melee and selected_weapon == Weapon.Id.PISTOL else fire_down
@@ -450,6 +478,11 @@ func hud_weapon_arrows(weapon_id: int) -> int:
 	return arrows
 
 
+## Return whether this exact weapon is owned.
+func has_weapon(weapon_id: int) -> bool:
+	return weapon_id >= 0 and weapon_id < _definitions.size() and bool(_owned & (1 << weapon_id))
+
+
 ## Give the player access to the full arsenal and refill ammunition.
 func debug_fill_arsenal() -> void:
 	_owned = (1 << _definitions.size()) - 1
@@ -556,7 +589,10 @@ func weapon_scene(id: int) -> PackedScene:
 ## Return the weapon model for the supplied arguments.
 func _weapon_model(id: int) -> Node3D:
 	var scene := weapon_scene(id)
-	return scene.instantiate() as Node3D if scene != null else null
+	var model := scene.instantiate() as Node3D if scene != null else null
+	if model != null:
+		PortNativeMaterials.apply(model)
+	return model
 
 
 ## Attach the requested model or carried object to its current owner.
@@ -565,6 +601,7 @@ func _mount(id: int) -> bool:
 	if next == null:
 		return false
 	_replace_mount(next)
+	_replace_view_model(id)
 	return true
 
 
@@ -575,6 +612,34 @@ func _replace_mount(node: Node3D) -> void:
 	_mounted = node
 	_player_model.add_child(_mounted)
 	_mounted.top_level = true
+
+
+## Keep a separate camera-space weapon for the optional first-person presentation.
+func _replace_view_model(id: int) -> void:
+	if is_instance_valid(_view_model):
+		_view_model.queue_free()
+	_view_model = _weapon_model(id)
+	if _view_model == null:
+		return
+	_view_model.top_level = true
+	add_child(_view_model)
+	_view_model.hide()
+	for mesh: MeshInstance3D in _view_model.find_children("*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Position the view model and return whether the body-mounted copy should be hidden.
+func _update_view_model(first_person: bool, melee: bool) -> bool:
+	var visible := view_model_enabled and first_person and not melee and is_instance_valid(reticle_camera) \
+		and reticle_camera.current and is_instance_valid(_view_model)
+	if not is_instance_valid(_view_model):
+		return false
+	_view_model.visible = visible
+	if not visible:
+		return false
+	var basis := Basis.from_euler(Vector3(0.0, PI, 0.0)).scaled(Vector3.ONE * 0.55)
+	_view_model.global_transform = reticle_camera.global_transform * Transform3D(basis, Vector3(0.45, -0.35, -view_model_distance))
+	return true
 
 ## Update the mount. Update aim recipient, basis, and global transform.
 func _update_mount(space: PhysicsDirectSpaceState3D, eye: Vector3, direction: Vector3, weapon: Dictionary, aim: bool, first_person: bool) -> void:
@@ -795,6 +860,14 @@ func _near_floor_hit(hit: Dictionary, aim_direction: Vector3) -> bool:
 	# The camera arm can meet either face of a low floor lip while rotating uphill.
 	return absf(Vector3(hit.normal).y) >= 0.65 and point.y <= feet.y + 1.0 \
 		and feet.distance_squared_to(point) < NEAR_FLOOR_RANGE * NEAR_FLOOR_RANGE
+
+
+## Present local campaign and host-side detonations. Arena clients receive their effect by RPC.
+func _present_detonation(_shot: Shot, position: Vector3, radius: float) -> void:
+	var effect := PortExplosionEffect.new()
+	add_child(effect)
+	effect.global_position = position
+	effect.start(radius)
 
 
 ## Perform the fire step for the combat controller.
@@ -1020,6 +1093,10 @@ func _advance_existing(space: PhysicsDirectSpaceState3D, units: float, ticks: in
 			_projectiles.erase(shot)
 			continue
 		var endpoint := shot.advance(units)
+		if shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER:
+			var splash := projectile_water_crossing(shot.position, endpoint)
+			if not splash.is_empty():
+				present_water_impact(splash.position, splash.normal, int(splash.get("tag", -1)))
 		var world := _trace(space, shot.position, endpoint, world_collision_mask, false)
 		var limit := endpoint if world.is_empty() else Vector3(world["position"])
 		var receiver_mask := receiver_collision_mask | (_shooter.collision_layer if shot.hostile else friendly_shot_mask)

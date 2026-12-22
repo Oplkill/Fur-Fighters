@@ -44,8 +44,6 @@ func add_peer(peer: int) -> void:
 ## Remove the peer.
 func remove_peer(peer: int) -> void:
 	scores.erase(peer)
-	if scores.size() < 2:
-		finished = true
 
 
 ## Return the winner from the current state.

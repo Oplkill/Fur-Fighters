@@ -1,0 +1,765 @@
+// The Home World
+[HomeW_HB]
+title="The Village"
+sky="Homesky2.r2"
+sky2="homesky.r2"
+sky rotation=0,0.001,0
+type=SELECT
+cdtrack=8
+fog colour=90,150,160
+fog density=0.4
+
+// CutScene
+[HomeW_CS]
+title="Story Intro"
+cdtrack=8
+sky="damsky1.r2"
+sky2="Home_dawn.r2"
+fog colour=250,150,150
+fog density=0.5
+type=CUTSCENE
+
+
+// UnderMill
+[HomeW_L1]
+title="Undermill"
+sky="BlakNoSky.r2"
+type=LEVEL
+cdtrack=13
+babies=6
+fog colour=150,70,30
+fog density=0.9
+req tokens=0
+req babies=0
+time attack=90
+
+
+[HomeW_BS]
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.001,0
+fog colour=17,92,111
+fog density=0.4
+title="End Sequence"
+type=CUTSCENE
+cdtrack=4
+
+
+
+[homew_DM]
+sky="NYsky.r2"
+title="Land of the Happy Moles"
+type=DMATCH
+cdtrack=0
+babies=0
+fog colour=225,98,30
+fog density=0.4
+
+// New York 
+// --------
+
+[NewYk_HB]
+title="New Quack City"
+sky="NYsky2.r2"
+type=SELECT
+cdtrack=-1
+fog colour=28,18,43
+fog density=1.0
+req tokens=0
+req babies=0
+
+
+[NewYk_L1]
+title="World Quack Centre"
+sky="Nysky2.r2"
+type=LEVEL
+cdtrack=-1
+babies=9
+fog colour=28,18,43
+fog density=0.8
+req tokens=10
+req babies=0
+time attack=90
+
+[NewYk_L2]
+title="Lower East Quack"
+sky="NYsky.r2"
+type=LEVEL
+cdtrack=-1
+babies=11
+fog colour=28,18,43
+fog density=0.8
+req tokens=60
+req babies=0
+time attack=90
+
+
+
+[NewYk_L3]
+title="Quackenheim Museum"
+sky="NYsky.r2"
+type=LEVEL
+cdtrack=-1
+babies=9
+fog colour=28,18,43
+fog density=0.8
+req tokens=120
+req babies=0
+time attack=90
+
+[NewYk_BS]
+sky="Nysky2.r2"
+title="Saving Gwynth"
+type=BOSS
+cdtrack=3
+fog colour=16,5,15
+fog density=0.8
+req tokens=0
+req babies=25
+
+[NewYk_DM]
+sky="NYsky.r2"
+title="Good Fluffers"
+type=DMATCH
+cdtrack=0
+babies=0
+fog colour=225,98,30
+fog density=0.4
+
+
+[NewYk_D2]
+sky="NYsky2.r2"
+title="Gangsta Fluffin"
+type=DMATCH
+cdtrack=0
+babies=0
+fog colour=16,5,15
+fog density=0.8
+
+// CutScene
+[NewYk_CS]
+title="New_york_intro"
+sky="Nysky2.r2"
+fog colour=16,5,15
+fog density=0.8
+type=CUTSCENE
+cdtrack=4
+
+
+// The Dam
+// -------
+
+
+// CutScene
+[Dam_CS]
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+fog colour=250,160,160
+fog density=0.5
+title="Dam Intro"
+type=CUTSCENE
+cdtrack=4
+
+[Dam_DM]
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+title="Dam Fluffers"
+type=DMATCH
+cdtrack=7
+babies=0
+fog colour=250,160,160
+
+fog density=0.5
+
+[Dam_HB]
+title="Beaver Power"
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+type=SELECT
+cdtrack=-1
+fog colour=250,160,160
+fog density=0.5
+req tokens=0
+req babies=0
+
+
+[Dam_L1]
+title="Compound Factions"
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+babies=9
+fog colour=250,160,160
+fog density=0.5
+time attack=90
+req tokens=200
+req babies=0
+
+[Dam_L2]
+title="God Machine Valley"
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+babies=10
+fog colour=250,160,160
+fog density=0.5
+time attack=90
+req tokens=250
+req babies=0
+
+[Dam_L3]
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+title="Beaver Dam"
+type=LEVEL
+cdtrack=-1
+babies=7
+fog colour=250,160,160
+fog density=0.5
+time attack=90
+req tokens=300
+req babies=0
+
+
+[Dam_BS]
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+title="Saving Juanita"
+type=BOSS
+cdtrack=3
+babies=0
+fog colour=12,89,170
+fog density=0.8
+req tokens=0
+req babies=50
+
+
+
+
+
+
+
+
+
+
+// Space
+// -----
+
+
+
+
+
+// CutScene
+[Space_CS]
+title="Space Intro"
+type=NOTPRESENT
+
+
+
+[Space_HB]
+title="Cape Canardo"
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky3="CNRDSKY3.r2"
+sky rotation=0,0.001,0
+type=SELECT
+cdtrack=-1
+fog colour=225,98,30
+fog density=0.4
+req tokens=0
+req babies=0
+
+
+
+[Space_L1]
+title="VAB Building"
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky3="CNRDSKY3.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+babies=5
+fog colour=225,98,30
+fog density=0.4
+req tokens=350
+req babies=0
+time attack=90
+
+[Space_L2]
+title="VLF Facility"
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky3="CNRDSKY3.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+babies=10
+fog colour=225,98,30
+fog density=0.4
+req tokens=400c
+req babies=0
+time attack=90
+
+[Space_L3]
+title="Space Station Meer"
+sky="SPACEsky2.r2"
+sky rotation=0,0,0.005
+type=LEVEL
+cdtrack=-1
+babies=4
+fog colour=0,0,0
+fog density=0
+req tokens=450
+req babies=0
+time attack=90
+
+[Space_BS]
+sky="SPACEsky2.r2"
+sky rotation=0,0,0.01
+title="Saving Claude"
+type=BOSS
+cdtrack=3
+babies=0
+fog colour=0,0,0
+fog density=0
+req tokens=0
+req babies=65
+
+[Space_DM]
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky3="CNRDSKY3.r2"
+sky rotation=0,0.001,0
+title="Fluffed in Space"
+type=DMATCH
+cdtrack=9
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+
+[Space_D2]
+sky="angkorsky2.r2"
+sky2="angkorsky3.r2"
+sky rotation=0,0.008,0
+title="Fluff Resurrection"
+type=DMATCH
+cdtrack=9
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+// Dino
+// ----
+
+
+
+
+
+// CutScene
+[Dino_CS]
+title="dino_intro"
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+fog colour=225,98,30
+fog density=0.4
+type=CUTSCENE
+cdtrack=4
+
+
+[Dino_HB]
+title="Dinotoplis"
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+type=SELECT
+cdtrack=-1
+fog colour=225,98,30
+fog density=0.4
+req tokens=700
+req babies=0
+
+[Dino_L1]
+title="Dinos Downstairs"
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+type=LEVEL
+cdtrack=-1
+babies=7
+fog colour=225,98,30
+fog density=0.4
+req tokens=500
+req babies=0
+time attack=90
+
+[Dino_L2]
+title="Dinos Upstairs"
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+type=LEVEL
+cdtrack=-1
+babies=5
+fog colour=225,98,30
+fog density=0.4
+req tokens=550
+req babies=0
+time attack=90
+
+[Dino_L3]
+title="The Rumpus Room"
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+type=LEVEL
+cdtrack=-1
+babies=10
+fog colour=225,98,30
+fog density=0.4
+req tokens=600
+req babies=0
+time attack=90
+
+
+[Dino_BS]
+sky="dinosky2.r2"
+sky2="dinosky.r2"
+sky3="dinosky3.r2"
+sky rotation=0,0.003,0
+title="Saving Esmerelda"
+type=BOSS
+cdtrack=3
+babies=0
+fog colour=0,0,0
+fog density=0
+req tokens=0
+req babies=85
+
+[Dino_DM]
+sky="Dinosky.r2"
+title="The Fluff that Time Forgot"
+type=DMATCH
+cdtrack=10
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+
+[Dino_D2]
+sky="Dinosky.r2"
+title="20,000 Fluffs B.C."
+type=DMATCH
+cdtrack=10
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+//Angkor
+
+// CutScene
+[Angkr_CS]
+title="Angkor Intro"
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky rotation=0,0.001,0
+fog colour=225,98,30
+fog density=0.4
+type=CUTSCENE
+cdtrack=4
+
+
+[Angkr_HB]
+title="Anatat Tatanatat"
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky rotation=0.001,0.001,0.001
+type=SELECT
+cdtrack=-1
+fog colour=225,98,30
+fog density=0.4
+req tokens=500
+req babies=0
+
+[Angkr_L1]
+title="Jungle of Despair"
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky3="ANGKORSKY1.r2"
+sky rotation=0.002,0.002,0.002
+type=LEVEL
+cdtrack=-1
+babies=6
+fog colour=225,98,30
+fog density=0.4
+req tokens=650
+req babies=0
+time attack=90
+
+[Angkr_L2]
+title="Temple of Gloom"
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky rotation=0.004,0.004,0.004
+type=LEVEL
+cdtrack=-1
+babies=5
+fog colour=225,98,30
+fog density=0.4
+req tokens=700
+req babies=0
+time attack=90
+
+[Angkr_L3]
+title="The Bad Place"
+sky="hellsky2.r2"
+sky3="hellsky3.r2"
+sky rotation=0.002,0.004,0
+type=LEVEL
+cdtrack=1
+babies=1
+fog colour=225,98,30
+fog density=0.4
+req tokens=750
+req babies=0
+time attack=90
+
+
+[Angkr_BS]
+sky="ANGKORSKY2.r2"
+sky3="ANGKORSKY1.r2"
+sky rotation=0,0.001,0
+title="Saving Winnie and Mai"
+type=BOSS
+cdtrack=3
+babies=0
+fog colour=225,98,30
+fog density=0
+req tokens=0
+req babies=90
+
+
+[Angkr_DM]
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky3="ANGKORSKY1.r2"
+sky rotation=0.001,0.001,0.001
+title="King Solomon's fluff"
+type=DMATCH
+cdtrack=11
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+
+[Angkr_D2]
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY3.r2"
+sky3="ANGKORSKY1.r2"
+sky rotation=0.002,0.004,0.001
+title="Raiders of the Lost Fluff"
+type=DMATCH
+cdtrack=11
+babies=0
+fog colour=250,160,160
+fog density=0.5
+
+[Angkr_D3]
+sky="hellsky2.r2"
+sky3="hellsky3.r2"
+sky rotation=0.002,0.004,0
+title="Fluffraiser"
+type=DMATCH
+cdtrack=11
+babies=0
+fog colour=225,98,30
+fog density=0.4
+
+// Finale
+// ------
+
+
+
+// CutScene
+[Final_CS]
+title="Finale Intro"
+type=NOTPRESENT
+
+
+[Final_HB]
+title="Viggo A Gogo"
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.0005,0
+type=SELECT
+cdtrack=6
+fog colour=17,92,111
+fog density=0.8
+req tokens=0
+req babies=90
+
+
+[Final_L1]
+title="H.M.S. Viggolina
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.0005,0
+type=LEVEL
+cdtrack=6
+fog colour=17,92,111
+fog density=0.4
+req tokens=0
+req babies=100
+time attack=90
+
+
+[Final_L2]
+title="The V-100"
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.0005,0
+type=LEVEL
+cdtrack=6
+fog colour=17,92,111
+fog density=0.4
+req tokens=0
+req babies=100
+time attack=90
+
+
+
+[Final_L3]
+title="Secret Island"
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.0005,0
+type=LEVEL
+cdtrack=6
+fog colour=17,92,111
+fog density=0.4
+req tokens=0
+req babies=100
+time attack=90
+
+
+[Final_BS]
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.0005,0
+title="The General's Lair"
+type=BOSS
+cdtrack=4
+babies=0
+fog colour=17,92,111
+fog density=0.4
+
+
+[Final_DM]
+sky="DAMSKY1.R2"
+sky2="HOME_DAWN.r2"
+sky rotation=0,0.001,0
+sky rotation=0,0.0005,0
+title="You only Fluff Twice"
+type=DMATCH
+cdtrack=6
+babies=0
+fog colour=17,92,111
+fog density=0.5
+
+
+[Final_D2]
+sky="damsky1.r2"
+sky2="damsky2.r2"
+sky rotation=0,0.0005,0
+title="Live and let Fluff"
+type=DMATCH
+cdtrack=6
+babies=0
+fog colour=90,150,160
+fog density=0.5
+
+[Test_HB]
+title="Uncle Gravy"
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky rotation=0,0.001,0
+type=SELECT
+cdtrack=-1
+fog colour=0,0,0
+fog density=0
+time attack=90
+req tokens=0
+req babies=0
+
+
+[Test_L1]
+title="Pool Test"
+sky="NYsky.r2"
+type=LEVEL
+cdtrack=2
+fog colour=0,0,0
+fog density=0
+time attack=90
+req tokens=0
+req babies=0
+
+[Test_L2]
+title="Sound Room"
+sky="Damsky1.r2"
+sky2="Damsky2.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+fog colour=0,0,0
+fog density=0.3
+time attack=90
+req tokens=0
+req babies=0
+
+[Test_L3]
+title="Char Test"
+sky="ANGKORSKY2.r2"
+sky2="ANGKORSKY1.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+fog colour=0,0,0
+fog density=0.3
+gold time=60
+time attack=90
+req tokens=0
+req babies=0
+
+[Test_L4]
+sky="CNRDSKY1.r2"
+sky2="CNRDSKY2.r2"
+sky rotation=0,0.001,0
+type=LEVEL
+cdtrack=-1
+fog colour=0,0,0
+fog density=0.3
+time attack=90
+req tokens=0
+req babies=0
+
+// CutScene
+[Test_CS]
+title="Story Intro"
+type=NOTPRESENT
+cdtrack=9

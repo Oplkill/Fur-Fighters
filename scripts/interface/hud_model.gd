@@ -28,8 +28,8 @@ var _bob := false
 
 ## Update scene, model, and rotation degrees.
 func display(scene: PackedScene, orientation := Vector3.ZERO, idle_speed := 0.0, bob := false,
-		material: Material = null, source_scale := 0.0) -> void:
-	if _scene == scene:
+		material: Material = null, source_scale := 0.0, force := false) -> void:
+	if _scene == scene and not force:
 		return
 	if is_instance_valid(_model):
 		_model.hide()

@@ -22,6 +22,8 @@ In the campaign, **F2** opens the debug menu. It includes invulnerability, unlim
 
 **F3** shows the map name, frame times, and coordinates during gameplay. Once first enabled, the overlay logs measurements once per second to `user://diagnostics/performance.jsonl`. Process memory usage is available on Linux.
 
+Original `levels.txt` sky layers, fog colors, and rotation settings are loaded for campaign levels and multiplayer arenas. Projectile water contacts display sprites and rings for every weapon class, with a per-player rate limit, and supported wave shaders receive the same impulse on the host and clients. 
+
 The Campaign Placement IDs plugin assigns a unique `local_…` ID when you add a new `PortPlacement` to `Placements` or duplicate a placement. You can use this ID in a script's `Target Id` field. Existing actors keep their IDs when you rename them or move them in the scene tree.
 
 To create a level, open `scenes/templates/campaign_level.tscn` and save a copy in `scenes/levels/`. Set `Level Key` in the Inspector and use the same key in the filename. Configure `PlayerEntry`, add your nodes under `Geometry`, and set the destination level key in the `Destination` property of `NativeActions/Exit`. The exit uses the standard campaign transition queue and saves progress. The build includes the new scene, its Godot resource dependencies, and the contents of `assets/` for resources that scripts load dynamically.
@@ -43,6 +45,25 @@ The comparison uses the saved import baseline in `tools/level_baselines/`. It me
 Audio, display, controls, and language settings are available from the main and pause menus. Settings are saved in `user://settings.cfg`. UI strings are in `localization/en.po` and `localization/ru.po`. Map dialogue catalogs are in `localization/imported/dialogues/`, and voice recordings are in `generated/audio/`.
 
 To translate a line, add its `translation_key` from the JSON to the PO catalog for the target language. Register new PO catalogs in Godot's translation list. For each line, the game checks the regional catalog first, then the base language, then the English entry. For multi-page dialogue, separate the translated pages with blank lines. The original codes, voice cue order, and timing remain in the FPP files. Older map text that current scripts do not display is stored under its original numeric IDs in `localization/legacy_text/`.
+
+## Runtime addons
+
+Data-only addons are loaded by `scripts/addons/runtime_addons.gd`. They are separate from Godot editor plugins such as `addons/placement_ids`, which are enabled in Project Settings.
+
+`addons/zarr_wep_balance/settings.txt` contains a legacy `<Weapons>` section with multiplayer balance overrides. It is enabled by default and can be toggled in the arena's host rules before starting a round. The setting is synchronized to clients and does not alter campaign weapon values.
+
+Character skins are available in the arena's 3D character picker. The list includes the default model, authored Temple and Spacesuit profiles, and textures from `addons/skins/`. Flat PNG filenames use these character prefixes:
+
+| Character | Prefixes |
+| --- | --- |
+| Roofus | `roofus_` |
+| Juliette | `cat_`, `juliette_` |
+| Bungalow | `bungalow_` |
+| Tweek | `tweak_`, `tweek_` |
+| Rico | `rico_`, `rico1_` |
+| Chang | `chang_` |
+
+For example, `roofus_ninja.png` adds a Roofus skin named Ninja. `roofus_ninja_hands.png` is an independent skin with its own list entry. Custom textures replace the standard model's materials while retaining its rig and animations. Skin choices are saved per character in `settings.cfg`, restored by standard character changers, and replicated by their stable IDs in multiplayer. The host's **ESC → Bots** menu provides the same character, skin, and 3D-preview choices for each bot. Players need the same addon files locally; an unavailable skin falls back to the default model on that peer.
 
 ## Settings file
 

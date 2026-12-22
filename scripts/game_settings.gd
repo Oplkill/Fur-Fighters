@@ -25,12 +25,16 @@ static func read() -> Dictionary:
 		levels[field] = clampf(float(file.get_value("audio", field, fallback)), 0.0, 100.0)
 	var bindings: Variant = file.get_value("controls", "bindings", {})
 	var controller_bindings: Variant = file.get_value("controls", "controller_bindings", {})
+	var arena_skins: Variant = file.get_value("arena", "skins", {})
 	return {
 		"audio": levels,
 		"mute_background": bool(file.get_value("audio", "mute_background", false)),
 		"mute_equipment_return": bool(file.get_value("audio", "mute_equipment_return", false)),
 		"fullscreen": bool(file.get_value("video", "fullscreen", false)),
 		"fov": clampf(float(file.get_value("video", "fov", 60.0)), 45.0, 110.0),
+		"first_person_fov": clampf(float(file.get_value("video", "first_person_fov", 60.0)), 45.0, 110.0),
+		"view_model": bool(file.get_value("video", "view_model", false)),
+		"view_model_distance": clampi(int(file.get_value("video", "view_model_distance", 100)), 50, 160),
 		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
 		"locale": String(file.get_value("interface", "locale", TranslationServer.get_locale())),
 		"sensitivity": clampf(float(file.get_value("controls", "mouse_sensitivity", 100.0)), 25.0, 250.0),
@@ -46,6 +50,8 @@ static func read() -> Dictionary:
 			"duration": clampi(int(file.get_value("arena", "duration", 10)), 0, 60),
 			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
 			"rules": int(file.get_value("arena", "rules", 0)) & 7,
+			"weapon_balance": bool(file.get_value("arena", "weapon_balance", true)),
+			"skins": arena_skins if arena_skins is Dictionary else {},
 		},
 	}
 
@@ -60,6 +66,9 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("audio", field, state.get(field, false))
 	file.set_value("video", "fullscreen", state.fullscreen)
 	file.set_value("video", "fov", state.fov)
+	file.set_value("video", "first_person_fov", state.get("first_person_fov", 60.0))
+	file.set_value("video", "view_model", state.get("view_model", false))
+	file.set_value("video", "view_model_distance", clampi(int(state.get("view_model_distance", 100)), 50, 160))
 	file.set_value("interface", "hud_scale", state.hud)
 	var locale: String = state.get("locale", "")
 	if locale in TranslationServer.get_loaded_locales():
@@ -78,6 +87,8 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "duration", clampi(int(arena.get("duration", 10)), 0, 60))
 		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
 		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
+		file.set_value("arena", "weapon_balance", arena.get("weapon_balance", true))
+		file.set_value("arena", "skins", arena.get("skins", {}))
 	var pending := PATH + ".pending"
 	var result := file.save(pending)
 	if result != OK:

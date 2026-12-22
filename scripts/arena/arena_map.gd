@@ -5,6 +5,7 @@ extends Node3D
 const ArenaLogic := preload("res://scripts/arena/arena_logic.gd")
 const WetFootprints := preload("res://scripts/environment/wet_footprints.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
+const LevelSky := preload("res://scripts/environment/level_sky.gd")
 
 ## Canonical arena key used by the lobby and multiplayer session.
 @export var arena_key: StringName
@@ -17,10 +18,12 @@ const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
 var _waters: Array[PortWaterArea] = []
 var _footprints: Dictionary[int, WetFootprints] = {}
 var _bullet_marks := BulletMarks.new()
+var _surface_wave_time := 0.0
 
 
 ## Initialize the arena map after its scene children become available.
 func _ready() -> void:
+	LevelSky.bind(self, arena_key)
 	if logic != null:
 		logic.bind(arena_key, $Geometry)
 	var water_layer := get_node_or_null("Water")
@@ -63,8 +66,15 @@ func water_crossing(from: Vector3, end: Vector3) -> Dictionary:
 	return PortWaterArea.crossing_in(_waters, from, end)
 
 
+## Apply a projectile contact to all wave-enabled water volumes.
+func impose_water_impulse(point: Vector3, amplitude: float) -> void:
+	for water in _waters:
+		water.impose_vertex_wave(point, amplitude, _surface_wave_time)
+
+
 ## Run the arena map update on the physics clock.
 func _physics_process(delta: float) -> void:
+	_surface_wave_time += delta * 30.0
 	for water in _waters:
 		water.advance_vertex_waves(delta * 30.0)
 	for id in _footprints.keys():
