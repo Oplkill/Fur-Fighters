@@ -5,7 +5,11 @@
 [ext_resource type="PackedScene" path="res://scenes/interface/performance_overlay.tscn" id="3_performance"]
 [ext_resource type="PackedScene" path="res://scenes/options.tscn" id="4_options"]
 [ext_resource type="PackedScene" path="res://scenes/interface/hud_model.tscn" id="5_model"]
+<<<<<<< HEAD
 [ext_resource type="PackedScene" path="res://scenes/interface/campaign_hud.tscn" id="6_hud"]
+=======
+[ext_resource type="Script" path="res://scripts/arena/arena_chat.gd" id="6_chat"]
+>>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 
 [node name="ArenaLobby" type="Control"]
 layout_mode = 3
@@ -17,6 +21,9 @@ script = ExtResource("1_lobby")
 
 [node name="Arena" type="Node3D" parent="."]
 script = ExtResource("2_session")
+
+[node name="Chat" type="CanvasLayer" parent="."]
+script = ExtResource("6_chat")
 
 [node name="PerformanceOverlay" parent="." instance=ExtResource("3_performance")]
 
@@ -176,6 +183,39 @@ theme_type_variation = &"HudCard"
 [node name="Score" type="Label" parent="Overlay/Board"]
 layout_mode = 2
 theme_type_variation = &"HudCaption"
+
+[node name="Health" type="Label" parent="Overlay"]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -72.0
+offset_right = 250.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "PORT_HEALTH"
+
+[node name="Ammo" type="Label" parent="Overlay"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -72.0
+offset_right = -24.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "PORT_AMMO"
+horizontal_alignment = 2
 
 [node name="PauseShade" type="ColorRect" parent="Overlay"]
 visible = false

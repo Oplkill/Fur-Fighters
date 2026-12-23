@@ -12,13 +12,15 @@ signal local_player_spawned(player: PortCampaignPlayer)
 signal round_changed(seconds: int, scores: Dictionary, winner: int)
 ## Notifies listeners of the disconnected event.
 signal disconnected
+## Delivers a host-approved lobby or in-round chat message.
+signal chat_message(player_name: String, text: String, spectator: bool)
 
 ## Ordered phases used by the arena session.
 enum Phase { LOBBY, PLAYING, RESULTS }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4 }
 
-const PROTOCOL := 6
+const PROTOCOL := 7
 const MAX_PLAYERS := 16
 const SNAPSHOT_INTERVAL := 0.05
 const INPUT_TIMEOUT := 350
@@ -67,10 +69,12 @@ var _spectator_pitch := 0.0
 var _spectator_local_left := false
 var _spectator_view_model := false
 var _spectator_view_distance := 0.85
+var _spectator_follow_distance := 0.0
 var _spectator_entries: Dictionary[int, Dictionary] = {}
 var _spectator_scores: Dictionary[int, int] = {}
 var _follow_backup: Dictionary = {}
 var _follow_view_key := ""
+var _chat_times: Dictionary[int, int] = {}
 
 
 ## Connect the multiplayer lifecycle signals before a lobby can host or join.
@@ -123,6 +127,40 @@ func join(address: String, port: int, player_name: String, character: int, skin 
 	_peer = peer
 	_api.multiplayer_peer = peer
 	return OK
+
+
+## Send a bounded chat message through the host's reliable channel.
+func send_chat(text: String) -> void:
+	var clean := text.strip_edges().left(28)
+	if clean.is_empty() or _peer == null:
+		return
+	if is_host():
+		_broadcast_chat.rpc(_api.get_unique_id(), clean, is_spectator())
+	else:
+		_submit_chat.rpc_id(1, clean, is_spectator())
+
+
+## Validate the sender identity and rate limit remote chat submissions.
+@rpc("any_peer", "call_remote", "reliable", 0)
+func _submit_chat(text: String, spectator: bool) -> void:
+	if not is_host():
+		return
+	var sender := _api.get_remote_sender_id()
+	var now := Time.get_ticks_msec()
+	if now - int(_chat_times.get(sender, -2000)) < 1500:
+		return
+	_chat_times[sender] = now
+	_broadcast_chat.rpc(sender, text, spectator)
+
+
+## Publish the message using the roster or saved spectator identity.
+@rpc("authority", "call_local", "reliable", 0)
+func _broadcast_chat(peer: int, text: String, spectator: bool) -> void:
+	var clean := text.strip_edges().left(28)
+	var entry: Dictionary = roster.get(peer, _spectator_entries.get(peer, {}))
+	if clean.is_empty() or entry.is_empty():
+		return
+	chat_message.emit(String(entry.get("name", tr(&"PORT_ARENA_PLAYER"))), clean, spectator)
 
 
 ## Return whether this session owns the lobby and authoritative round simulation.
@@ -552,13 +590,13 @@ func _advance_spectator(delta: float) -> void:
 			target = actors.get(_spectator_target) as PortCampaignPlayer
 		if is_instance_valid(target):
 			_update_follow_presentation(target)
-			var direction := -target.view.global_basis.z
 			if _spectator_first:
 				_spectator_camera.global_position = target.rescue_pose().origin + Vector3.UP * 1.2
 				_spectator_camera.global_rotation = target.view.global_rotation
 			else:
+				var direction := -target.view.global_basis.z
 				var focus := target.rescue_pose().origin + Vector3.UP
-				_spectator_camera.global_position = focus - direction * 8.0 + Vector3.UP * 0.5
+				_spectator_camera.global_position = focus - direction * (8.0 + _spectator_follow_distance) + Vector3.UP * 0.5
 				_spectator_camera.look_at(focus, Vector3.UP)
 		return
 	if _menu_suspended:
@@ -635,6 +673,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			and GameplayPointer.accepts_input(get_window()):
 		_spectator_yaw -= event.relative.x * 0.002
 		_spectator_pitch = clampf(_spectator_pitch - event.relative.y * 0.002, -1.45, 1.45)
+	elif event is InputEventMouseButton and event.pressed and not _spectator_free \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		_spectator_follow_distance = clampf(_spectator_follow_distance \
+			+ (1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1.0), 0.0, 20.0)
+		_follow_view_key = ""
 	elif event.is_action_pressed(&"port_fire"):
 		_cycle_spectator_target()
 	elif event.is_action_pressed(&"port_leave_activity"):

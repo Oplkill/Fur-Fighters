@@ -22,6 +22,8 @@ In the campaign, **F2** opens the debug menu. It includes invulnerability, unlim
 
 **F3** shows the map name, frame times, and coordinates during gameplay. Once first enabled, the overlay logs measurements once per second to `user://diagnostics/performance.jsonl`. Process memory usage is available on Linux.
 
+Arena players have one second of spawn protection and numeric HP/ammo indicators. **T** opens chat; the binding is editable in Controls. Messages are limited to 28 characters and 1.5 seconds between sends. The log auto-hides after five idle seconds, auto-scrolls to new messages, supports PageUp/PageDown, and can be resized by its lower-right corner in the ESC menu. Its size is saved in `settings.cfg`. Spectator messages carry a spectator label. Optional typing and backspace sounds are enabled by default in Settings. The mouse wheel adjusts third-person spectator follow distance while preserving camera collision.
+
 Original `levels.txt` sky layers, fog colors, and rotation settings are loaded for campaign levels and multiplayer arenas. Projectile water contacts display sprites and rings for every weapon class, with a per-player rate limit, and supported wave shaders receive the same impulse on the host and clients. 
 
 The Campaign Placement IDs plugin assigns a unique `local_…` ID when you add a new `PortPlacement` to `Placements` or duplicate a placement. You can use this ID in a script's `Target Id` field. Existing actors keep their IDs when you rename them or move them in the scene tree.

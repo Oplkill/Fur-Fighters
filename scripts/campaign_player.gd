@@ -15,6 +15,7 @@ const FOLLOW_PITCH_LIMIT := 0.75
 const FIRST_PERSON_PITCH_LIMIT := 1.45
 const FALL_DAMAGE_CATEGORY := 8
 const FALL_DAMAGE_PER_IMPACT_UNIT := 100.0
+const SPAWN_PROTECTION_UNITS := 30.0
 const YAW_PER_PIXEL := 0.5 * 0.5 * (192.0 / 200.0) / 128.0
 const PITCH_PER_PIXEL := 0.5 * 0.06 * 3.0 * (192.0 / 200.0) / 128.0
 const ARENA_JUMP := 1
@@ -243,6 +244,7 @@ func _update_underwater() -> void:
 	if not local_audio_listener:
 		return
 	var camera_depth := float(_water_query.call(view.global_position)) if _water_query.is_valid() else -1.0
+<<<<<<< HEAD
 	var active := camera_depth > 0.0
 	if _underwater_tint.visible != active:
 		_underwater_tint.visible = active
@@ -250,6 +252,15 @@ func _update_underwater() -> void:
 			var slot := _underwater_slot(row)
 			if slot >= 0:
 				AudioServer.set_bus_effect_enabled(row.bus, slot, active)
+=======
+	var active := local_audio_listener and camera_depth > 0.0
+	_underwater_tint.visible = active
+	for row in _underwater_filters:
+		for slot in AudioServer.get_bus_effect_count(row.bus):
+			if AudioServer.get_bus_effect(row.bus, slot) == row.effect:
+				AudioServer.set_bus_effect_enabled(row.bus, slot, active)
+				break
+>>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 	if active and not _underwater_voice.playing and _underwater_voice.stream != null:
 		_underwater_voice.play()
 	elif not active and _underwater_voice.playing:
@@ -782,7 +793,11 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		return
 	if debug_invulnerable:
 		return
+<<<<<<< HEAD
 	if campaign_spawn_protection and _age_units <= 64.0 and packet.amount <= 99 and _frozen_units <= 0.0:
+=======
+	if _age_units <= SPAWN_PROTECTION_UNITS and packet.amount <= 99 and _frozen_units <= 0.0:
+>>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 		return
 	var amount_before_shield := packet.amount
 	var abilities := _profile.combat_abilities if _profile != null else null

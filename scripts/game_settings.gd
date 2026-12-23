@@ -5,10 +5,11 @@ const PATH := "user://settings.cfg"
 const VOLUMES := {&"Master": "master", &"Music": "music", &"Effects": "effects",
 	&"Gunfire": "gunfire", &"Cinematic": "cinematic"}
 const AUDIO_TOGGLES := {"mute_background": "PORT_SETTINGS_MUTE_BACKGROUND",
-	"mute_equipment_return": "PORT_SETTINGS_MUTE_EQUIPMENT_RETURN"}
+	"mute_equipment_return": "PORT_SETTINGS_MUTE_EQUIPMENT_RETURN",
+	"chat_sounds": "PORT_SETTINGS_CHAT_SOUNDS"}
 const ACTIONS := [&"move_forward", &"move_back", &"move_left", &"move_right", &"jump",
 	&"port_walk", &"port_fire", &"port_next_weapon", &"port_cycle_weapon_up", &"port_cycle_weapon_down",
-	&"port_toggle_view", &"port_leave_activity", &"port_pause", &"look_left", &"look_right", &"look_up", &"look_down"]
+	&"port_toggle_view", &"port_leave_activity", &"port_chat", &"port_pause", &"look_left", &"look_right", &"look_up", &"look_down"]
 
 static var mute_equipment_return := false
 static var _mute_background := false
@@ -26,16 +27,20 @@ static func read() -> Dictionary:
 	var bindings: Variant = file.get_value("controls", "bindings", {})
 	var controller_bindings: Variant = file.get_value("controls", "controller_bindings", {})
 	var arena_skins: Variant = file.get_value("arena", "skins", {})
+	var chat_size: Variant = file.get_value("interface", "chat_size", Vector2(536.0, 180.0))
 	return {
 		"audio": levels,
 		"mute_background": bool(file.get_value("audio", "mute_background", false)),
 		"mute_equipment_return": bool(file.get_value("audio", "mute_equipment_return", false)),
+		"chat_sounds": bool(file.get_value("audio", "chat_sounds", true)),
 		"fullscreen": bool(file.get_value("video", "fullscreen", false)),
 		"fov": clampf(float(file.get_value("video", "fov", 60.0)), 45.0, 110.0),
 		"first_person_fov": clampf(float(file.get_value("video", "first_person_fov", 60.0)), 45.0, 110.0),
 		"view_model": bool(file.get_value("video", "view_model", false)),
 		"view_model_distance": clampi(int(file.get_value("video", "view_model_distance", 100)), 50, 160),
 		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
+		"chat_size": Vector2(clampf(chat_size.x, 320.0, 900.0), clampf(chat_size.y, 100.0, 500.0)) \
+			if chat_size is Vector2 else Vector2(536.0, 180.0),
 		"locale": String(file.get_value("interface", "locale", TranslationServer.get_locale())),
 		"sensitivity": clampf(float(file.get_value("controls", "mouse_sensitivity", 100.0)), 25.0, 250.0),
 		"controller_sensitivity": clampf(float(file.get_value("controls", "controller_sensitivity", 100.0)), 25.0, 250.0),
@@ -63,13 +68,14 @@ static func write(state: Dictionary) -> Error:
 	for field in VOLUMES.values():
 		file.set_value("audio", field, state.audio[field])
 	for field in AUDIO_TOGGLES:
-		file.set_value("audio", field, state.get(field, false))
+		file.set_value("audio", field, state.get(field, true if field == "chat_sounds" else false))
 	file.set_value("video", "fullscreen", state.fullscreen)
 	file.set_value("video", "fov", state.fov)
 	file.set_value("video", "first_person_fov", state.get("first_person_fov", 60.0))
 	file.set_value("video", "view_model", state.get("view_model", false))
 	file.set_value("video", "view_model_distance", clampi(int(state.get("view_model_distance", 100)), 50, 160))
 	file.set_value("interface", "hud_scale", state.hud)
+	file.set_value("interface", "chat_size", state.get("chat_size", Vector2(536.0, 180.0)))
 	var locale: String = state.get("locale", "")
 	if locale in TranslationServer.get_loaded_locales():
 		file.set_value("interface", "locale", locale)

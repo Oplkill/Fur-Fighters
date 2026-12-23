@@ -13,6 +13,7 @@ var _active := false
 var _view := Vector3.FORWARD
 var _up := Vector3.UP
 var debug_noclip := false
+var extra_arm_length := 0.0
 
 
 ## Reset the follow.
@@ -38,7 +39,7 @@ func update_view(root: Vector3, direction: Vector3, body_velocity: Vector3,
 		return
 
 	var focus := _clip(root + Vector3.UP, root + Vector3.UP * 2.5)
-	var goal := _clip(focus, focus - direction * ARM_LENGTH)
+	var goal := _clip(focus, focus - direction * (ARM_LENGTH + extra_arm_length))
 	var eye := global_position
 	if not _active or eye.distance_to(goal) >= SNAP_DISTANCE:
 		eye = goal

@@ -32,8 +32,14 @@ signal return_requested
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
 @onready var ready_box: CheckButton = $Center/Panel/Content/Round/Ready
 @onready var start: Button = $Center/Panel/Content/Round/Start
+<<<<<<< HEAD
 @onready var scoreboard: Label = $Overlay/Board/Score
 @onready var player_hud: PlayerHud = $Overlay/PlayerHud
+=======
+@onready var hud: Label = $Overlay/Board/Score
+@onready var health_label: Label = $Overlay/Health
+@onready var ammo_label: Label = $Overlay/Ammo
+>>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 @onready var pause_shade: ColorRect = $Overlay/PauseShade
 @onready var pause_menu: PanelContainer = $Overlay/PauseMenu
 @onready var settings_panel: OptionsPanel = $Overlay/Options
@@ -53,6 +59,7 @@ var _selected_skins: Dictionary = {}
 ## read the resource catalog.
 func _ready() -> void:
 	$PerformanceOverlay.read_context = _performance_context
+	$Chat.bind(arena)
 	var navigation: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://generated/navigation.json"))
 	if navigation is Dictionary:
 		for key: String in navigation.get("levels", {}):
@@ -316,6 +323,7 @@ func _performance_context() -> Dictionary:
 
 ## Open the arena menu while leaving the authoritative network session running.
 func _pause() -> void:
+	$Chat.set_menu_open(true)
 	arena.set_input_suspended(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	$Overlay/PauseMenu/Content/Bots.visible = arena.is_host()
@@ -327,6 +335,7 @@ func _pause() -> void:
 
 ## Close the arena menu and restore local controls.
 func _resume() -> void:
+	$Chat.set_menu_open(false)
 	settings_panel.hide()
 	bots_menu.hide()
 	pause_menu.hide()
@@ -479,6 +488,7 @@ func _update_phase(phase: int) -> void:
 	$Backdrop.visible = not playing
 	$Overlay/Board.visible = playing
 	if not playing:
+		$Chat.set_menu_open(false)
 		settings_panel.hide()
 		bots_menu.hide()
 		pause_menu.hide()
@@ -494,7 +504,19 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	for peer in scores:
 		if arena.roster.has(peer):
 			lines.append("%s  %d" % [arena.roster[peer].name, scores[peer]])
+<<<<<<< HEAD
 	scoreboard.text = "\n".join(lines)
+=======
+	hud.text = "\n".join(lines)
+	var local := arena.local_player
+	var show_status := arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(local) and not arena.is_spectator()
+	health_label.visible = show_status
+	ammo_label.visible = show_status
+	if show_status:
+		health_label.text = str(local.health)
+		var combat := local.combat
+		ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
+>>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 	if arena.phase == PortArenaSession.Phase.RESULTS:
 		status.text = tr(&"PORT_ARENA_WINNER").format({"name": arena.roster[winner].name}) \
 			if winner != 0 and arena.roster.has(winner) else tr(&"PORT_ARENA_TIE")
@@ -505,6 +527,7 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 
 ## Return the interface to a disconnected lobby state.
 func _on_disconnected() -> void:
+	$Chat.set_menu_open(false)
 	settings_panel.hide()
 	bots_menu.hide()
 	pause_menu.hide()
@@ -513,6 +536,8 @@ func _on_disconnected() -> void:
 	panel.show()
 	$Backdrop.show()
 	$Overlay/Board.hide()
+	health_label.hide()
+	ammo_label.hide()
 	ready_box.disabled = true
 	start.disabled = true
 	status.text = tr(&"PORT_ARENA_DISCONNECTED")

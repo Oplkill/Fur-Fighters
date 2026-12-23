@@ -1,5 +1,9 @@
 # This is temporar TODO list. 
 
+вернуть обратно неуязвимость 1-2 сек при спавне/респавне игрока.
+https://github.com/recastnavigation/recastnavigation
+Вам не нужно подключать Recast вручную — он уже вшит в движок через ноды NavigationRegion3D и NavigationAgent3D.
+
 ## PRIORITY TOP:
 [x] mp balance (settings from my mod; enabled by default with a host toggle)
 [x] skins support (authored variants, addon textures, 3D picker, per-character persistence, multiplayer replication)
@@ -46,20 +50,20 @@ Replay system for multiplayer (with rewind, slomo?)
 - `bot.cfg`: bot names, characters, difficulty levels, and saved bot presets
 - NPCs: host-authoritative; target the nearest player; replication of pose, health, animations, and respawning (optionally includes chat—perhaps via an LLM like Ollama—and simple local TTS, maybe using something like SAM)
 - Android splitscreen (face-to-face, etc.)
-- Lobby chat
+- [x] Lobby chat
 - "Address book" for IP addresses (favorite servers)
 - TAB key: scores, pings, map name
 - [x] F3 key: ping (0 for the host; RTT to the host for clients)
 - [x] Bug fix: disconnecting via the ESC menu while in a match
 - [x] Save all lobby settings: name, address, port, arena, character, match duration, score limit, and rules
 - [x] Allow the host to start a round solo
+- [x] One-second spawn protection and HP/ammo HUD
 - [x] Spectator: leave/rejoin the round, freecam, follow cycling, first/third-person view, and viewer weapon settings
 - Host-side: debug menu/cheat configuration (applies to everyone, with network notifications in the chat)
 - [x] Score limit of 0 and duration of 0: independent, infinite limits
 - Decal limits (e.g., when shooting glass); currently, clients inherit the host's decals (lol)
-- Client-side: disable all animations
 - Collision between players and characters
-- Separate the host and client menus? - Chat, just like in the original—available in the lobby and during gameplay—includes character-typing sounds (can be disabled) and message sending.
+- [x] Chat in the lobby and during gameplay: T binding, 28 characters, 1.5-second anti-flood, scrollable history, spectator labels, and optional typing sounds.
 
 ## Settings / Interface
 - [x] cfg: editable `settings.cfg` file, with a button to open its containing folder.
