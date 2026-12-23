@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://cs6o17putjdpb"]
 
-[ext_resource type="PackedScene" path="res://scenes/museum/released_child.tscn" id="museum_released_child"]
-
-[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="rescue_child"]
-
 [ext_resource type="Script" uid="uid://b4ib7qp71yqt1" path="res://scripts/level_entry.gd" id="1_bye53"]
 [ext_resource type="AudioStream" uid="uid://brxq01wukwygc" path="res://generated/audio/music/newyork_roofus.ogg" id="2_vqbpl"]
 [ext_resource type="Script" uid="uid://bg1ym6eowivty" path="res://scripts/script_track.gd" id="3_wfkuk"]
@@ -14,25 +10,26 @@
 [ext_resource type="PackedScene" path="res://scenes/pickups/newyk_l3.tscn" id="11_pickups"]
 [ext_resource type="PackedScene" path="res://scenes/actors/newyk_l3.tscn" id="12_gameplay_actors"]
 [ext_resource type="PackedScene" path="res://scenes/water/newyk_l3.tscn" id="13_water"]
-[ext_resource type="PackedScene" path="res://scenes/projectile_surfaces/newyk_l3.tscn" id="14_projectile_surfaces"]
-[ext_resource type="PackedScene" path="res://scenes/movement_supplements/newyk_l3.tscn" id="17_movement_supplements"]
-[ext_resource type="PackedScene" path="res://scenes/unowned_collision/newyk_l3.tscn" id="19_unowned_colliders"]
+[ext_resource type="PackedScene" uid="uid://dpdi5vbrvaqrb" path="res://scenes/projectile_surfaces/newyk_l3.tscn" id="14_projectile_surfaces"]
+[ext_resource type="PackedScene" uid="uid://y88ebdg0h1p8" path="res://scenes/movement_supplements/newyk_l3.tscn" id="17_movement_supplements"]
+[ext_resource type="PackedScene" uid="uid://cs3b7w4m3giff" path="res://scenes/unowned_collision/newyk_l3.tscn" id="19_unowned_colliders"]
 [ext_resource type="PackedScene" path="res://scenes/quests/newyk_l3.tscn" id="31_quests"]
-[ext_resource type="PackedScene" path="res://scenes/shared_machinery/newyk_l3.tscn" id="33_shared_machinery"]
-[ext_resource type="PackedScene" path="res://scenes/contact_machinery/newyk_l3.tscn" id="35_contact_machinery"]
-[ext_resource type="PackedScene" path="res://scenes/machinery/newyk_l3.tscn" id="39_museum_machinery"]
+[ext_resource type="PackedScene" uid="uid://cqpkxmbbub6j1" path="res://scenes/shared_machinery/newyk_l3.tscn" id="33_shared_machinery"]
+[ext_resource type="PackedScene" uid="uid://bctwl5j1cl3kg" path="res://scenes/contact_machinery/newyk_l3.tscn" id="35_contact_machinery"]
+[ext_resource type="PackedScene" uid="uid://cf87sewloqyf7" path="res://scenes/machinery/newyk_l3.tscn" id="39_museum_machinery"]
 [ext_resource type="PackedScene" path="res://scenes/museum/museum.tscn" id="40_museum"]
 [ext_resource type="PackedScene" path="res://scenes/patrols/newyk_l3.tscn" id="93_patrols"]
-[ext_resource type="PackedScene" path="res://scenes/static_collision/levels/newyk_l3.scn" id="binary_static_collision"]
-[ext_resource type="PackedScene" path="res://scenes/geometry_parts/newyk_l3.scn" id="editable_geometry_parts"]
-[ext_resource type="PackedScene" path="res://scenes/physical_objects/newyk_l3.tscn" id="physical_objects"]
+[ext_resource type="PackedScene" uid="uid://bjuo4w1kxacss" path="res://scenes/static_collision/levels/newyk_l3.scn" id="binary_static_collision"]
+[ext_resource type="PackedScene" uid="uid://chkrce2m5hypq" path="res://scenes/geometry_parts/newyk_l3.scn" id="editable_geometry_parts"]
+[ext_resource type="PackedScene" path="res://scenes/museum/released_child.tscn" id="museum_released_child"]
+[ext_resource type="PackedScene" uid="uid://77q75cbfasu4" path="res://scenes/physical_objects/newyk_l3.tscn" id="physical_objects"]
+[ext_resource type="PackedScene" path="res://scenes/rescue_child.tscn" id="rescue_child"]
 [ext_resource type="PackedScene" path="res://scenes/ambience/newyk_l3.tscn" id="source_ambience"]
 [ext_resource type="PackedScene" path="res://scenes/crocodiles/newyk_l3.tscn" id="source_crocodiles"]
-[ext_resource type="PackedScene" path="res://scenes/enemy_surfaces/newyk_l3.scn" id="source_enemy_surfaces"]
+[ext_resource type="PackedScene" uid="uid://n6nv2eeaedrr" path="res://scenes/enemy_surfaces/newyk_l3.scn" id="source_enemy_surfaces"]
 [ext_resource type="PackedScene" path="res://scenes/peacocks/newyk_l3.tscn" id="source_peacocks"]
 [ext_resource type="PackedScene" path="res://scenes/time_attack/newyk_l3.tscn" id="source_time_attack"]
-[ext_resource type="PackedScene" path="res://scenes/water_contact_surfaces/newyk_l3.scn" id="source_water_contact_surfaces"]
-
+[ext_resource type="PackedScene" uid="uid://bgaqkfreyhjdh" path="res://scenes/water_contact_surfaces/newyk_l3.scn" id="source_water_contact_surfaces"]
 [ext_resource type="PackedScene" path="res://scenes/story_npcs/newyk_l3.tscn" id="story_npcs"]
 
 [sub_resource type="Resource" id="Resource_tx5jj"]
@@ -5620,8 +5617,17 @@ species = 5
 
 [node name="Pickups" parent="." unique_id=1501384044 instance=ExtResource("11_pickups")]
 
-[node name="Token_apos_0251" parent="Pickups/Tokens" index="44" unique_id=476136748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.9165672, 107.528175, 37.9629305)
+[node name="Model" parent="Pickups/Equipment/apos_0384_item_01" parent_id_path=PackedInt32Array(1501384044, 1630634540) index="0" unique_id=603211821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.567097, 0, 7.4765015)
+
+[node name="Token_apos_0251" parent="Pickups/Tokens" parent_id_path=PackedInt32Array(1501384044, 1540882544) index="44" unique_id=476136748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.916567, 107.528175, 37.96293)
+
+[node name="Token_apos_0385" parent="Pickups/Tokens" parent_id_path=PackedInt32Array(1501384044, 1540882544) index="85" unique_id=2088689094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.15314, 3.5112162, 205.30458)
+
+[node name="Token_apos_0386" parent="Pickups/Tokens" parent_id_path=PackedInt32Array(1501384044, 1540882544) index="86" unique_id=138660744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.14855, 3.8053775, 220.41692)
 
 [node name="PlayerEntry" type="Marker3D" parent="." unique_id=636703603]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 219.55984, 6.2153664, 30.441645)
@@ -9102,7 +9108,7 @@ parameter_bytes = PackedByteArray(2, 9, 0, 0)
 flags = 73
 
 [node name="Placement_apos_0384" type="Marker3D" parent="Placements" unique_id=1244644920]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 55.990456, 0.75344145, 218.4111)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 101.41841, 0.75344145, 225.78911)
 script = ExtResource("6_4sy1r")
 source_id = &"apos_0384"
 actor_type = 34963
@@ -9110,7 +9116,7 @@ parameters = PackedInt32Array(0, 0, 0, 0)
 parameter_bytes = PackedByteArray(0, 0, 0, 0)
 
 [node name="Placement_apos_0385" type="Marker3D" parent="Placements" unique_id=1387158121]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 54.02286, 0.75344145, 207.76297)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 116.17348, 3.722471, 205.22122)
 script = ExtResource("6_4sy1r")
 source_id = &"apos_0385"
 actor_type = 25113
@@ -9118,7 +9124,7 @@ parameters = PackedInt32Array(0, 0, 0, 0)
 parameter_bytes = PackedByteArray(0, 0, 0, 0)
 
 [node name="Placement_apos_0386" type="Marker3D" parent="Placements" unique_id=338454041]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 57.726566, 0.75344145, 228.36484)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 111.16586, 4.0212674, 220.38316)
 script = ExtResource("6_4sy1r")
 source_id = &"apos_0386"
 actor_type = 25113
@@ -13893,7 +13899,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.589706, 103.51714, 21.584
 [node name="Scenery_mossyrocks1_0074_2_0000" parent="GeometryParts" index="1382" unique_id=954954285]
 transform = Transform3D(-0.99268854, 0, -0.12070391, 0, 1, 0, 0.12070391, 0, -0.99268854, -23.861979, 102.89646, 38.30958)
 
-[node name="StoryNpcs" parent="." instance=ExtResource("story_npcs")]
+[node name="StoryNpcs" parent="." unique_id=927632149 instance=ExtResource("story_npcs")]
 
 [editable path="Pickups"]
 [editable path="GeometryParts"]
