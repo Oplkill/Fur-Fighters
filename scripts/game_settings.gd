@@ -25,18 +25,34 @@ static func read() -> Dictionary:
 		levels[field] = clampf(float(file.get_value("audio", field, fallback)), 0.0, 100.0)
 	var bindings: Variant = file.get_value("controls", "bindings", {})
 	var controller_bindings: Variant = file.get_value("controls", "controller_bindings", {})
+	var arena_skins: Variant = file.get_value("arena", "skins", {})
 	return {
 		"audio": levels,
 		"mute_background": bool(file.get_value("audio", "mute_background", false)),
 		"mute_equipment_return": bool(file.get_value("audio", "mute_equipment_return", false)),
 		"fullscreen": bool(file.get_value("video", "fullscreen", false)),
 		"fov": clampf(float(file.get_value("video", "fov", 60.0)), 45.0, 110.0),
+		"first_person_fov": clampf(float(file.get_value("video", "first_person_fov", 60.0)), 45.0, 110.0),
+		"view_model": bool(file.get_value("video", "view_model", false)),
+		"view_model_distance": clampi(int(file.get_value("video", "view_model_distance", 100)), 50, 160),
 		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
 		"locale": String(file.get_value("interface", "locale", TranslationServer.get_locale())),
 		"sensitivity": clampf(float(file.get_value("controls", "mouse_sensitivity", 100.0)), 25.0, 250.0),
 		"controller_sensitivity": clampf(float(file.get_value("controls", "controller_sensitivity", 100.0)), 25.0, 250.0),
 		"bindings": bindings if bindings is Dictionary else {},
 		"controller_bindings": controller_bindings if controller_bindings is Dictionary else {},
+		"arena": {
+			"player_name": String(file.get_value("arena", "player_name", "")),
+			"address": String(file.get_value("arena", "address", "127.0.0.1")),
+			"port": clampi(int(file.get_value("arena", "port", 31400)), 1024, 65535),
+			"map": StringName(file.get_value("arena", "map", "")),
+			"character": clampi(int(file.get_value("arena", "character", 0)), 0, 5),
+			"duration": clampi(int(file.get_value("arena", "duration", 10)), 0, 60),
+			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
+			"rules": int(file.get_value("arena", "rules", 0)) & 7,
+			"weapon_balance": bool(file.get_value("arena", "weapon_balance", true)),
+			"skins": arena_skins if arena_skins is Dictionary else {},
+		},
 	}
 
 
@@ -50,6 +66,9 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("audio", field, state.get(field, false))
 	file.set_value("video", "fullscreen", state.fullscreen)
 	file.set_value("video", "fov", state.fov)
+	file.set_value("video", "first_person_fov", state.get("first_person_fov", 60.0))
+	file.set_value("video", "view_model", state.get("view_model", false))
+	file.set_value("video", "view_model_distance", clampi(int(state.get("view_model_distance", 100)), 50, 160))
 	file.set_value("interface", "hud_scale", state.hud)
 	var locale: String = state.get("locale", "")
 	if locale in TranslationServer.get_loaded_locales():
@@ -58,6 +77,18 @@ static func write(state: Dictionary) -> Error:
 	file.set_value("controls", "bindings", state.bindings)
 	file.set_value("controls", "controller_sensitivity", state.get("controller_sensitivity", 100.0))
 	file.set_value("controls", "controller_bindings", state.get("controller_bindings", {}))
+	var arena: Dictionary = state.get("arena", {})
+	if not arena.is_empty():
+		file.set_value("arena", "player_name", arena.get("player_name", ""))
+		file.set_value("arena", "address", arena.get("address", "127.0.0.1"))
+		file.set_value("arena", "port", clampi(int(arena.get("port", 31400)), 1024, 65535))
+		file.set_value("arena", "map", String(arena.get("map", "")))
+		file.set_value("arena", "character", clampi(int(arena.get("character", 0)), 0, 5))
+		file.set_value("arena", "duration", clampi(int(arena.get("duration", 10)), 0, 60))
+		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
+		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
+		file.set_value("arena", "weapon_balance", arena.get("weapon_balance", true))
+		file.set_value("arena", "skins", arena.get("skins", {}))
 	var pending := PATH + ".pending"
 	var result := file.save(pending)
 	if result != OK:

@@ -109,9 +109,10 @@ class TextureStore:
             "pbrMetallicRoughness": color,
             "doubleSided": not cull,
             "alphaMode": mode,
-            "extensions": {"KHR_materials_unlit": {}},
             "extras": {"native_material": preset, "native_additive": preset == 2},
         }
+        if preset == 2:
+            data["extensions"] = {"KHR_materials_unlit": {}}
         if mode == "MASK":
             data["alphaCutoff"] = 0.5
         if secondary:

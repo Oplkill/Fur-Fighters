@@ -169,7 +169,7 @@ static func make_enemy(actor_type: int) -> Bear:
 static func build_enemy(level: Node3D, parent: Node3D, enemy: Bear, save_to_scene := false) -> bool:
 	enemy.floor_snap_length = 0.15
 	enemy.collision_layer = Combat.MASK_RECEIVERS
-	enemy.collision_mask = 1
+	enemy.collision_mask = 1 | 4 | Combat.MASK_RECEIVERS
 	_add(level, parent, enemy, save_to_scene)
 	var bounds: Array = enemy.profile["bounds"]
 	var low := Vector3(bounds[0], bounds[2], bounds[4])

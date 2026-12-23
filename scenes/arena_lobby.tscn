@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/arena/arena_lobby.gd" id="1_lobby"]
 [ext_resource type="Script" path="res://scripts/arena/arena_session.gd" id="2_session"]
 [ext_resource type="PackedScene" path="res://scenes/interface/performance_overlay.tscn" id="3_performance"]
+[ext_resource type="PackedScene" path="res://scenes/options.tscn" id="4_options"]
+[ext_resource type="PackedScene" path="res://scenes/interface/hud_model.tscn" id="5_model"]
 
 [node name="ArenaLobby" type="Control"]
 layout_mode = 3
@@ -83,12 +85,16 @@ text = "PORT_ARENA_MAP"
 text = "PORT_ARENA_CHARACTER"
 
 [node name="Character" type="OptionButton" parent="Center/Panel/Content/Options"]
+visible = false
+
+[node name="CharacterButton" type="Button" parent="Center/Panel/Content/Options"]
+layout_mode = 2
 
 [node name="DurationLabel" type="Label" parent="Center/Panel/Content/Options"]
 text = "PORT_ARENA_DURATION"
 
 [node name="Duration" type="SpinBox" parent="Center/Panel/Content/Options"]
-min_value = 1.0
+min_value = 0.0
 max_value = 60.0
 value = 10.0
 rounded = true
@@ -97,7 +103,7 @@ rounded = true
 text = "PORT_ARENA_SCORE_LIMIT"
 
 [node name="ScoreLimit" type="SpinBox" parent="Center/Panel/Content/Options"]
-min_value = 1.0
+min_value = 0.0
 max_value = 100.0
 value = 10.0
 rounded = true
@@ -112,6 +118,10 @@ text = "PORT_ARENA_KEEP_EQUIPMENT"
 
 [node name="Fast" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
 text = "PORT_ARENA_FAST_RETURN"
+
+[node name="Balance" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
+text = "PORT_ARENA_WEAPON_BALANCE"
+button_pressed = true
 
 [node name="Connection" type="HBoxContainer" parent="Center/Panel/Content"]
 theme_override_constants/separation = 8
@@ -162,3 +172,225 @@ theme_type_variation = &"HudCard"
 [node name="Score" type="Label" parent="Overlay/Board"]
 layout_mode = 2
 theme_type_variation = &"HudCaption"
+
+[node name="PauseShade" type="ColorRect" parent="Overlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.023, 0.033, 0.043, 0.57)
+
+[node name="PauseMenu" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -90.0
+offset_right = 240.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Overlay/PauseMenu"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Message" type="Label" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "PORT_PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+theme_type_variation = &"ActionButton"
+text = "PORT_RESUME"
+
+[node name="Settings" type="Button" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+text = "PORT_SETTINGS"
+
+[node name="Bots" type="Button" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+text = "PORT_ARENA_BOTS"
+
+[node name="Spectate" type="Button" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+text = "PORT_ARENA_SPECTATE"
+
+[node name="Leave" type="Button" parent="Overlay/PauseMenu/Content"]
+layout_mode = 2
+text = "PORT_ARENA_LEAVE"
+
+[node name="BotsMenu" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -300.0
+offset_right = 280.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Overlay/BotsMenu"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Overlay/BotsMenu/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "PORT_ARENA_BOTS"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="Overlay/BotsMenu/Content"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Model" parent="Overlay/BotsMenu/Content" instance=ExtResource("5_model")]
+custom_minimum_size = Vector2(220, 140)
+layout_mode = 2
+
+[node name="Fields" type="GridContainer" parent="Overlay/BotsMenu/Content"]
+layout_mode = 2
+columns = 2
+
+[node name="NameLabel" type="Label" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+text = "PORT_ARENA_BOT_NAME"
+
+[node name="Name" type="LineEdit" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 24
+
+[node name="CharacterLabel" type="Label" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+text = "PORT_ARENA_CHARACTER"
+
+[node name="Character" type="OptionButton" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+
+[node name="SkinLabel" type="Label" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+text = "PORT_ARENA_SKIN"
+
+[node name="Skin" type="OptionButton" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+
+[node name="SkillLabel" type="Label" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+text = "PORT_ARENA_BOT_SKILL"
+
+[node name="Skill" type="OptionButton" parent="Overlay/BotsMenu/Content/Fields"]
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Overlay/BotsMenu/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Add" type="Button" parent="Overlay/BotsMenu/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActionButton"
+text = "PORT_ARENA_BOT_ADD"
+
+[node name="Apply" type="Button" parent="Overlay/BotsMenu/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PORT_SETTINGS_APPLY"
+
+[node name="Remove" type="Button" parent="Overlay/BotsMenu/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PORT_ARENA_BOT_REMOVE"
+
+[node name="Back" type="Button" parent="Overlay/BotsMenu/Content"]
+layout_mode = 2
+text = "PORT_ARENA_BACK"
+
+[node name="Options" parent="Overlay" instance=ExtResource("4_options")]
+
+[node name="CharacterShade" type="ColorRect" parent="Overlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.023, 0.033, 0.043, 0.72)
+
+[node name="CharacterMenu" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -245.0
+offset_right = 490.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Overlay/CharacterMenu"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Body" type="HBoxContainer" parent="Overlay/CharacterMenu/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Characters" type="VBoxContainer" parent="Overlay/CharacterMenu/Content/Body"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Overlay/CharacterMenu/Content/Body/Characters"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PORT_ARENA_CHARACTER"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="Overlay/CharacterMenu/Content/Body/Characters"]
+custom_minimum_size = Vector2(180, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Preview" type="VBoxContainer" parent="Overlay/CharacterMenu/Content/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Model" parent="Overlay/CharacterMenu/Content/Body/Preview" instance=ExtResource("5_model")]
+custom_minimum_size = Vector2(330, 350)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Name" type="Label" parent="Overlay/CharacterMenu/Content/Body/Preview"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Skins" type="VBoxContainer" parent="Overlay/CharacterMenu/Content/Body"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Overlay/CharacterMenu/Content/Body/Skins"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PORT_ARENA_SKIN"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="Overlay/CharacterMenu/Content/Body/Skins"]
+custom_minimum_size = Vector2(220, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="Overlay/CharacterMenu/Content"]
+layout_mode = 2
+text = "PORT_ARENA_BACK"

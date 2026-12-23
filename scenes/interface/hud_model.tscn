@@ -22,4 +22,9 @@ size = 2.1
 near = 0.1
 far = 10.0
 
+[node name="Light" type="DirectionalLight3D" parent="Viewport"]
+rotation_degrees = Vector3(-48, -32, 0)
+light_energy = 1.4
+shadow_enabled = false
+
 [node name="Turntable" type="Node3D" parent="Viewport"]

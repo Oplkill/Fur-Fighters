@@ -97,6 +97,8 @@ func _process(_delta: float) -> void:
 		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
 		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 	}
+	if context.get("ping_ms", -1.0) >= 0.0:
+		_report["ping_ms"] = context.ping_ms
 	_report["log_failed"] = not _write_report()
 	if panel.visible:
 		_render()
@@ -151,14 +153,17 @@ func _render() -> void:
 		return
 	var rss: Variant = _report.rss_mb
 	var coordinates: Array = _report.position
-	lines.text = "\n".join(PackedStringArray([
+	var output := PackedStringArray([
 		map,
 		tr(&"PORT_PERF_FRAME") % [_report.fps, _report.mean_ms, _report.p95_ms],
 		tr(&"PORT_PERF_SLOWEST") % [tr(_report.slowest_stage), _report.slowest_ms],
 		tr(&"PORT_PERF_WORST") % [_report.worst_ms, "%.1f MB" % rss if rss != null else "—"],
-		tr(&"PORT_PERF_LOG_ERROR" if _report.log_failed else &"PORT_PERF_LOG"),
-		"X: %.2f  Y: %.2f  Z: %.2f" % coordinates,
-	]))
+	])
+	if _report.has("ping_ms"):
+		output.append(tr(&"PORT_PERF_PING") % _report.ping_ms)
+	output.append(tr(&"PORT_PERF_LOG_ERROR" if _report.log_failed else &"PORT_PERF_LOG"))
+	output.append("X: %.2f  Y: %.2f  Z: %.2f" % coordinates)
+	lines.text = "\n".join(output)
 
 
 ## Write the report. Return [code]false[/code] when

@@ -27,6 +27,7 @@ const CYCLE_WEAPON_DOWN := 10
 const ClimbMotion := preload("res://scripts/climb_motion.gd")
 const StairMotion := preload("res://scripts/stair_motion.gd")
 const Settings := preload("res://scripts/game_settings.gd")
+const UNDERWATER_LOOP := "res://generated/audio/samples/furfighters/sample_0124.wav"
 const PlayerPowerups := preload("res://scripts/player_powerups.gd")
 const GameplayPointer := preload("res://scripts/gameplay_pointer.gd")
 const MeleeStatus := preload("res://scripts/combat/melee_status.gd")
@@ -74,9 +75,14 @@ var health := 100:
 			return
 		health = value
 		health_changed.emit(health)
-var first_person := false
+var first_person := false:
+	set(value):
+		first_person = value
+		if is_instance_valid(view) and not _authored_camera:
+			view.fov = _first_person_fov if first_person else _follow_fov
 var character_index := PortCharacterProfile.Character.ROOFUS
 var character_variant := PortCharacterProfile.ModelVariant.STANDARD
+var character_skins: Dictionary = {}
 var space_character_voice := false
 var local_audio_listener := true
 var character_health := PackedInt32Array([100, 100, 100, 100, 100, 100])
@@ -137,9 +143,12 @@ var _flight_gravity := 0.0
 var _flight_duration := 0.0
 var _flight_age := 0.0
 var _flight_collides := false
-var _follow_fov := 0.0
+var _follow_fov := 60.0
+var _first_person_fov := 60.0
 var _mouse_sensitivity := 1.0
 var _controller_sensitivity := 1.0
+var _show_view_model := false
+var _view_model_distance := 100.0
 var _changer_timer := 0.0
 var _changer_target: Vector3
 var _model: Node3D
@@ -164,9 +173,14 @@ var _dry_currents := false
 var _dry_current_axes := Vector3.ONE
 var _current_push := Vector3.ZERO
 var _swim := PortSwimState.new()
+var _underwater_voice: AudioStreamPlayer
+var _underwater_tint: ColorRect
+var _underwater_filters: Array[Dictionary] = []
 var _remote_controls := false
 var _replay_controls := false
 var forward_weapon_input := false
+var arena_input_blocked := false
+var arena_weapon_balance := false
 var _remote_motion := Vector2.ZERO
 var _remote_buttons := 0
 var _previous_buttons := 0
@@ -177,17 +191,69 @@ var combat: PortCombatController
 ## Initialize the campaign player after its scene children become available.
 func _ready() -> void:
 	var state := Settings.read()
-	apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity)
+	apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
+		state.first_person_fov, state.view_model, state.view_model_distance)
+	_initialize_underwater()
 
 
-## Apply the view settings. Update mouse sensitivity, controller sensitivity, and follow fov.
-func apply_view_settings(fov: float, sensitivity: float, controller_sensitivity := 100.0) -> void:
+## Create the local submerged tint and looping water audio.
+func _initialize_underwater() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	_underwater_tint = ColorRect.new()
+	_underwater_tint.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_underwater_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_underwater_tint.color = Color(0.0, 0.06, 0.24, 0.34)
+	_underwater_tint.hide()
+	layer.add_child(_underwater_tint)
+	_underwater_voice = AudioStreamPlayer.new()
+	var stream := load(UNDERWATER_LOOP) as AudioStreamWAV
+	if stream != null:
+		_underwater_voice.stream = stream.duplicate() as AudioStreamWAV
+		_underwater_voice.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		_underwater_voice.stream.loop_end = int(_underwater_voice.stream.get_length() * _underwater_voice.stream.mix_rate)
+	_underwater_voice.bus = &"Effects"
+	_underwater_voice.volume_db = -10.0
+	add_child(_underwater_voice)
+	for bus in [&"Effects", &"Gunfire"]:
+		var index := AudioServer.get_bus_index(bus)
+		if index < 0:
+			continue
+		var filter := AudioEffectLowPassFilter.new()
+		filter.cutoff_hz = 900.0
+		AudioServer.add_bus_effect(index, filter)
+		var slot := AudioServer.get_bus_effect_count(index) - 1
+		AudioServer.set_bus_effect_enabled(index, slot, false)
+		_underwater_filters.append({"bus": index, "slot": slot, "effect": filter})
+
+
+## Update submerged audio and screen tint without affecting remote replicas.
+func _update_underwater() -> void:
+	var camera_depth := float(_water_query.call(view.global_position)) if _water_query.is_valid() else -1.0
+	var active := local_audio_listener and camera_depth > 0.0
+	_underwater_tint.visible = active
+	for row in _underwater_filters:
+		AudioServer.set_bus_effect_enabled(row.bus, row.slot, active)
+	if active and not _underwater_voice.playing and _underwater_voice.stream != null:
+		_underwater_voice.play()
+	elif not active and _underwater_voice.playing:
+		_underwater_voice.stop()
+
+
+## Apply independent follow/first-person FOV and the optional camera weapon model.
+func apply_view_settings(fov: float, sensitivity: float, controller_sensitivity := 100.0,
+		first_fov := 60.0, show_view_model := false, view_distance := 100.0) -> void:
 	_mouse_sensitivity = sensitivity / 100.0
 	_controller_sensitivity = controller_sensitivity / 100.0
-	if _authored_camera:
-		_follow_fov = fov
-	else:
-		view.fov = fov
+	_follow_fov = fov
+	_first_person_fov = first_fov
+	_show_view_model = show_view_model
+	_view_model_distance = view_distance
+	if not _authored_camera:
+		view.fov = first_fov if first_person else fov
+	if combat != null:
+		combat.view_model_enabled = show_view_model
+		combat.view_model_distance = 0.85 * view_distance / 100.0
 
 
 ## Update ice water shell, current clip, and bullet damage remainder.
@@ -262,7 +328,7 @@ func dialogue_accept_held() -> bool:
 
 ## Return whether the campaign player accepts live pointer.
 func accepts_live_pointer() -> bool:
-	return not _replay_controls and GameplayPointer.accepts_input(get_window())
+	return not arena_input_blocked and not _replay_controls and GameplayPointer.accepts_input(get_window())
 
 
 ## Set the arena input. Update remote motion, remote buttons, and yaw.
@@ -278,8 +344,9 @@ func set_arena_input(motion: Vector2, yaw: float, pitch: float, buttons: int) ->
 func read_arena_input(delta := 0.0) -> Array:
 	if delta > 0.0:
 		advance_controller_look(delta)
-	return [Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward"),
-		_yaw, _pitch, _local_buttons()]
+	var motion := Vector2.ZERO if arena_input_blocked else Input.get_vector(
+		&"move_left", &"move_right", &"move_back", &"move_forward")
+	return [motion, _yaw, _pitch, _local_buttons()]
 
 
 ## Read the arena pose.
@@ -321,6 +388,8 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 
 ## Return the local buttons from the current state.
 func _local_buttons() -> int:
+	if arena_input_blocked:
+		return ARENA_FIRST_PERSON if first_person else 0
 	var jump := ARENA_JUMP if Input.is_action_pressed(&"jump") else 0
 	var walk := ARENA_WALK if Input.is_action_pressed(&"port_walk") else 0
 	var can_fire := not GameplayPointer.capture_disabled or accepts_live_pointer()
@@ -512,7 +581,7 @@ func debug_can_move() -> bool:
 	return health > 0 and not _guide and not _authored_guidance and not _authored_camera \
 		and not _authored_talking and _minigame_locks.is_empty() and not _rescuing and _dig_state == DigPhase.IDLE \
 		and _changer_timer <= 0.0 and _frozen_units <= 0.0 and _carrier_clip.is_empty() \
-		and _quest_units <= 0.0 and _flight_duration <= 0.0 and not _local_transfer_hidden
+		and _quest_units <= 0.0 and _flight_duration <= 0.0 and not _local_transfer_hidden and not arena_input_blocked
 
 
 ## Report whether the debug dialogue running condition is satisfied.
@@ -739,18 +808,25 @@ func disguise_rejects(enemy_type: int) -> bool:
 ## Rebind the new model and combat attachments, then restore the target character’s health and
 ## movement profile.
 func apply_character(profile: PortCharacterProfile) -> bool:
+	var skin := &""
+	if profile != null and profile.variant == PortCharacterProfile.ModelVariant.STANDARD:
+		skin = StringName(character_skins.get(profile.character_index, &""))
+		profile = PortAddons.profile_for(profile.character_index, skin)
 	if profile == null or profile.model == null:
 		return false
 	var model := profile.model.instantiate() as Node3D
 	if model == null:
 		return false
+	PortNativeMaterials.apply(model)
+	PortAddons.apply_skin(model, profile.character_index, skin)
 	presentation.add_child(model)
 	var result: Error
 	if combat == null:
 		var controller := PortCombatController.new()
 		controller.name = "Combat"
 		add_child(controller)
-		result = controller.configure(self, model, profile.character_index)
+		result = controller.configure(self, model, profile.character_index, PortCombatController.MASK_WORLD,
+				PortCombatController.MASK_RECEIVERS, arena_weapon_balance)
 		if result == OK:
 			combat = controller
 			combat.melee_finished.connect(func() -> void: _current_clip = &"")
@@ -770,6 +846,8 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_profile = profile
 	_bullet_damage_remainder = 0.0
 	combat.set_character_abilities(profile.combat_abilities)
+	combat.view_model_enabled = _show_view_model
+	combat.view_model_distance = 0.85 * _view_model_distance / 100.0
 	authored_damage_bounds = Array(profile.damage_bounds)
 	_swim = PortSwimState.new()
 	_reset_air_motion()
@@ -792,6 +870,8 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 
 ## Handle input that was left unconsumed by GUI controls.
 func _unhandled_input(event: InputEvent) -> void:
+	if arena_input_blocked:
+		return
 	if health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _authored_camera or _authored_guidance \
 			or _authored_talking or not _minigame_locks.is_empty() or not _carrier_clip.is_empty() \
 			or _local_transfer_hidden or _quest_units > 0.0:
@@ -816,7 +896,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Advance the controller look. Update yaw and pitch.
 func advance_controller_look(delta: float) -> void:
-	if _remote_controls or health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _guide \
+	if arena_input_blocked or _remote_controls or health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _guide \
 			or _authored_camera or _authored_guidance or _authored_talking or not _minigame_locks.is_empty() \
 			or not _carrier_clip.is_empty() or _local_transfer_hidden or _quest_units > 0.0 or _changer_timer > 0.0:
 		return
@@ -872,7 +952,7 @@ func _physics_process(delta: float) -> void:
 	powerups.advance(units, combat, fire and helpers_can_fire, _pitch, helpers_can_search)
 	var jump_down := bool(buttons & ARENA_JUMP)
 	var jump_pressed := jump_down and not (_previous_buttons & ARENA_JUMP) if _remote_controls \
-		else Input.is_action_just_pressed(&"jump")
+		else not arena_input_blocked and Input.is_action_just_pressed(&"jump")
 	_previous_buttons = buttons
 	_walking = bool(buttons & ARENA_WALK)
 	var was_recoverable := can_recover()
@@ -916,7 +996,10 @@ func _physics_process(delta: float) -> void:
 		_frozen_units = maxf(0.0, _frozen_units - units)
 		if _frozen_units <= 0.0 and _animation != null:
 			_current_clip = &""
-	var requested := _remote_motion if _remote_controls else Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
+	var requested := _remote_motion
+	if not _remote_controls:
+		requested = Vector2.ZERO if arena_input_blocked else Input.get_vector(
+			&"move_left", &"move_right", &"move_back", &"move_forward")
 	var authored_control := _authored_camera or _authored_guidance or _authored_talking or not _minigame_locks.is_empty()
 	if _frozen_units > 0.0 or authored_control:
 		requested = Vector2.ZERO
@@ -1117,11 +1200,22 @@ func _physics_process(delta: float) -> void:
 		combat.step(delta, fire, view.global_position,
 			-view.global_basis.z, (aiming or (can_attack and swimming_melee)) and weapon_input,
 			first_person, aiming, swimming_melee)
+	_update_underwater()
 	_changer_timer = maxf(0.0, _changer_timer - units)
 	if _authored_guidance and _authored_guide_units >= 0.0:
 		_authored_guide_units = maxf(0.0, _authored_guide_units - units)
 		if _authored_guide_units == 0.0:
 			end_authored_guidance()
+
+
+## Disable and remove this player's temporary underwater audio filters.
+func _exit_tree() -> void:
+	for row in _underwater_filters:
+		for slot in AudioServer.get_bus_effect_count(row.bus):
+			if AudioServer.get_bus_effect(row.bus, slot) == row.effect:
+				AudioServer.remove_bus_effect(row.bus, slot)
+				break
+	_underwater_filters.clear()
 
 
 ## Move with lift.

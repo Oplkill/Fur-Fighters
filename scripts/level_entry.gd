@@ -17,6 +17,7 @@ const FishShoals := preload("res://scripts/environment/fish_shoals.gd")
 const Butterflies := preload("res://scripts/environment/butterflies.gd")
 const PositiveSnow := preload("res://scripts/environment/positive_snow.gd")
 const WetFootprints := preload("res://scripts/environment/wet_footprints.gd")
+const LevelSky := preload("res://scripts/environment/level_sky.gd")
 const Rain := preload("res://scripts/environment/rain_field.gd")
 const BonusNotifier := preload("res://scripts/bonus/notifier.gd")
 const BonusPoster := preload("res://scripts/bonus/poster_retirement.gd")
@@ -231,6 +232,7 @@ func bind_player(player: PortCampaignPlayer, collected := PackedStringArray(), l
 		completed := PackedStringArray(), recover_boss_intro := false,
 		boss_latches := PackedStringArray()) -> void:
 	_player = player
+	LevelSky.bind(self, level_key)
 	player.space_character_voice = level_key == &"space_bs"
 	process_physics_priority = -10
 	_lifetime_tokens = lifetime_tokens
@@ -558,6 +560,7 @@ func bind_player(player: PortCampaignPlayer, collected := PackedStringArray(), l
 		player.bind_water(water_depth, water_current, not dry_axes.is_zero_approx(), dry_axes, ripple, ice_depth)
 		if player.combat != null and player.combat.has_method(&"set_projectile_water_provider"):
 			player.combat.call(&"set_projectile_water_provider", water_depth, water_crossing)
+			player.combat.water_impacted.connect(_rain_water_impulse)
 	_changers = _authored_changers()
 	for changer in _changers:
 		if level_key == &"newyk_l1" and not changer.source_parent_id.is_empty():

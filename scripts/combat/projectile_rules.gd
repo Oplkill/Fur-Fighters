@@ -4,6 +4,7 @@ extends RefCounted
 const Shot := preload("res://scripts/combat/projectile.gd")
 const Motion := preload("res://scripts/combat/shot_math.gd")
 const Weapon := preload("res://scripts/combat/weapon.gd")
+const OrbShader := preload("res://scripts/combat/atlas_orb.gdshader")
 const BOUNCING_GRENADES := [Weapon.Id.GRENADE_LAUNCHER, Weapon.Id.CLUSTER_LAUNCHER]
 const GUIDED_AND_UNGUIDED_ROCKETS := [Weapon.Id.ROCKET_LAUNCHER, Weapon.Id.HOMING_LAUNCHER]
 const GRENADE_AND_ROCKET_WEAPONS := [
@@ -137,9 +138,10 @@ func _segments(shot: Shot, space: PhysicsDirectSpaceState3D) -> int:
 	for part in range(retries):
 		var hit := _nearest(shot, space, start, finish)
 		var at := finish if hit.is_empty() else Vector3(hit["position"])
-		var water: Dictionary = host.projectile_water_crossing(start, at) if id in [Weapon.Id.BEAM_GUN, Weapon.Id.FREEZE_GUN] else {}
+		var water: Dictionary = host.projectile_water_crossing(start, at)
 		var is_water := not water.is_empty()
 		if is_water:
+			host.present_water_impact(water.position, water.normal, int(water.get("tag", -1)))
 			hit = water
 			at = hit["position"]
 		if id == Weapon.Id.BEAM_GUN:
@@ -369,6 +371,7 @@ func _prepare_presentation(shot: Shot, model: PackedScene = null) -> void:
 			model = _presentations[file] as PackedScene
 	if model != null:
 		shot.display = model.instantiate() as Node3D
+		PortNativeMaterials.apply(shot.display)
 		host.add_child(shot.display)
 		shot.display.top_level = true
 	if id in [Weapon.Id.PLASMA_GUN, Weapon.Id.FREEZE_GUN, Weapon.Id.FLAMETHROWER]:
@@ -393,11 +396,31 @@ func _prepare_presentation(shot: Shot, model: PackedScene = null) -> void:
 			var half := float({112: 3.0, 88: 1.5, 86: 0.5, 105: 1.2}[slot])
 			sprite.pixel_size = 2.0 * half / sprite.texture.get_width()
 			overlay.add_child(sprite)
+			if slot in [112, 88, 86]:
+				_add_orb_shell(overlay, slot, half)
 	if id in GRENADE_AND_ROCKET_WEAPONS:
 		var targeted_rocket := id == Weapon.Id.HOMING_LAUNCHER and shot.target != null
 		var cue := 0x47 if id in BOUNCING_GRENADES else (0x4a if targeted_rocket else 0x6a)
 		shot.sound = host._start_flight(str(_sounds.get(str(cue), "")), shot.position)
 	_update_presentation(shot)
+
+
+## Add a translucent 3D shell around the flat source atlas core.
+func _add_orb_shell(overlay: Node3D, slot: int, radius: float) -> void:
+	var shell := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = radius * 0.55
+	sphere.height = radius * 1.1
+	sphere.radial_segments = 16
+	sphere.rings = 8
+	shell.mesh = sphere
+	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := ShaderMaterial.new()
+	material.shader = OrbShader
+	material.set_shader_parameter(&"orb_color", Color(0.25, 0.65, 1.0, 0.7) if slot == 112 \
+		else Color(0.45, 0.9, 1.0, 0.6))
+	shell.material_override = material
+	overlay.add_child(shell)
 
 
 ## Update the presentation. Update global position and global transform.

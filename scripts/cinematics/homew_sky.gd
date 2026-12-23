@@ -67,6 +67,9 @@ func configure() -> bool:
 		for node in meshes:
 			var mesh := node as MeshInstance3D
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mesh.ignore_occlusion_culling = true
+			mesh.custom_aabb = AABB(Vector3(-1000000.0, -1000000.0, -1000000.0),
+				Vector3(2000000.0, 2000000.0, 2000000.0))
 			for surface in range(mesh.mesh.get_surface_count()):
 				var base := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 				if base == null or base.albedo_texture == null:

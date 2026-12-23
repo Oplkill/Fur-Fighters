@@ -136,6 +136,18 @@ msgstr "Арена"
 msgid "PORT_ARENA_CHARACTER"
 msgstr "Персонаж"
 
+msgid "PORT_ARENA_SKIN"
+msgstr "Скин"
+
+msgid "PORT_SKIN_DEFAULT"
+msgstr "Обычный"
+
+msgid "PORT_SKIN_TEMPLE"
+msgstr "Храм"
+
+msgid "PORT_SKIN_SPACESUIT"
+msgstr "Скафандр"
+
 msgid "PORT_ARENA_HOST"
 msgstr "Создать"
 
@@ -147,6 +159,39 @@ msgstr "Назад"
 
 msgid "PORT_ARENA_LEAVE"
 msgstr "Покинуть комнату"
+
+msgid "PORT_ARENA_BOTS"
+msgstr "Боты"
+
+msgid "PORT_ARENA_SPECTATE"
+msgstr "Наблюдатель"
+
+msgid "PORT_ARENA_LEAVE_SPECTATOR"
+msgstr "Выйти из режима наблюдателя"
+
+msgid "PORT_ARENA_BOT_NAME"
+msgstr "Имя бота"
+
+msgid "PORT_ARENA_BOT_SKILL"
+msgstr "Сложность"
+
+msgid "PORT_ARENA_BOT_EASY"
+msgstr "Лёгкий"
+
+msgid "PORT_ARENA_BOT_NORMAL"
+msgstr "Обычный"
+
+msgid "PORT_ARENA_BOT_HARD"
+msgstr "Сложный"
+
+msgid "PORT_ARENA_BOT_ADD"
+msgstr "Добавить бота"
+
+msgid "PORT_ARENA_BOT_REMOVE"
+msgstr "Удалить бота"
+
+msgid "PORT_ARENA_BOT_DEFAULT"
+msgstr "Бот {number}"
 
 msgid "PORT_ARENA_READY"
 msgstr "Готов"
@@ -174,6 +219,9 @@ msgstr "Соединение завершено."
 
 msgid "PORT_ARENA_TIME"
 msgstr "Осталось {seconds} с"
+
+msgid "PORT_ARENA_TIME_UNLIMITED"
+msgstr "Осталось ∞"
 
 msgid "PORT_ARENA_WINNER"
 msgstr "Победил {name}"
@@ -259,6 +307,15 @@ msgstr "Чувствительность мыши (%)"
 msgid "PORT_SETTINGS_FOV"
 msgstr "Поле зрения (°)"
 
+msgid "PORT_SETTINGS_FIRST_PERSON_FOV"
+msgstr "FOV от первого лица (°)"
+
+msgid "PORT_SETTINGS_VIEW_MODEL"
+msgstr "Модель оружия от первого лица"
+
+msgid "PORT_SETTINGS_WEAPON_DISTANCE"
+msgstr "Дистанция оружия (%)"
+
 msgid "PORT_SETTINGS_HUD"
 msgstr "Масштаб игрового интерфейса (%)"
 
@@ -276,6 +333,12 @@ msgstr "Отмена"
 
 msgid "PORT_SETTINGS_APPLY"
 msgstr "Применить"
+
+msgid "PORT_SETTINGS_OPEN_FOLDER"
+msgstr "Открыть папку конфига"
+
+msgid "PORT_SETTINGS_FOLDER_ERROR"
+msgstr "Не удалось создать или открыть папку конфига."
 
 msgid "PORT_SETTINGS_PRESS_INPUT"
 msgstr "Нажмите клавишу или кнопку мыши либо используйте геймпад"
@@ -314,16 +377,19 @@ msgid "PORT_BIND_PORT_CYCLE_WEAPON_DOWN"
 msgstr "Следующее оружие"
 
 msgid "PORT_ARENA_DURATION"
-msgstr "Длительность матча (мин)"
+msgstr "Длительность матча (мин, 0 = без лимита)"
 
 msgid "PORT_ARENA_SCORE_LIMIT"
-msgstr "Очки для победы"
+msgstr "Очки для победы (0 = без лимита)"
 
 msgid "PORT_ARENA_AMMO_X5"
 msgstr "Боезапас ×5"
 
 msgid "PORT_ARENA_KEEP_EQUIPMENT"
 msgstr "Сохранять оружие и патроны после гибели"
+
+msgid "PORT_ARENA_WEAPON_BALANCE"
+msgstr "Аддон ребаланса оружия ZaRR"
 
 msgid "PORT_ARENA_FAST_RETURN"
 msgstr "Ускорить появление оружия и патронов в 5 раз"
@@ -537,6 +603,9 @@ msgstr "Самый долгий этап: %s, %.1f мс"
 
 msgid "PORT_PERF_WORST"
 msgstr "Дольше всего %.1f мс | RSS %s | F3 скрыть"
+
+msgid "PORT_PERF_PING"
+msgstr "Пинг: %.0f мс"
 
 msgid "PORT_PERF_LOG"
 msgstr "Время кадров: performance.jsonl (раз в секунду)"

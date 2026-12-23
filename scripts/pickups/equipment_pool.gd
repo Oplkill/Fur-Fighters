@@ -171,6 +171,15 @@ func _physics_process(delta: float) -> void:
 					break
 
 
+## Return currently collectible items for host-side bot decisions.
+func available_items() -> Array[Pickup]:
+	var result: Array[Pickup] = []
+	for item in _items:
+		if item.active and item.visible:
+			result.append(item)
+	return result
+
+
 ## Set the replica active.
 func set_replica_active(id: StringName, enabled: bool, local_collector: Combat = null) -> void:
 	if not _by_id.has(id):

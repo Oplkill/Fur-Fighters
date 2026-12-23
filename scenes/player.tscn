@@ -9,7 +9,7 @@ radius = 1.0
 
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("view", "presentation")]
 collision_layer = 4
-collision_mask = 1
+collision_mask = 21
 floor_snap_length = 0.17
 script = ExtResource("1")
 view = NodePath("View")
