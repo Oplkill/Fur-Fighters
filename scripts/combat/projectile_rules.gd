@@ -292,7 +292,7 @@ func _near(space: PhysicsDirectSpaceState3D, at: Vector3, radius: float, own: bo
 func _attach_neutron(shot: Shot, space: PhysicsDirectSpaceState3D) -> void:
 	var radius := float(constants["neutron_radius"])
 	for node in _near(space, shot.position, radius, false):
-		if not node.is_in_group(&"prototype_enemy") or shot.links.has(node):
+		if not host.can_lock_on(node) or shot.links.has(node):
 			continue
 		var delta := node.global_position - shot.position
 		var extents := [absf(delta.x), absf(delta.y), absf(delta.z)]

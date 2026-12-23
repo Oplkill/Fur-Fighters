@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch compatible triangles within each exported enemy skin mesh."""
+"""Batch compatible triangles within each exported character skin mesh."""
 
 import argparse
 from itertools import groupby

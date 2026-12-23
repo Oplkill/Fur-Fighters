@@ -85,6 +85,8 @@ var character_variant := PortCharacterProfile.ModelVariant.STANDARD
 var character_skins: Dictionary = {}
 var space_character_voice := false
 var local_audio_listener := true
+## Campaign entry protection does not apply to arena spawns or respawns.
+var campaign_spawn_protection := true
 var character_health := PackedInt32Array([100, 100, 100, 100, 100, 100])
 var authored_damage_bounds: Array
 var _age_units := 0.0
@@ -193,7 +195,8 @@ func _ready() -> void:
 	var state := Settings.read()
 	apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
 		state.first_person_fov, state.view_model, state.view_model_distance)
-	_initialize_underwater()
+	if local_audio_listener:
+		_initialize_underwater()
 
 
 ## Create the local submerged tint and looping water audio.
@@ -224,16 +227,29 @@ func _initialize_underwater() -> void:
 		AudioServer.add_bus_effect(index, filter)
 		var slot := AudioServer.get_bus_effect_count(index) - 1
 		AudioServer.set_bus_effect_enabled(index, slot, false)
-		_underwater_filters.append({"bus": index, "slot": slot, "effect": filter})
+		_underwater_filters.append({"bus": index, "effect": filter})
+
+
+## Removing a previous player shifts the effect slots shared by all listeners.
+func _underwater_slot(row: Dictionary) -> int:
+	for slot in AudioServer.get_bus_effect_count(row.bus):
+		if AudioServer.get_bus_effect(row.bus, slot) == row.effect:
+			return slot
+	return -1
 
 
 ## Update submerged audio and screen tint without affecting remote replicas.
 func _update_underwater() -> void:
+	if not local_audio_listener:
+		return
 	var camera_depth := float(_water_query.call(view.global_position)) if _water_query.is_valid() else -1.0
-	var active := local_audio_listener and camera_depth > 0.0
-	_underwater_tint.visible = active
-	for row in _underwater_filters:
-		AudioServer.set_bus_effect_enabled(row.bus, row.slot, active)
+	var active := camera_depth > 0.0
+	if _underwater_tint.visible != active:
+		_underwater_tint.visible = active
+		for row in _underwater_filters:
+			var slot := _underwater_slot(row)
+			if slot >= 0:
+				AudioServer.set_bus_effect_enabled(row.bus, slot, active)
 	if active and not _underwater_voice.playing and _underwater_voice.stream != null:
 		_underwater_voice.play()
 	elif not active and _underwater_voice.playing:
@@ -349,6 +365,16 @@ func read_arena_input(delta := 0.0) -> Array:
 	return [motion, _yaw, _pitch, _local_buttons()]
 
 
+## Return the aim angles without allocating an inventory snapshot for bot steering.
+func arena_look() -> Vector2:
+	return Vector2(_yaw, _pitch)
+
+
+## Aim at the center of the actual collision sphere, including smaller characters.
+func arena_aim_point() -> Vector3:
+	return _movement_shape.global_position
+
+
 ## Read the arena pose.
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
@@ -378,6 +404,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		_animation.play(clip, 0.08)
 	if local:
 		_update_view(delta * TIME_UNITS_PER_SECOND)
+		_update_underwater()
 	if combat != null and pose.size() > 6:
 		var inventory: Dictionary = pose[6]
 		if inventory != combat.inventory_state():
@@ -755,7 +782,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		return
 	if debug_invulnerable:
 		return
-	if _age_units <= 64.0 and packet.amount <= 99 and _frozen_units <= 0.0:
+	if campaign_spawn_protection and _age_units <= 64.0 and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
 	var abilities := _profile.combat_abilities if _profile != null else null
@@ -1211,10 +1238,9 @@ func _physics_process(delta: float) -> void:
 ## Disable and remove this player's temporary underwater audio filters.
 func _exit_tree() -> void:
 	for row in _underwater_filters:
-		for slot in AudioServer.get_bus_effect_count(row.bus):
-			if AudioServer.get_bus_effect(row.bus, slot) == row.effect:
-				AudioServer.remove_bus_effect(row.bus, slot)
-				break
+		var slot := _underwater_slot(row)
+		if slot >= 0:
+			AudioServer.remove_bus_effect(row.bus, slot)
 	_underwater_filters.clear()
 
 

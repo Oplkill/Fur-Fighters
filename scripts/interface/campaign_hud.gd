@@ -1,5 +1,5 @@
 extends Control
-## Draws campaign health, equipment and collectible counts from state supplied by the session.
+## Displays local health and equipment in both modes, plus campaign objectives.
 
 const HudModel := preload("res://scripts/interface/hud_model.gd")
 const HudText := preload("res://scripts/interface/hud_text.gd")
@@ -75,6 +75,37 @@ func _ready() -> void:
 	$Celebration/Icon/Viewport/Camera.size = 2.2
 	resized.connect(_layout_corners)
 	_layout_corners()
+
+
+## Follow one newly spawned local avatar for its lifetime, including host snapshot updates.
+func bind_player(player: PortCampaignPlayer) -> void:
+	reset_presentation()
+	player.health_changed.connect(_on_health_changed.bind(player))
+	set_combat_available(player.combat != null)
+	if player.combat != null:
+		player.combat.ammo_changed.connect(_on_ammo_changed.bind(player.combat))
+		player.combat.weapon_acquired.connect(cue_pickup)
+	refresh_player(player)
+
+
+## Populate the initial labels and refresh translated names after a locale change.
+func refresh_player(player: PortCampaignPlayer) -> void:
+	set_health(player.character_index, player.health)
+	var combat := player.combat
+	if combat != null:
+		var weapon := combat.selected_weapon
+		_on_ammo_changed(weapon, combat.rounds_for(weapon), combat)
+
+
+## Read the current character because campaign changers reuse the same body.
+func _on_health_changed(value: int, player: PortCampaignPlayer) -> void:
+	set_health(player.character_index, value)
+
+
+## Keep the weapon selector and ammo family in sync with the equipped weapon.
+func _on_ammo_changed(weapon: int, rounds: int, combat: PortCombatController) -> void:
+	set_supplies(weapon, combat.weapon_scene(weapon), rounds, combat.ammunition_family(weapon),
+		combat.owned_weapon_slots(), combat.hud_weapon_arrows(weapon))
 
 
 ## Reset the presentation. Update character, desired character, and portrait alpha.

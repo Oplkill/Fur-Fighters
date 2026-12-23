@@ -641,6 +641,15 @@ func _update_view_model(first_person: bool, melee: bool) -> bool:
 	_view_model.global_transform = reticle_camera.global_transform * Transform3D(basis, Vector3(0.45, -0.35, -view_model_distance))
 	return true
 
+## Guided weapons can acquire living arena opponents as well as campaign enemies.
+func can_lock_on(target: Node3D) -> bool:
+	if target == null or target == _shooter:
+		return false
+	if target is PortCampaignPlayer:
+		return target.health > 0 and (target.collision_layer & receiver_collision_mask) != 0
+	return target.is_in_group(&"prototype_enemy")
+
+
 ## Update the mount. Update aim recipient, basis, and global transform.
 func _update_mount(space: PhysicsDirectSpaceState3D, eye: Vector3, direction: Vector3, weapon: Dictionary, aim: bool, first_person: bool) -> void:
 	var source_pose := _skeleton.global_transform * _skeleton.get_bone_global_pose(_weapon_bone)
@@ -659,7 +668,7 @@ func _update_mount(space: PhysicsDirectSpaceState3D, eye: Vector3, direction: Ve
 		var target := endpoint if aimed_hit.is_empty() else Vector3(aimed_hit["position"])
 		if not aimed_hit.is_empty():
 			var recipient := _receiver(aimed_hit["collider"]) as Node3D
-			if recipient != null and recipient.is_in_group(&"prototype_enemy"):
+			if can_lock_on(recipient):
 				_aim_recipient = recipient
 		var pivot := (_skeleton.global_transform * _skeleton.get_bone_global_pose(_shoulder_bone)).origin
 		# A close wall can put the camera hit inside the barrel's sweep around

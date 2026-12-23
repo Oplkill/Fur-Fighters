@@ -3,6 +3,7 @@ extends Control
 
 const Settings := preload("res://scripts/game_settings.gd")
 const OptionsPanel := preload("res://scripts/options_panel.gd")
+const PlayerHud := preload("res://scripts/interface/campaign_hud.gd")
 
 ## Requests return from the owning scene.
 signal return_requested
@@ -31,7 +32,8 @@ signal return_requested
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
 @onready var ready_box: CheckButton = $Center/Panel/Content/Round/Ready
 @onready var start: Button = $Center/Panel/Content/Round/Start
-@onready var hud: Label = $Overlay/Board/Score
+@onready var scoreboard: Label = $Overlay/Board/Score
+@onready var player_hud: PlayerHud = $Overlay/PlayerHud
 @onready var pause_shade: ColorRect = $Overlay/PauseShade
 @onready var pause_menu: PanelContainer = $Overlay/PauseMenu
 @onready var settings_panel: OptionsPanel = $Overlay/Options
@@ -67,7 +69,11 @@ func _ready() -> void:
 	if map.item_count > 0:
 		map.select(0)
 	character.select(0)
-	var saved: Dictionary = Settings.read().arena
+	var settings := Settings.read()
+	player_hud.objectives.hide()
+	player_hud.set_hud_size(settings.hud)
+	arena.local_player_spawned.connect(player_hud.bind_player)
+	var saved: Dictionary = settings.arena
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
 	address.text = saved.address
@@ -290,6 +296,15 @@ func _update_roster(roster: Dictionary) -> void:
 		_refresh_bots()
 
 
+## Show only the local participant's equipment during active play.
+func _process(delta: float) -> void:
+	var player := arena.local_player
+	player_hud.visible = arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(player) \
+		and player.health > 0 and not pause_shade.visible and not arena.is_spectator()
+	if player_hud.visible:
+		player_hud.advance(delta)
+
+
 ## Supply the current arena key and local player position for performance diagnostics.
 func _performance_context() -> Dictionary:
 	var player := arena.local_player
@@ -341,7 +356,9 @@ func _close_options() -> void:
 
 ## Apply view changes without replacing the networked player.
 func _apply_saved_options(state: Dictionary) -> void:
+	player_hud.set_hud_size(state.hud)
 	if is_instance_valid(arena.local_player):
+		player_hud.refresh_player(arena.local_player)
 		arena.local_player.apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
 			state.first_person_fov, state.view_model, state.view_model_distance)
 
@@ -477,7 +494,7 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	for peer in scores:
 		if arena.roster.has(peer):
 			lines.append("%s  %d" % [arena.roster[peer].name, scores[peer]])
-	hud.text = "\n".join(lines)
+	scoreboard.text = "\n".join(lines)
 	if arena.phase == PortArenaSession.Phase.RESULTS:
 		status.text = tr(&"PORT_ARENA_WINNER").format({"name": arena.roster[winner].name}) \
 			if winner != 0 and arena.roster.has(winner) else tr(&"PORT_ARENA_TIE")

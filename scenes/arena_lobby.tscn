@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/arena/arena_lobby.gd" id="1_lobby"]
 [ext_resource type="Script" path="res://scripts/arena/arena_session.gd" id="2_session"]
 [ext_resource type="PackedScene" path="res://scenes/interface/performance_overlay.tscn" id="3_performance"]
 [ext_resource type="PackedScene" path="res://scenes/options.tscn" id="4_options"]
 [ext_resource type="PackedScene" path="res://scenes/interface/hud_model.tscn" id="5_model"]
+[ext_resource type="PackedScene" path="res://scenes/interface/campaign_hud.tscn" id="6_hud"]
 
 [node name="ArenaLobby" type="Control"]
 layout_mode = 3
@@ -160,6 +161,9 @@ text = "PORT_ARENA_START"
 text = "PORT_ARENA_LEAVE"
 
 [node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="PlayerHud" parent="Overlay" instance=ExtResource("6_hud")]
+visible = false
 
 [node name="Board" type="PanelContainer" parent="Overlay"]
 visible = false

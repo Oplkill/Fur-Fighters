@@ -329,7 +329,8 @@ def write_player_model(game, path, key, profile, units_per_second, database, rea
     document.write(model_file)
     source_path = path.relative_to(game)
     family = tuple(part.casefold() for part in source_path.parts[:2])
-    if family in {("skeletons", "enemies"), ("skeletons", "bosses"), ("skeletons", "creatures")}:
+    if family in {("skeletons", "enemies"), ("skeletons", "bosses"), ("skeletons", "creatures"),
+                  ("skeletons", "player")}:
         compact_enemy_glb(model_file)
     record = {
         "format": "prototype.player.v1",

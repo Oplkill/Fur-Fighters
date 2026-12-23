@@ -293,11 +293,8 @@ func _refresh_translated_labels() -> void:
 	if current_level != null:
 		_update_tokens()
 		_update_rescues(current_level)
-	if is_instance_valid(player) and player.combat != null:
-		var equipped := player.combat.selected_weapon
-		_update_ammo(equipped, player.combat.rounds_for(equipped))
 	if is_instance_valid(player):
-		_update_health(player.health)
+		hud.refresh_player(player)
 
 
 ## Return the requested level from the current state.
@@ -389,18 +386,11 @@ func load_level(key: StringName, from_checkpoint := false, restore_saved_pose :=
 	player.view.make_current()
 	player.character_health = progress.character_health.duplicate()
 	player.health = 100 if from_checkpoint or progress.health <= 0 else progress.health
-	hud.reset_presentation()
-	player.health_changed.connect(_update_health)
-	_update_health(player.health)
-	hud.set_combat_available(player.combat != null)
 	if player.combat != null:
 		if replay == null:
 			player.combat.reticle_camera = player.view
-		player.combat.ammo_changed.connect(_update_ammo)
-		player.combat.weapon_acquired.connect(hud.cue_pickup)
 		player.combat.restore_inventory(_checkpoint_inventory if from_checkpoint else progress.inventory)
-		var equipped := player.combat.selected_weapon
-		_update_ammo(equipped, player.combat.rounds_for(equipped))
+	hud.bind_player(player)
 	var start := level.player_entry.global_transform
 	if from_checkpoint:
 		start = _checkpoint_pose
@@ -545,22 +535,10 @@ func _record_character_switch(changer: PortCharacterChanger) -> void:
 		}
 	progress.resume_pose = _checkpoint_pose
 	progress.has_resume_pose = true
-	_update_health(player.health)
+	hud.set_health(player.character_index, player.health)
 	if player.combat != null:
 		_checkpoint_inventory = player.combat.inventory_state()
 	_persist()
-
-
-## Update the ammo.
-func _update_ammo(weapon: int, rounds: int) -> void:
-	var combat := player.combat
-	hud.set_supplies(weapon, combat.weapon_scene(weapon), rounds, combat.ammunition_family(weapon),
-		combat.owned_weapon_slots(), combat.hud_weapon_arrows(weapon))
-
-
-## Update the health.
-func _update_health(value: int) -> void:
-	hud.set_health(player.character_index, value)
 
 
 ## Record the hub memory.

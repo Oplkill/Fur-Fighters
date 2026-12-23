@@ -6,6 +6,8 @@ extends Node3D
 signal roster_changed(roster: Dictionary)
 ## Reports the updated phase to listeners.
 signal phase_changed(phase: int)
+## Bind the HUD to the new local avatar at round start and after spectating.
+signal local_player_spawned(player: PortCampaignPlayer)
 ## Reports the round clock, scores and winner state.
 signal round_changed(seconds: int, scores: Dictionary, winner: int)
 ## Notifies listeners of the disconnected event.
@@ -473,7 +475,11 @@ func _spawn(id: int) -> bool:
 	var presentation_only := not is_host()
 	var local := id == _api.get_unique_id()
 	avatar.local_audio_listener = local
-	avatar.collision_layer = 0 if presentation_only else 4 | 16
+	avatar.campaign_spawn_protection = false
+	# Clients need the same aim targets, but only the host simulates body contacts.
+	avatar.collision_layer = PortCombatController.MASK_RECEIVERS
+	if not presentation_only:
+		avatar.collision_layer |= 4
 	add_child(avatar)
 	avatar.arena_weapon_balance = _weapon_balance
 	avatar.character_skins[int(roster[id].character)] = StringName(roster[id].get("skin", ""))
@@ -495,6 +501,8 @@ func _spawn(id: int) -> bool:
 	avatar.view.current = local
 	avatar.enter(_map.spawn_pose(int(roster[id].slot)))
 	actors[id] = avatar
+	if local:
+		local_player_spawned.emit(avatar)
 	if is_host():
 		if roster[id].get("bot", false):
 			_bots[id] = ArenaBot.new(id, int(roster[id].get("skill", 1)))
@@ -687,8 +695,8 @@ func _advance_host(delta: float) -> void:
 		_map.logic.advance(delta, actors)
 	for id in _input_time:
 		if Time.get_ticks_msec() - _input_time[id] > INPUT_TIMEOUT and actors.has(id):
-			var pose := actors[id].read_arena_pose()
-			actors[id].set_arena_input(Vector2.ZERO, float(pose[2]), float(pose[3]), 0)
+			var look := actors[id].arena_look()
+			actors[id].set_arena_input(Vector2.ZERO, look.x, look.y, 0)
 	if actors.has(1):
 		_check_respawn(1, bool(int(local_player.read_arena_input()[3]) & PortCampaignPlayer.ARENA_FIRE))
 	_round.advance(delta)
@@ -698,12 +706,13 @@ func _advance_host(delta: float) -> void:
 	_step_left -= delta
 	if _step_left <= 0.0:
 		_step_left = SNAPSHOT_INTERVAL
-		var data: Dictionary = {}
-		for id in actors:
-			data[id] = actors[id].read_arena_pose()
-		var sections := _map.logic.snapshot() if _map.logic != null else {}
 		var remaining := ceili(_round.time_left) if _round.time_left > 0.0 else -1
-		_snapshots_sent.rpc(_round_number, data, sections, remaining, _round.scores)
+		if not _api.get_peers().is_empty():
+			var data: Dictionary = {}
+			for id in actors:
+				data[id] = actors[id].read_arena_pose()
+			var sections := _map.logic.snapshot() if _map.logic != null else {}
+			_snapshots_sent.rpc(_round_number, data, sections, remaining, _round.scores)
 		round_changed.emit(remaining, _round.scores, 0)
 
 
