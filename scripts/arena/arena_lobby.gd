@@ -3,7 +3,6 @@ extends Control
 
 const Settings := preload("res://scripts/game_settings.gd")
 const OptionsPanel := preload("res://scripts/options_panel.gd")
-const PlayerHud := preload("res://scripts/interface/campaign_hud.gd")
 
 ## Requests return from the owning scene.
 signal return_requested
@@ -32,14 +31,9 @@ signal return_requested
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
 @onready var ready_box: CheckButton = $Center/Panel/Content/Round/Ready
 @onready var start: Button = $Center/Panel/Content/Round/Start
-<<<<<<< HEAD
 @onready var scoreboard: Label = $Overlay/Board/Score
-@onready var player_hud: PlayerHud = $Overlay/PlayerHud
-=======
-@onready var hud: Label = $Overlay/Board/Score
 @onready var health_label: Label = $Overlay/Health
 @onready var ammo_label: Label = $Overlay/Ammo
->>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 @onready var pause_shade: ColorRect = $Overlay/PauseShade
 @onready var pause_menu: PanelContainer = $Overlay/PauseMenu
 @onready var settings_panel: OptionsPanel = $Overlay/Options
@@ -77,9 +71,6 @@ func _ready() -> void:
 		map.select(0)
 	character.select(0)
 	var settings := Settings.read()
-	player_hud.objectives.hide()
-	player_hud.set_hud_size(settings.hud)
-	arena.local_player_spawned.connect(player_hud.bind_player)
 	var saved: Dictionary = settings.arena
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
@@ -303,13 +294,21 @@ func _update_roster(roster: Dictionary) -> void:
 		_refresh_bots()
 
 
-## Show only the local participant's equipment during active play.
-func _process(delta: float) -> void:
+## Keep the minimal numeric HUD current between network score updates.
+func _process(_delta: float) -> void:
+	_update_player_status()
+
+
+func _update_player_status() -> void:
 	var player := arena.local_player
-	player_hud.visible = arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(player) \
-		and player.health > 0 and not pause_shade.visible and not arena.is_spectator()
-	if player_hud.visible:
-		player_hud.advance(delta)
+	var show_status := arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(player) \
+		and not arena.is_spectator()
+	health_label.visible = show_status
+	ammo_label.visible = show_status
+	if show_status:
+		health_label.text = str(player.health)
+		var combat := player.combat
+		ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
 
 
 ## Supply the current arena key and local player position for performance diagnostics.
@@ -365,9 +364,7 @@ func _close_options() -> void:
 
 ## Apply view changes without replacing the networked player.
 func _apply_saved_options(state: Dictionary) -> void:
-	player_hud.set_hud_size(state.hud)
 	if is_instance_valid(arena.local_player):
-		player_hud.refresh_player(arena.local_player)
 		arena.local_player.apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
 			state.first_person_fov, state.view_model, state.view_model_distance)
 
@@ -504,19 +501,8 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	for peer in scores:
 		if arena.roster.has(peer):
 			lines.append("%s  %d" % [arena.roster[peer].name, scores[peer]])
-<<<<<<< HEAD
 	scoreboard.text = "\n".join(lines)
-=======
-	hud.text = "\n".join(lines)
-	var local := arena.local_player
-	var show_status := arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(local) and not arena.is_spectator()
-	health_label.visible = show_status
-	ammo_label.visible = show_status
-	if show_status:
-		health_label.text = str(local.health)
-		var combat := local.combat
-		ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
->>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
+	_update_player_status()
 	if arena.phase == PortArenaSession.Phase.RESULTS:
 		status.text = tr(&"PORT_ARENA_WINNER").format({"name": arena.roster[winner].name}) \
 			if winner != 0 and arena.roster.has(winner) else tr(&"PORT_ARENA_TIE")

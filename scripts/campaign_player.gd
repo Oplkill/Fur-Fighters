@@ -86,7 +86,7 @@ var character_variant := PortCharacterProfile.ModelVariant.STANDARD
 var character_skins: Dictionary = {}
 var space_character_voice := false
 var local_audio_listener := true
-## Campaign entry protection does not apply to arena spawns or respawns.
+## Use the campaign entry grace period instead of the arena's one-second spawn protection.
 var campaign_spawn_protection := true
 var character_health := PackedInt32Array([100, 100, 100, 100, 100, 100])
 var authored_damage_bounds: Array
@@ -244,7 +244,6 @@ func _update_underwater() -> void:
 	if not local_audio_listener:
 		return
 	var camera_depth := float(_water_query.call(view.global_position)) if _water_query.is_valid() else -1.0
-<<<<<<< HEAD
 	var active := camera_depth > 0.0
 	if _underwater_tint.visible != active:
 		_underwater_tint.visible = active
@@ -252,15 +251,6 @@ func _update_underwater() -> void:
 			var slot := _underwater_slot(row)
 			if slot >= 0:
 				AudioServer.set_bus_effect_enabled(row.bus, slot, active)
-=======
-	var active := local_audio_listener and camera_depth > 0.0
-	_underwater_tint.visible = active
-	for row in _underwater_filters:
-		for slot in AudioServer.get_bus_effect_count(row.bus):
-			if AudioServer.get_bus_effect(row.bus, slot) == row.effect:
-				AudioServer.set_bus_effect_enabled(row.bus, slot, active)
-				break
->>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
 	if active and not _underwater_voice.playing and _underwater_voice.stream != null:
 		_underwater_voice.play()
 	elif not active and _underwater_voice.playing:
@@ -793,11 +783,8 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		return
 	if debug_invulnerable:
 		return
-<<<<<<< HEAD
-	if campaign_spawn_protection and _age_units <= 64.0 and packet.amount <= 99 and _frozen_units <= 0.0:
-=======
-	if _age_units <= SPAWN_PROTECTION_UNITS and packet.amount <= 99 and _frozen_units <= 0.0:
->>>>>>> 1316bba (chat, minimalistic fluffmatch hud)
+	var protection_units := 64.0 if campaign_spawn_protection else SPAWN_PROTECTION_UNITS
+	if _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
 	var abilities := _profile.combat_abilities if _profile != null else null

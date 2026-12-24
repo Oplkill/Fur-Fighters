@@ -6,6 +6,7 @@ const ArenaLogic := preload("res://scripts/arena/arena_logic.gd")
 const WetFootprints := preload("res://scripts/environment/wet_footprints.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
 const LevelSky := preload("res://scripts/environment/level_sky.gd")
+const BotNavigation := preload("res://scripts/arena/arena_navigation.gd")
 
 ## Canonical arena key used by the lobby and multiplayer session.
 @export var arena_key: StringName
@@ -19,6 +20,17 @@ var _waters: Array[PortWaterArea] = []
 var _footprints: Dictionary[int, WetFootprints] = {}
 var _bullet_marks := BulletMarks.new()
 var _surface_wave_time := 0.0
+var bot_navigation: BotNavigation
+
+
+## Called exclusively by the host when it spawns its first bot, never by campaign or clients.
+func ensure_bot_navigation() -> BotNavigation:
+	if not is_instance_valid(bot_navigation):
+		bot_navigation = BotNavigation.new()
+		bot_navigation.name = "BotNavigation"
+		add_child(bot_navigation)
+		bot_navigation.build(self)
+	return bot_navigation
 
 
 ## Initialize the arena map after its scene children become available.

@@ -450,6 +450,8 @@ func _bot_updated(id: int, entry: Dictionary) -> void:
 	roster[id] = entry.duplicate(true)
 	if is_host() and _bots.has(id):
 		_bots[id].skill = int(entry.skill)
+		if rebuild:
+			_bots[id].reset()
 	roster_changed.emit(roster)
 
 
@@ -544,6 +546,7 @@ func _spawn(id: int) -> bool:
 	if is_host():
 		if roster[id].get("bot", false):
 			_bots[id] = ArenaBot.new(id, int(roster[id].get("skill", 1)))
+			_bots[id].bind(avatar, _map.ensure_bot_navigation())
 		_spawn_inventory[id] = avatar.combat.inventory_state()
 		avatar.defeated.connect(_death.bind(id))
 		avatar.ground_jump_accepted.connect(_publish_jump.bind(id))
@@ -787,6 +790,8 @@ func _respawn(id: int) -> void:
 	avatar.enter(_map.spawn_pose(int(roster[id].slot)))
 	if is_host() and not (_rules & EquipmentRule.KEEP):
 		avatar.combat.restore_inventory(_spawn_inventory[id])
+	if is_host() and _bots.has(id):
+		_bots[id].reset()
 
 
 ## Credit the attacker when applicable and record the victim for respawn.

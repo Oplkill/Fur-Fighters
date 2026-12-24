@@ -1,0 +1,79 @@
+# Multiplayer arena bots
+
+The campaign's enemies, player controller, physics and combat code are not modified.
+
+## Automatic navigation
+
+- `scripts/arena/arena_map.gd` creates `BotNavigation` only when the host spawns its first bot. Clients and rounds without bots do not bake anything.
+- `scripts/arena/arena_navigation.gd` is a `NavigationRegion3D` with its own navigation map, isolated from other scenes/sessions.
+- Geometry is collected on the main thread from static movement colliders on physics layer 1. Rendering geometry, equipment models, characters, rigid bodies and moving-mechanism subtrees are excluded. Disabled shapes are ignored by Godot's parser.
+- The expensive bake runs asynchronously. Bots wait for the mesh **and** the NavigationServer's polygon synchronization; human players can keep playing.
+- Imported concave colliders with `backface_collision` enabled contribute both windings, matching the floors the actual player can stand on. Damaging floor materials 5 and 7 are carved out.
+- Baking uses 0.25-unit horizontal / 0.2-unit vertical cells, a conservative 1.25-unit radius and 2.6-unit height for all six characters, 1.0-unit steps and a 45-degree slope limit.
+- A bounded, in-memory cache fingerprints the collected geometry and hazards. Unchanged geometry is reused across rematches; collision edits invalidate it automatically. Nothing is written into authored arena scenes or `generated/`. The cache is not persisted across game restarts.
+- Route queries reject remote projections and partial paths. They cannot silently treat an unrelated floor or disconnected island as a reachable item.
+
+## Behavior
+
+`scripts/arena/arena_bot.gd` owns a `NavigationAgent3D` attached only to its arena avatar. The brain outputs `set_arena_input()` commands and uses the existing inventory/weapon selection methods. It never writes the avatar's position/velocity or applies artificial damage.
+
+States:
+
+| State | Purpose |
+| --- | --- |
+| `WAITING` | Dead/reset, navigation not ready, or no usable route yet |
+| `ROAM` | Explore reachable navmesh polygons, without knowing unseen enemy positions |
+| `SEEK` | Collect useful health, weapons or ammunition |
+| `ENGAGE` | Fight a visible opponent while choosing reachable positions at weapon-appropriate distances |
+| `SEARCH` | Visit the last observed position, with a six-second memory |
+| `RECOVER` | Brief safe retreat/jump after insufficient movement over a 1.5-second window |
+
+Vision uses a 60-unit range, a forward hemisphere outside an eight-unit close-awareness radius, and a world-geometry ray. Hidden opponents do not update remembered positions. Reaction delay, turning speed and aim error depend on skill; even the highest skill has a small aim error.
+
+Pickup utilities combine health/ammo/weapon need with actual path length. A current-goal bonus reduces oscillation. At most six pickup candidates receive route queries per decision tick. Decision intervals are staggered per bot; path targets are not reset every physics frame.
+
+Aim/fire can continue independently while seeking equipment. Fire requires actual line of sight, reaction completion and sufficiently aligned aim. Weapon selection checks ownership, actual balanced ammo costs and distance. Ammunition for unowned weapons is not a goal.
+
+Death/respawn, character changes, teleports, bot removal and rematches discard stale bot decisions. The network protocol is unchanged: clients receive the existing authoritative actor/inventory/pickup snapshots, not AI state.
+
+## First-version limits
+
+This is **static walking navigation**, not a complete traversal system:
+
+- It does not generate jump-across-gap, climbing, swimming, teleport or moving-platform links.
+- Moving doors, lifts and other mechanisms retain their live collision but do not continuously rebake the mesh. A closed dynamic passage can cause recovery and temporary goal rejection; bots do not understand how to activate it.
+- Physics still decides whether any requested movement/jump succeeds. Pathfinding is not a replacement for collision.
+- Not all authored spawn pairs are connected by a static walking route, particularly on vertical/platform-heavy arenas. No direct-chase-through-walls fallback is used.
+- There is no hearing model, advanced cover/EQS system or RVO steering in this version. Player collision still prevents bodies passing through each other.
+
+## Diagnostics and checks
+
+Add `--bot-debug` after `--` to log state/goal changes and enable agent path debug data. Godot's `--debug-navigation` enables navigation visualization in a debug build. `diagnostics()` returns the state, goal key/position, remembered opponent and current path for inspection.
+
+Run focused checks from the project root (replace `godot` with your binary path):
+
+```bash
+godot --headless --audio-driver Dummy --path . \
+  --script res://tools/check_arena_navigation.gd -- --no-mouse-capture
+
+godot --headless --audio-driver Dummy --path . --fixed-fps 60 \
+  --script res://tools/check_arena_bots.gd -- --no-mouse-capture
+
+godot --headless --audio-driver Dummy --path . --fixed-fps 60 \
+  --script res://tools/check_arena_bots.gd -- --no-mouse-capture --arenas-only
+
+godot --headless --audio-driver Dummy --path . \
+  --script res://tools/check_merge_resolution.gd -- --no-mouse-capture
+```
+
+The navigation fixture covers transformed arenas, static wall detours, reversed-winding two-sided floors, disconnected islands, wrong-floor projections, damaging floors, cache reuse/invalidation and leaving a round during an in-flight bake. The AI fixture covers physical traversal to a pickup behind a wall, useful ammo, acquisition/reaction, ordinary fire, occlusion, memory expiry, stuck recovery and reset. The ENet check covers host-only AI, client replication, character/skill changes, respawn, a full 16-participant round, bot removal and rematch/cache reuse. `--arenas-only` checks baking and grounded spawn connectivity on all 13 arenas; add `--arena=homew_dm` to select one.
+
+### Merge resolution and validation
+
+Commit `79a7c3a` contained five unresolved merge-conflict sections in `scripts/campaign_player.gd`, `scripts/arena/arena_lobby.gd` and `scenes/arena_lobby.tscn`. Initial AI/ENet checks required a temporary copy. These conflicts are now resolved in the actual project: the arena retains the new minimal numeric HUD and chat, underwater filters retain the slot-lookup fix, campaign entry protection keeps its original 64-unit duration, and arena spawn protection uses the new 30-unit (one-second) duration.
+
+After resolution, editor loading, normal frontend startup, the AI/ENet suite and `tools/check_merge_resolution.gd` were checked directly in the actual project. The latter exercises lobby scene initialization, numeric HP/ammo updates, chat binding, spectator/rejoin/disconnect, both protection durations, underwater filter slot shifts and cleanup. Use an isolated `XDG_DATA_HOME` for these checks on Linux to keep any test settings separate from your player profile.
+
+Headless test runs can emit Dummy-renderer null-material diagnostics, WAV-playback cleanup warnings, and a snapshot-above-MTU warning in a full 16-participant round. Those rendering/audio/network paths were not changed; passing AI/path assertions does not imply these unrelated diagnostics have been fixed.
+
+The same AI/ENet checks also passed in a bounded windowed GL Compatibility run. That run had no script/path errors or Dummy-renderer/audio-cleanup diagnostics; the existing full-round MTU warning remained.
