@@ -92,6 +92,7 @@ static func add_record(level: Node3D, pool: PortEquipmentPool, row: Dictionary, 
 	var model := scene.instantiate() as Node3D
 	model.name = "Model"
 	item.add_child(model)
+	item.prepare_materials()
 	if save_to_scene:
 		item.owner = level
 		model.owner = level
@@ -141,6 +142,7 @@ func _prepare() -> void:
 	for child in get_children():
 		var item := child as Pickup
 		if item != null:
+			item.prepare_materials()
 			_items.append(item)
 			_by_id[item.source_id] = item
 	_items.sort_custom(func(a: Pickup, b: Pickup) -> bool: return a.pool_ordinal < b.pool_ordinal)

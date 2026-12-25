@@ -25,7 +25,6 @@ signal return_requested
 @onready var duration: SpinBox = $Center/Panel/Content/Options/Duration
 @onready var score_limit: SpinBox = $Center/Panel/Content/Options/ScoreLimit
 @onready var equipment_rules: VBoxContainer = $Center/Panel/Content/EquipmentRules
-@onready var weapon_balance: CheckBox = $Center/Panel/Content/EquipmentRules/Balance
 @onready var mode: HBoxContainer = $Center/Panel/Content/Connection
 @onready var status: Label = $Center/Panel/Content/Status
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
@@ -81,8 +80,6 @@ func _ready() -> void:
 	$Center/Panel/Content/EquipmentRules/Ammo.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.AMMO_X5))
 	$Center/Panel/Content/EquipmentRules/Keep.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.KEEP))
 	$Center/Panel/Content/EquipmentRules/Fast.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.FAST_RETURN))
-	weapon_balance.set_pressed_no_signal(saved.weapon_balance)
-	weapon_balance.visible = PortAddons.weapon_balance_available()
 	for index in map.item_count:
 		if map.get_item_metadata(index) == saved.map:
 			map.select(index)
@@ -128,7 +125,6 @@ func _ready() -> void:
 	character.item_selected.connect(_select_character)
 	duration.value_changed.connect(_save_preferences)
 	score_limit.value_changed.connect(_save_preferences)
-	weapon_balance.toggled.connect(_save_preferences)
 	for rule: CheckBox in [$Center/Panel/Content/EquipmentRules/Ammo,
 			$Center/Panel/Content/EquipmentRules/Keep, $Center/Panel/Content/EquipmentRules/Fast]:
 		rule.toggled.connect(_save_preferences)
@@ -141,7 +137,7 @@ func _host() -> void:
 	_save_preferences()
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
-		weapon_balance.button_pressed, _selected_skins.get(character.selected, &""))
+		_selected_skins.get(character.selected, &""))
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
@@ -171,7 +167,6 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"duration": int(duration.value),
 		"score_limit": int(score_limit.value),
 		"rules": _rules(),
-		"weapon_balance": weapon_balance.button_pressed,
 		"skins": _selected_skins.duplicate(),
 	}
 	Settings.write(state)
@@ -224,6 +219,7 @@ func _refresh_character_preview() -> void:
 	character_preview.display(profile.model, Vector3(0, -25, 0), 0.22, false, null, 0.0, true)
 	PortNativeMaterials.apply(character_preview._model)
 	PortAddons.apply_skin(character_preview._model, character.selected, selected)
+	character_preview.set_preview_unshaded()
 	character_preview.play(&"idle")
 	var entry := PortAddons.skin_entry(character.selected, selected)
 	character_preview_name.text = "%s · %s" % [tr(StringName("PORT_CHAR_%d" % character.selected)), tr(entry.title)]
@@ -390,6 +386,7 @@ func _close_bots() -> void:
 
 ## Rebuild the bot list and retain the current selection.
 func _refresh_bots() -> void:
+	var keep_random_name := bot_name.text.strip_edges().is_empty()
 	var ids: Array[int] = []
 	for id in arena.roster:
 		if arena.roster[id].get("bot", false):
@@ -408,6 +405,8 @@ func _refresh_bots() -> void:
 	if selected_row >= 0:
 		bot_list.select(selected_row)
 		_select_bot(selected_row)
+		if keep_random_name:
+			bot_name.clear()
 	else:
 		_selected_bot = 0
 		$Overlay/BotsMenu/Content/Actions/Apply.disabled = true
@@ -429,8 +428,6 @@ func _select_bot(index: int) -> void:
 
 ## Add a bot using the current editor fields.
 func _add_bot() -> void:
-	if bot_name.text.strip_edges().is_empty():
-		bot_name.text = tr(&"PORT_ARENA_BOT_DEFAULT").format({"number": bot_list.item_count + 1})
 	var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
 	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin)
 	if id != 0:
@@ -468,6 +465,7 @@ func _refresh_bot_preview(_index := 0) -> void:
 	bot_preview.display(profile.model, Vector3(0, -25, 0), 0.22, false, null, 0.0, true)
 	PortNativeMaterials.apply(bot_preview._model)
 	PortAddons.apply_skin(bot_preview._model, bot_character.selected, selected)
+	bot_preview.set_preview_unshaded()
 	bot_preview.play(&"idle")
 
 

@@ -29,5 +29,11 @@ func is_explosive() -> bool:
 func deliver() -> bool:
 	if not is_instance_valid(receiver) or not receiver.has_method(&"receive_damage"):
 		return false
+	var enemy := receiver is Node3D and receiver.is_in_group(&"prototype_enemy")
+	var before: Variant = receiver.get("health") if enemy else null
 	receiver.call(&"receive_damage", self)
+	if enemy and is_instance_valid(receiver) and before is int and amount > 0:
+		var after: Variant = receiver.get("health")
+		if after is int and after < before:
+			preload("res://scripts/combat/blood_effect.gd").present(receiver.get_parent(), position, direction, before - after)
 	return true

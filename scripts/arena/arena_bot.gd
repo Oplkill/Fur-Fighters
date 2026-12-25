@@ -239,7 +239,8 @@ func _choose_goal(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer, equipme
 				best_goal = path[path.size() - 1]
 				best_key = combat_key
 				best_state = State.ENGAGE
-				best_score = 2.2 if not avatar.combat._dry() else 0.5
+				var close := position.distance_to(enemy.global_position) < 6.0
+				best_score = 3.0 if close else (2.2 if not avatar.combat._dry() else 0.5)
 	elif _memory_left > 0.0:
 		if position.distance_to(_last_seen) < 2.5:
 			_memory_left = 0.0
@@ -333,6 +334,12 @@ func _ammo_benefit(combat: PortCombatController, family: int) -> float:
 
 ## Pick a weapon for the distance, using the host's actual balanced definitions and ammo costs.
 func _choose_weapon(combat: PortCombatController, distance: float) -> void:
+	# Body contact can put a barrel past the opponent. Use the existing melee sweep
+	# instead of aiming a gun through them or refusing to fire a nearby explosive.
+	if distance < 3.75:
+		if combat.selected_weapon != Weapon.Id.MELEE:
+			combat.select_weapon(Weapon.Id.MELEE)
+		return
 	var best := Weapon.Id.MELEE
 	var best_score := 0.1
 	for weapon in range(1, combat._definitions.size()):
@@ -355,12 +362,12 @@ func _choose_weapon(combat: PortCombatController, distance: float) -> void:
 
 
 func _combat_position(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer) -> Vector3:
-	if avatar.combat.selected_weapon == Weapon.Id.MELEE:
-		return enemy.global_position
 	var offset := avatar.global_position - enemy.global_position
 	offset.y = 0.0
 	var distance := offset.length()
 	var preferred := 18.0
+	if avatar.combat.selected_weapon == Weapon.Id.MELEE:
+		preferred = minf(3.0, avatar.combat._abilities.reach * 0.8)
 	if avatar.combat.selected_weapon in [Weapon.Id.SHOTGUN, Weapon.Id.AUTO_SHOTGUN, Weapon.Id.FLAMETHROWER]:
 		preferred = 8.0
 	var away := offset.normalized() if distance > 0.1 else Vector3.RIGHT
@@ -371,6 +378,14 @@ func _combat_position(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer) -> 
 	var path := _navigation.route(avatar.global_position, destination)
 	if not path.is_empty():
 		return path[path.size() - 1]
+	# Long backpedals often point off a ledge or behind a wall. Try shorter, navigable
+	# escape steps before accepting a stationary firing position.
+	if distance < 6.0:
+		for side in [0.0, 0.8, -0.8, 1.5, -1.5]:
+			var retreat := away.rotated(Vector3.UP, side)
+			path = _navigation.route(avatar.global_position, avatar.global_position + retreat * 3.0)
+			if not path.is_empty() and path[path.size() - 1].distance_to(avatar.global_position) > 1.0:
+				return path[path.size() - 1]
 	# A visible opponent across a gap is shootable but not necessarily walkable.
 	return avatar.global_position
 
@@ -431,8 +446,14 @@ func _should_fire(avatar: PortCampaignPlayer, target: PortCampaignPlayer,
 	var aim := target.arena_aim_point() - (avatar.global_position + Vector3.UP * avatar.eye_height)
 	var distance := aim.length()
 	var weapon := avatar.combat.selected_weapon
-	if weapon == Weapon.Id.MELEE and distance > 2.5:
-		return false
+	if weapon == Weapon.Id.MELEE:
+		var horizontal := target.global_position - avatar.global_position
+		horizontal.y = 0.0
+		if horizontal.length() > avatar.combat._abilities.reach + target._profile.radius * 0.5:
+			return false
+		# Melee swings follow body yaw, not the eye-to-target pitch at touching distance.
+		aim = horizontal
+		pitch = 0.0
 	if weapon in [Weapon.Id.GRENADE_LAUNCHER, Weapon.Id.CLUSTER_LAUNCHER,
 			Weapon.Id.ROCKET_LAUNCHER, Weapon.Id.HOMING_LAUNCHER] and distance < 7.0:
 		return false

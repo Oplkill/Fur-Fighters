@@ -89,6 +89,7 @@ var _decision_random := RandomNumberGenerator.new()
 var _ray := PhysicsRayQueryParameters3D.new()
 var _regular_bear := false
 var _sight_through_glass := false
+var _frozen_effect: Node3D
 
 static var _clip_cache: Dictionary[String, Array] = {}
 
@@ -193,6 +194,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.FROZEN:
 		timer -= units
 		if timer <= 0.0:
+			_clear_frozen_visual()
 			_active_target = false
 			_set_state(State.CHASE, _clip, 5.0)
 		return
@@ -493,6 +495,12 @@ func _ray_clear(from: Vector3, to: Vector3, mask: int, sight := false) -> bool:
 	return hit.is_empty()
 
 
+func _clear_frozen_visual() -> void:
+	if is_instance_valid(_frozen_effect):
+		_frozen_effect.release()
+		_frozen_effect = null
+
+
 ## Apply an incoming damage packet using the ordinary bear’s own damage rules.
 func receive_damage(packet: Packet) -> void:
 	if not _ready_for_play or state == State.CORPSE or health <= 0:
@@ -502,10 +510,15 @@ func receive_damage(packet: Packet) -> void:
 			return
 		state = State.FROZEN
 		timer = packet.amount
+		if not is_instance_valid(_frozen_effect):
+			var b: Array = profile["bounds"]
+			var bounds := AABB(Vector3(b[0], b[2], b[4]), Vector3(b[1] - b[0], b[3] - b[2], b[5] - b[4]))
+			_frozen_effect = preload("res://scripts/combat/frozen_effect.gd").attach(self, _model, bounds)
 		return
 	var from_player := packet.source_actor == _player
 	var behind := global_basis.z.dot(packet.direction) > 0.0
 	if state == State.FROZEN:
+		_clear_frozen_visual()
 		if is_instance_valid(_combat):
 			_combat.play_enemy_shatter(global_position)
 		health = 0

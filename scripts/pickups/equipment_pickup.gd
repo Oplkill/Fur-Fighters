@@ -27,6 +27,14 @@ const Weapon := preload("res://scripts/combat/weapon.gd")
 
 var active := true
 var return_ticks := -1
+var _materials_ready := false
+
+
+## Both baked scenes and runtime pickups need the source additive/alpha material modes.
+func prepare_materials() -> void:
+	if not _materials_ready:
+		PortNativeMaterials.apply(self)
+		_materials_ready = true
 
 
 ## Test the touched condition for the supplied state.

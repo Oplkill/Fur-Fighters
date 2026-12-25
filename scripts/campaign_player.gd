@@ -4,9 +4,12 @@ extends CharacterBody3D
 
 ## Reports the result that should be credited to the active time trial.
 signal time_attack_credit
+## Actual health loss; sent even when this peer's optional blood presentation is disabled.
+signal blood_hit(at: Vector3, direction: Vector3, amount: int)
 
 const TIME_UNITS_PER_SECOND := 30.0
 const HURT_VOICE_COOLDOWN := 25.0
+const HURT_POSE_UNITS := 9.0
 const NO_SUPPORT := -1
 const ICE_MATERIAL := 3
 const SLOW_SURFACE := 4
@@ -93,9 +96,11 @@ var authored_damage_bounds: Array
 var _age_units := 0.0
 var _jump_audio_units := 0.0
 var _hurt_audio_units := 0.0
+var _hurt_pose_units := 0.0
 var _terrain_damage_clock := 0.0
 var _terrain_damage_material := 0
 var _frozen_units := 0.0
+var _frozen_effect: Node3D
 var _bullet_damage_remainder := 0.0
 var _damage_random := RandomNumberGenerator.new()
 var _yaw := 0.0
@@ -183,7 +188,6 @@ var _remote_controls := false
 var _replay_controls := false
 var forward_weapon_input := false
 var arena_input_blocked := false
-var arena_weapon_balance := false
 var _remote_motion := Vector2.ZERO
 var _remote_buttons := 0
 var _previous_buttons := 0
@@ -282,6 +286,7 @@ func enter(start: Transform3D) -> void:
 	MeleeStatus.clear(self)
 	_bullet_damage_remainder = 0.0
 	_hurt_audio_units = 0.0
+	_hurt_pose_units = 0.0
 	global_position = start.origin - Vector3.UP * 0.5
 	_lift_cabin = null
 	motion_mode = MOTION_MODE_GROUNDED
@@ -302,6 +307,7 @@ func enter(start: Transform3D) -> void:
 	_current_push = Vector3.ZERO
 	_quest_units = 0.0
 	_frozen_units = 0.0
+	_sync_frozen_visual()
 	_previous_buttons = 0
 	view.reset_follow()
 	_update_view(0.0)
@@ -379,7 +385,7 @@ func arena_aim_point() -> Vector3:
 ## Read the arena pose.
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
-		combat.inventory_state() if combat != null else {}]
+		combat.inventory_state() if combat != null else {}, _frozen_units]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
@@ -388,6 +394,9 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	global_position = target if global_position.distance_squared_to(target) > 100.0 else global_position.lerp(target, blend)
 	velocity = pose[1]
 	health = int(pose[4])
+	var was_frozen := _frozen_units > 0.0
+	_frozen_units = maxf(0.0, float(pose[7])) if pose.size() > 7 and health > 0 else 0.0
+	_sync_frozen_visual()
 	if not local:
 		_yaw = float(pose[2])
 		_pitch = float(pose[3])
@@ -402,7 +411,12 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	presentation.rotation.x = -_pitch if submerged else 0.0
 	if _animation != null and clip != _current_clip and _animation.has_animation(clip):
 		_current_clip = clip
-		_animation.play(clip, 0.08)
+		_animation.play(clip, 0.08, Animations.movement_rate(character_index, clip, _profile.run_animation_rate))
+	if _animation != null:
+		if _frozen_units > 0.0:
+			_animation.pause()
+		elif was_frozen:
+			_animation.play()
 	if local:
 		_update_view(delta * TIME_UNITS_PER_SECOND)
 		_update_underwater()
@@ -410,8 +424,20 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		var inventory: Dictionary = pose[6]
 		if inventory != combat.inventory_state():
 			combat.restore_inventory(inventory)
-		var aim := local and health > 0
-		combat.step(delta, false, view.global_position, -view.global_basis.z, false, first_person, aim)
+		var aim := health > 0 and allows_weapon_pose()
+		var origin := view.global_position if local else global_position + Vector3.UP * eye_height
+		var direction := -view.global_basis.z if local else Vector3.FORWARD.rotated(
+			Vector3.RIGHT, _pitch).rotated(Vector3.UP, _yaw)
+		combat.step(delta, false, origin, direction, false, first_person, aim)
+
+
+## Specialized full-body clips keep ownership; only ordinary movement receives the ready arm.
+func allows_weapon_pose() -> bool:
+	return health > 0 and _frozen_units <= 0.0 and not _authored_camera \
+		and not _authored_guidance and not _authored_talking and not _rescuing \
+		and _dig_state == DigPhase.IDLE and _quest_units <= 0.0 and _carrier_clip.is_empty() \
+		and not _swim.active() and not _climb.attached \
+		and _current_clip in Animations.MOTION_NAMES
 
 
 ## Return the local buttons from the current state.
@@ -810,10 +836,21 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		_frozen_units = float(damage)
 		if _animation != null and _frozen_units > 0.0:
 			_animation.pause()
+		_sync_frozen_visual()
 		return
 	var amount := maxi(health, damage) if _frozen_units > 0.0 else damage
 	_frozen_units = 0.0
+	_sync_frozen_visual()
 	health = maxi(0, health - amount)
+	if amount > 0 and packet.category not in [0x11, 0x16]:
+		var at := packet.position
+		if at.is_zero_approx() or at.distance_squared_to(global_position) > 100.0:
+			at = global_position + Vector3.UP
+		preload("res://scripts/combat/blood_effect.gd").present(get_parent(), at, packet.direction, amount)
+		blood_hit.emit(at, packet.direction, amount)
+	if amount > 0 and health > 0 and packet.category != 0x16:
+		_hurt_pose_units = HURT_POSE_UNITS
+		_update_animation()
 	if amount > 0 and packet.category != 0x16 and combat != null:
 		if _hurt_audio_units <= 0.0:
 			combat.play_damage_voice(character_index, false, space_character_voice)
@@ -855,7 +892,7 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 		controller.name = "Combat"
 		add_child(controller)
 		result = controller.configure(self, model, profile.character_index, PortCombatController.MASK_WORLD,
-				PortCombatController.MASK_RECEIVERS, arena_weapon_balance)
+				PortCombatController.MASK_RECEIVERS)
 		if result == OK:
 			combat = controller
 			combat.melee_finished.connect(func() -> void: _current_clip = &"")
@@ -868,11 +905,14 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 		push_error("Cannot load the authored character rig: " + error_string(result))
 		return false
 	if is_instance_valid(_model):
+		_clear_frozen_visual()
 		character_health[character_index] = health
 		health = character_health[profile.character_index]
-		_model.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(_model)
 	_model = model
 	_profile = profile
+	_sync_frozen_visual()
+	_hurt_pose_units = 0.0
 	_bullet_damage_remainder = 0.0
 	combat.set_character_abilities(profile.combat_abilities)
 	combat.view_model_enabled = _show_view_model
@@ -970,6 +1010,7 @@ func _physics_process(delta: float) -> void:
 	advance_controller_look(delta)
 	var units := delta * TIME_UNITS_PER_SECOND
 	_hurt_audio_units = maxf(0.0, _hurt_audio_units - units)
+	_hurt_pose_units = maxf(0.0, _hurt_pose_units - units)
 	var buttons := _remote_buttons if _remote_controls else _local_buttons()
 	var fire := bool(buttons & ARENA_FIRE)
 	var weapon_input := _remote_controls or accepts_live_pointer()
@@ -990,6 +1031,13 @@ func _physics_process(delta: float) -> void:
 	_jump_audio_units += units
 	if health <= 0:
 		_lift_cabin = null
+		# Hurt volumes are not floors. A dead airborne body must keep falling through them.
+		# The special sealed ice-water death intentionally floats at the surface.
+		if not is_instance_valid(_ice_water_shell):
+			velocity.y -= gravity * _zone_gravity_scale * delta
+			velocity.x = move_toward(velocity.x, 0.0, gravity * delta)
+			velocity.z = move_toward(velocity.z, 0.0, gravity * delta)
+			move_and_slide()
 		if combat != null:
 			combat.hide_reticle()
 		_update_view(units)
@@ -1025,6 +1073,7 @@ func _physics_process(delta: float) -> void:
 		_frozen_units = maxf(0.0, _frozen_units - units)
 		if _frozen_units <= 0.0 and _animation != null:
 			_current_clip = &""
+		_sync_frozen_visual()
 	var requested := _remote_motion
 	if not _remote_controls:
 		requested = Vector2.ZERO if arena_input_blocked else Input.get_vector(
@@ -1332,6 +1381,31 @@ func _reset_traction() -> void:
 	_support_material = NO_SUPPORT
 
 
+func _clear_frozen_visual() -> void:
+	if is_instance_valid(_frozen_effect):
+		_frozen_effect.release()
+		_frozen_effect = null
+
+
+func _sync_frozen_visual() -> void:
+	if _frozen_units <= 0.0 or health <= 0:
+		_clear_frozen_visual()
+	elif not is_instance_valid(_frozen_effect) and is_instance_valid(_model):
+		_frozen_effect = preload("res://scripts/combat/frozen_effect.gd").attach(
+			presentation, _model, _frozen_pose_bounds())
+
+
+func _frozen_pose_bounds() -> AABB:
+	# Imported skinned-mesh culling AABBs cover every animation and can be enormous.
+	# Fit this status effect around the current joint positions instead.
+	var skeleton := combat._skeleton
+	var frame := presentation.global_transform.affine_inverse() * skeleton.global_transform
+	var bounds := AABB(frame * skeleton.get_bone_global_pose(0).origin, Vector3.ZERO)
+	for bone in skeleton.get_bone_count():
+		bounds = bounds.expand(frame * skeleton.get_bone_global_pose(bone).origin)
+	return bounds.grow(0.28)
+
+
 ## Place the sealed body at the surface before the standard defeat signal.
 func _check_lethal_ice_water() -> bool:
 	if not _ice_water_query.is_valid() or debug_invulnerable:
@@ -1512,6 +1586,8 @@ func _update_animation() -> void:
 	elif _quest_units > 0.0:
 		clip = _quest_clip
 		rate = _quest_rate
+	elif _hurt_pose_units > 0.0 and not _climb.attached and not _swim.active():
+		clip = Animations.track_name(character_index, Animations.HIT_CLIPS[character_index])
 	elif _climb.ledge_units > 0.0 and _profile != null:
 		clip = _profile.ledge_animation
 		rate = _profile.ledge_rate
@@ -1545,6 +1621,9 @@ func _update_animation() -> void:
 				rate = _profile.run_animation_rate
 	if not _animation.has_animation(clip):
 		return
+	if character_index == PortCharacterProfile.Character.BUNGALOW \
+			and clip in [&"strafe_left", &"strafe_right"]:
+		rate = Animations.movement_rate(character_index, clip, _profile.run_animation_rate)
 	if clip != _current_clip or sample_by_height != _height_locked_climb:
 		_current_clip = clip
 		_height_locked_climb = sample_by_height

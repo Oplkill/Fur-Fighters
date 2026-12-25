@@ -14,6 +14,9 @@ var previous: Vector3
 var velocity: Vector3
 var age := 0
 var impacted := false
+## Arena replicas may simulate presentation contacts, but never damage or authoritative explosions.
+var visual_only := false
+var last_trail_age := -1
 var impact_seconds := 0.0
 var contact_delay := 0
 var sound: AudioStreamPlayer3D
@@ -49,5 +52,5 @@ func clear_presentation() -> void:
 		sound.queue_free()
 		sound = null
 	if is_instance_valid(display):
-		display.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(display)
 		display = null

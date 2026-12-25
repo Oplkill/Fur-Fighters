@@ -10,6 +10,8 @@ signal weapon_changed(weapon_id: int)
 signal weapon_acquired(weapon_id: int)
 ## Reports the weapon and muzzle origin for a shot.
 signal shot_fired(weapon_id: int, origin: Vector3)
+## Cosmetic spawn records for arena replicas; these never authorize damage or spend ammunition.
+signal weapon_visual_fired(weapon_id: int, rounds: Array, target: Node3D)
 ## Notifies listeners of the melee finished event.
 signal melee_finished
 ## Supplies the damage packet produced by a projectile contact.
@@ -30,12 +32,18 @@ const Shot := preload("res://scripts/combat/projectile.gd")
 const Reticle := preload("res://scripts/interface/aim_reticle.gd")
 const WaterImpacts := preload("res://scripts/environment/rain_impacts.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
+const WeaponEffects := preload("res://scripts/combat/weapon_effects.gd")
+const PlayerWeaponPose := preload("res://scripts/combat/player_weapon_pose.gd")
+const Settings := preload("res://scripts/game_settings.gd")
+const TracerShader := preload("res://scripts/combat/soft_tracer.gdshader")
+const DenseTracerShader := preload("res://scripts/combat/dense_tracer.gdshader")
 const CATALOG_PATH := "res://generated/combat/arsenal.json"
 const RIG_PATH := "res://generated/player/manifest.json"
 const MASK_WORLD := 8
 const MASK_RECEIVERS := 16
 const SOUND_PITCH := 256.0
 const CAMERA_RANGE := 2000.0
+const HOMING_ACQUIRE_RANGE := 90.0
 const NEAR_FLOOR_RANGE := 6.0
 const DELIBERATE_DOWNWARD_AIM := -0.258819
 const EFFECT_SAMPLE := "res://generated/audio/samples/furfighters/sample_%04d.wav"
@@ -112,13 +120,20 @@ var _surface_marks: BulletMarks
 var _tracers: MeshInstance3D
 var _tracer_mesh: ImmediateMesh
 var _tracer_material: StandardMaterial3D
+var _soft_tracer_material: ShaderMaterial
+var _full_tracer_material: ShaderMaterial
 var _beam_mesh: ImmediateMesh
 var _beam_material: StandardMaterial3D
+var _weapon_effects: WeaponEffects
+var _weapon_pose: PlayerWeaponPose
+var _pose_weapon: Dictionary = {}
+var _pose_rotation := Basis.IDENTITY
+var _pose_aim := false
 
 
 ## Bind the shooter, player skeleton and combat data before the controller accepts fire input.
 func configure(shooter: CollisionObject3D, player_model: Node3D, character_index: int, world_mask: int = MASK_WORLD,
-		receiver_mask: int = MASK_RECEIVERS, weapon_balance := false) -> Error:
+		receiver_mask: int = MASK_RECEIVERS) -> Error:
 	if _shooter != null or not is_inside_tree() or shooter == null or player_model == null or not player_model.is_inside_tree():
 		return ERR_INVALID_PARAMETER
 	if not FileAccess.file_exists(CATALOG_PATH):
@@ -126,9 +141,6 @@ func configure(shooter: CollisionObject3D, player_model: Node3D, character_index
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_PATH))
 	if not data is Dictionary or data.get("format") != "prototype.arsenal.v1":
 		return ERR_FILE_CORRUPT
-	if weapon_balance:
-		data = data.duplicate(true)
-		PortAddons.apply_weapon_balance(data)
 	_catalog = data
 	_definitions = _catalog["weapons"]
 	_shooter = shooter
@@ -142,6 +154,9 @@ func configure(shooter: CollisionObject3D, player_model: Node3D, character_index
 	world_collision_mask = world_mask
 	receiver_collision_mask = receiver_mask
 	_advanced.configure(self, _catalog)
+	_weapon_effects = WeaponEffects.new()
+	_weapon_effects.name = "WeaponEffects"
+	add_child(_weapon_effects)
 	if not projectile_detonated.is_connected(_present_detonation):
 		projectile_detonated.connect(_present_detonation)
 	_make_tracers()
@@ -182,6 +197,11 @@ func rebind_player_model(player_model: Node3D, character_index: int) -> Error:
 		weapon_model.free()
 		return ERR_INVALID_DATA
 	_end_melee()
+	if is_instance_valid(_weapon_pose):
+		_weapon_pose.controller = null
+		_weapon_pose.queue_free()
+	_pose_weapon = {}
+	_pose_rotation = Basis.IDENTITY
 	_animation = animation
 	_melee_definition = melee_data
 	_melee_clip = melee_clip
@@ -192,6 +212,10 @@ func rebind_player_model(player_model: Node3D, character_index: int) -> Error:
 	_weapon_bone = weapon_bone
 	_shoulder_bone = shoulder_bone
 	_replace_mount(weapon_model)
+	_weapon_pose = PlayerWeaponPose.new()
+	_weapon_pose.name = "WeaponPose"
+	_skeleton.add_child(_weapon_pose)
+	_weapon_pose.configure(self, animation, character_index)
 	_replace_view_model(selected_weapon)
 	_mounted.visible = selected_weapon != Weapon.Id.MELEE
 	return OK
@@ -608,7 +632,7 @@ func _mount(id: int) -> bool:
 ## Update mounted and top level.
 func _replace_mount(node: Node3D) -> void:
 	if is_instance_valid(_mounted):
-		_mounted.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(_mounted)
 	_mounted = node
 	_player_model.add_child(_mounted)
 	_mounted.top_level = true
@@ -617,7 +641,7 @@ func _replace_mount(node: Node3D) -> void:
 ## Keep a separate camera-space weapon for the optional first-person presentation.
 func _replace_view_model(id: int) -> void:
 	if is_instance_valid(_view_model):
-		_view_model.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(_view_model)
 	_view_model = _weapon_model(id)
 	if _view_model == null:
 		return
@@ -637,27 +661,67 @@ func _update_view_model(first_person: bool, melee: bool) -> bool:
 	_view_model.visible = visible
 	if not visible:
 		return false
+	# Source grip conversion points the model barrel along +Z; face camera -Z.
 	var basis := Basis.from_euler(Vector3(0.0, PI, 0.0)).scaled(Vector3.ONE * 0.55)
 	_view_model.global_transform = reticle_camera.global_transform * Transform3D(basis, Vector3(0.45, -0.35, -view_model_distance))
 	return true
 
+
+## Only the flash follows the optional camera-space copy. Gameplay still uses the real muzzle.
+func _presentation_muzzle(weapon_id: int, fallback: Vector3) -> Vector3:
+	if not is_instance_valid(_view_model) or not _view_model.visible or selected_weapon != weapon_id:
+		return fallback
+	var weapon: Dictionary = _definitions[weapon_id]
+	var grip := Transform3D(ShotMath.procedural_basis(ShotMath.vector(weapon.angles)), ShotMath.vector(weapon.grip))
+	var local_barrel := grip.affine_inverse() * ShotMath.vector(weapon.barrel)
+	return _view_model.global_transform * local_barrel
+
+
 ## Guided weapons can acquire living arena opponents as well as campaign enemies.
 func can_lock_on(target: Node3D) -> bool:
-	if target == null or target == _shooter:
+	if not is_instance_valid(target) or target == _shooter or target.is_queued_for_deletion():
 		return false
 	if target is PortCampaignPlayer:
 		return target.health > 0 and (target.collision_layer & receiver_collision_mask) != 0
-	return target.is_in_group(&"prototype_enemy")
+	var health: Variant = target.get("health")
+	return target.is_in_group(&"prototype_enemy") and (not (health is int or health is float) or health > 0)
+
+
+## Seeker lock is a visible forward cone, not an exact crosshair ray. Ordinary rockets never use it.
+func acquire_homing_target(space: PhysicsDirectSpaceState3D, origin: Vector3, direction: Vector3) -> Node3D:
+	var best: Node3D
+	var best_score := -INF
+	for candidate in _advanced._near(space, origin, HOMING_ACQUIRE_RANGE, false):
+		if not can_lock_on(candidate):
+			continue
+		var center: Vector3 = candidate.arena_aim_point() if candidate is PortCampaignPlayer \
+			else _advanced._receiver_center(candidate)
+		var offset := center - origin
+		if offset.length_squared() > HOMING_ACQUIRE_RANGE * HOMING_ACQUIRE_RANGE:
+			continue
+		var alignment := direction.normalized().dot(offset.normalized())
+		if alignment < cos(deg_to_rad(30.0)):
+			continue
+		if not _trace(space, origin, center, world_collision_mask, false).is_empty():
+			continue
+		var score := alignment * 1000.0 - offset.length()
+		if score > best_score:
+			best = candidate
+			best_score = score
+	return best
 
 
 ## Update the mount. Update aim recipient, basis, and global transform.
 func _update_mount(space: PhysicsDirectSpaceState3D, eye: Vector3, direction: Vector3, weapon: Dictionary, aim: bool, first_person: bool) -> void:
-	var source_pose := _skeleton.global_transform * _skeleton.get_bone_global_pose(_weapon_bone)
 	var scale_factor := _skeleton.global_basis.get_scale().abs().x
-	var anchor := Transform3D(source_pose.basis.orthonormalized(), source_pose.origin)
+	var hold := _weapon_pose.holds_weapon()
+	var anchor := _weapon_pose.source_anchor(hold)
+	var initial_basis := anchor.basis
 	var barrel := ShotMath.vector(weapon["barrel"]) * scale_factor
+	_pose_weapon = weapon
+	_pose_aim = hold and aim and not direction.is_zero_approx()
 	_aim_recipient = null
-	if aim and not direction.is_zero_approx():
+	if _pose_aim:
 		var body := _shooter.global_position + Vector3.UP * 3.0
 		var minimum := maxf(0.1, (body - eye).dot(direction) + 1.0)
 		if first_person:
@@ -681,6 +745,14 @@ func _update_mount(space: PhysicsDirectSpaceState3D, eye: Vector3, direction: Ve
 		elif (target - eye).dot(direction) < stable_depth:
 			target = eye + direction * stable_depth
 		anchor = _aim_anchor(anchor, pivot, barrel, target)
+	_pose_rotation = anchor.basis * initial_basis.inverse()
+	_position_mount(anchor, weapon)
+
+
+## Shared by the physics firing probe and the final post-animation arm pose.
+func _position_mount(anchor: Transform3D, weapon: Dictionary) -> void:
+	var scale_factor := _skeleton.global_basis.get_scale().abs().x
+	var barrel := ShotMath.vector(weapon["barrel"]) * scale_factor
 	var grip := Transform3D(ShotMath.procedural_basis(ShotMath.vector(weapon["angles"])), ShotMath.vector(weapon["grip"]) * scale_factor)
 	var attachment := anchor * grip
 	attachment.basis = attachment.basis.scaled(Vector3.ONE * scale_factor)
@@ -881,6 +953,7 @@ func _present_detonation(_shot: Shot, position: Vector3, radius: float) -> void:
 
 ## Perform the fire step for the combat controller.
 func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
+	var prior_count := _projectiles.size()
 	var original := muzzle_position
 	var origin := original
 	var direction := muzzle_direction
@@ -891,6 +964,8 @@ func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
 		if not _near_floor_hit(obstruction, muzzle_direction):
 			direction = original - probe
 	direction = _seed.normalized(direction)
+	if selected_weapon == Weapon.Id.HOMING_LAUNCHER and not can_lock_on(_aim_recipient):
+		_aim_recipient = acquire_homing_target(space, origin, direction)
 	if selected_weapon < Weapon.Id.GRENADE_LAUNCHER:
 		_fire_ordinary(weapon, origin, direction)
 	else:
@@ -906,9 +981,41 @@ func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
 	if selected_weapon == Weapon.Id.BEAM_GUN:
 		_last_beam_tick = _native_tick
 	total_shots += 1
+	_weapon_effects.muzzle(selected_weapon, _presentation_muzzle(selected_weapon, muzzle_position))
 	_play_weapon_sound(str(weapon["sound_file"]), float(240 + _sound_seed.draw() % 32) / SOUND_PITCH)
 	ammo_changed.emit(selected_weapon, _ammo[family])
 	shot_fired.emit(selected_weapon, origin)
+	var rounds: Array = []
+	for index in mini(64, _projectiles.size() - prior_count):
+		var shot := _projectiles[index]
+		rounds.append([shot.position, shot.velocity, shot.blast_radius])
+	weapon_visual_fired.emit(selected_weapon, rounds, _aim_recipient)
+
+
+## Recreate host-approved visuals only. Never call _fire(), alter inventory or deliver damage.
+func present_replica_fire(weapon_id: int, rounds: Array, target: Node3D = null) -> void:
+	if weapon_id <= Weapon.Id.MELEE or weapon_id >= _definitions.size() or rounds.size() > 64:
+		return
+	var first_origin := Vector3.INF
+	for record: Variant in rounds:
+		if not record is Array or record.size() != 3 or not record[0] is Vector3 \
+				or not record[1] is Vector3 or not record[2] is float:
+			continue
+		var origin: Vector3 = record[0]
+		var velocity: Vector3 = record[1]
+		if not origin.is_finite() or not velocity.is_finite() or not is_finite(record[2]):
+			continue
+		var shot := _submit(_definitions[weapon_id], origin, velocity)
+		if not first_origin.is_finite():
+			first_origin = origin
+		shot.visual_only = true
+		shot.blast_radius = record[2]
+		shot.target = target
+		if weapon_id >= Weapon.Id.GRENADE_LAUNCHER:
+			_advanced._prepare_presentation(shot)
+	if first_origin.is_finite():
+		_weapon_effects.muzzle(weapon_id, _presentation_muzzle(weapon_id, first_origin))
+		_play_weapon_sound(str(_definitions[weapon_id]["sound_file"]), 1.0)
 
 
 ## Fire ordinary.
@@ -1105,7 +1212,8 @@ func _advance_existing(space: PhysicsDirectSpaceState3D, units: float, ticks: in
 		if shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER:
 			var splash := projectile_water_crossing(shot.position, endpoint)
 			if not splash.is_empty():
-				present_water_impact(splash.position, splash.normal, int(splash.get("tag", -1)))
+				if not shot.visual_only:
+					present_water_impact(splash.position, splash.normal, int(splash.get("tag", -1)))
 		var world := _trace(space, shot.position, endpoint, world_collision_mask, false)
 		var limit := endpoint if world.is_empty() else Vector3(world["position"])
 		var receiver_mask := receiver_collision_mask | (_shooter.collision_layer if shot.hostile else friendly_shot_mask)
@@ -1160,8 +1268,11 @@ func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hi
 		packet.kind = DamagePacket.Kind.EXPLOSION
 	elif shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER and category in [0, 1]:
 		packet.kind = DamagePacket.Kind.BULLET
-	packet.deliver()
-	projectile_hit.emit(packet)
+	if shot.weapon_id != Weapon.Id.MELEE:
+		_weapon_effects.impact(shot.weapon_id, position_hint, normal)
+	if not shot.visual_only:
+		packet.deliver()
+		projectile_hit.emit(packet)
 	return packet
 
 
@@ -1203,6 +1314,10 @@ func _make_tracers() -> void:
 	_tracers.name = "ProjectileTracers"
 	_tracers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tracers.mesh = _tracer_mesh
+	_soft_tracer_material = ShaderMaterial.new()
+	_soft_tracer_material.shader = TracerShader
+	_full_tracer_material = ShaderMaterial.new()
+	_full_tracer_material.shader = DenseTracerShader
 	add_child(_tracers)
 	_tracers.top_level = true
 	_tracers.global_transform = Transform3D.IDENTITY
@@ -1219,6 +1334,7 @@ func _make_tracers() -> void:
 	var beams := MeshInstance3D.new()
 	beams.name = "PlasmaRibbons"
 	beams.mesh = _beam_mesh
+	beams.material_override = _beam_material
 	beams.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(beams)
 	beams.top_level = true
@@ -1227,25 +1343,49 @@ func _make_tracers() -> void:
 
 ## Draw the tracers.
 func _draw_tracers() -> void:
-	_tracer_mesh.clear_surfaces()
-	var started := false
-	for shot in _projectiles:
-		if shot.weapon_id >= Weapon.Id.GRENADE_LAUNCHER:
-			continue
-		if shot.category == 1 or shot.previous.is_equal_approx(shot.position):
-			continue
-		if not started:
-			_tracer_mesh.surface_begin(Mesh.PRIMITIVE_LINES, _tracer_material)
-			started = true
-		_tracer_mesh.surface_add_vertex(shot.previous)
-		_tracer_mesh.surface_add_vertex(shot.position)
-	if started:
-		_tracer_mesh.surface_end()
+	if _tracer_mesh.get_surface_count() > 0:
+		_tracer_mesh.clear_surfaces()
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	for legacy in [true, false]:
+		var started := false
+		for shot in _projectiles:
+			if shot.weapon_id >= Weapon.Id.GRENADE_LAUNCHER or shot.category == 1 \
+					or shot.previous.is_equal_approx(shot.position):
+				continue
+			var old_pistol := shot.weapon_id == Weapon.Id.PISTOL and Settings.legacy_pistol_effects
+			if old_pistol != legacy:
+				continue
+			if not started:
+				_tracer_mesh.surface_begin(Mesh.PRIMITIVE_LINES if legacy else Mesh.PRIMITIVE_TRIANGLES,
+					_tracer_material if legacy else (
+						_full_tracer_material if Settings.bullet_style == Settings.BulletStyle.FULL else _soft_tracer_material))
+				started = true
+			if legacy:
+				_tracer_mesh.surface_add_vertex(shot.previous)
+				_tracer_mesh.surface_add_vertex(shot.position)
+				continue
+			var b := shot.position
+			var direction := shot.previous.direction_to(b)
+			var a := b - direction * minf(shot.previous.distance_to(b), 3.0)
+			var side := direction.cross(camera.global_position - (a + b) * 0.5).normalized()
+			if side.is_zero_approx():
+				side = camera.global_basis.x
+			side *= 0.35 if Settings.bullet_style == Settings.BulletStyle.FULL else 0.12
+			var points := [a - side, b - side, b + side, a + side]
+			var uv := [Vector2.ZERO, Vector2(1, 0), Vector2.ONE, Vector2(0, 1)]
+			for corner: int in [0, 1, 2, 0, 2, 3]:
+				_tracer_mesh.surface_set_uv(uv[corner])
+				_tracer_mesh.surface_add_vertex(points[corner])
+		if started:
+			_tracer_mesh.surface_end()
 
 
 ## Draw the beams.
 func _draw_beams() -> void:
-	_beam_mesh.clear_surfaces()
+	if _beam_mesh.get_surface_count() > 0:
+		_beam_mesh.clear_surfaces()
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return

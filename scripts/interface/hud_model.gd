@@ -32,8 +32,7 @@ func display(scene: PackedScene, orientation := Vector3.ZERO, idle_speed := 0.0,
 	if _scene == scene and not force:
 		return
 	if is_instance_valid(_model):
-		_model.hide()
-		_model.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(_model)
 	_scene = scene
 	_model = scene.instantiate() as Node3D
 	turntable.add_child(_model)
@@ -80,6 +79,18 @@ func _apply_hud_glow(material: Material) -> void:
 			glow.shader = HudEnergyGlow
 			glow.set_shader_parameter(&"glow_texture", source.albedo_texture)
 			mesh.set_surface_override_material(surface, glow)
+
+
+## Rotation-independent picker lighting without changing shared gameplay materials.
+func set_preview_unshaded() -> void:
+	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.get_active_material(surface) as StandardMaterial3D
+			if source == null:
+				continue
+			var material := source.duplicate() as StandardMaterial3D
+			material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mesh.set_surface_override_material(surface, material)
 
 
 ## Start the requested animation clip using this actor’s playback rate.

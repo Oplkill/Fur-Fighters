@@ -7,11 +7,17 @@ const VOLUMES := {&"Master": "master", &"Music": "music", &"Effects": "effects",
 const AUDIO_TOGGLES := {"mute_background": "PORT_SETTINGS_MUTE_BACKGROUND",
 	"mute_equipment_return": "PORT_SETTINGS_MUTE_EQUIPMENT_RETURN",
 	"chat_sounds": "PORT_SETTINGS_CHAT_SOUNDS"}
+const EFFECT_TOGGLES := {"legacy_pistol_effects": "PORT_SETTINGS_LEGACY_PISTOL_EFFECTS",
+	"blood": "PORT_SETTINGS_BLOOD"}
+enum BulletStyle { SOFT, FULL }
 const ACTIONS := [&"move_forward", &"move_back", &"move_left", &"move_right", &"jump",
 	&"port_walk", &"port_fire", &"port_next_weapon", &"port_cycle_weapon_up", &"port_cycle_weapon_down",
 	&"port_toggle_view", &"port_leave_activity", &"port_chat", &"port_pause", &"look_left", &"look_right", &"look_up", &"look_down"]
 
 static var mute_equipment_return := false
+static var legacy_pistol_effects := false
+static var blood := false
+static var bullet_style := BulletStyle.FULL
 static var _mute_background := false
 static var _master_volume := 100.0
 
@@ -38,6 +44,9 @@ static func read() -> Dictionary:
 		"first_person_fov": clampf(float(file.get_value("video", "first_person_fov", 60.0)), 45.0, 110.0),
 		"view_model": bool(file.get_value("video", "view_model", false)),
 		"view_model_distance": clampi(int(file.get_value("video", "view_model_distance", 100)), 50, 160),
+		"legacy_pistol_effects": bool(file.get_value("video", "legacy_pistol_effects", false)),
+		"blood": bool(file.get_value("video", "blood", false)),
+		"bullet_style": clampi(int(file.get_value("video", "bullet_style", BulletStyle.FULL)), 0, 1),
 		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
 		"chat_size": Vector2(clampf(chat_size.x, 320.0, 900.0), clampf(chat_size.y, 100.0, 500.0)) \
 			if chat_size is Vector2 else Vector2(536.0, 180.0),
@@ -55,7 +64,6 @@ static func read() -> Dictionary:
 			"duration": clampi(int(file.get_value("arena", "duration", 10)), 0, 60),
 			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
 			"rules": int(file.get_value("arena", "rules", 0)) & 7,
-			"weapon_balance": bool(file.get_value("arena", "weapon_balance", true)),
 			"skins": arena_skins if arena_skins is Dictionary else {},
 		},
 	}
@@ -74,6 +82,9 @@ static func write(state: Dictionary) -> Error:
 	file.set_value("video", "first_person_fov", state.get("first_person_fov", 60.0))
 	file.set_value("video", "view_model", state.get("view_model", false))
 	file.set_value("video", "view_model_distance", clampi(int(state.get("view_model_distance", 100)), 50, 160))
+	for field in EFFECT_TOGGLES:
+		file.set_value("video", field, bool(state.get(field, false)))
+	file.set_value("video", "bullet_style", clampi(int(state.get("bullet_style", BulletStyle.FULL)), 0, 1))
 	file.set_value("interface", "hud_scale", state.hud)
 	file.set_value("interface", "chat_size", state.get("chat_size", Vector2(536.0, 180.0)))
 	var locale: String = state.get("locale", "")
@@ -93,7 +104,8 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "duration", clampi(int(arena.get("duration", 10)), 0, 60))
 		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
 		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
-		file.set_value("arena", "weapon_balance", arena.get("weapon_balance", true))
+		if file.has_section_key("arena", "weapon_balance"):
+			file.erase_section_key("arena", "weapon_balance")
 		file.set_value("arena", "skins", arena.get("skins", {}))
 	var pending := PATH + ".pending"
 	var result := file.save(pending)
@@ -108,6 +120,9 @@ static func apply(state: Dictionary) -> void:
 	if locale in TranslationServer.get_loaded_locales():
 		TranslationServer.set_locale(locale)
 	mute_equipment_return = bool(state.get("mute_equipment_return", false))
+	legacy_pistol_effects = bool(state.get("legacy_pistol_effects", false))
+	blood = bool(state.get("blood", false))
+	bullet_style = clampi(int(state.get("bullet_style", BulletStyle.FULL)), 0, 1)
 	_mute_background = bool(state.get("mute_background", false))
 	_master_volume = float(state.audio.master)
 	for bus in VOLUMES:

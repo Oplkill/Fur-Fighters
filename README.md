@@ -26,6 +26,8 @@ Arena players have one second of spawn protection and numeric HP/ammo indicators
 
 Arena bots use host-only `NavigationAgent3D` path following and a small GDScript state machine. Adding the first bot automatically bakes a walking navmesh from the arena's static movement collision in the background; unchanged meshes are reused between rounds during the same game session. No AI plugins or manual baking are required. Bots seek useful equipment, remember recently seen opponents, choose weapons/distances, and recover from blocked movement using ordinary player input. Campaign AI is unchanged. See [arena bot notes](docs/arena_bots.md) for limitations, diagnostics and focused checks.
 
+Weapon effects include soft bullet tracers, additive plasma/ice glows, rotating freeze and neutron shots, and expanding 3D rocket/grenade and neutron impact effects. Settings can retain the previous pistol effects and optionally enable cosmetic blood in campaign/multiplayer; both preferences are local. All six characters use their existing armed-arm poses and brief hit reactions, including Temple and Spacesuit variants. Arena clients receive cosmetic shot launches; damage remains host-authoritative. This requires matching **arena protocol 9** on every peer. See [weapon visual notes](docs/weapon_visuals.md) for details and focused checks.
+
 Original `levels.txt` sky layers, fog colors, and rotation settings are loaded for campaign levels and multiplayer arenas. Projectile water contacts display sprites and rings for every weapon class, with a per-player rate limit, and supported wave shaders receive the same impulse on the host and clients. 
 
 The Campaign Placement IDs plugin assigns a unique `local_…` ID when you add a new `PortPlacement` to `Placements` or duplicate a placement. You can use this ID in a script's `Target Id` field. Existing actors keep their IDs when you rename them or move them in the scene tree.
@@ -54,8 +56,6 @@ To translate a line, add its `translation_key` from the JSON to the PO catalog f
 
 Data-only addons are loaded by `scripts/addons/runtime_addons.gd`. They are separate from Godot editor plugins such as `addons/placement_ids`, which are enabled in Project Settings.
 
-`addons/zarr_wep_balance/settings.txt` contains a legacy `<Weapons>` section with multiplayer balance overrides. It is enabled by default and can be toggled in the arena's host rules before starting a round. The setting is synchronized to clients and does not alter campaign weapon values.
-
 Character skins are available in the arena's 3D character picker. The list includes the default model, authored Temple and Spacesuit profiles, and textures from `addons/skins/`. Flat PNG filenames use these character prefixes:
 
 | Character | Prefixes |
@@ -68,6 +68,8 @@ Character skins are available in the arena's 3D character picker. The list inclu
 | Chang | `chang_` |
 
 For example, `roofus_ninja.png` adds a Roofus skin named Ninja. `roofus_ninja_hands.png` is an independent skin with its own list entry. Custom textures replace the standard model's materials while retaining its rig and animations. Skin choices are saved per character in `settings.cfg`, restored by standard character changers, and replicated by their stable IDs in multiplayer. The host's **ESC → Bots** menu provides the same character, skin, and 3D-preview choices for each bot. Players need the same addon files locally; an unavailable skin falls back to the default model on that peer.
+
+Leave a bot's name empty when adding/applying it to randomize its nickname, character and compatible skin, including installed addon skins. English nicknames are read from `assets/bot_names.txt` (one per line; `#` comments are ignored). The host chooses once, avoids occupied nicknames when possible, and replicates the concrete identity to clients. Character/bot pickers use unshaded preview-only material copies so rotating a model does not darken its sides.
 
 ## Settings file
 

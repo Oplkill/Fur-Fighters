@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4 }
 
-const PROTOCOL := 7
+const PROTOCOL := 10
 const MAX_PLAYERS := 16
 const SNAPSHOT_INTERVAL := 0.05
 const INPUT_TIMEOUT := 350
@@ -29,6 +29,7 @@ const MAPS := "res://scenes/arenas/"
 const PROFILES := "res://generated/characters/profiles/"
 const GameplayPointer := preload("res://scripts/gameplay_pointer.gd")
 const ArenaBot := preload("res://scripts/arena/arena_bot.gd")
+const BotIdentity := preload("res://scripts/arena/bot_identity.gd")
 const WaterImpacts := preload("res://scripts/environment/rain_impacts.gd")
 
 var phase := Phase.LOBBY
@@ -47,7 +48,6 @@ var _character: int
 var _seconds := 600
 var _score_limit := 10
 var _rules := 0
-var _weapon_balance := true
 var _player_skin: StringName
 var _input_sequence := 0
 var _input_seen: Dictionary[int, int] = {}
@@ -58,6 +58,7 @@ var _previous_fire: Dictionary[int, bool] = {}
 var _spawn_inventory: Dictionary[int, Dictionary] = {}
 var _bots: Dictionary[int, Variant] = {}
 var _next_bot_id := -1
+var _identity_random := RandomNumberGenerator.new()
 var _water_impacts := WaterImpacts.new()
 var _menu_suspended := false
 var _spectator_camera: Camera3D
@@ -79,6 +80,7 @@ var _chat_times: Dictionary[int, int] = {}
 
 ## Connect the multiplayer lifecycle signals before a lobby can host or join.
 func _ready() -> void:
+	_identity_random.randomize()
 	_api = SceneMultiplayer.new()
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_disconnected.connect(_remove_player)
@@ -91,7 +93,7 @@ func _ready() -> void:
 
 ## Create an ENet host, register the local player and publish the initial lobby configuration.
 func host(key: StringName, port: int, player_name: String, character: int, seconds: int, limit: int,
-		bind_address := "*", rules := 0, weapon_balance := true, skin := &"") -> Error:
+		bind_address := "*", rules := 0, skin := &"") -> Error:
 	if _peer != null or not _map_available(key) or not _usable_port(port) or character not in range(6):
 		return ERR_INVALID_PARAMETER
 	var peer := ENetMultiplayerPeer.new()
@@ -105,7 +107,6 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 	_seconds = clampi(seconds, 0, 3600)
 	_score_limit = clampi(limit, 0, 100)
 	_rules = rules & 7
-	_weapon_balance = weapon_balance and PortAddons.weapon_balance_available()
 	_next_bot_id = -1
 	roster[1] = {"name": _name(player_name), "character": character, "slot": 0, "ready": true,
 		"skin": PortAddons.skin_entry(character, skin).id}
@@ -296,6 +297,11 @@ func _close_spectator_view() -> void:
 func add_bot(player_name: String, character: int, skill := 1, skin := &"") -> int:
 	if not is_host() or phase != Phase.PLAYING or character not in range(6) or roster.size() >= MAX_PLAYERS:
 		return 0
+	if player_name.strip_edges().is_empty():
+		var identity := BotIdentity.random_identity(roster, _identity_random)
+		player_name = identity.name
+		character = identity.character
+		skin = identity.skin
 	var id := _next_bot_id
 	_next_bot_id -= 1
 	var slots := PackedInt32Array()
@@ -322,6 +328,11 @@ func update_bot(id: int, player_name: String, character: int, skill: int, skin :
 	if not is_host() or phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false) \
 			or character not in range(6):
 		return false
+	if player_name.strip_edges().is_empty():
+		var identity := BotIdentity.random_identity(roster, _identity_random, id)
+		player_name = identity.name
+		character = identity.character
+		skin = identity.skin
 	if load(PROFILES + "%d.tres" % character) as PortCharacterProfile == null:
 		return false
 	var entry := roster[id].duplicate(true)
@@ -358,7 +369,7 @@ func request_start() -> bool:
 	for player in roster.values():
 		if not player.ready:
 			return false
-	_begin_round.rpc(_round_number + 1, _arena_key, roster, _seconds, _score_limit, _rules, _weapon_balance)
+	_begin_round.rpc(_round_number + 1, _arena_key, roster, _seconds, _score_limit, _rules)
 	return true
 
 
@@ -467,8 +478,7 @@ func _bot_removed(id: int) -> void:
 
 ## Initialize the next round from the supplied participants and rules.
 @rpc("authority", "call_local", "reliable", 0)
-func _begin_round(number: int, key: StringName, participants: Dictionary, seconds: int, limit: int, rules: int,
-		weapon_balance: bool) -> void:
+func _begin_round(number: int, key: StringName, participants: Dictionary, seconds: int, limit: int, rules: int) -> void:
 	if not _map_available(key):
 		disconnected.emit()
 		return
@@ -485,7 +495,6 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	_round = PortArenaRound.new(ids, seconds, limit)
 	_round_number = number
 	_rules = rules
-	_weapon_balance = weapon_balance and PortAddons.weapon_balance_available()
 	for id in ids:
 		if not _spawn(id):
 			disconnected.emit()
@@ -521,7 +530,6 @@ func _spawn(id: int) -> bool:
 	if not presentation_only:
 		avatar.collision_layer |= 4
 	add_child(avatar)
-	avatar.arena_weapon_balance = _weapon_balance
 	avatar.character_skins[int(roster[id].character)] = StringName(roster[id].get("skin", ""))
 	var profile := load(PROFILES + "%d.tres" % int(roster[id].character)) as PortCharacterProfile
 	if not avatar.apply_character(profile):
@@ -550,7 +558,9 @@ func _spawn(id: int) -> bool:
 		_spawn_inventory[id] = avatar.combat.inventory_state()
 		avatar.defeated.connect(_death.bind(id))
 		avatar.ground_jump_accepted.connect(_publish_jump.bind(id))
+		avatar.blood_hit.connect(_publish_blood)
 		avatar.combat.projectile_detonated.connect(_publish_detonation)
+		avatar.combat.weapon_visual_fired.connect(_publish_weapon_visual.bind(id))
 		avatar.combat.water_impacted.connect(_publish_water_impact)
 	return true
 
@@ -823,6 +833,34 @@ func _water_impact(position: Vector3, normal: Vector3, tag: int) -> void:
 	_water_impacts.start(position, normal)
 	if _map != null:
 		_map.impose_water_impulse(position, 0.4 if tag >= 0 else 0.1)
+
+
+## Replicate the actual sampled launch positions/velocities, not a second random shot simulation.
+func _publish_weapon_visual(weapon: int, rounds: Array, target: Node3D, id: int) -> void:
+	if not is_host() or phase != Phase.PLAYING or _api.get_peers().is_empty():
+		return
+	var target_id: Variant = actors.find_key(target) if is_instance_valid(target) else null
+	_weapon_visual.rpc(_round_number, id, weapon, rounds, int(target_id) if target_id != null else 0)
+
+
+## A client can draw a shot, but these cosmetic projectiles cannot deliver a damage packet.
+@rpc("authority", "call_remote", "reliable", 0)
+func _weapon_visual(number: int, id: int, weapon: int, rounds: Array, target_id: int) -> void:
+	if phase != Phase.PLAYING or number != _round_number or not actors.has(id):
+		return
+	actors[id].combat.present_replica_fire(weapon, rounds, actors.get(target_id))
+
+
+## Every client chooses its own blood setting; the host only approves real damage events.
+func _publish_blood(at: Vector3, direction: Vector3, amount: int) -> void:
+	if is_host() and phase == Phase.PLAYING and not _api.get_peers().is_empty():
+		_blood_hit.rpc(_round_number, at, direction, amount)
+
+
+@rpc("authority", "call_remote", "reliable", 0)
+func _blood_hit(number: int, at: Vector3, direction: Vector3, amount: int) -> void:
+	if phase == Phase.PLAYING and number == _round_number and at.is_finite() and direction.is_finite():
+		preload("res://scripts/combat/blood_effect.gd").present(self, at, direction, amount)
 
 
 ## Replicate a detonation so every peer presents the same blast position and radius.

@@ -3,25 +3,38 @@ extends Node3D
 ## Short replicated detonation flash, sparks and point light. Damage stays in projectile rules.
 
 const TEXTURE := "res://generated/combat/atlas_105.png"
+const Effects := preload("res://scripts/combat/weapon_effects.gd")
+const VolumeShader := preload("res://scripts/combat/explosion_volume.gdshader")
 const LIFETIME := 0.45
 
 var _age := 0.0
 var _radius := 4.0
 var _flash: Sprite3D
 var _light: OmniLight3D
+var _volume: MeshInstance3D
+var _volume_material: ShaderMaterial
 
 
 ## Start the effect at the detonation's authoritative blast radius.
 func start(radius: float) -> void:
 	_radius = clampf(radius * 0.35, 2.5, 6.0)
 	var texture := load(TEXTURE) as Texture2D
-	_flash = Sprite3D.new()
-	_flash.texture = texture
-	_flash.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_flash.shaded = false
-	_flash.pixel_size = 2.0 * _radius / texture.get_width()
-	_flash.modulate = Color(1.0, 0.85, 0.55, 1.0)
+	_flash = Effects.sprite(texture, _radius * 0.6, Color(1.0, 0.85, 0.55))
 	add_child(_flash)
+	_volume = MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 1.0
+	sphere.height = 2.0
+	sphere.radial_segments = 24
+	sphere.rings = 12
+	_volume.mesh = sphere
+	_volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_volume_material = ShaderMaterial.new()
+	_volume_material.shader = VolumeShader
+	_volume_material.set_shader_parameter(&"fire_texture", texture)
+	_volume.material_override = _volume_material
+	_volume.scale = Vector3.ONE * _radius * 0.25
+	add_child(_volume)
 	_light = OmniLight3D.new()
 	_light.light_color = Color(1.0, 0.42, 0.1)
 	_light.light_energy = 3.0
@@ -36,9 +49,12 @@ func _process(delta: float) -> void:
 	var left := clampf(1.0 - _age / LIFETIME, 0.0, 1.0)
 	_flash.modulate.a = left
 	_flash.scale = Vector3.ONE * (0.65 + (1.0 - left) * 0.8)
+	_volume.scale = Vector3.ONE * _radius * (0.25 + (1.0 - left) * 0.75)
+	_volume.rotation = Vector3(_age * 0.7, _age * 1.3, _age * 0.4)
+	_volume_material.set_shader_parameter(&"phase", 1.0 - left)
 	_light.light_energy = left * 3.0
 	if _age >= LIFETIME:
-		queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(self)
 
 
 ## Emit one burst of additive fire fragments.

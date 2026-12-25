@@ -1,34 +1,36 @@
 # This is temporar TODO list. 
 
-вернуть обратно неуязвимость 1-2 сек при спавне/респавне игрока.
-https://github.com/recastnavigation/recastnavigation
-Вам не нужно подключать Recast вручную — он уже вшит в движок через ноды NavigationRegion3D и NavigationAgent3D.
+Добавь fps limit в настройки.
 
-## PRIORITY TOP:
-[x] mp balance (settings from my mod; enabled by default with a host toggle)
-[x] skins support (authored variants, addon textures, 3D picker, per-character persistence, multiplayer replication)
-[x] fix global collision between characters (players and npc)
-[x] rocket detonation visuals on host and clients; restore native per-pixel lighting and additive effects
-fix weapons anims (remaining weapon-specific presentations)
-weapon
+В оригинале персонаж наступая на ступеньки всё же мог дальше по ним подниматься, но здесь почему-то физика по-другому, персонаж стопориться.
 
-fix skyboxes(in original game the file levels.txt has info about it)
+Некоторые текстуры должны быть анимированы, например на уровне Fluff Ressurection есть такие.
 
-- Lethal pit planes and stair deaths need a dedicated collision reproduction; the flag-based attempt was reverted
-- [x] Water splashes for every weapon class: sprites, rings, wave impulses, rate limiting, and replication
-- [x] Camera-depth underwater tint, low-pass audio, and looping `sample_0124.wav`
+fix all blending bugs in all textures.
 
-IMPLEMENT CHAT! (be sure it will support cyrillic)
-Max symbols 28. Anti-spam flood 1.5 sec between msg.
-bad msg filter txt.
+in Fluffraiser skybox есть culling проблемы в зависимости от дистанции игрока.
+fog also seem acting weird, especially when looking in different ways.
 
+Когда персонаж погибает, камера вращалась вокруг него. Сделать опциональной опцией в настройках + включено по умолчанию.
+
+Проверить, что камера в режиме наблюдателя (особенно в режиме free cam наблюдателя) пусть берёт fov'ы соотвествующие из настройки игрока, как для первого, так и третьего лица.
+
+На уровне Gangsta Fluffin надо проверить плипание к платформе, это глобальная триггерная фича скорее всего.
+
+Blood cheat re-implenetation even works? Scale a bit up blood sprites if such exist? Add optional option for gibbing models (like quake 3 were) (example, blowing character and it's head and some primitives of it's skin texture by velocity splitting away with bloodsplat sfx etc)
+
+Добавить обводку к субтитрам синглплеера подобно мультиплеерному чату.
+
+---
 Add optional option to voice them using audio/samples/ of player current character when sent the msg!
 Option to hear only other players voice samples.
 
-First person view separated fov + view gun model. (Maybe it was supported in original game but unused) Should be optional option!
 
+
+
+
+---
 bots:
-auto waypoints?
 Manual waypoints recording, setting coords whatever.
 if bots out of ammo, they search it, if player very close to them, proceed melee attacking.
 bots behavior: Predict rockets flying and avoid them.
@@ -44,77 +46,61 @@ Replay system for multiplayer (with rewind, slomo?)
 
 ## Multiplayer / Lobby
 - Splitscreen
-- [x] Bots: host-controlled deathmatch prototype; add/configure/remove via the ESC menu (host-only)
-- [x] Bots: health/weapon/ammo priorities, melee when dry, line-of-sight pickup filtering, and anti-stuck target abandonment
 - Bots: waypoint navigation and advanced obstacle avoidance
 - `bot.cfg`: bot names, characters, difficulty levels, and saved bot presets
-- NPCs: host-authoritative; target the nearest player; replication of pose, health, animations, and respawning (optionally includes chat—perhaps via an LLM like Ollama—and simple local TTS, maybe using something like SAM)
+
 - Android splitscreen (face-to-face, etc.)
-- [x] Lobby chat
 - "Address book" for IP addresses (favorite servers)
 - TAB key: scores, pings, map name
-- [x] F3 key: ping (0 for the host; RTT to the host for clients)
-- [x] Bug fix: disconnecting via the ESC menu while in a match
-- [x] Save all lobby settings: name, address, port, arena, character, match duration, score limit, and rules
-- [x] Allow the host to start a round solo
-- [x] One-second spawn protection and HP/ammo HUD
-- [x] Spectator: leave/rejoin the round, freecam, follow cycling, first/third-person view, and viewer weapon settings
-- Host-side: debug menu/cheat configuration (applies to everyone, with network notifications in the chat)
-- [x] Score limit of 0 and duration of 0: independent, infinite limits
-- Decal limits (e.g., when shooting glass); currently, clients inherit the host's decals (lol)
-- Collision between players and characters
-- [x] Chat in the lobby and during gameplay: T binding, 28 characters, 1.5-second anti-flood, scrollable history, spectator labels, and optional typing sounds.
 
 ## Settings / Interface
-- [x] cfg: editable `settings.cfg` file, with a button to open its containing folder.
-- [x] README: includes the file path for `settings.cfg` on Linux, Windows, macOS, and Android.
-- FPS limit
-- HUD
-- In-game options (FOV adjustment, etc.)
-- [x] Separate FOV settings for third-person and first-person perspectives
 - In-game console and CVars
 - Character selection menu accessible via the F2 key
 - Subtitles with a dark outline
 - ADD MODDING SUPPORT (ICQ, SFX)
 
 ## Rendering / Graphics
-- Auto-upscale for textures
 - Detailed textures
+- Auto-upscale for textures
 - Fix for authentic weapon textures
-- `cock.dds`
 - Skybox (Fluffriser)
-- [x] First-person weapon model (optional, disabled by default) with configurable distance
 - No volumetric shadows for characters
 - Missing ice effect on the space-themed DM level
 - Fluff Resurrection: textures should be animated
 
 ## Gameplay / Physics
 - Recover weapon-hold clip roles and vertical aim stabilization; keep the original receiver behavior until then
-- No explosions; no knockback/repulsion from explosions
-- find blood cheat and enable it.
 
 ## Levels / Map Bugs
-- [x] Load original sky layers, fog colors, and rotation from `levels.txt` for campaign and arena maps- Import issue (Godot 4.8) in "New Quack City" (`newyk_hb`): elevators are broken (need to be rotated)
 - "You Only Fluff Twice" (`final_dm`): jump pads are not working
-- "Raiders of the Lost Fluff": missing skybox and lightning effects
 - "King Solomon Fluff": the button should depress/move inward
-- Character gets stuck between pillars; on the first pillar, the character actually dies. Not present in the original:
-- Add the option to load cutscene-heavy levels without the cutscenes themselves.
+На уровне Fur Fighters village.
+Также на том же уровне футбольный мяч слегка увеличен по размеру.
+Там же в бильярдном столе шары выглядят здоровыми.
+Там же где живёт Tweek, есть место в лаве, где он должен взбираться, но не может. Скорее всего тригерры не читаются. Координаты: X: 35.42 , Y: -10.35 , Z: 68.38 . Тоже самое происходит рядом с домо Руфуса пруду. То есть это особенность оригинального двига была, проверка возможности подниматься из воды.
+У Chang в доме есть лава, но он почему-то не получает урон там.
+Некоторые NPC стоят в воздухе...Вероятно в оригинале персонажи падали к полу.
+
+- На уровне Undermill мешки с flour сносят сильно игрока при взаимодействии.
+
+
 
 ## QOL / Modifiers
+- Add the option to load cutscene-heavy levels without the cutscenes themselves.(later remake them into multiplayer maps)
 - Add water for fish in specific levels.
 - "Live and Let Fluff" QOL: downscale the map (is there an existing plugin for this?) to 0.5x.
 - Play as other characters.
-- Multiplayer mutators: Quake-style movement, rocket jumping (no self-damage + no fall damage), slow motion (with audio).
+- Multiplayer mutators: knockback/repulsion from explosions, rocket jumping (no self-damage + no fall damage), Quake-style movement,  slow motion (with audio).
 - Multiplayer modes: team, Instagib, Predator, CTF, Zombies, SURVIVAL.
 For instance, we could add a "mini-mode" mutator that spawns an enemy—like a bear with a shotgun—at various locations (using any entity, not just player spawn points). Each time you kill one, a few seconds later (say, 5 seconds), two more could spawn in different spots—a sort of survival mode. Naturally, the host would be able to configure this. Let’s add this to the roadmap for now.
-- Gibbing!
-- [x] Skin support (integrate my pack).
-- [x] Legacy `settings.txt` weapon balance loaded from `addons/zarr_wep_balance`, synchronized and independently toggleable by the host.
 
 ###
 Test the "DC" (Dreamcast) level? The PS2 version also has exclusive content.
 https://youtu.be/aHcmObCvUzI
 
+Добавить возможность запускать напрямую мини-игры (которые в Fur Fighters Village) в главном меню игры, независимо от уровня.
+
 ###
 Make free assets for fast test! Like FreeDoom / OpenArena
+
+- NPCs: host-authoritative; target the nearest player; replication of pose, health, animations, and respawning (optionally includes chat—perhaps via an LLM like Ollama—and simple local TTS, maybe using something like SAM)

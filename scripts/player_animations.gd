@@ -23,6 +23,7 @@ enum Roofus {
 	TREAD_WATER = 6,
 	CLIMB_OVER_LEDGE = 7,
 	FALL = 8,
+	HIT_REACTION = 9,
 	RUN = 10,
 	STRAFE_LEFT = 11,
 	STRAFE_RIGHT = 12,
@@ -32,6 +33,7 @@ enum Roofus {
 	PICK_UP_QUEST_ITEM = 16,
 	DIG_ENTER = 17,
 	DIG_EXIT = 18,
+	WEAPON_HOLD = 19,
 	RESCUE_CHILD = 21,
 	MELEE_ATTACK = 22,
 	IDLE_VARIANT_TWO = 23,
@@ -49,6 +51,7 @@ enum Juliette {
 	IDLE_VARIANT_ONE = 6,
 	CLIMB_LEFT = 7,
 	CLIMB_RIGHT = 8,
+	HIT_REACTION = 9,
 	FALL = 10,
 	STRAFE_RIGHT = 11,
 	STRAFE_LEFT = 12,
@@ -58,6 +61,7 @@ enum Juliette {
 	SWIM_SURFACE = 16,
 	TREAD_WATER = 17,
 	PICK_UP_QUEST_ITEM = 18,
+	WEAPON_HOLD = 19,
 	RESCUE_CHILD = 21,
 	MELEE_ATTACK = 22,
 	IDLE_VARIANT_TWO = 23,
@@ -79,8 +83,10 @@ enum Bungalow {
 	DEATH = 10,
 	TREAD_WATER = 11,
 	FALL = 12,
+	HIT_REACTION = 13,
 	CLIMB_OVER_LEDGE = 14,
 	PICK_UP_QUEST_ITEM = 16,
+	WEAPON_HOLD = 17,
 	RESCUE_CHILD = 19,
 	MELEE_ATTACK = 20,
 	IDLE_VARIANT_TWO = 21,
@@ -98,6 +104,7 @@ enum Tweek {
 	IDLE_VARIANT_ONE = 6,
 	SWIM_SURFACE = 7,
 	FALL = 8,
+	HIT_REACTION = 9,
 	TREAD_WATER = 10,
 	DEATH = 11,
 	WALK = 12,
@@ -106,6 +113,7 @@ enum Tweek {
 	WALK_BACKWARD = 15,
 	JUMP = 16,
 	PICK_UP_QUEST_ITEM = 17,
+	WEAPON_HOLD = 18,
 	RESCUE_CHILD = 20,
 	MELEE_ATTACK = 21,
 	IDLE_VARIANT_TWO = 22,
@@ -124,6 +132,7 @@ enum Rico {
 	IDLE_VARIANT_ONE = 7,
 	VLF_LAUNCH_SEAT = 8,
 	IDLE = 9,
+	HIT_REACTION = 10,
 	FALL = 11,
 	SWIM_SURFACE = 12,
 	TREAD_WATER = 13,
@@ -131,6 +140,7 @@ enum Rico {
 	STRAFE_LEFT = 15,
 	WALK_BACKWARD = 16,
 	PICK_UP_QUEST_ITEM = 17,
+	WEAPON_HOLD = 18,
 	RESCUE_CHILD = 20,
 	MELEE_ATTACK = 21,
 	IDLE_VARIANT_TWO = 22,
@@ -152,11 +162,13 @@ enum Chang {
 	VLF_LAUNCH_SEAT = 9,
 	CLIMB_OVER_LEDGE = 10,
 	FALL = 11,
+	HIT_REACTION = 12,
 	TREAD_WATER = 13,
 	STRAFE_RIGHT = 14,
 	STRAFE_LEFT = 15,
 	WALK_BACKWARD = 16,
 	PICK_UP_QUEST_ITEM = 17,
+	WEAPON_HOLD = 18,
 	RESCUE_CHILD = 20,
 	MELEE_ATTACK = 21,
 	USE_QUEST_ITEM = 23,
@@ -167,6 +179,12 @@ const MOTION_NAMES := [
 ]
 const CHARACTER_CLIPS := [Roofus, Juliette, Bungalow, Tweek, Rico, Chang]
 const SOURCE_CLIP_COUNTS := [26, 26, 24, 25, 26, 24]
+## Source player animation table slots 10 (hit pose) and 22 (ready weapon arm).
+## These are existing SKL clips; only the ready-arm joints are layered onto movement.
+const HIT_CLIPS := [Roofus.HIT_REACTION, Juliette.HIT_REACTION, Bungalow.HIT_REACTION,
+	Tweek.HIT_REACTION, Rico.HIT_REACTION, Chang.HIT_REACTION]
+const WEAPON_HOLD_CLIPS := [Roofus.WEAPON_HOLD, Juliette.WEAPON_HOLD, Bungalow.WEAPON_HOLD,
+	Tweek.WEAPON_HOLD, Rico.WEAPON_HOLD, Chang.WEAPON_HOLD]
 
 ## Exceptions to numbered clip names, kept in the order used by character profiles.
 const TRACK_NAMES := [
@@ -182,6 +200,13 @@ const TRACK_NAMES := [
 const JUMP_CLIPS := [Roofus.JUMP, Juliette.JUMP, Bungalow.JUMP, Tweek.JUMP, Rico.JUMP, Chang.JUMP]
 ## The seated launch pose is distinct from the ordinary jump animation.
 const VLF_SEATED_CLIPS := [Roofus.VLF_LAUNCH_SEAT, Juliette.VLF_LAUNCH_SEAT, Bungalow.VLF_LAUNCH_SEAT, Tweek.VLF_LAUNCH_SEAT, Rico.VLF_LAUNCH_SEAT, Chang.VLF_LAUNCH_SEAT]
+
+
+## Roo's side cycles need the same speed correction as its shared walk/run cycle.
+static func movement_rate(character: int, clip: StringName, run_rate: float) -> float:
+	if clip == &"forward_fast" or (character == 2 and clip in [&"strafe_left", &"strafe_right"]):
+		return run_rate
+	return 1.0
 
 
 ## Convert the common motion enum to the existing imported Godot track key.

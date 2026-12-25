@@ -4,7 +4,9 @@ extends RefCounted
 const Shot := preload("res://scripts/combat/projectile.gd")
 const Motion := preload("res://scripts/combat/shot_math.gd")
 const Weapon := preload("res://scripts/combat/weapon.gd")
-const OrbShader := preload("res://scripts/combat/atlas_orb.gdshader")
+const Effects := preload("res://scripts/combat/weapon_effects.gd")
+const SpinningSprite := preload("res://scripts/combat/spinning_sprite.gdshader")
+const NeutronBurst := preload("res://scripts/combat/neutron_burst.gd")
 const BOUNCING_GRENADES := [Weapon.Id.GRENADE_LAUNCHER, Weapon.Id.CLUSTER_LAUNCHER]
 const GUIDED_AND_UNGUIDED_ROCKETS := [Weapon.Id.ROCKET_LAUNCHER, Weapon.Id.HOMING_LAUNCHER]
 const GRENADE_AND_ROCKET_WEAPONS := [
@@ -141,7 +143,8 @@ func _segments(shot: Shot, space: PhysicsDirectSpaceState3D) -> int:
 		var water: Dictionary = host.projectile_water_crossing(start, at)
 		var is_water := not water.is_empty()
 		if is_water:
-			host.present_water_impact(water.position, water.normal, int(water.get("tag", -1)))
+			if not shot.visual_only:
+				host.present_water_impact(water.position, water.normal, int(water.get("tag", -1)))
 			hit = water
 			at = hit["position"]
 		if id == Weapon.Id.BEAM_GUN:
@@ -155,6 +158,8 @@ func _segments(shot: Shot, space: PhysicsDirectSpaceState3D) -> int:
 		flags = int(hit.get("flags", 0))
 		if id in [Weapon.Id.FREEZE_GUN, Weapon.Id.NEUTRON_GUN] and not is_water:
 			_sound(0x44 if id == Weapon.Id.FREEZE_GUN else 0x34, at)
+			if id == Weapon.Id.NEUTRON_GUN:
+				NeutronBurst.present(host, at)
 		if not world and not is_water:
 			if _explodes(id):
 				if hit["collider"].collision_layer & host.friendly_shot_mask:
@@ -183,6 +188,7 @@ func _segments(shot: Shot, space: PhysicsDirectSpaceState3D) -> int:
 			if part + 1 == retries:
 				_finish(space, shot, true, 0.25)
 		elif id in [Weapon.Id.PLASMA_GUN, Weapon.Id.BEAM_GUN] and (flags & 0x1000 or is_water):
+			host._weapon_effects.impact(id, at, normal)
 			if id == Weapon.Id.PLASMA_GUN:
 				_sound(0x65, at)
 			var remaining := finish - at
@@ -235,6 +241,28 @@ func _nearest(shot: Shot, space: PhysicsDirectSpaceState3D, start: Vector3, fini
 func _steer(shot: Shot, space: PhysicsDirectSpaceState3D) -> void:
 	var c := constants
 	var source := shot.position
+	var speed := float(host._definitions[Weapon.Id.HOMING_LAUNCHER]["speed"])
+	if shot.age >= 11 and is_instance_valid(shot.target) and host.can_lock_on(shot.target):
+		# Ground-following only makes sense before lock. Keeping it during terminal
+		# guidance sends the missile underneath an actor and makes it orbit the target.
+		var center: Vector3 = shot.target.arena_aim_point() if shot.target is PortCampaignPlayer \
+			else _receiver_center(shot.target)
+		var offset := center - source
+		var body := shot.target as CharacterBody3D
+		var target_velocity := body.velocity / 30.0 if body != null else Vector3.ZERO
+		var lead := clampf(offset.length() / speed, 0.0, 6.0) if offset.length() > speed * 2.0 else 0.0
+		var desired := (offset + target_velocity * lead).normalized()
+		if desired.is_zero_approx():
+			return
+		var current := shot.velocity.normalized()
+		var angle := current.angle_to(desired)
+		var limit := deg_to_rad(float(c["seeker_turn"]))
+		# A final centre-directed segment avoids endless tiny circles after a grazing approach.
+		if offset.length() <= speed * 2.0:
+			limit = PI
+		var fraction := minf(1.0, limit / maxf(angle, 0.00001))
+		shot.velocity = current.slerp(desired, fraction).normalized() * speed
+		return
 	var depth := float(c["seeker_ground_probe"])
 	var stop := source + Vector3.DOWN * depth
 	var floor_hit: Dictionary = host._trace(space, source, stop, host.ground_collision_mask, false)
@@ -249,19 +277,6 @@ func _steer(shot: Shot, space: PhysicsDirectSpaceState3D) -> void:
 	var angle := atan2(shot.velocity.x, shot.velocity.z)
 	var difference := 0.0
 	var multiplier := 1.0
-	var speed := float(host._definitions[Weapon.Id.HOMING_LAUNCHER]["speed"])
-	if shot.age >= 11 and is_instance_valid(shot.target):
-		var radial := (shot.target.global_position - source).normalized()
-		var direction := Vector3(shot.velocity.x, 0.0, shot.velocity.z).normalized()
-		var horizontal := Vector3(radial.x, 0.0, radial.z).normalized()
-		multiplier = (direction.dot(horizontal) + 1.0) * float(c["seeker_dot"]) * 0.5 + float(c["seeker_base"])
-		var body := shot.target as CharacterBody3D
-		var target_velocity := body.velocity / 30.0 if body != null else Vector3.ZERO
-		var tangent := target_velocity.cross(radial).cross(radial).normalized()
-		var projection := tangent.dot(target_velocity)
-		var residual := speed * speed - projection * projection
-		var target := radial * speed if residual < 0.0 else tangent * projection + radial * sqrt(residual)
-		difference = clampf(_wrap(atan2(target.x, target.z) - angle), -float(c["seeker_turn"]), float(c["seeker_turn"]))
 	if shot.age == 0:
 		shot.last_turn = shot.turn
 	shot.turn = (difference - shot.turn) * float(c["seeker_response"]) * multiplier + _wrap(shot.turn - shot.last_turn) * float(c["seeker_smoothing"])
@@ -305,6 +320,11 @@ func _attach_neutron(shot: Shot, space: PhysicsDirectSpaceState3D) -> void:
 
 ## Finish the projectile rules.
 func _finish(space: PhysicsDirectSpaceState3D, shot: Shot, blast: bool, self_scale: float) -> void:
+	if shot.visual_only:
+		shot.impacted = true
+		shot.impact_seconds = 0.15
+		shot.clear_presentation()
+		return
 	if blast:
 		if shot.weapon_id in BOUNCING_GRENADES:
 			self_scale = 0.25
@@ -388,16 +408,19 @@ func _prepare_presentation(shot: Shot, model: PackedScene = null) -> void:
 			var path := str(_sprites.get(str(slot), ""))
 			if path.is_empty() or not ResourceLoader.exists(path, "Texture2D"):
 				continue
-			var sprite := Sprite3D.new()
-			sprite.texture = load(path) as Texture2D
-			sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			sprite.shaded = false
-			sprite.modulate = Color(1.0, 0.5, 0.0) if slot == 105 else (Color(0.75, 0.75, 0.75) if slot == 88 else Color.WHITE)
-			var half := float({112: 3.0, 88: 1.5, 86: 0.5, 105: 1.2}[slot])
-			sprite.pixel_size = 2.0 * half / sprite.texture.get_width()
+			var color := Color(1.0, 0.5, 0.0) if slot == 105 else Color.WHITE
+			var half := float({112: 0.65, 88: 0.85, 86: 0.35, 105: 0.6}[slot])
+			var sprite := Effects.sprite(load(path) as Texture2D, half, color)
+			if id == Weapon.Id.FREEZE_GUN and slot == 88:
+				var spinning := ShaderMaterial.new()
+				spinning.shader = SpinningSprite
+				spinning.set_shader_parameter(&"atlas_texture", sprite.texture)
+				sprite.material_override = spinning
+				sprite.name = "SpinningIceRing"
 			overlay.add_child(sprite)
-			if slot in [112, 88, 86]:
-				_add_orb_shell(overlay, slot, half)
+			if slot == 112:
+				var core := Effects.sprite(load(path) as Texture2D, 0.2)
+				overlay.add_child(core)
 	if id in GRENADE_AND_ROCKET_WEAPONS:
 		var targeted_rocket := id == Weapon.Id.HOMING_LAUNCHER and shot.target != null
 		var cue := 0x47 if id in BOUNCING_GRENADES else (0x4a if targeted_rocket else 0x6a)
@@ -405,26 +428,11 @@ func _prepare_presentation(shot: Shot, model: PackedScene = null) -> void:
 	_update_presentation(shot)
 
 
-## Add a translucent 3D shell around the flat source atlas core.
-func _add_orb_shell(overlay: Node3D, slot: int, radius: float) -> void:
-	var shell := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = radius * 0.55
-	sphere.height = radius * 1.1
-	sphere.radial_segments = 16
-	sphere.rings = 8
-	shell.mesh = sphere
-	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material := ShaderMaterial.new()
-	material.shader = OrbShader
-	material.set_shader_parameter(&"orb_color", Color(0.25, 0.65, 1.0, 0.7) if slot == 112 \
-		else Color(0.45, 0.9, 1.0, 0.6))
-	shell.material_override = material
-	overlay.add_child(shell)
-
-
 ## Update the presentation. Update global position and global transform.
 func _update_presentation(shot: Shot) -> void:
+	if shot.weapon_id == Weapon.Id.PLASMA_GUN and shot.age > 0.0 and shot.last_trail_age != shot.age:
+		host._weapon_effects.plasma_trail(shot.previous)
+		shot.last_trail_age = shot.age
 	if is_instance_valid(shot.sound):
 		shot.sound.global_position = shot.position
 	if is_instance_valid(shot.display):
@@ -443,8 +451,11 @@ func _update_presentation(shot: Shot) -> void:
 			elif shot.weapon_id == Weapon.Id.FLAMETHROWER:
 				basis *= Motion.procedural_basis(Vector3(_rotation_rates[1], _rotation_rates[2], _rotation_rates[3]) * shot.age)
 		if shot.weapon_id == Weapon.Id.NEUTRON_GUN:
-			basis = basis.scaled(Vector3.ONE * 2.5)
+			basis *= Motion.procedural_basis(Vector3(0.1, 0.2, 0.07) * shot.age)
 		shot.display.global_transform = Transform3D(basis, shot.position)
+		var ring := shot.display.get_node_or_null("SpinningIceRing") as Sprite3D
+		if ring != null:
+			(ring.material_override as ShaderMaterial).set_shader_parameter(&"angle", shot.age * 0.1)
 
 
 ## Return the result of [code]velocity - normal * (2.0 * velocity.dot(normal))[/code].

@@ -30,6 +30,7 @@ func _check() -> void:
 		await _arenas()
 	else:
 		await _fixture()
+		await _close_combat_fixture()
 		await _network()
 	if _failures == 0:
 		print("PASS: arena bot focused checks.")
@@ -92,6 +93,17 @@ func _fixture() -> void:
 		await physics_frame
 	_expect(bot.diagnostics().target == 2, "Bot failed to acquire a visible opponent.")
 	_expect(avatar.combat.total_shots > shots, "Ordinary weapon input did not fire at a visible opponent.")
+	# Touching movement spheres are already more than 2.5 eye-to-centre units apart.
+	# A melee decision must not be rejected by that old point-distance threshold.
+	enemy.global_position = avatar.global_position + Vector3.FORWARD * 2.5
+	bot._choose_weapon(avatar.combat, 2.5)
+	bot._reaction_left = 0.0
+	bot._wait_left = 0.0
+	_expect(avatar.combat.selected_weapon == 0 and bot._should_fire(avatar, enemy, true, 0.0, 0.0),
+		"A touching opponent leaves the bot idle instead of counterattacking.")
+	var goal := bot._combat_position(avatar, enemy)
+	_expect(goal.distance_to(avatar.global_position) > 1.0, "Close combat has no reachable evasive/spacing goal.")
+	avatar.combat.select_weapon(1)
 	# Immobilize only this fixture's player to keep it from rounding the corner during memory checks.
 	avatar.set_physics_process(false)
 	enemy.enter(Transform3D(Basis.IDENTITY, Vector3(18, 0.5, 0)))
@@ -123,6 +135,43 @@ func _fixture() -> void:
 	world.queue_free()
 	await _frames(4)
 	print("AI fixture: detour, useful pickup, perception, normal fire, memory, ammo relevance and reset checked.")
+
+
+func _close_combat_fixture() -> void:
+	var world := BotWorld.new()
+	root.add_child(world)
+	_box(world, Vector3(0, -1, 0), Vector3(50, 2, 50))
+	var avatar := _player(world, Vector3.ZERO)
+	var enemy := _player(world, Vector3(0, 0, -2.5))
+	enemy.apply_character(load("res://generated/characters/profiles/1.tres"))
+	avatar.health = 100
+	enemy.health = 100
+	avatar._age_units = 100
+	enemy._age_units = 100
+	enemy.combat.select_weapon(0)
+	enemy.set_arena_input(Vector2.ZERO, PI, 0.0, PortCampaignPlayer.ARENA_FIRE | PortCampaignPlayer.ARENA_FIRST_PERSON)
+	world.actors[-1] = avatar
+	world.actors[2] = enemy
+	var navigation := Navigation.new()
+	world.add_child(navigation)
+	navigation.build(world)
+	await _wait_navigation(navigation)
+	var bot := Bot.new(-1, 2)
+	bot.bind(avatar, navigation)
+	world.controller = bot
+	var start := avatar.global_position
+	var moved := 0.0
+	for tick in 150:
+		await physics_frame
+		moved = maxf(moved, avatar.global_position.distance_to(start))
+	_expect(avatar.combat.total_shots > 0 and enemy.health < 100,
+		"A bot under actual close melee input never counterattacks: HP %d/%d, shots %d, buttons %d, movement %.2f, %s." % [
+			avatar.health, enemy.health, avatar.combat.total_shots, avatar._remote_buttons, moved, bot.diagnostics()])
+	_expect(moved > 1.0, "A pressured bot stays rooted instead of using a reachable spacing route.")
+	world.controller = null
+	world.queue_free()
+	await _frames(5)
+	print("Close combat: real melee pressure, counterattack and physical spacing checked.")
 
 
 func _network() -> void:

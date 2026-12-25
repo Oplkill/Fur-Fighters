@@ -20,6 +20,7 @@ static func bind(host: Node3D, key: StringName) -> Node3D:
 	sky.fog_color = _color(record.get("fog colour", "0,0,0"))
 	sky.fog_density = float(record.get("fog density", 0.5))
 	sky.rotation_per_tick = _vector(record.get("sky rotation", "0,0,0"))
+	sky.rotating_layer = -1
 	host.add_child(sky)
 	for field in ["sky2", "sky", "sky3"]:
 		var source := String(record.get(field, "")).get_basename().to_lower()
@@ -29,6 +30,8 @@ static func bind(host: Node3D, key: StringName) -> Node3D:
 		if not ResourceLoader.exists(path, "PackedScene"):
 			continue
 		var layer := (load(path) as PackedScene).instantiate() as Node3D
+		if field == "sky":
+			sky.rotating_layer = sky.get_child_count()
 		sky.add_child(layer)
 	sky.configure()
 	return sky

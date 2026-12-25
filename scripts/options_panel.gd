@@ -14,9 +14,11 @@ var _ranges: Dictionary[String, HSlider] = {}
 var _fullscreen: CheckBox
 var _view_model: CheckBox
 var _language: OptionButton
+var _bullet_style: OptionButton
 var _locales := PackedStringArray()
 var _audio_toggles: Dictionary[String, CheckBox] = {}
-var _settings_page: VBoxContainer
+var _effect_toggles: Dictionary[String, CheckBox] = {}
+var _settings_page: ScrollContainer
 var _controls: ControlsPage
 var _controls_button: Button
 var _status: Label
@@ -30,10 +32,15 @@ func _ready() -> void:
 	add_child(margin)
 	var pages := VBoxContainer.new()
 	margin.add_child(pages)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	pages.add_child(scroll)
+	_settings_page = scroll
 	var content := VBoxContainer.new()
-	_settings_page = content
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 8)
-	pages.add_child(content)
+	scroll.add_child(content)
 	var title := Label.new()
 	title.text = "PORT_SETTINGS"
 	title.add_theme_font_size_override("font_size", 24)
@@ -50,6 +57,13 @@ func _ready() -> void:
 	_add_range(table, "first_person_fov", "PORT_SETTINGS_FIRST_PERSON_FOV", 45.0, 110.0)
 	_add_range(table, "view_model_distance", "PORT_SETTINGS_WEAPON_DISTANCE", 50.0, 160.0)
 	_add_range(table, "hud", "PORT_SETTINGS_HUD", 75.0, 160.0)
+	var bullet_label := Label.new()
+	bullet_label.text = "PORT_SETTINGS_BULLET_STYLE"
+	table.add_child(bullet_label)
+	_bullet_style = OptionButton.new()
+	_bullet_style.add_item("PORT_SETTINGS_BULLET_SOFT")
+	_bullet_style.add_item("PORT_SETTINGS_BULLET_FULL")
+	table.add_child(_bullet_style)
 	var label := Label.new()
 	label.text = "PORT_SETTINGS_LANGUAGE"
 	table.add_child(label)
@@ -66,6 +80,11 @@ func _ready() -> void:
 	_view_model = CheckBox.new()
 	_view_model.text = "PORT_SETTINGS_VIEW_MODEL"
 	content.add_child(_view_model)
+	for code: String in Settings.EFFECT_TOGGLES:
+		var toggle := CheckBox.new()
+		toggle.text = Settings.EFFECT_TOGGLES[code]
+		content.add_child(toggle)
+		_effect_toggles[code] = toggle
 	_controls_button = _button(content, "PORT_SETTINGS_CONTROLS", _open_controls)
 	_status = Label.new()
 	content.add_child(_status)
@@ -94,6 +113,7 @@ func open(state: Dictionary) -> void:
 		_ranges[field].value = float(_configuration[field])
 	_fullscreen.set_pressed_no_signal(_configuration.fullscreen)
 	_view_model.set_pressed_no_signal(_configuration.view_model)
+	_bullet_style.select(_configuration.get("bullet_style", Settings.BulletStyle.FULL))
 	_locales = TranslationServer.get_loaded_locales()
 	_locales.sort()
 	_language.clear()
@@ -107,6 +127,8 @@ func open(state: Dictionary) -> void:
 	_language.disabled = _locales.size() < 2
 	for code in _audio_toggles:
 		_audio_toggles[code].set_pressed_no_signal(_configuration.get(code, false))
+	for code in _effect_toggles:
+		_effect_toggles[code].set_pressed_no_signal(_configuration.get(code, false))
 	show()
 	_fullscreen.grab_focus()
 
@@ -192,10 +214,13 @@ func _commit() -> void:
 		_configuration[field] = _ranges[field].value
 	_configuration.fullscreen = _fullscreen.button_pressed
 	_configuration.view_model = _view_model.button_pressed
+	_configuration.bullet_style = _bullet_style.selected
 	if _language.selected in range(_locales.size()):
 		_configuration.locale = _locales[_language.selected]
 	for code in _audio_toggles:
 		_configuration[code] = _audio_toggles[code].button_pressed
+	for code in _effect_toggles:
+		_configuration[code] = _effect_toggles[code].button_pressed
 	if Settings.write(_configuration) != OK:
 		_status.text = tr(&"PORT_PROFILE_ERROR")
 		return
