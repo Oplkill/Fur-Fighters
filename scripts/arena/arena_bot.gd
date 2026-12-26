@@ -14,6 +14,8 @@ const WEAPON_VALUE := [0.0, 1.0, 2.0, 3.0, 2.5, 4.0, 2.0, 2.5, 3.0, 3.5, 3.0, 4.
 enum State { WAITING, ROAM, SEEK, ENGAGE, SEARCH, RECOVER }
 
 var skill := 1
+## Host-provided flag or prey position. Ordinary deathmatch has no forced goal.
+var objective := Vector3.INF
 var state := State.WAITING
 var _random := RandomNumberGenerator.new()
 var _navigation: Navigation
@@ -136,7 +138,8 @@ func advance(delta: float, bot_id: int, actors: Dictionary[int, PortCampaignPlay
 		_observe(avatar, bot_id, actors)
 		var enemy := actors.get(_target_id) as PortCampaignPlayer
 		var distance := avatar.global_position.distance_to(_last_seen) if _memory_left > 0.0 else 20.0
-		_choose_weapon(avatar.combat, distance)
+		if avatar.combat.arena_weapon < 0:
+			_choose_weapon(avatar.combat, distance)
 		_choose_goal(avatar, enemy, equipment)
 		_yaw_error = _random.randf_range(-AIM_ERROR[skill], AIM_ERROR[skill])
 		_pitch_error = _random.randf_range(-AIM_ERROR[skill], AIM_ERROR[skill])
@@ -225,6 +228,9 @@ func _can_see(avatar: PortCampaignPlayer, target: PortCampaignPlayer, field_of_v
 ## Utilities combine actual need with reachable route length, with a bonus for keeping a goal.
 func _choose_goal(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer, equipment: PortEquipmentPool) -> void:
 	if _recover_left > 0.0:
+		return
+	if objective.is_finite():
+		_set_goal(State.ENGAGE, objective, "objective", null)
 		return
 	for key in _blocked.keys():
 		if _blocked[key] <= _age:

@@ -59,12 +59,14 @@ static func apply_skin(model: Node3D, character: int, id: StringName) -> void:
 
 ## Scan every flat skin filename once, including distinct names ending in _hands.
 static func _load_skins() -> void:
+	var cast := preload("res://scripts/arena/cast_catalog.gd").choices()
 	for character in 6:
 		var entries: Array = [{"id": DEFAULT_SKIN, "kind": "default", "title": &"PORT_SKIN_DEFAULT"}]
 		for variant in [TEMPLE_SKIN, SPACE_SKIN]:
 			if ResourceLoader.exists(PROFILES + "%s/%d.tres" % [variant, character]):
 				entries.append({"id": variant, "kind": "variant", "title": &"PORT_SKIN_TEMPLE" \
 					if variant == TEMPLE_SKIN else &"PORT_SKIN_SPACESUIT"})
+		entries.append_array(cast)
 		_skins[character] = entries
 	for filename in ResourceLoader.list_directory(SKIN_DIRECTORY):
 		if not filename.to_lower().ends_with(".png"):

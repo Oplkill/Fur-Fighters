@@ -3,6 +3,8 @@ extends Control
 
 const Settings := preload("res://scripts/game_settings.gd")
 const OptionsPanel := preload("res://scripts/options_panel.gd")
+const Cast := preload("res://scripts/arena/cast_catalog.gd")
+const Rules := preload("res://scripts/arena/match_rules.gd")
 
 ## Requests return from the owning scene.
 signal return_requested
@@ -50,6 +52,8 @@ var _victory_panel: VBoxContainer
 var _victory_title: Label
 var _victory_hint: Label
 var _game_mode: OptionButton
+var _category := OptionButton.new()
+var _modifiers := MenuButton.new()
 var _team: OptionButton
 var _bot_team: OptionButton
 var _rebalance: CheckBox
@@ -117,6 +121,14 @@ func _ready() -> void:
 	$Center/Panel/Content/Round/Leave.pressed.connect(func() -> void: return_requested.emit())
 	character_button.pressed.connect(_open_character_menu)
 	character_list.item_selected.connect(_menu_character)
+	for key in [&"PORT_CAST_HERO", &"PORT_CAST_ENEMY", &"PORT_CAST_NPC"]:
+		_category.add_item(tr(key))
+	_category.tooltip_text = tr(&"PORT_CAST_HINT")
+	var skins := skin_list.get_parent()
+	skins.get_node("Title").hide()
+	skins.add_child(_category)
+	skins.move_child(_category, 0)
+	_category.item_selected.connect(func(_index: int) -> void: _refresh_character_menu(false))
 	skin_list.item_selected.connect(_menu_skin)
 	$Overlay/CharacterMenu/Content/Back.pressed.connect(_close_character_menu)
 	ready_box.toggled.connect(arena.set_ready)
@@ -189,7 +201,9 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"score_limit": int(score_limit.value),
 		"rules": _rules(),
 		"rebalance": _rebalance.button_pressed,
-		"team_mode": _game_mode.selected == 1,
+		"team_mode": _game_mode.selected == Rules.Mode.TEAM,
+		"match_mode": _game_mode.selected,
+		"modifiers": _rules() & Rules.MODIFIERS,
 		"team": _team.selected,
 		"skins": _selected_skins.duplicate(),
 	}
@@ -219,15 +233,19 @@ func _close_character_menu() -> void:
 
 
 ## Refresh character and skin choices without emitting selection signals.
-func _refresh_character_menu() -> void:
+func _refresh_character_menu(follow_selection := true) -> void:
 	if character_list.item_count == 0:
 		for index in 6:
 			character_list.add_item(tr(StringName("PORT_CHAR_%d" % index)))
 	character_list.select(character.selected)
 	skin_list.clear()
 	var selected: StringName = PortAddons.skin_entry(character.selected, _selected_skins.get(character.selected, &"")).id
+	if follow_selection:
+		_category.select(PortAddons.skin_entry(character.selected, selected).get("category", 0))
 	for entry: Dictionary in PortAddons.skins_for(character.selected):
-		var row := skin_list.add_item(tr(entry.title))
+		if int(entry.get("category", 0)) != _category.selected:
+			continue
+		var row := skin_list.add_item(Cast.title(entry))
 		skin_list.set_item_metadata(row, entry.id)
 		if entry.id == selected:
 			skin_list.select(row)
@@ -240,19 +258,30 @@ func _refresh_character_preview() -> void:
 	var profile := PortAddons.profile_for(character.selected, selected)
 	if profile == null:
 		return
-	character_preview.display(profile.model, Vector3(0, -25, 0), 0.22, false, null, 0.0, true)
-	PortNativeMaterials.apply(character_preview._model)
-	PortAddons.apply_skin(character_preview._model, character.selected, selected)
-	character_preview.set_preview_unshaded()
-	character_preview.play(&"idle")
+	_preview_model(character_preview, profile, character.selected, selected)
 	var entry := PortAddons.skin_entry(character.selected, selected)
-	character_preview_name.text = "%s · %s" % [tr(StringName("PORT_CHAR_%d" % character.selected)), tr(entry.title)]
+	character_preview_name.text = "%s · %s" % [tr(StringName("PORT_CHAR_%d" % character.selected)), Cast.title(entry)]
+
+
+## Share the selected model and costume between player and bot previews.
+func _preview_model(preview, profile: PortCharacterProfile, index: int, skin: StringName) -> void:
+	var entry := PortAddons.skin_entry(index, skin)
+	var cast: bool = entry.kind == "cast"
+	var scene := (load(entry.path) as PackedScene) if cast else profile.model
+	preview.display(scene, Vector3(0, -25, 0), 0.22, false, null, 0.0, true)
+	PortNativeMaterials.apply(preview._model)
+	if cast:
+		Cast.show_group(preview._model, entry.group)
+	else:
+		PortAddons.apply_skin(preview._model, index, entry.id)
+	preview.set_preview_unshaded()
+	preview.play(&"clip_00" if cast else &"idle")
 
 
 ## Show the current selection on the lobby button.
 func _refresh_character_button() -> void:
 	var entry := PortAddons.skin_entry(character.selected, _selected_skins.get(character.selected, &""))
-	character_button.text = "%s · %s" % [tr(StringName("PORT_CHAR_%d" % character.selected)), tr(entry.title)]
+	character_button.text = "%s · %s" % [tr(StringName("PORT_CHAR_%d" % character.selected)), Cast.title(entry)]
 
 
 ## Change the character from the picker.
@@ -292,9 +321,32 @@ func _rules() -> int:
 		flags |= PortArenaSession.EquipmentRule.FAST_RETURN
 	if _rebalance.button_pressed:
 		flags |= PortArenaSession.EquipmentRule.REBALANCE
-	if _game_mode.selected == 1:
-		flags |= PortArenaSession.EquipmentRule.TEAM
-	return flags
+	var popup := _modifiers.get_popup()
+	for index in popup.item_count:
+		if popup.is_item_checked(index):
+			flags |= popup.get_item_id(index)
+	return Rules.encode(_game_mode.selected, flags)
+
+
+## Refresh the count and read-only client view without sending another lobby change.
+func _display_modifiers(flags: int) -> void:
+	var popup := _modifiers.get_popup()
+	var count := 0
+	for index in popup.item_count:
+		var enabled := bool(flags & popup.get_item_id(index))
+		popup.set_item_checked(index, enabled)
+		count += int(enabled)
+	_modifiers.text = "%s (%d)" % [tr(&"PORT_MODIFIERS"), count]
+	_team.disabled = _game_mode.selected not in [Rules.Mode.TEAM, Rules.Mode.CTF]
+	_game_mode.tooltip_text = _game_mode.get_popup().get_item_tooltip(_game_mode.selected)
+	var limit_label: Label = $Center/Panel/Content/Options/ScoreLimitLabel
+	limit_label.text = "PORT_ARENA_SCORE_LIMIT"
+	if _game_mode.selected == Rules.Mode.SURVIVAL:
+		limit_label.text = "PORT_WAVE_LIMIT"
+	elif _game_mode.selected == Rules.Mode.CTF:
+		limit_label.text = "PORT_CAPTURE_LIMIT"
+	score_limit.visible = _game_mode.selected != Rules.Mode.INFECTION
+	limit_label.visible = score_limit.visible
 
 
 func _build_room_options(saved: Dictionary) -> void:
@@ -309,9 +361,10 @@ func _build_room_options(saved: Dictionary) -> void:
 	label.text = "PORT_ARENA_MODE"
 	choices.add_child(label)
 	_game_mode = OptionButton.new()
-	_game_mode.add_item("Fluffmatch")
-	_game_mode.add_item("Team Fluffmatch")
-	_game_mode.select(1 if saved.get("team_mode", false) else 0)
+	for key in Rules.TITLES:
+		_game_mode.add_item(tr(StringName("PORT_MODE_" + key)))
+		_game_mode.get_popup().set_item_tooltip(_game_mode.item_count - 1, tr(StringName("PORT_MODE_HELP_" + key)))
+	_game_mode.select(saved.match_mode)
 	_game_mode.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choices.add_child(_game_mode)
 	label = Label.new()
@@ -323,7 +376,19 @@ func _build_room_options(saved: Dictionary) -> void:
 	_rebalance = CheckBox.new()
 	_rebalance.text = "PORT_ARENA_REBALANCE"
 	_rebalance.set_pressed_no_signal(saved.get("rebalance", true))
-	table.add_child(_rebalance)
+	var toggles := HBoxContainer.new()
+	table.add_child(toggles)
+	_rebalance.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	toggles.add_child(_rebalance)
+	toggles.add_child(_modifiers)
+	var popup := _modifiers.get_popup()
+	popup.hide_on_checkable_item_selection = false
+	for key in Rules.Modifier:
+		popup.add_check_item(tr(StringName("PORT_MOD_" + key)), Rules.Modifier[key])
+	popup.index_pressed.connect(func(index: int) -> void:
+		popup.set_item_checked(index, not popup.is_item_checked(index))
+		_room_rules_changed(index))
+	_display_modifiers(saved.modifiers)
 	label = Label.new()
 	label.text = "PORT_ARENA_TEAM"
 	$Overlay/BotsMenu/Content/Fields.add_child(label)
@@ -344,8 +409,9 @@ func _team_picker() -> OptionButton:
 
 
 func _room_rules_changed(_value: Variant) -> void:
+	_display_modifiers(_rules())
 	_save_preferences()
-	arena.configure_room(_game_mode.selected == 1, _rebalance.button_pressed)
+	arena.configure_room(_game_mode.selected == Rules.Mode.TEAM, _rebalance.button_pressed, _rules())
 
 
 ## Refresh the player list and gate the host start button on participant readiness.
@@ -372,12 +438,18 @@ func _update_roster(roster: Dictionary) -> void:
 		_team.select(int(roster[allocation].get("team", 0)))
 	var connected := arena._peer != null
 	_game_mode.disabled = connected and not arena.is_host()
-	_rebalance.disabled = connected and not arena.is_host()
+	_rebalance.disabled = _game_mode.disabled
 	if connected:
-		_game_mode.select(1 if arena.team_mode() else 0)
+		_game_mode.select(Rules.mode(arena._rules))
+		_display_modifiers(arena._rules)
+		for index in _modifiers.get_popup().item_count:
+			_modifiers.get_popup().set_item_disabled(index, not arena.is_host())
 		_rebalance.set_pressed_no_signal(bool(arena._rules & PortArenaSession.EquipmentRule.REBALANCE))
 	if arena.phase == PortArenaSession.Phase.LOBBY and not roster.is_empty():
 		status.text = tr(&"PORT_ARENA_WAITING")
+	if Rules.mode(arena._rules) == Rules.Mode.SURVIVAL and roster.size() >= PortArenaSession.MAX_PLAYERS:
+		start.disabled = true
+		status.text = tr(&"PORT_ZOMBIE_SLOT")
 	if bots_menu.visible:
 		_refresh_bots()
 
@@ -491,7 +563,7 @@ func _refresh_bots() -> void:
 	var keep_random_name := bot_name.text.strip_edges().is_empty()
 	var ids: Array[int] = []
 	for id in arena.roster:
-		if arena.roster[id].get("bot", false):
+		if arena.roster[id].get("bot", false) and not arena.roster[id].get("managed", false):
 			ids.append(id)
 	ids.sort()
 	bot_list.clear()
@@ -536,11 +608,15 @@ func _select_bot(index: int) -> void:
 func _add_bot() -> void:
 	var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
 	var chosen_team := _bot_team.selected
+	var randomize := bot_name.text.strip_edges().is_empty() and skin == PortAddons.DEFAULT_SKIN
 	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin, _bot_team.selected)
 	if id != 0:
 		_selected_bot = id
 		_refresh_bots()
 		_bot_team.select(chosen_team)
+		# The generated outfit shown in the roster must not lock the next random Add.
+		if randomize:
+			_refresh_bot_skin_options(bot_character.selected)
 
 
 ## Apply the editor fields to the selected live bot.
@@ -555,7 +631,7 @@ func _refresh_bot_skin_options(character_index: int, selected := &"") -> void:
 	bot_skin.clear()
 	var current: StringName = PortAddons.skin_entry(character_index, selected).id
 	for entry: Dictionary in PortAddons.skins_for(character_index):
-		bot_skin.add_item(tr(entry.title))
+		bot_skin.add_item(Cast.title(entry))
 		bot_skin.set_item_metadata(bot_skin.item_count - 1, entry.id)
 		if entry.id == current:
 			bot_skin.select(bot_skin.item_count - 1)
@@ -570,11 +646,7 @@ func _refresh_bot_preview(_index := 0) -> void:
 	var profile := PortAddons.profile_for(bot_character.selected, selected)
 	if profile == null:
 		return
-	bot_preview.display(profile.model, Vector3(0, -25, 0), 0.22, false, null, 0.0, true)
-	PortNativeMaterials.apply(bot_preview._model)
-	PortAddons.apply_skin(bot_preview._model, bot_character.selected, selected)
-	bot_preview.set_preview_unshaded()
-	bot_preview.play(&"idle")
+	_preview_model(bot_preview, profile, bot_character.selected, selected)
 
 
 ## Remove the selected bot from the live round.
@@ -609,6 +681,10 @@ func _update_phase(phase: int) -> void:
 func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	var lines := PackedStringArray()
 	lines.append(tr(&"PORT_ARENA_TIME_UNLIMITED") if seconds < 0 else tr(&"PORT_ARENA_TIME").format({"seconds": seconds}))
+	if arena.objectives != null:
+		var objective := arena.objectives.summary()
+		if not objective.is_empty():
+			lines.append(objective)
 	if arena.team_mode() and arena._round != null:
 		for team in [1, 2]:
 			lines.append("%s: %d" % [arena.team_name(team), int(arena._round.team_scores.get(team, 0))])
@@ -627,6 +703,8 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 
 ## Return the interface to a disconnected lobby state.
 func _on_disconnected() -> void:
+	for index in _modifiers.get_popup().item_count:
+		_modifiers.get_popup().set_item_disabled(index, false)
 	_victory_panel.hide()
 	$Chat.set_menu_open(false)
 	settings_panel.hide()

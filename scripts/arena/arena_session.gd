@@ -20,7 +20,10 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 14
+const PROTOCOL := 15
+const Rules := preload("res://scripts/arena/match_rules.gd")
+const Objectives := preload("res://scripts/arena/arena_objectives.gd")
+const Projectile := preload("res://scripts/combat/projectile.gd")
 const TeamColors := preload("res://scripts/arena/team_colors.gd")
 const VICTORY_SKIP_DELAY := 5.0
 const VICTORY_TIMEOUT := 15.0
@@ -51,6 +54,11 @@ var _character: int
 var _seconds := 600
 var _score_limit := 10
 var _rules := 0
+var objectives: Objectives
+# Time and audio are shared by all local viewports, including split test sessions.
+static var _previous_rate := Vector2.ZERO
+static var _slow_sessions := 0
+var _slow_active := false
 var _player_skin: StringName
 var _preferred_team := 0
 var _input_sequence := 0
@@ -121,7 +129,7 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 	_arena_key = key
 	_seconds = clampi(seconds, 0, 3600)
 	_score_limit = clampi(limit, 0, 100)
-	_rules = rules & 31
+	_rules = Rules.encode(Rules.mode(rules), rules)
 	_next_bot_id = -1
 	roster[1] = {"name": _name(player_name), "character": character, "slot": 0, "ready": true,
 		"skin": PortAddons.skin_entry(character, skin).id, "team": _resolve_team(team)}
@@ -168,11 +176,12 @@ func _resolve_team(requested: int) -> int:
 
 
 ## Host-only room options; live rounds retain the rules selected at round start.
-func configure_room(teams_enabled: bool, rebalance: bool) -> void:
+func configure_room(teams_enabled: bool, rebalance: bool, flags := -1) -> void:
 	if not is_host() or phase not in [Phase.LOBBY, Phase.RESULTS]:
 		return
-	var next := (_rules & 7) | (EquipmentRule.TEAM if teams_enabled else 0) \
-		| (EquipmentRule.REBALANCE if rebalance else 0)
+	var next := Rules.encode(Rules.mode(flags), flags) if flags >= 0 else Rules.encode(
+		Rules.Mode.TEAM if teams_enabled else Rules.Mode.FREE,
+		(_rules & 7) | (EquipmentRule.REBALANCE if rebalance else 0))
 	if next == _rules:
 		return
 	_rules = next
@@ -303,9 +312,16 @@ func _change_spectator(id: int, enabled: bool) -> void:
 		return
 	var entry: Dictionary = roster[id].duplicate(true) if enabled else _spectator_entries[id]
 	if enabled:
+		# Spectating must not cure infection or revive a survivor in the same wave.
+		if id in objectives.infected:
+			entry.infected = true
+		if objectives.mode == Rules.Mode.SURVIVAL and actors[id].health <= 0:
+			entry.fallen_wave = objectives.wave
 		_spectator_entries[id] = entry
 		_spectator_scores[id] = int(_round.scores.get(id, 0))
 	else:
+		if entry.get("fallen_wave", -1) == objectives.wave:
+			return
 		entry = entry.duplicate(true)
 		entry.spawn = _random_spawn_index(id)
 	_spectator_presence.rpc(id, enabled, entry)
@@ -319,6 +335,7 @@ func _change_spectator(id: int, enabled: bool) -> void:
 @rpc("authority", "call_local", "reliable", 0)
 func _spectator_presence(id: int, spectating: bool, entry: Dictionary) -> void:
 	if spectating:
+		objectives.remove(id)
 		_spectator_entries[id] = entry.duplicate(true)
 		if id == _api.get_unique_id():
 			_spectator_local_left = true
@@ -333,7 +350,11 @@ func _spectator_presence(id: int, spectating: bool, entry: Dictionary) -> void:
 		if _round != null:
 			_round.remove_peer(id)
 	else:
+		if entry.get("infected", false) and id not in objectives.infected:
+			objectives.infected.append(id)
 		roster[id] = entry.duplicate(true)
+		roster[id].erase("infected")
+		roster[id].erase("fallen_wave")
 		_spectator_entries.erase(id)
 		if not actors.has(id):
 			_spawn(id)
@@ -378,26 +399,30 @@ func _close_spectator_view() -> void:
 
 
 ## Add a host-controlled participant to the live round and replicate it to clients.
-func add_bot(player_name: String, character: int, skill := 1, skin := &"", team := 0) -> int:
-	if not is_host() or phase != Phase.PLAYING or character not in range(6) or roster.size() >= MAX_PLAYERS:
+func add_bot(player_name: String, character: int, skill := 1, skin := &"", team := 0, managed := false) -> int:
+	if not is_host() or phase != Phase.PLAYING or character not in range(6):
+		return 0
+	if roster.size() + _spectator_entries.size() >= MAX_PLAYERS:
 		return 0
 	if player_name.strip_edges().is_empty():
 		var identity := BotIdentity.random_identity(roster, _identity_random)
 		player_name = identity.name
-		character = identity.character
-		skin = identity.skin
+		if skin == PortAddons.DEFAULT_SKIN:
+			character = identity.character
+			skin = identity.skin
 	var id := _next_bot_id
 	_next_bot_id -= 1
 	var slots := PackedInt32Array()
-	for participant in roster.values():
+	for participant in roster.values() + _spectator_entries.values():
 		slots.append(int(participant.slot))
 	var slot := 0
 	while slot in slots:
 		slot += 1
+	var assigned_team := _resolve_team(team)
 	var entry := {"name": _name(player_name), "character": character, "slot": slot,
-		"ready": true, "bot": true, "skill": clampi(skill, 0, 2),
-		"skin": PortAddons.skin_entry(character, skin).id, "spawn": _random_spawn_index(id),
-		"team": _resolve_team(team)}
+		"ready": true, "bot": true, "managed": managed, "skill": clampi(skill, 0, 2),
+		"skin": PortAddons.skin_entry(character, skin).id, "spawn": _random_spawn_index(id, assigned_team),
+		"team": assigned_team}
 	roster[id] = entry
 	if not _spawn(id):
 		roster.erase(id)
@@ -410,14 +435,17 @@ func add_bot(player_name: String, character: int, skill := 1, skin := &"", team 
 
 ## Change a live bot's display name, character model and reaction skill.
 func update_bot(id: int, player_name: String, character: int, skill: int, skin := &"", team := -1) -> bool:
+	if roster.get(id, {}).get("managed", false):
+		return false
 	if not is_host() or phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false) \
 			or character not in range(6):
 		return false
 	if player_name.strip_edges().is_empty():
 		var identity := BotIdentity.random_identity(roster, _identity_random, id)
 		player_name = identity.name
-		character = identity.character
-		skin = identity.skin
+		if skin == PortAddons.DEFAULT_SKIN:
+			character = identity.character
+			skin = identity.skin
 	if load(PROFILES + "%d.tres" % character) as PortCharacterProfile == null:
 		return false
 	var entry := roster[id].duplicate(true)
@@ -435,6 +463,8 @@ func update_bot(id: int, player_name: String, character: int, skill: int, skin :
 
 ## Remove a bot from the round on the host and all clients.
 func remove_bot(id: int) -> bool:
+	if roster.get(id, {}).get("managed", false):
+		return false
 	if not is_host() or phase != Phase.PLAYING or not roster.get(id, {}).get("bot", false):
 		return false
 	_bot_removed.rpc(id)
@@ -454,6 +484,8 @@ func set_ready(value: bool) -> void:
 ## Start a round only when the host can play and the participants are ready.
 func request_start() -> bool:
 	if not is_host() or phase not in [Phase.LOBBY, Phase.RESULTS] or roster.is_empty():
+		return false
+	if Rules.mode(_rules) == Rules.Mode.SURVIVAL and roster.size() >= MAX_PLAYERS:
 		return false
 	for player in roster.values():
 		if not player.ready:
@@ -513,7 +545,7 @@ func _publish_roster() -> void:
 ## Replace the client roster with the authoritative copy from the host.
 @rpc("authority", "call_remote", "reliable", 0)
 func _receive_roster(value: Dictionary, rules: int) -> void:
-	_rules = rules & 31
+	_rules = Rules.encode(Rules.mode(rules), rules)
 	roster.assign(value)
 	roster_changed.emit(roster)
 
@@ -551,7 +583,7 @@ func _bot_updated(id: int, entry: Dictionary) -> void:
 			_spawn_inventory[id] = avatar.combat.inventory_state()
 	roster[id] = entry.duplicate(true)
 	if avatar != null:
-		avatar.set_arena_team(int(entry.get("team", 0)) if team_mode() else 0)
+		objectives.equip(id)
 	if _round != null and team_mode():
 		_round.teams[id] = int(entry.get("team", 0))
 	if is_host() and _bots.has(id):
@@ -589,10 +621,8 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	var ids: Array[int] = []
 	ids.assign(roster.keys())
 	ids.sort()
-	var positions := _initial_spawn_indices(_map.spawns.size(), ids, spawn_seed)
 	for id in ids:
 		roster[id] = roster[id].duplicate(true)
-		roster[id].spawn = positions[id]
 	var teams := {}
 	if rules & EquipmentRule.TEAM:
 		for id in ids:
@@ -600,7 +630,11 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	_round = PortArenaRound.new(ids, seconds, limit, teams)
 	_round_number = number
 	_rules = rules
+	objectives = Objectives.new()
+	objectives.setup(self, rules, ids)
+	var positions := _initial_spawn_indices(_map.spawns.size(), ids, spawn_seed, objectives, teams)
 	for id in ids:
+		roster[id].spawn = positions[id]
 		if not _spawn(id):
 			disconnected.emit()
 			return
@@ -617,6 +651,15 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 		else:
 			_equipment.bind_replica()
 	phase = Phase.PLAYING
+	if _rules & Rules.Modifier.SLOW:
+		if _slow_sessions == 0:
+			_previous_rate = Vector2(Engine.time_scale, AudioServer.playback_speed_scale)
+		_slow_sessions += 1
+		_slow_active = true
+		Engine.time_scale = 0.5
+		AudioServer.playback_speed_scale = 0.5
+	if is_host():
+		objectives.start()
 	phase_changed.emit(phase)
 	round_changed.emit(ceili(_round.time_left) if _round.time_left > 0.0 else -1, _round.scores, 0)
 	_capture_pointer()
@@ -641,7 +684,6 @@ func _spawn(id: int) -> bool:
 		avatar.queue_free()
 		return false
 	avatar.arena_rebalance = bool(_rules & EquipmentRule.REBALANCE)
-	avatar.set_arena_team(int(roster[id].get("team", 0)) if team_mode() else 0)
 	_map.bind_player_water(avatar)
 	avatar.combat.ammo_multiplier = _ammo_multiplier()
 	if local:
@@ -656,6 +698,9 @@ func _spawn(id: int) -> bool:
 	avatar.view.current = local
 	avatar.enter(_map.spawn_pose(int(roster[id].spawn)))
 	actors[id] = avatar
+	if roster[id].get("managed", false) and id not in objectives.infected:
+		objectives.infected.append(id)
+	objectives.equip(id)
 	if local:
 		local_player_spawned.emit(avatar)
 	if is_host():
@@ -698,6 +743,7 @@ func _physics_process(delta: float) -> void:
 			if _snapshots.has(id):
 				actors[id].apply_arena_pose(_snapshots[id], actors[id] == local_player,
 					1.0 - exp(-15.0 * delta), delta)
+	objectives.present()
 	if _map.logic != null and (is_instance_valid(_spectator_camera) or is_instance_valid(local_player)):
 		var view_camera := _spectator_camera if is_instance_valid(_spectator_camera) else local_player.view
 		_map.logic.advance_visuals(delta, actors, view_camera, not is_host())
@@ -858,8 +904,9 @@ func _advance_bots(delta: float) -> void:
 	for id in _bots:
 		if not actors.has(id):
 			continue
-		if actors[id].can_recover():
-			_respawn.rpc(id, _random_spawn_index(id))
+		if objectives.can_respawn() and actors[id].can_recover():
+			respawn_participant(id)
+		_bots[id].objective = objectives.bot_goal(id)
 		_bots[id].advance(delta, id, actors, _equipment)
 
 
@@ -875,11 +922,12 @@ func _advance_host(delta: float) -> void:
 	if actors.has(1):
 		_check_respawn(1, bool(int(local_player.read_arena_input()[3]) & PortCampaignPlayer.ARENA_FIRE))
 	_round.advance(delta)
+	objectives.advance(delta)
 	if _round.finished:
 		var final_poses := {}
 		for id in actors:
 			final_poses[id] = actors[id].read_arena_pose()
-		_show_results.rpc(_round.scores, _round.winner(), final_poses, _round.team_scores)
+		_show_results.rpc(_round.scores, objectives.winner(), final_poses, _round.team_scores, objectives.snapshot())
 		return
 	_step_left -= delta
 	if _step_left <= 0.0:
@@ -890,28 +938,42 @@ func _advance_host(delta: float) -> void:
 			for id in actors:
 				data[id] = actors[id].read_arena_pose()
 			var sections := _map.logic.snapshot() if _map.logic != null else {}
-			_snapshots_sent.rpc(_round_number, data, sections, remaining, _round.scores, _round.team_scores)
+			# Repeated pose fields compress well enough to keep wave updates below the ENet MTU.
+			var frame := var_to_bytes([data, sections, remaining, _round.scores,
+				_round.team_scores, objectives.snapshot()])
+			_snapshots_sent.rpc(_round_number, frame.compress(FileAccess.COMPRESSION_DEFLATE))
 		round_changed.emit(remaining, _round.scores, 0)
 
 
 ## Apply an authoritative snapshot on a client, ignoring rounds other than the current one.
 @rpc("authority", "call_remote", "unreliable_ordered", 2)
-func _snapshots_sent(number: int, data: Dictionary, sections: Dictionary, seconds: int, scores: Dictionary,
-		team_scores: Dictionary = {}) -> void:
-	if phase == Phase.PLAYING and number == _round_number:
-		if _round != null:
-			_round.team_scores = team_scores.duplicate()
-		_snapshots = data
-		if _map.logic != null:
-			_map.logic.receive_snapshot(sections)
-		round_changed.emit(seconds, scores, 0)
+func _snapshots_sent(number: int, packet: PackedByteArray) -> void:
+	if phase != Phase.PLAYING or number != _round_number:
+		return
+	var raw := packet.decompress_dynamic(1024 * 1024, FileAccess.COMPRESSION_DEFLATE)
+	var frame: Variant = bytes_to_var(raw)
+	if not frame is Array or frame.size() != 6:
+		return
+	_snapshots = frame[0]
+	if _map.logic != null:
+		_map.logic.receive_snapshot(frame[1])
+	_round.scores.assign(frame[3])
+	_round.team_scores = frame[4]
+	objectives.receive(frame[5])
+	round_changed.emit(frame[2], _round.scores, 0)
 
 
 ## Check the fire input edge for a player who can respawn.
 func _check_respawn(id: int, fire: bool) -> void:
 	var was_held: bool = _previous_fire.get(id, false)
 	_previous_fire[id] = fire
-	if fire and not was_held and actors[id].can_recover():
+	if fire and not was_held and actors[id].can_recover() and objectives.can_respawn():
+		respawn_participant(id)
+
+
+## Resolve the next unoccupied start on the server, including wave revivals.
+func respawn_participant(id: int) -> void:
+	if is_host() and actors.has(id):
 		_respawn.rpc(id, _random_spawn_index(id))
 
 
@@ -926,13 +988,15 @@ func _respawn(id: int, spawn_index: int) -> void:
 	avatar.enter(_map.spawn_pose(spawn_index))
 	if is_host() and not (_rules & EquipmentRule.KEEP):
 		avatar.combat.restore_inventory(_spawn_inventory[id])
+	objectives.equip(id)
 	if is_host() and _bots.has(id):
 		_bots[id].reset()
 
 
 ## The host sends a fresh seed each round; every peer derives the same initial
 ## permutation. Lobby/HUD slots never choose positions. Refill only when necessary.
-static func _initial_spawn_indices(count: int, ids: Array[int], seed_value: int) -> Dictionary:
+static func _initial_spawn_indices(count: int, ids: Array[int], seed_value: int,
+		goals: Objectives = null, teams: Dictionary = {}) -> Dictionary:
 	var random := RandomNumberGenerator.new()
 	random.seed = seed_value
 	var available: Array[int] = []
@@ -940,15 +1004,16 @@ static func _initial_spawn_indices(count: int, ids: Array[int], seed_value: int)
 	for id in ids:
 		if available.is_empty():
 			available.assign(range(count))
-		var pick := random.randi_range(0, available.size() - 1)
-		result[id] = available[pick]
-		available.remove_at(pick)
+		var choices := goals.spawn_choices(teams.get(id, 0), available) if goals != null else available
+		var marker := choices[random.randi_range(0, choices.size() - 1)]
+		result[id] = marker
+		available.erase(marker)
 	return result
 
 
 ## Only the authority rolls later spawns, then replicates the concrete index.
 ## Prefer unoccupied markers, but never block respawn when all points are busy.
-func _random_spawn_index(id: int) -> int:
+func _random_spawn_index(id: int, team := 0) -> int:
 	var available: Array[int] = []
 	for index in _map.spawns.size():
 		var position := _map.spawn_pose(index).origin - Vector3.UP * 0.5
@@ -960,7 +1025,10 @@ func _random_spawn_index(id: int) -> int:
 		if not occupied:
 			available.append(index)
 	if available.is_empty():
-		return _spawn_random.randi_range(0, _map.spawns.size() - 1)
+		available.assign(range(_map.spawns.size()))
+	if objectives != null:
+		var entry: Dictionary = roster.get(id, _spectator_entries.get(id, {}))
+		available = objectives.spawn_choices(entry.get("team", team), available)
 	return available[_spawn_random.randi_range(0, available.size() - 1)]
 
 
@@ -973,7 +1041,7 @@ func _death(attacker: Node3D, victim: int) -> void:
 		if actors[id] == attacker:
 			owner = id
 			break
-	_round.death(victim, owner)
+	objectives.death(victim, owner)
 
 
 ## Replicate a water contact and apply its shader impulse on every peer.
@@ -1036,8 +1104,20 @@ func _gibs(number: int, id: int, at: Vector3, direction: Vector3, strength: floa
 
 
 ## Replicate a detonation so every peer presents the same blast position and radius.
-func _publish_detonation(_shot: RefCounted, position: Vector3, radius: float) -> void:
+func _publish_detonation(shot: Projectile, position: Vector3, radius: float) -> void:
 	if is_host() and phase == Phase.PLAYING:
+		if radius > 0.0 and _rules & (Rules.Modifier.BLAST | Rules.Modifier.ROCKET):
+			for avatar: PortCampaignPlayer in actors.values():
+				var jump := avatar == shot.source and bool(_rules & Rules.Modifier.ROCKET)
+				if avatar.health <= 0 or (not jump and not (_rules & Rules.Modifier.BLAST)):
+					continue
+				var center := avatar.arena_aim_point()
+				var falloff := 1.0 - center.distance_to(position) / radius
+				if falloff <= 0.0:
+					continue
+				var ray := PhysicsRayQueryParameters3D.create(position, center, 1)
+				if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+					avatar.arena_blast(position, falloff * (40.0 if jump else 28.0), jump)
 		_detonate.rpc(position, radius)
 
 
@@ -1054,9 +1134,12 @@ func _detonate(position: Vector3, radius: float) -> void:
 
 ## Enter the results phase and expose the final score and winner.
 @rpc("authority", "call_local", "reliable", 0)
-func _show_results(scores: Dictionary, winner: int, final_poses: Dictionary = {}, team_scores: Dictionary = {}) -> void:
+func _show_results(scores: Dictionary, winner: int, final_poses: Dictionary = {}, team_scores: Dictionary = {},
+		goals: Dictionary = {}) -> void:
 	if phase != Phase.PLAYING:
 		return
+	objectives.receive(goals)
+	_restore_rate()
 	_close_spectator_view()
 	phase = Phase.VICTORY
 	_victory_elapsed = 0.0
@@ -1091,6 +1174,8 @@ func _show_results(scores: Dictionary, winner: int, final_poses: Dictionary = {}
 
 
 func result_message() -> String:
+	if objectives != null and not objectives.outcome.is_empty():
+		return tr(objectives.outcome)
 	if _victory_was_team:
 		return tr(&"PORT_ARENA_TEAM_WINNER").format({"team": team_name(_victory_team)}) \
 			if _victory_team != 0 else tr(&"PORT_ARENA_TIE")
@@ -1169,8 +1254,13 @@ func _finish_victory(number: int) -> void:
 	_close_victory_view()
 	for id in _spectator_entries:
 		roster[id] = _spectator_entries[id].duplicate(true)
+		roster[id].erase("infected")
+		roster[id].erase("fallen_wave")
 	_spectator_entries.clear()
 	_spectator_scores.clear()
+	for id in roster.keys():
+		if roster[id].get("managed", false):
+			roster.erase(id)
 	phase = Phase.RESULTS
 	roster_changed.emit(roster)
 	phase_changed.emit(phase)
@@ -1219,6 +1309,8 @@ func _play_remote_jump(id: int, grunt: bool) -> void:
 
 ## Remove the player. Release owned nodes.
 func _remove_player(id: int) -> void:
+	if objectives != null:
+		objectives.remove(id)
 	roster.erase(id)
 	_bots.erase(id)
 	if actors.has(id):
@@ -1234,8 +1326,21 @@ func _remove_player(id: int) -> void:
 		_publish_roster()
 
 
+## Restore both simulation and mixer rates on victory, disconnect or scene teardown.
+func _restore_rate() -> void:
+	if not _slow_active:
+		return
+	_slow_active = false
+	_slow_sessions -= 1
+	if _slow_sessions == 0:
+		Engine.time_scale = _previous_rate.x
+		AudioServer.playback_speed_scale = _previous_rate.y
+		_previous_rate = Vector2.ZERO
+
+
 ## Release the previous round’s players, map and transient replication state.
 func _clear_world() -> void:
+	_restore_rate()
 	_close_victory_view()
 	_victory_elapsed = 0
 	if _spectator_local_left:
@@ -1244,13 +1349,15 @@ func _clear_world() -> void:
 		_close_spectator_view()
 	_equipment = null
 	if _map != null:
+		# A rematch can instantiate the same mesh before the previous frame has drawn.
+		preload("res://scripts/materials/material_lifetime.gd").retire(_map)
 		remove_child(_map)
-		_map.queue_free()
 		_map = null
 	for actor in actors.values():
 		remove_child(actor)
 		actor.queue_free()
 	actors.clear()
+	objectives = null
 	_bots.clear()
 	_spectator_entries.clear()
 	_spectator_scores.clear()
@@ -1303,6 +1410,7 @@ func _connection_closed() -> void:
 
 ## Release resources and restore state when the arena session leaves the scene tree.
 func _exit_tree() -> void:
+	_restore_rate()
 	if _peer != null:
 		_peer.close()
 	get_tree().set_multiplayer(null, get_path())

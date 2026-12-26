@@ -84,6 +84,8 @@ var _definitions: Array = []
 var _profile: Dictionary = {}
 var _ammo := PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 var _owned := 3
+## A round can restrict both local and replicated weapon selection.
+var arena_weapon := -1
 var _shooter: CollisionObject3D
 var _player_model: Node3D
 var _skeleton: Skeleton3D
@@ -534,6 +536,8 @@ func grant_weapon(weapon_id: int, amount: int = 0) -> bool:
 
 ## Mount an owned weapon and publish its new selection and ammunition count.
 func select_weapon(weapon_id: int) -> bool:
+	if arena_weapon >= 0 and weapon_id != arena_weapon:
+		return false
 	if weapon_id < 0 or weapon_id >= _definitions.size() or (_owned & (1 << weapon_id)) == 0:
 		return false
 	if weapon_id != selected_weapon and not _mount(weapon_id):

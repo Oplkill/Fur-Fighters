@@ -47,14 +47,14 @@ Changing the runtime table on the host controls actual authoritative health loss
 
 - Choose **Team Fluffmatch** in the network lobby's **Game mode** selector.
 - Choose **Red**, **Blue**, or **Auto** in **Team** before readying up. Auto prefers the smaller team. Players cannot change teams during an active round; the host can assign/reassign bots through the existing bot editor.
-- The selected skin remains underneath a private **70% team-color pass**. Alpha/culling are retained; changing to FFA restores the original material. Weapon models are not recolored. No replacement skin assets are generated.
-- Friendly fire, teammate freeze/status damage, teammate bot targets and teammate seeker locks are disabled. Self damage still applies.
+- The selected skin remains underneath a private **40% team-color pass**. Alpha/culling are retained; changing to FFA restores the original material. Weapon models are not recolored. No replacement skin assets are generated.
+- Friendly fire, teammate freeze/status damage, teammate bot targets and teammate seeker locks are disabled. Rocket jumping disables self damage and fall damage.
 - Enemy kills add one individual frag and one team frag. Suicide/environmental death subtracts one from the victim's team; a direct team-kill credit is penalized rather than awarded. Historical team totals survive disconnects/spectating.
 - The frag limit applies to the **team total**, not one participant. The HUD shows team totals and individual scores with team labels.
 - At completion, the camera orbits a representative of the winning team and shows **“Team Red/Blue wins”**. The same team result remains in the results lobby. Team ties show a draw. The existing five-second Attack lockout and fifteen-second automatic return are unchanged.
 - A host may select the next mode/preset between rounds without changing the previous match's cached result.
 
-All peers need **arena protocol 14**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
+All peers need **arena protocol 15**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
 
 ## Death camera and released rockets
 

@@ -20,19 +20,43 @@ godot --path . -- --no-mouse-capture --level homew_l1
 
 In the campaign, **F2** opens the debug menu. It includes invulnerability, unlimited ammo, weapon grants, bypasses for entry requirements, flight, faster dialogue, teleports, and completion of supported challenges. While flying, WASD moves relative to the camera, Space/E ascends, Ctrl/Q descends, and Shift increases speed.
 
+Choose **F2 → Travel to a level… → Film sets · free exploration** to walk around `homew_cs`, `homew_bs`, `newyk_cs`, `dam_cs`, `dino_cs` or `angkr_cs` with normal player controls. The game builds collision from the static meshes on entry and skips the camera tracks, dialogue and scripted actors. These local visits follow the normal F2 save rules. **Cinematics and credits** still plays the sequences.
+
 **F3** shows the map name, frame times, and coordinates during gameplay. Once first enabled, the overlay logs measurements once per second to `user://diagnostics/performance.jsonl`. Process memory usage is available on Linux.
+
+### Multiplayer
+
+Use **arena protocol 15** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+
+| Mode | Objective |
+| --- | --- |
+| Fluffmatch | Score one point per kill. Suicides cost one point. |
+| Team Fluffmatch | Choose Red, Blue or Auto. Team frags decide the winner. Friendly fire is off. |
+| Instagib | Use the beam gun with unlimited ammunition. One hit kills after spawn protection. |
+| Predator | Only the red Predator scores and kills in one hit. Kill the Predator to take the role. |
+| Capture the flag | Bring the enemy flag back while your flag is at home. A dead carrier returns the flag to its base. The capture limit decides the match. |
+| Zombies · Infection | One participant starts infected. Fallen survivors join the melee-only zombies. Survive until time runs out. A zero timer gives five minutes. Solo play adds an infected bot. |
+| Zombies · Survival | Clear the waves before the team falls or time runs out. Fallen allies return at the next wave. Set the wave count before hosting. Zero selects ten waves. Leave at least one slot free for zombies. |
+
+**Mutators** include explosion knockback, rocket jumps with immunity to self-damage and fall damage, air strafing with automatic jumps while holding Jump, and half-speed simulation with matching audio playback. Rocket jumps grant a launcher when the mode allows it. Instagib and infected players keep their locked weapons.
+
+In the character picker, choose a hero for abilities and collision, then select a hero skin, enemy or NPC for appearance. The same models are available in **Esc → Bots**. Characters without a dedicated movement or attack clip use their available idle pose.
+
+**Live and Let Fluff** (`final_d2`) loads at half scale. Characters, weapons and pickup radii retain their normal size. **You Only Fluff Twice** (`final_dm`) has five aquarium volumes shared by fish movement and water queries. Both changes use the existing map files.
 
 Arena players have one second of spawn protection and numeric HP/ammo indicators. **T** opens chat; the binding is editable in Controls. Messages are limited to 28 characters and 1.5 seconds between sends. The log auto-hides after five idle seconds, auto-scrolls to new messages, supports PageUp/PageDown, and can be resized by its lower-right corner in the ESC menu. Its size is saved in `settings.cfg`. Spectator messages carry a spectator label. Optional typing and backspace sounds are enabled by default in Settings. The mouse wheel adjusts third-person spectator follow distance while preserving camera collision.
 
 Arena start positions are randomly permuted each round instead of being assigned by lobby slot. Respawns, new bots, rebuilt bot models and spectator rejoining use host-selected random markers, preferring unoccupied points; clients receive the same choice.
 
-The lobby offers **Team Fluffmatch**, Red/Blue/Auto team selection and a default-checked **Weapon rebalance** option controlled by the host. Teams use a 70% color overlay without replacing the selected skin; bots and homing locks ignore teammates, friendly fire is off, and team frags determine the limit and winner. The new damage preset affects only arena PvP, not campaign/NPC damage. See [multiplayer balance and teams](docs/arena_weapon_balance.md) for the actual damage sources, full before/after table and editable runtime tuning.
+The host controls **Weapon rebalance**, enabled by default for arena PvP. The team color overlay uses 40% strength. Bots and homing locks ignore teammates. See [multiplayer balance and teams](docs/arena_weapon_balance.md) for the damage sources, comparison table and editable runtime tuning.
 
 Arena bots use host-only `NavigationAgent3D` path following and a small GDScript state machine. Adding the first bot automatically bakes a walking navmesh from the arena's static movement collision in the background; unchanged meshes are reused between rounds during the same game session. No AI plugins or manual baking are required. Bots seek useful equipment, remember recently seen opponents, choose weapons/distances, and recover from blocked movement using ordinary player input. Campaign AI is unchanged. See [arena bot notes](docs/arena_bots.md) for limitations, diagnostics and focused checks.
 
-Weapon effects include selectable full-glow/spark or previous soft bullet tracers, additive plasma/ice glows, rotating freeze and neutron shots, and expanding 3D rocket/grenade and neutron impact effects. Settings can also retain legacy pistol effects and optionally enable larger cosmetic blood droplets and explosive-death gibs; these preferences are local. Gibs use a baked textured head and varied red flesh pieces with beveled triangular/box, rounded and capsule shapes, bounce and a short impact sound. Loose pieces are 25% larger and brighter red. Selecting melee releases the previous armed pose instead of leaving an invisible gun in the hand. Frozen characters have an ice/frost presentation replicated to arena clients, and dead airborne bodies continue falling through intangible hurt volumes. Pickups restore the imported additive and alpha material modes. This requires matching **arena protocol 14** on every peer. See [weapon visual notes](docs/weapon_visuals.md) for details and focused checks.
+Weapon effects include selectable full-glow/spark or previous soft bullet tracers, additive plasma/ice glows, rotating freeze and neutron shots, and expanding 3D rocket/grenade and neutron impact effects. Settings can also retain legacy pistol effects and optionally enable larger cosmetic blood droplets and explosive-death gibs; these preferences are local. Gibs use a baked textured head and varied red flesh pieces with beveled triangular/box, rounded and capsule shapes, bounce and a short impact sound. Loose pieces are 25% larger and brighter red. Selecting melee releases the previous armed pose instead of leaving an invisible gun in the hand. Frozen characters have an ice/frost presentation replicated to arena clients, and dead airborne bodies continue falling through intangible hurt volumes. Pickups restore the imported additive and alpha material modes. See [weapon visual notes](docs/weapon_visuals.md) for details and focused checks.
 
 Health cans play the standard character's own pickup voice; Temple/Spacesuit models remain silent. Other players hear the host-approved voice spatially at the pickup position. Ammo and other pickups retain their existing audio. At match end, an orbiting third-person view shows the winner and nickname. Attack returns everyone to the results lobby after a five-second lockout; without input the host returns everyone automatically after fifteen seconds. The lobby retains the final scores and winner text.
+
+### Map behavior and editing
 
 Original `levels.txt` sky layers, fog colors, and rotation settings are loaded for campaign levels and multiplayer arenas. Projectile water contacts display sprites and rings for every weapon class, with a per-player rate limit, and supported wave shaders receive the same impulse on the host and clients. 
 
@@ -79,7 +103,7 @@ Character skins are available in the arena's 3D character picker. The list inclu
 
 For example, `roofus_ninja.png` adds a Roofus skin named Ninja. `roofus_ninja_hands.png` is an independent skin with its own list entry. Custom textures replace the standard model's materials while retaining its rig and animations. Skin choices are saved per character in `settings.cfg`, restored by standard character changers, and replicated by their stable IDs in multiplayer. The host's **ESC → Bots** menu provides the same character, skin, and 3D-preview choices for each bot. Players need the same addon files locally; an unavailable skin falls back to the default model on that peer.
 
-Leave a bot's name empty when adding/applying it to randomize its nickname, character and compatible skin, including installed addon skins. Random Add keeps the input empty for the next random bot; explicitly selecting a row loads its name for editing. Nicknames are read from **`user://bot_names.txt` beside `settings.cfg`**, with one name per line and `#` comments ignored. The bundled `assets/bot_names.txt` only seeds a missing user file; existing edits are never overwritten and changes are read on the next random selection. **Settings → Open config folder** reveals the folder and creates the initial names file if needed. The host chooses once and replicates the concrete identity to clients. Character/bot pickers use unshaded preview-only material copies so rotating a model does not darken its sides.
+Leave a bot's name empty to generate a nickname. With the default skin selected, the host also randomizes the character and outfit. Select a specific skin, enemy or NPC to keep that model with a random nickname. Random Add keeps the input empty for the next random bot; explicitly selecting a row loads its name for editing. Nicknames are read from **`user://bot_names.txt` beside `settings.cfg`**, with one name per line and `#` comments ignored. The bundled `assets/bot_names.txt` only seeds a missing user file; existing edits are never overwritten and changes are read on the next random selection. **Settings → Open config folder** reveals the folder and creates the initial names file if needed. The host chooses once and replicates the concrete identity to clients. Character/bot pickers use unshaded preview-only material copies so rotating a model does not darken its sides.
 
 ## Settings file
 

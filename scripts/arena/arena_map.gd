@@ -24,6 +24,22 @@ var _bullet_marks := BulletMarks.new()
 var _surface_wave_time := 0.0
 var bot_navigation: BotNavigation
 var _surface_frames := SurfaceFrames.new()
+var _scaled := false
+
+
+## Scale the arena layers before collision, water and navigation are registered.
+## Spawn bases, weapon models, pickup radii and avatars keep their normal size.
+func _enter_tree() -> void:
+	if arena_key != &"final_d2" or _scaled:
+		return
+	_scaled = true
+	for path in ["Geometry", "GeometryParts", "Collision", "ArenaLogic", "Water"]:
+		var layer := get_node(path) as Node3D
+		layer.transform = layer.transform.scaled(Vector3.ONE * 0.5)
+	for spawn in spawns:
+		spawn.position *= 0.5
+	for pickup: Node3D in $ArenaEquipment/Equipment.get_children():
+		pickup.position *= 0.5
 
 
 ## Called exclusively by the host when it spawns its first bot, never by campaign or clients.
@@ -40,6 +56,8 @@ func ensure_bot_navigation() -> BotNavigation:
 func _ready() -> void:
 	LevelSky.bind(self, arena_key)
 	if logic != null:
+		if arena_key == &"final_dm":
+			_fill_aquariums()
 		logic.bind(arena_key, $Geometry)
 		_bind_launch_volumes()
 	_surface_frames.bind(arena_key, self)
@@ -49,6 +67,42 @@ func _ready() -> void:
 			_waters.push_front(water)
 			water.bind_vertex_waves(water.source_flags)
 	set_physics_process(not _waters.is_empty() or not _surface_frames._bindings.is_empty())
+
+
+## The gallery has two end tanks, two high wings and a deep central window.
+## Share each tank's inner glass bounds between swimming, fish and presentation.
+func _fill_aquariums() -> void:
+	var extra := {
+		&"apos_0048": AABB(Vector3(45.65, 36.05, -30.8), Vector3(11.28, 23.7, 30.6)),
+		&"apos_0049": AABB(Vector3(45.65, 52.0, -69.95), Vector3(10.9, 7.75, 39.15)),
+		&"apos_0050": AABB(Vector3(45.65, 52.0, -0.2), Vector3(10.4, 7.75, 39.25)),
+	}
+	var tint := StandardMaterial3D.new()
+	tint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	tint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	tint.albedo_color = Color(0.08, 0.65, 0.8, 0.25)
+	tint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for shoal in logic.get_node("FishShoals").get_children():
+		if extra.has(shoal.source_id):
+			shoal.aquarium_bounds = extra[shoal.source_id]
+		var bounds: AABB = shoal.aquarium_bounds
+		if not bounds.has_volume():
+			continue
+		var water := PortWaterArea.new()
+		water.source_id = shoal.source_id
+		water.position = bounds.position + Vector3.UP * bounds.size.y
+		water.footprint = Vector2(bounds.size.x, bounds.size.z)
+		water.bottom_y = bounds.position.y
+		add_child(water)
+		_waters.append(water)
+		var volume := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = bounds.size
+		volume.mesh = box
+		volume.material_override = tint
+		volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		volume.position = bounds.get_center() - water.position
+		water.add_child(volume)
 
 
 ## Resolve the requested spawn index to an authored transform.

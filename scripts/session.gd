@@ -22,6 +22,7 @@ const ArenaPreview := preload("res://scripts/arena/arena_preview.gd")
 const LEVEL_DIRECTORY := "res://scenes/levels/"
 const ARENA_DIRECTORY := "res://scenes/arenas/"
 const CINEMATIC_DIRECTORY := "res://scenes/cinematics/"
+const FilmSet := preload("res://scripts/arena/film_set.gd")
 const DEATH_RECOVERY_SECONDS := 3.0
 const DEATH_ORBIT_SPEED := 1.5
 
@@ -308,6 +309,8 @@ func _requested_level() -> StringName:
 
 ## Report whether the saved level is arena condition is satisfied.
 static func saved_level_is_arena(key: StringName) -> bool:
+	if FilmSet.ENTRIES.has(key):
+		return true
 	return String(key).is_valid_identifier() and ResourceLoader.exists(
 		"%s%s.tscn" % [ARENA_DIRECTORY, key], "PackedScene")
 
@@ -321,12 +324,18 @@ func load_level(key: StringName, from_checkpoint := false, restore_saved_pose :=
 	preview_arena = preview_arena or (from_checkpoint and current_level is ArenaPreview)
 	var directory := ARENA_DIRECTORY if preview_arena else LEVEL_DIRECTORY
 	var path := "%s%s.tscn" % [directory, key]
-	if not ResourceLoader.exists(path):
+	var instance: Node
+	if FilmSet.ENTRIES.has(key):
+		preview_arena = true
+		instance = FilmSet.create(key)
+	else:
+		if not ResourceLoader.exists(path):
+			return false
+		var packed := load(path) as PackedScene
+		if packed != null:
+			instance = packed.instantiate()
+	if instance == null:
 		return false
-	var packed := load(path) as PackedScene
-	if packed == null:
-		return false
-	var instance := packed.instantiate()
 	if preview_arena:
 		var arena := instance as PortArenaMap
 		if arena == null or arena.spawns.is_empty() or arena.arena_key != key:
@@ -1281,6 +1290,10 @@ func _debug_destinations() -> Array:
 		entries.append([tr(groups[directory]), null, false])
 		for destination in destinations:
 			entries.append(["%s  ·  %s" % [destination.title, destination.key], destination, true])
+	entries.append([tr(&"PORT_DEBUG_FILM_SETS"), null, false])
+	for key in FilmSet.ENTRIES:
+		var title: String = levels.get(key, {}).get("settings", {}).get("title", key)
+		entries.append(["%s  ·  %s" % [title, key], {"key": key, "directory": CINEMATIC_DIRECTORY, "explore": true}, true])
 	return entries
 
 
@@ -1290,7 +1303,7 @@ func _choose_debug(action: Variant) -> void:
 		_debug_page = DebugPage.ACTIONS
 	elif _debug_page == DebugPage.LEVELS:
 		if action is Dictionary:
-			_debug_travel(action.key, action.directory)
+			_debug_travel(action.key, action.directory, action.get("explore", false))
 		return
 	elif _debug_page == DebugPage.CHANGERS:
 		if action is PortCharacterChanger and player.debug_can_move() and progress.pending.is_empty():
@@ -1331,12 +1344,12 @@ func _choose_debug(action: Variant) -> void:
 
 ## Resolve and open a selected debug destination, applying the campaign save rules for that scene
 ## type.
-func _debug_travel(key: StringName, directory: String) -> void:
+func _debug_travel(key: StringName, directory: String, explore := false) -> void:
 	if not String(key).is_valid_identifier() or not ResourceLoader.exists("%s%s.tscn" % [directory, key], "PackedScene"):
 		_refresh_debug(tr(&"PORT_MISSING_LEVEL"))
 		return
 	_snapshot_player()
-	if directory == CINEMATIC_DIRECTORY:
+	if directory == CINEMATIC_DIRECTORY and not explore:
 		if progress.pending.is_empty() and is_instance_valid(current_level):
 			_live_preview_level = current_level.level_key
 			progress.pending.append({"section": &"level", "key": current_level.level_key,

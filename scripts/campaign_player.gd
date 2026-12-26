@@ -89,6 +89,12 @@ var character_index := PortCharacterProfile.Character.ROOFUS
 var character_variant := PortCharacterProfile.ModelVariant.STANDARD
 var arena_team := 0
 var arena_rebalance := false
+const MatchRules := preload("res://scripts/arena/match_rules.gd")
+## Host simulation flags. Campaign players keep the neutral defaults.
+var arena_rules := 0
+var arena_predator := false
+var arena_infected := false
+var _blast_push := Vector3.ZERO
 var _defeat_focus := Vector3.ZERO
 var character_skins: Dictionary = {}
 var space_character_voice := false
@@ -312,6 +318,7 @@ func enter(start: Transform3D) -> void:
 	_terrain_damage_clock = 0.0
 	_terrain_damage_material = 0
 	_zone_gravity_scale = 1.0
+	_blast_push = Vector3.ZERO
 	# Arena respawns reuse the map's water and fan callbacks.
 	_swim = PortSwimState.new()
 	_current_push = Vector3.ZERO
@@ -830,6 +837,8 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	var attacker := packet.source_actor as PortCampaignPlayer
 	if packet.amount > 0 and attacker != self and is_teammate(attacker):
 		return
+	if attacker == self and arena_rules & MatchRules.Modifier.ROCKET and packet.amount > 0:
+		return
 	if packet.amount < 0:
 		health = mini(200, health - packet.amount)
 		return
@@ -842,10 +851,12 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	if not on_hazard and _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
+	var lethal := attacker != null and attacker != self and packet.amount > 0 and (
+		MatchRules.mode(arena_rules) == MatchRules.Mode.INSTAGIB or attacker.arena_predator)
 	if arena_rebalance and attacker != null and attacker.arena_rebalance:
 		amount_before_shield = preload("res://scripts/arena/weapon_balance.gd").damage(packet, attacker)
 	var abilities := _profile.combat_abilities if _profile != null else null
-	if abilities != null:
+	if abilities != null and not lethal:
 		var source := packet.source_actor
 		var enemy_attack := packet.enemy_attack or (is_instance_valid(source) and source != self \
 			and (source.is_in_group(&"prototype_enemy") or source is PortCampaignPlayer))
@@ -860,10 +871,10 @@ func receive_damage(packet: PortDamagePacket) -> void:
 			_bullet_damage_remainder = maxf(0.0, scaled - amount_before_shield)
 			if amount_before_shield == 0:
 				return
-	var damage := powerups.absorb(amount_before_shield)
+	var damage := health if lethal else powerups.absorb(amount_before_shield)
 	if damage < 0:
 		return
-	if packet.category == 0x11:
+	if packet.category == 0x11 and not lethal:
 		_frozen_units = float(damage)
 		if _animation != null and _frozen_units > 0.0:
 			_animation.pause()
@@ -998,6 +1009,11 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_animation = players[0] as AnimationPlayer if not players.is_empty() else null
 	_current_clip = &""
 	_update_animation()
+	if String(skin).begins_with("cast:"):
+		var entry := PortAddons.skin_entry(character_index, skin)
+		if entry.get("kind") == "cast":
+			var costume := preload("res://scripts/arena/cast_body.gd").new()
+			costume.bind(self, _model, combat._mounted, entry)
 	powerups.bind_model(presentation, _model, character_index, profile.radius)
 	return true
 
@@ -1176,7 +1192,13 @@ func _physics_process(delta: float) -> void:
 	var swimming := not _guide and not changing and not _authored_guidance and (depth >= 0.0 or _swim.active() or _swim.wet)
 	var manual_motion := not _guide and not changing and not authored_control and _frozen_units <= 0.0 and not _local_transfer_hidden
 	if manual_motion and not swimming:
-		movement = _advance_traction(movement, units)
+		if arena_rules & MatchRules.Modifier.QUAKE:
+			jump_pressed = jump_pressed or (jump_down and is_on_floor())
+			_dry_velocity = MatchRules.accelerate(_dry_velocity, movement,
+				is_on_floor() and not jump_pressed, delta, speed)
+			movement = _dry_velocity
+		else:
+			movement = _advance_traction(movement, units)
 	else:
 		_reset_traction()
 	velocity.x = movement.x
@@ -1246,6 +1268,10 @@ func _physics_process(delta: float) -> void:
 	var wind := _authored_wind * TIME_UNITS_PER_SECOND
 	velocity += wind
 	velocity.y += sweep_correction
+	if not _blast_push.is_zero_approx():
+		velocity += _blast_push
+		_blast_push.y = 0.0
+		_blast_push = _blast_push.move_toward(Vector3.ZERO, delta * 28.0)
 	var requested_velocity := velocity
 	var was_airborne := not is_on_floor()
 	# A swimmer should slide along submerged slopes without snapping to them.
@@ -1589,8 +1615,18 @@ func _reset_air_motion() -> void:
 	_wall_push = Vector3.ZERO
 
 
+## Add one radial impulse per detonation, even when self damage is disabled.
+func arena_blast(origin: Vector3, strength: float, self_jump: bool) -> void:
+	var away := (arena_aim_point() - origin).normalized()
+	if self_jump:
+		away.y = maxf(away.y, 0.8)
+	_blast_push = (_blast_push + away.normalized() * strength).limit_length(42.0)
+
+
 ## Apply the landing damage. Update amount, category, and position.
 func _apply_landing_damage(before_y: float) -> void:
+	if arena_rules & MatchRules.Modifier.ROCKET:
+		return
 	if _profile == null or before_y >= 0.0:
 		return
 	var threshold := sqrt(2.0 * gravity * _profile.fall_damage_start_height)
