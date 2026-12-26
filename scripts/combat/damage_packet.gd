@@ -3,7 +3,7 @@ extends RefCounted
 ## Authored message 5 payload. A receiver interprets the category for its family.
 
 ## Supported categories used by the damage packet.
-enum Kind { AUTHORED, BULLET, EXPLOSION }
+enum Kind { AUTHORED, BULLET, EXPLOSION, TERRAIN }
 
 var source_actor: Node3D
 var receiver: Node

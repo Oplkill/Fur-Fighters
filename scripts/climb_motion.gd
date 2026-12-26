@@ -2,6 +2,8 @@ extends RefCounted
 ## Material-driven climbing and ledge motion in source world units.
 
 const MOVEMENT_LAYER := 1
+## Measured above the liquid surface, independent of each swimmer's immersion depth.
+const MAX_BANK_HEIGHT := 2.0
 
 var normal := Vector3.ZERO
 var attached := false
@@ -9,7 +11,7 @@ var lockout := false
 var side := 0
 var ledge_units := 0.0
 var _ledge_origin := Vector3.ZERO
-var _ledge_direction := Vector3.ZERO
+var _ledge_travel := Vector3.ZERO
 var _ledge_rise := 0.0
 
 
@@ -19,8 +21,9 @@ func step(body: CharacterBody3D, profile: PortCharacterProfile, heading: Vector3
 	if ledge_units > 0.0:
 		ledge_units = maxf(0.0, ledge_units - units)
 		var target := _ledge_origin + Vector3.UP * _ledge_rise * minf((32.0 - ledge_units) / 16.0, 1.0)
-		target += _ledge_direction * clampf((16.0 - ledge_units) / 8.0, 0.0, 2.0)
-		body.move_and_collide((target - body.global_position).limit_length(0.125 * units))
+		target += _ledge_travel * clampf((16.0 - ledge_units) / 16.0, 0.0, 1.0)
+		var speed := maxf(2.0, maxf(_ledge_rise, _ledge_travel.length())) / 16.0
+		body.move_and_collide((target - body.global_position).limit_length(speed * units))
 		body.velocity = Vector3.ZERO
 		attached = ledge_units > 0.0
 		return true
@@ -71,7 +74,49 @@ func reset() -> void:
 func rebase(transfer: Transform3D) -> void:
 	normal = (transfer.basis * normal).normalized()
 	_ledge_origin = transfer * _ledge_origin
-	_ledge_direction = (transfer.basis * _ledge_direction).normalized()
+	_ledge_travel = transfer.basis * _ledge_travel
+
+
+## Start a two-stage pull-up from surface swimming. Sample the bank on both
+## sides of the landing footprint, then sweep the live body up and forward.
+func try_bank(body: CharacterBody3D, profile: PortCharacterProfile, heading: Vector3,
+		depth: float) -> bool:
+	if depth < 0.0 or depth > 0.4 or lockout:
+		return false
+	var surface := body.global_position + Vector3.UP * (profile.water_probe_height + depth)
+	var start := surface + Vector3.DOWN * 0.25
+	# A diagonal approach casts farther along the wall. Measure reach along
+	# its normal so swimming across a corner cannot pull the body sideways.
+	var reach := profile.radius + 0.35
+	var hit := trace(body, start, start + heading * (2.0 * reach))
+	if hit.is_empty() or not hit.collider is StaticBody3D or absf(hit.normal.y) > 0.6:
+		return false
+	var inward := -Vector3(hit.normal).slide(Vector3.UP).normalized()
+	var gap := (Vector3(hit.position) - start).dot(inward)
+	if inward.dot(heading) < 0.5 or gap > reach:
+		return false
+	var edge := surface + inward * gap
+	var top := surface.y
+	for distance: float in [0.1, profile.radius * 0.75]:
+		var point := edge + inward * distance
+		var floor_hit := trace(body, point + Vector3.UP * MAX_BANK_HEIGHT, point + Vector3.DOWN * 0.25)
+		if floor_hit.is_empty() or not floor_hit.collider is StaticBody3D \
+				or floor_hit.normal.y < cos(body.floor_max_angle):
+			return false
+		top = maxf(top, floor_hit.position.y)
+	var pose := body.global_transform
+	var rise := Vector3.UP * (top - pose.origin.y + 0.05)
+	var travel := inward * (gap + profile.radius * 0.75)
+	if body.test_move(pose, rise, null, body.safe_margin) \
+			or body.test_move(pose.translated(rise), travel, null, body.safe_margin):
+		return false
+	normal = -inward
+	attached = true
+	ledge_units = 32.0
+	_ledge_origin = pose.origin
+	_ledge_rise = rise.y
+	_ledge_travel = travel
+	return true
 
 
 ## Find the ledge.
@@ -85,7 +130,7 @@ func _find_ledge(body: CharacterBody3D, profile: PortCharacterProfile, direction
 		return
 	ledge_units = 32.0
 	_ledge_origin = body.global_position
-	_ledge_direction = direction
+	_ledge_travel = direction * 2.0
 	_ledge_rise = 2.0 - (upper.y - Vector3(landing.position).y)
 
 

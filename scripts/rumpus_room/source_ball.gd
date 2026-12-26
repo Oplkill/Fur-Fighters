@@ -40,6 +40,21 @@ func bind(actor: PortPlacement, water := Callable()) -> bool:
 	return true
 
 
+## Fit the Village's football and cue ball to their authored diameters.
+## Keep the mesh proportions and the rigid body's orthonormal transform intact.
+func fit_model_to_sphere() -> void:
+	var model := $Model as Node3D
+	var sphere := $Sphere.shape as SphereShape3D
+	var bounds := AABB()
+	var to_body := global_transform.affine_inverse()
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var box := to_body * part.global_transform * part.get_aabb()
+		bounds = bounds.merge(box) if bounds.has_surface() else box
+	var diameter := bounds.get_longest_axis_size()
+	if diameter > 0.0:
+		model.scale *= 2.0 * sphere.radius / diameter
+
+
 ## Route an incoming message to the source ball.
 func receive(message: int, argument: int) -> void:
 	if message == 6:

@@ -263,6 +263,8 @@ func bind_player(player: PortCampaignPlayer, collected := PackedStringArray(), l
 			var valid := true
 			if body is SourceBall:
 				valid = body.bind(_world._placements.get(body.placement_id), water_depth)
+				if valid and level_key == &"homew_hb":
+					body.fit_model_to_sphere()
 			elif body is LooseBody:
 				valid = body.bind(_world._placements.get(body.placement_id))
 			else:

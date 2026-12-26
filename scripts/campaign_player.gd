@@ -308,7 +308,8 @@ func enter(start: Transform3D) -> void:
 	_terrain_damage_clock = 0.0
 	_terrain_damage_material = 0
 	_zone_gravity_scale = 1.0
-	_dry_currents = false
+	# Arena respawns reuse the map's water and fan callbacks.
+	_swim = PortSwimState.new()
 	_current_push = Vector3.ZERO
 	_quest_units = 0.0
 	_frozen_units = 0.0
@@ -826,7 +827,10 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	if debug_invulnerable:
 		return
 	var protection_units := 64.0 if campaign_spawn_protection else SPAWN_PROTECTION_UNITS
-	if _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
+	# Direct lava contact in campaign must hurt even on a brief crossing
+	# during the initial combat grace period. Preserve arena spawn protection.
+	var on_hazard := campaign_spawn_protection and packet.kind == PortDamagePacket.Kind.TERRAIN
+	if not on_hazard and _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
 	var abilities := _profile.combat_abilities if _profile != null else null
@@ -1148,6 +1152,10 @@ func _physics_process(delta: float) -> void:
 	var previous_root := global_position + Vector3.UP * 0.5
 	if not jump_down:
 		_climb.lockout = false
+	if manual_motion and _profile != null and _swim.active() and not _swim.submerged() \
+			and not jump_pressed and _drive.y > 0.5 and _climb.try_bank(self, _profile, horizontal_forward, depth):
+		_swim = PortSwimState.new()
+		swimming = false
 	var detached := _climb.attached and _climb.ledge_units == 0.0 and jump_pressed and manual_motion
 	if detached:
 		_climb.reset()
@@ -1282,6 +1290,7 @@ func _physics_process(delta: float) -> void:
 		_terrain_damage_material = 0
 		if damage_material != 0:
 			var terrain_hit := PortDamagePacket.new()
+			terrain_hit.kind = PortDamagePacket.Kind.TERRAIN
 			terrain_hit.amount = 9999 if damage_material == 7 else 1
 			terrain_hit.category = 9
 			terrain_hit.position = global_position + Vector3.UP * 0.5

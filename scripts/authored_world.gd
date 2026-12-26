@@ -39,6 +39,7 @@ class ContactState:
 	var enabled := true
 	var state := ContactPhase.OUTSIDE
 	var toggled := false
+	var checked_character := -1
 
 var _ordered: Array[PortPlacement] = []
 var _moving_sections: Array[PortSectionMotion] = []
@@ -153,6 +154,11 @@ func _init(key: StringName, placements: Node, tracks: Array[PortScriptTrack],
 			section.bind_scripts(tracks, _submit)
 			if section.motion == PortSectionMotion.Motion.BUTTON and not placement.parent_id.is_empty():
 				section.bind_messages(_route_button.bind(placement.parent_id))
+				# The arena switch sends messages to a remote door. Its travel
+				# stays relative to its wall even while that door slides open.
+				if _arena:
+					section.world_space_button = true
+					section.follow_parent_id = &""
 			_machinery[section.placement_id] = section
 			_moving_sections.append(section)
 	_moving_sections.reverse()
@@ -529,6 +535,12 @@ func _contact(actor: PortPlacement, position: Vector3, arena_roots: PackedVector
 				break
 	else:
 		inside = _contains(actor, position)
+	# The Village lava relay selects the damage track by character. A switch
+	# inside the same volume must reevaluate it without repeating other events.
+	if inside and _level_key == &"homew_hb" and actor.source_id == &"apos_0260" and _player != null:
+		if contact.checked_character != _player.character_index:
+			contact.checked_character = _player.character_index
+			contact.state = ContactPhase.OUTSIDE
 	if inside and contact.state == ContactPhase.OUTSIDE and not actor.parent_id.is_empty() and not (flags & 0xc0):
 		var message := 7 if flags & 2 else 6
 		if flags & 8:

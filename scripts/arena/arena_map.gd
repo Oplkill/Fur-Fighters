@@ -18,6 +18,7 @@ const SurfaceFrames := preload("res://scripts/materials/surface_frame_player.gd"
 
 @onready var logic := get_node_or_null("ArenaLogic") as ArenaLogic
 var _waters: Array[PortWaterArea] = []
+var _launch_volumes: Array[PortCurrentVolume] = []
 var _footprints: Dictionary[int, WetFootprints] = {}
 var _bullet_marks := BulletMarks.new()
 var _surface_wave_time := 0.0
@@ -40,6 +41,7 @@ func _ready() -> void:
 	LevelSky.bind(self, arena_key)
 	if logic != null:
 		logic.bind(arena_key, $Geometry)
+		_bind_launch_volumes()
 	_surface_frames.bind(arena_key, self)
 	var water_layer := get_node_or_null("Water")
 	if water_layer != null:
@@ -66,11 +68,37 @@ func bind_player_water(player: PortCampaignPlayer) -> void:
 	set_physics_process(true)
 	if player.combat != null:
 		player.combat.set_surface_marks(_bullet_marks)
+	if not _launch_volumes.is_empty():
+		player.bind_water(water_depth, _launch_acceleration, true)
+	elif not _waters.is_empty():
+		player.bind_water(water_depth, Callable())
 	if _waters.is_empty():
 		return
-	player.bind_water(water_depth, Callable())
 	if player.combat != null:
 		player.combat.set_projectile_water_provider(water_depth, water_crossing)
+
+
+## The five fan jets in final_dm use oriented force boxes, independent of water.
+## Keep the box under its marker so editor changes also move the launch zone.
+func _bind_launch_volumes() -> void:
+	for marker: PortPlacement in logic._world._placements.values():
+		if marker.actor_type != 0x8a97 or marker.flags != 5:
+			continue
+		var jet := PortCurrentVolume.new()
+		var params := marker.parameters
+		jet.source_id = marker.source_id
+		jet.footprint = Vector3(params[0], params[1], params[2]) / 128.0
+		jet.strength = params[3] / 128.0 * 0.06
+		marker.add_child(jet)
+		_launch_volumes.append(jet)
+
+
+## Apply the fan force to each avatar only while its bounds overlap a jet.
+func _launch_acceleration(point: Vector3, bounds_height: float) -> Vector3:
+	var acceleration := Vector3.ZERO
+	for jet in _launch_volumes:
+		acceleration += jet.acceleration_at(point, bounds_height)
+	return acceleration
 
 
 ## Return the largest positive depth reported by the arena water volumes at the point.
