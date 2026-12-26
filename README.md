@@ -26,7 +26,9 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 ### Multiplayer
 
-Use **arena protocol 17** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+Use **arena protocol 18** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+
+**Allow joining a match in progress** is enabled by default. The host can change it in room setup or the live pause menu; the choice is saved. Late joiners receive current actor poses, lives, health/inventory, scores, remaining time, pickup availability and objective/machinery state without restarting existing players. Full rooms and the victory scene still reject new arrivals.
 
 | Mode | Objective |
 | --- | --- |

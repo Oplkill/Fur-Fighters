@@ -413,7 +413,8 @@ func arena_aim_point() -> Vector3:
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
 		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed,
-		combat.instagib_reload if combat != null else 0.0, arena_life]
+		combat.instagib_reload if combat != null else 0.0, arena_life,
+		combat.melee_pose() if combat != null else []]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
@@ -441,6 +442,8 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	var was_frozen := _frozen_units > 0.0
 	_frozen_units = maxf(0.0, float(pose[7])) if pose.size() > 7 and health > 0 else 0.0
 	_sync_frozen_visual()
+	if combat != null:
+		combat.apply_melee_pose(pose[11] if pose.size() > 11 else [], health > 0 and _frozen_units <= 0.0)
 	if not local or health <= 0:
 		_yaw = float(pose[2])
 		_pitch = float(pose[3])
@@ -453,13 +456,14 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		]
 	presentation.position.y = 1.5 if submerged else 0.0
 	presentation.rotation.x = -_pitch if submerged else 0.0
-	if _animation != null and clip != _current_clip and _animation.has_animation(clip):
+	var melee_animation := combat != null and combat.owns_melee_animation()
+	if _animation != null and not melee_animation and clip != _current_clip and _animation.has_animation(clip):
 		_current_clip = clip
 		_animation.play(clip, 0.08, Animations.movement_rate(character_index, clip, _profile.run_animation_rate))
 	if _animation != null:
 		if _frozen_units > 0.0:
 			_animation.pause()
-		elif was_frozen:
+		elif was_frozen and not melee_animation:
 			_animation.play()
 	if local:
 		_update_view(delta * TIME_UNITS_PER_SECOND)
@@ -474,7 +478,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		var origin := view.global_position if local else global_position + Vector3.UP * eye_height
 		var direction := -view.global_basis.z if local else Vector3.FORWARD.rotated(
 			Vector3.RIGHT, _pitch).rotated(Vector3.UP, _yaw)
-		combat.step(delta, false, origin, direction, false, first_person, aim)
+		combat.step(delta, false, origin, direction, false, first_person, aim, false, true)
 
 
 ## Specialized full-body clips keep ownership; only ordinary movement receives the ready arm.

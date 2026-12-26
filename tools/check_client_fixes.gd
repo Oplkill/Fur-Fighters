@@ -246,13 +246,16 @@ func _external(hosting: bool) -> void:
 	if hosting:
 		_expect(arena.host(&"homew_dm", 39877, "Host", 0, 0, 0, "127.0.0.1",
 			PortArenaSession.EquipmentRule.TEAM, &"", 1) == OK, "External host failed.")
+		if "--join-running" in OS.get_cmdline_user_args():
+			arena.request_start()
 		await _until(func() -> bool: return arena.roster.size() == 2, "External client missing.", 1800)
-		await _until(func() -> bool:
-			for entry in arena.roster.values():
-				if not entry.ready:
-					return false
-			return true, "External client not ready.", 1800)
-		arena.request_start()
+		if arena.phase == PortArenaSession.Phase.LOBBY:
+			await _until(func() -> bool:
+				for entry in arena.roster.values():
+					if not entry.ready:
+						return false
+				return true, "External client not ready.", 1800)
+			arena.request_start()
 		var ids: Array[int] = []
 		for index in 14:
 			ids.append(arena.add_bot("Bot %d" % index, index % 6, 1, &"", index % 2 + 1))
@@ -300,6 +303,9 @@ func _external(hosting: bool) -> void:
 		arena.set_ready(true)
 		for step in 3600:
 			seen[0] = maxi(seen[0], arena.actors.size())
+			if arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(arena.local_player) and not arena.is_spectator():
+				_expect(arena.get_viewport().get_camera_3d() == arena.local_player.view,
+					"A live participant stole the standalone client's camera.")
 			if is_instance_valid(arena.local_player) and arena.local_player._was_gibbed:
 				seen[1] = true
 				_expect(arena.local_player.health == 0 and not arena.local_player.presentation.visible,

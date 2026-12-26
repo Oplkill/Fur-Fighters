@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 17
+const PROTOCOL := 18
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
 const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
@@ -56,6 +56,7 @@ var _character: int
 var _seconds := 600
 var _score_limit := 10
 var _rules := 0
+var allow_join_in_progress := true
 var objectives: Objectives
 # Time and audio are shared by all local viewports, including split test sessions.
 static var _previous_rate := Vector2.ZERO
@@ -118,7 +119,7 @@ func _ready() -> void:
 
 ## Create an ENet host, register the local player and publish the initial lobby configuration.
 func host(key: StringName, port: int, player_name: String, character: int, seconds: int, limit: int,
-		bind_address := "*", rules := 0, skin := &"", team := 0) -> Error:
+		bind_address := "*", rules := 0, skin := &"", team := 0, allow_live_join := true) -> Error:
 	if _peer != null or not _map_available(key) or not _usable_port(port) or character not in range(6):
 		return ERR_INVALID_PARAMETER
 	var peer := ENetMultiplayerPeer.new()
@@ -132,6 +133,7 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 	_seconds = clampi(seconds, 0, 3600)
 	_score_limit = clampi(limit, 0, 100)
 	_rules = Rules.encode(Rules.mode(rules), rules)
+	allow_join_in_progress = allow_live_join
 	_next_bot_id = -1
 	roster[1] = {"name": _name(player_name), "character": character, "slot": 0, "ready": true,
 		"skin": PortAddons.skin_entry(character, skin).id, "team": _resolve_team(team)}
@@ -201,6 +203,14 @@ func set_team(team: int) -> void:
 		_change_team(1, team)
 	else:
 		_request_team.rpc_id(1, team)
+
+
+## Admission policy is host-owned and can be changed without restarting a round.
+func set_allow_join_in_progress(enabled: bool) -> void:
+	if not is_host() or enabled == allow_join_in_progress:
+		return
+	allow_join_in_progress = enabled
+	_publish_roster()
 
 
 @rpc("any_peer", "call_remote", "reliable", 0)
@@ -509,20 +519,44 @@ func _join_request(version: int, player_name: String, character: int, skin: Stri
 	if not is_host():
 		return
 	var sender := _api.get_remote_sender_id()
-	if roster.has(sender):
+	if roster.has(sender) or _spectator_entries.has(sender):
 		return
-	if version != PROTOCOL or phase not in [Phase.LOBBY, Phase.RESULTS] or roster.size() >= MAX_PLAYERS or character not in range(6) or team not in range(3):
+	var live := phase == Phase.PLAYING and allow_join_in_progress and _round != null and not _round.finished
+	if version != PROTOCOL or (phase not in [Phase.LOBBY, Phase.RESULTS] and not live) \
+			or roster.size() + _spectator_entries.size() >= MAX_PLAYERS or character not in range(6) or team not in range(3):
 		_peer.disconnect_peer(sender)
 		return
 	var slots := PackedInt32Array()
-	for participant in roster.values():
+	for participant in roster.values() + _spectator_entries.values():
 		slots.append(int(participant.slot))
 	var slot := 0
 	while slot in slots:
 		slot += 1
-	roster[sender] = {"name": _name(player_name), "character": character, "slot": slot, "ready": false,
+	roster[sender] = {"name": _name(player_name), "character": character, "slot": slot, "ready": live,
 		"skin": PortAddons.skin_entry(character, skin).id, "team": _resolve_team(team)}
+	if live:
+		roster[sender].spawn = _random_spawn_index(sender, int(roster[sender].team))
+		if not _spawn(sender):
+			roster.erase(sender)
+			_peer.disconnect_peer(sender)
+			return
+		_round.add_peer(sender, int(roster[sender].team))
+		_participant_added.rpc(sender, roster[sender])
 	_publish_roster()
+	if live:
+		# Only the newcomer constructs a world. Existing participants keep their
+		# actors, scores, cameras, clocks and ongoing combat.
+		var participants := roster.duplicate(true)
+		var poses := {}
+		for id in actors:
+			participants[id].life = actors[id].arena_life
+			poses[id] = actors[id].read_arena_pose()
+		var state := {"poses": poses, "time_left": _round.time_left,
+			"scores": _round.scores, "team_scores": _round.team_scores,
+			"objectives": objectives.snapshot(), "spectators": _spectator_entries,
+			"sections": _map.logic.snapshot() if _map.logic != null else {},
+			"equipment": _equipment.active_state() if _equipment != null else {}}
+		_begin_round.rpc_id(sender, _round_number, _arena_key, participants, _seconds, _score_limit, _rules, 0, state)
 
 
 ## Apply a readiness request to the peer that sent it.
@@ -543,15 +577,26 @@ func _change_ready(peer_id: int, value: bool) -> void:
 func _publish_roster() -> void:
 	roster_changed.emit(roster)
 	if not _api.get_peers().is_empty():
-		_receive_roster.rpc(roster, _rules)
+		_receive_roster.rpc(roster, _rules, allow_join_in_progress)
 
 
 ## Replace the client roster with the authoritative copy from the host.
 @rpc("authority", "call_remote", "reliable", 0)
-func _receive_roster(value: Dictionary, rules: int) -> void:
+func _receive_roster(value: Dictionary, rules: int, allow_live_join: bool) -> void:
 	_rules = Rules.encode(Rules.mode(rules), rules)
+	allow_join_in_progress = allow_live_join
 	roster.assign(value)
 	roster_changed.emit(roster)
+
+
+@rpc("authority", "call_remote", "reliable", 0)
+func _participant_added(id: int, entry: Dictionary) -> void:
+	if is_host() or phase != Phase.PLAYING or id <= 1 or actors.has(id):
+		return
+	roster[id] = entry.duplicate(true)
+	if _spawn(id):
+		_round.add_peer(id, int(entry.get("team", 0)))
+		roster_changed.emit(roster)
 
 
 ## Create a client-side replica for a bot added after the round began.
@@ -612,12 +657,13 @@ func _bot_removed(id: int) -> void:
 ## Initialize the next round from the supplied participants and rules.
 @rpc("authority", "call_local", "reliable", 0)
 func _begin_round(number: int, key: StringName, participants: Dictionary, seconds: int, limit: int, rules: int,
-		spawn_seed: int) -> void:
+		spawn_seed: int, live_state: Dictionary = {}) -> void:
 	if not _map_available(key):
 		disconnected.emit()
 		return
 	_clear_world()
 	roster.assign(participants)
+	_arena_key = key
 	var scene := load(MAPS + String(key) + ".tscn") as PackedScene
 	_map = scene.instantiate() as PortArenaMap
 	if _map == null or _map.spawns.is_empty():
@@ -643,9 +689,13 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	_rules = rules
 	objectives = Objectives.new()
 	objectives.setup(self, rules, ids)
-	var positions := _initial_spawn_indices(_map.spawns.size(), ids, spawn_seed, objectives, teams)
+	if not live_state.is_empty():
+		objectives.receive(live_state.objectives)
+		_spectator_entries.assign(live_state.spectators)
+	var positions := _initial_spawn_indices(_map.spawns.size(), ids, spawn_seed, objectives, teams) if live_state.is_empty() else {}
 	for id in ids:
-		roster[id].spawn = positions[id]
+		if live_state.is_empty():
+			roster[id].spawn = positions[id]
 		if not _spawn(id):
 			disconnected.emit()
 			return
@@ -661,6 +711,18 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 			_equipment.equipment_returned.connect(_publish_pickup_return)
 		else:
 			_equipment.bind_replica()
+			if not live_state.is_empty():
+				_equipment.apply_replica_state(live_state.equipment)
+	if not live_state.is_empty():
+		_round.time_left = float(live_state.time_left)
+		_round.scores.assign(live_state.scores)
+		_round.team_scores = live_state.team_scores
+		_snapshots = live_state.poses
+		for id in actors:
+			if _snapshots.has(id):
+				actors[id].apply_arena_pose(_snapshots[id], actors[id] == local_player, 1.0, 0.0)
+		if _map.logic != null:
+			_map.logic.receive_snapshot(live_state.sections)
 	phase = Phase.PLAYING
 	if _rules & Rules.Modifier.SLOW:
 		if _slow_sessions == 0:
@@ -683,6 +745,9 @@ func _spawn(id: int) -> bool:
 	avatar.arena_life = int(roster[id].get("life", 0))
 	var presentation_only := not is_host()
 	var local := id == _api.get_unique_id()
+	# The player scene defaults to current=true for campaign use. Clear it
+	# before entering the viewport, not after it has already stolen the camera.
+	avatar.view.current = local
 	avatar.local_audio_listener = local
 	avatar.campaign_spawn_protection = false
 	# Clients need the same aim targets, but only the host simulates body contacts.

@@ -99,6 +99,9 @@ var _melee_clip: Dictionary
 var _melee_bone := -1
 var _melee_sample := 0.0
 var _melee_active := false
+var _melee_sequence := 0
+var _replica_melee_sequence := -1
+var _replica_melee_sample := -1.0
 var _melee_connected := false
 var _abilities := Abilities.new()
 var _melee_prop: BoneAttachment3D
@@ -204,6 +207,8 @@ func rebind_player_model(player_model: Node3D, character_index: int) -> Error:
 		weapon_model.free()
 		return ERR_INVALID_DATA
 	_end_melee()
+	_replica_melee_sequence = -1
+	_replica_melee_sample = -1.0
 	if is_instance_valid(_weapon_pose):
 		_weapon_pose.controller = null
 		_weapon_pose.queue_free()
@@ -246,6 +251,27 @@ func _read_melee_clip(character_index: int, requested_clip: int) -> Dictionary:
 ## Report whether the owns melee animation condition is satisfied.
 func owns_melee_animation() -> bool:
 	return _melee_active
+
+
+## Animation-only state; clients never run hit tests or authorize a new attack.
+func melee_pose() -> Array:
+	return [_melee_active, _melee_sequence, _melee_sample]
+
+
+func apply_melee_pose(pose: Array, allowed: bool) -> void:
+	if not allowed or pose.size() != 3 or not bool(pose[0]):
+		_end_melee()
+		return
+	var sequence := int(pose[1])
+	var sample := float(pose[2])
+	if sequence != _replica_melee_sequence:
+		_replica_melee_sequence = sequence
+		_replica_melee_sample = -1.0
+		_start_melee(true)
+	if _melee_active and sample != _replica_melee_sample:
+		_replica_melee_sample = sample
+		_melee_sample = maxf(0.0, sample)
+		_present_melee_sample()
 
 
 ## Apply the combat ability resource associated with the active character.
@@ -302,7 +328,7 @@ func present_water_impact(position: Vector3, normal: Vector3, tag: int) -> void:
 
 ## Advance the combat controller through one update.
 func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vector3, fire_allowed: bool = true,
-		first_person: bool = false, show_aim: bool = false, melee_only: bool = false) -> void:
+		first_person: bool = false, show_aim: bool = false, melee_only: bool = false, replica := false) -> void:
 	if not is_instance_valid(_shooter) or _mounted == null:
 		return
 	var units := delta * float(_catalog["simulation_rate"])
@@ -331,7 +357,14 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 		_pose_weapon = {}
 		_pose_aim = false
 	var was_melee := _melee_active
-	if not fire_allowed:
+	if replica:
+		fire_allowed = false
+		if _melee_active:
+			_melee_sample += units * float(_melee_definition["rate"]) * _abilities.animation_speed
+			_present_melee_sample()
+			if _melee_sample >= _melee_clip["samples"].size():
+				_end_melee()
+	elif not fire_allowed:
 		_end_melee()
 	elif _melee_active:
 		_advance_melee(units, space)
@@ -812,14 +845,16 @@ func _aim_anchor(anchor: Transform3D, pivot: Vector3, barrel: Vector3, target: V
 
 
 ## Start the melee. Update melee active, melee connected, and melee sample.
-func _start_melee() -> void:
+func _start_melee(cosmetic := false) -> void:
 	_melee_active = true
 	_melee_connected = false
 	_melee_sample = 0.0
 	cooldown = maxi(1, roundi(int(_definitions[0]["cooldown_ticks"]) / _abilities.animation_speed))
 	if is_instance_valid(_melee_prop):
 		_melee_prop.show()
-	total_shots += 1
+	if not cosmetic:
+		_melee_sequence += 1
+		total_shots += 1
 	_animation.play(StringName(_melee_clip["animation_names"][0]))
 	_animation.seek(0.0, true)
 	_animation.pause()
@@ -830,7 +865,8 @@ func _start_melee() -> void:
 		_melee_flame.restart()
 		_melee_flame.emitting = true
 	_play_sound(str(_melee_definition["sound_file"]), _shooter.global_position, float(240 + _sound_seed.draw() % 32) / SOUND_PITCH)
-	shot_fired.emit(0, _shooter.global_position)
+	if not cosmetic:
+		shot_fired.emit(0, _shooter.global_position)
 
 
 ## Advance the melee. Update melee sample, global position, and melee connected.
@@ -849,16 +885,20 @@ func _advance_melee(units: float, space: PhysicsDirectSpaceState3D) -> void:
 		var current := floori(fposmod(_melee_sample, frames.size()))
 		for i in range(current):
 			events |= int(frames[i][1])
-	var seconds := minf(_melee_sample, frames.size() - 1.0) / float(_melee_clip["samples_per_second"])
-	_animation.seek(seconds, true)
-	if _melee_flame != null and _melee_flame.emitting:
-		_melee_flame.global_position = _melee_origin()
+	_present_melee_sample()
 	# Several adjacent or separated samples can carry the contact bit.
 	# Keep checking until the swing lands, then leave damage to its follow-ups.
 	if events & 4 and not _melee_connected:
 		_melee_connected = _melee_hit(space)
 	if ended:
 		_end_melee()
+
+
+func _present_melee_sample() -> void:
+	var seconds := minf(_melee_sample, _melee_clip["samples"].size() - 1.0) / float(_melee_clip["samples_per_second"])
+	_animation.seek(seconds, true)
+	if _melee_flame != null and _melee_flame.emitting:
+		_melee_flame.global_position = _melee_origin()
 
 
 ## Return the melee origin from the current state.

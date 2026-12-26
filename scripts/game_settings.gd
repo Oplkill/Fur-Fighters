@@ -73,6 +73,7 @@ static func read() -> Dictionary:
 			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
 			"rules": int(file.get_value("arena", "rules", 0)) & 7,
 			"rebalance": bool(file.get_value("arena", "rebalance", true)),
+			"allow_join_in_progress": bool(file.get_value("arena", "allow_join_in_progress", true)),
 			"team_mode": bool(file.get_value("arena", "team_mode", false)),
 			"match_mode": clampi(int(file.get_value("arena", "match_mode",
 				1 if file.get_value("arena", "team_mode", false) else 0)), 0, 6),
@@ -121,6 +122,7 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
 		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
 		file.set_value("arena", "rebalance", bool(arena.get("rebalance", true)))
+		file.set_value("arena", "allow_join_in_progress", bool(arena.get("allow_join_in_progress", true)))
 		file.set_value("arena", "team_mode", bool(arena.get("team_mode", false)))
 		file.set_value("arena", "match_mode", int(arena.get("match_mode", 0)))
 		file.set_value("arena", "modifiers", int(arena.get("modifiers", 0)) & 0x1e0)

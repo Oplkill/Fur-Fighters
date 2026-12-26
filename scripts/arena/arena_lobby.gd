@@ -58,6 +58,8 @@ var _modifiers := MenuButton.new()
 var _team: OptionButton
 var _bot_team: OptionButton
 var _rebalance: CheckBox
+var _allow_join: CheckBox
+var _live_allow_join: CheckBox
 
 
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
@@ -203,7 +205,7 @@ func _host() -> void:
 	_save_preferences()
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
-		_selected_skins.get(character.selected, &""), _team.selected)
+		_selected_skins.get(character.selected, &""), _team.selected, _allow_join.button_pressed)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
@@ -234,6 +236,7 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"score_limit": int(score_limit.value),
 		"rules": _rules(),
 		"rebalance": _rebalance.button_pressed,
+		"allow_join_in_progress": _allow_join.button_pressed,
 		"team_mode": _game_mode.selected == Rules.Mode.TEAM,
 		"match_mode": _game_mode.selected,
 		"modifiers": _rules() & Rules.MODIFIERS,
@@ -408,6 +411,19 @@ func _build_room_options(saved: Dictionary) -> void:
 	_rebalance.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	toggles.add_child(_rebalance)
 	toggles.add_child(_modifiers)
+	_allow_join = CheckBox.new()
+	_allow_join.text = "PORT_ARENA_ALLOW_LIVE_JOIN"
+	_allow_join.set_pressed_no_signal(saved.get("allow_join_in_progress", true))
+	table.add_child(_allow_join)
+	_live_allow_join = CheckBox.new()
+	_live_allow_join.text = "PORT_ARENA_ALLOW_LIVE_JOIN"
+	_live_allow_join.set_pressed_no_signal(_allow_join.button_pressed)
+	var pause_content := $Overlay/PauseMenu/Content
+	pause_content.add_child(_live_allow_join)
+	pause_content.move_child(_live_allow_join, pause_content.get_node("Bots").get_index())
+	_live_allow_join.hide()
+	_allow_join.toggled.connect(_join_policy_changed)
+	_live_allow_join.toggled.connect(_join_policy_changed)
 	var popup := _modifiers.get_popup()
 	popup.hide_on_checkable_item_selection = false
 	popup.add_check_item(tr(&"PORT_ARENA_AMMO_X5"), PortArenaSession.EquipmentRule.AMMO_X5)
@@ -436,6 +452,15 @@ func _team_picker() -> OptionButton:
 	for key in ["PORT_ARENA_TEAM_AUTO", "PORT_ARENA_TEAM_RED", "PORT_ARENA_TEAM_BLUE"]:
 		picker.add_item(key)
 	return picker
+
+
+func _join_policy_changed(enabled: bool) -> void:
+	if arena._peer != null and not arena.is_host():
+		return
+	_allow_join.set_pressed_no_signal(enabled)
+	_live_allow_join.set_pressed_no_signal(enabled)
+	_save_preferences()
+	arena.set_allow_join_in_progress(enabled)
 
 
 func _room_rules_changed(_value: Variant) -> void:
@@ -469,7 +494,11 @@ func _update_roster(roster: Dictionary) -> void:
 	var connected := arena._peer != null
 	_game_mode.disabled = connected and not arena.is_host()
 	_rebalance.disabled = _game_mode.disabled
+	_allow_join.disabled = _game_mode.disabled
+	_live_allow_join.visible = arena.is_host()
 	if connected:
+		_allow_join.set_pressed_no_signal(arena.allow_join_in_progress)
+		_live_allow_join.set_pressed_no_signal(arena.allow_join_in_progress)
 		_game_mode.select(Rules.mode(arena._rules))
 		_display_modifiers(arena._rules)
 		for index in _modifiers.get_popup().item_count:
@@ -644,14 +673,14 @@ func _select_bot(index: int) -> void:
 func _add_bot() -> void:
 	var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
 	var chosen_team := _bot_team.selected
-	var randomize := bot_name.text.strip_edges().is_empty() and skin == PortAddons.DEFAULT_SKIN
+	var random_identity := bot_name.text.strip_edges().is_empty() and skin == PortAddons.DEFAULT_SKIN
 	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin, _bot_team.selected)
 	if id != 0:
 		_selected_bot = id
 		_refresh_bots()
 		_bot_team.select(chosen_team)
 		# The generated outfit shown in the roster must not lock the next random Add.
-		if randomize:
+		if random_identity:
 			_refresh_bot_skin_options(bot_character.selected)
 
 
