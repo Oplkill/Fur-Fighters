@@ -72,6 +72,9 @@ static func read() -> Dictionary:
 			"duration": clampi(int(file.get_value("arena", "duration", 10)), 0, 60),
 			"score_limit": clampi(int(file.get_value("arena", "score_limit", 10)), 0, 100),
 			"rules": int(file.get_value("arena", "rules", 0)) & 7,
+			"rebalance": bool(file.get_value("arena", "rebalance", true)),
+			"team_mode": bool(file.get_value("arena", "team_mode", false)),
+			"team": clampi(int(file.get_value("arena", "team", 0)), 0, 2),
 			"skins": arena_skins if arena_skins is Dictionary else {},
 		},
 	}
@@ -113,6 +116,9 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "duration", clampi(int(arena.get("duration", 10)), 0, 60))
 		file.set_value("arena", "score_limit", clampi(int(arena.get("score_limit", 10)), 0, 100))
 		file.set_value("arena", "rules", int(arena.get("rules", 0)) & 7)
+		file.set_value("arena", "rebalance", bool(arena.get("rebalance", true)))
+		file.set_value("arena", "team_mode", bool(arena.get("team_mode", false)))
+		file.set_value("arena", "team", clampi(int(arena.get("team", 0)), 0, 2))
 		if file.has_section_key("arena", "weapon_balance"):
 			file.erase_section_key("arena", "weapon_balance")
 		file.set_value("arena", "skins", arena.get("skins", {}))

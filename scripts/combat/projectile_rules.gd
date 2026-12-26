@@ -173,7 +173,7 @@ func _segments(shot: Shot, space: PhysicsDirectSpaceState3D) -> int:
 				_finish(space, shot, false, 0.0)
 			break
 		if id in BOUNCING_GRENADES:
-			if host._hit_receiver(hit, true) != null:
+			if not is_water and host._hit_receiver(hit, true) != null:
 				host._dispatch_hit(shot, hit, true, shot.amount, 5)
 				shot.position += normal * epsilon
 				_finish(space, shot, true, 0.25)

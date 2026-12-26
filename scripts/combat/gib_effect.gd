@@ -62,9 +62,11 @@ func _start(model: Node3D, direction: Vector3, strength: float) -> void:
 	else:
 		_part(head_mesh, head.center, (Vector3.UP * 8.0 + direction * 5.0) * strength, random)
 	for index in 12:
-		var chunk := BoxMesh.new()
-		chunk.size = Vector3(random.randf_range(0.18, 0.42), random.randf_range(0.2, 0.5), random.randf_range(0.18, 0.4))
-		chunk.material = skin
+		var size := Vector3(random.randf_range(0.18, 0.42), random.randf_range(0.2, 0.5), random.randf_range(0.18, 0.4)) * 1.25
+		var flesh := StandardMaterial3D.new()
+		flesh.albedo_color = Color(random.randf_range(0.45, 0.62), random.randf_range(0.025, 0.055), random.randf_range(0.035, 0.065))
+		flesh.roughness = 0.85
+		var chunk := _chunk_mesh(index % 4, size, flesh)
 		var spread := Vector3(random.randf_range(-5, 5), random.randf_range(3, 9), random.randf_range(-5, 5))
 		_part(chunk, bounds.get_center() + Vector3(random.randf_range(-0.3, 0.3), 0, random.randf_range(-0.3, 0.3)),
 			(spread + direction * 5.0) * strength, random)
@@ -75,6 +77,69 @@ func _start(model: Node3D, direction: Vector3, strength: float) -> void:
 	_audio.max_distance = 45.0
 	add_child(_audio)
 	_audio.play()
+
+
+## Small rounded/chamfered silhouettes rather than twelve identical atlas cubes.
+## The actual head keeps the character's skin; loose flesh has its own dark-red material.
+static func _chunk_mesh(kind: int, size: Vector3, material: Material) -> Mesh:
+	if kind == 1 or kind == 3:
+		var rounded: PrimitiveMesh
+		if kind == 1:
+			var sphere := SphereMesh.new()
+			sphere.radius = 0.5
+			sphere.height = 1.0
+			sphere.radial_segments = 8
+			sphere.rings = 4
+			rounded = sphere
+		else:
+			var capsule := CapsuleMesh.new()
+			capsule.radius = 0.32
+			capsule.height = 1.0
+			capsule.radial_segments = 8
+			capsule.rings = 2
+			rounded = capsule
+		var mesh := ArrayMesh.new()
+		var arrays := rounded.surface_get_arrays(0)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		for vertex in points.size():
+			points[vertex] *= size
+			normals[vertex] = (normals[vertex] / size).normalized()
+		arrays[Mesh.ARRAY_VERTEX] = points
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mesh.surface_set_material(0, material)
+		return mesh
+	var corners := PackedVector2Array([Vector2(-0.5, -0.4), Vector2(0.5, -0.4), Vector2(0, 0.5)]) \
+		if kind == 0 else PackedVector2Array([Vector2(-0.5, -0.5), Vector2(0.5, -0.5),
+			Vector2(0.5, 0.5), Vector2(-0.5, 0.5)])
+	var outline := PackedVector2Array()
+	for index in corners.size():
+		outline.append(corners[index].lerp(corners[posmod(index - 1, corners.size())], 0.2))
+		outline.append(corners[index].lerp(corners[(index + 1) % corners.size()], 0.2))
+	var builder := SurfaceTool.new()
+	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+	builder.set_material(material)
+	var rings: Array[Vector2] = [Vector2(-0.5, 0.72), Vector2(-0.32, 1.0), Vector2(0.32, 1.0), Vector2(0.5, 0.72)]
+	var caps := Geometry2D.triangulate_polygon(outline)
+	for ring in [0, 3]:
+		for start in range(0, caps.size(), 3):
+			for corner in 3:
+				var index := caps[start + (2 - corner if ring == 0 else corner)]
+				var point := outline[index] * rings[ring].y
+				builder.add_vertex(Vector3(point.x, rings[ring].x, point.y) * size)
+	for ring in 3:
+		for index in outline.size():
+			var next := (index + 1) % outline.size()
+			var a := Vector3(outline[index].x * rings[ring].y, rings[ring].x, outline[index].y * rings[ring].y) * size
+			var b := Vector3(outline[next].x * rings[ring].y, rings[ring].x, outline[next].y * rings[ring].y) * size
+			var c := Vector3(outline[next].x * rings[ring + 1].y, rings[ring + 1].x, outline[next].y * rings[ring + 1].y) * size
+			var d := Vector3(outline[index].x * rings[ring + 1].y, rings[ring + 1].x, outline[index].y * rings[ring + 1].y) * size
+			for point in [a, b, c, a, c, d]:
+				builder.add_vertex(point)
+	builder.generate_normals()
+	return builder.commit()
+
 
 ## CPU skinning also works on headless servers and models spawned this same frame.
 ## Skin bind indices need not match Skeleton3D bone indices (including addon rigs).

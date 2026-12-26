@@ -237,6 +237,8 @@ func _network() -> void:
 	_expect(not host._bots.has(id) and not host.actors.has(id), "Bot removal retained host AI state.")
 	host._show_results.rpc({}, 0)
 	await _frames(4)
+	host._advance_victory(15.0)
+	await _frames(4)
 	_expect(host.request_start(), "Rematch failed.")
 	await _frames(8)
 	id = host.add_bot("RematchBot", 0, 1)

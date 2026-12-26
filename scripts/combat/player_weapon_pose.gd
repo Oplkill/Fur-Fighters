@@ -8,12 +8,18 @@ var controller: Node3D
 var _poses: Dictionary[int, Transform3D] = {}
 var _shoulder := -1
 var _weapon := -1
+var _socket_rotation := Basis.IDENTITY
+var _base_poses: Dictionary[int, Transform3D] = {}
+var _written_poses: Dictionary[int, Transform3D] = {}
 
 
 func configure(owner_controller: Node3D, animator: AnimationPlayer, character: int) -> void:
 	controller = owner_controller
 	_shoulder = controller._shoulder_bone
 	_weapon = controller._weapon_bone
+	# These source rigs use the opposite roll convention for their weapon joint.
+	# Normalize the socket, not the whole flipper/arm or the first-person model.
+	_socket_rotation = Basis(Vector3.UP, PI) if int(controller._profile.get("flip_guide", 0)) != 0 else Basis.IDENTITY
 	var skeleton := get_skeleton()
 	var name := Animations.track_name(character, Animations.WEAPON_HOLD_CLIPS[character])
 	if skeleton == null or not animator.has_animation(name):
@@ -56,12 +62,14 @@ func source_anchor(hold: bool) -> Transform3D:
 	if hold and _poses.has(_weapon):
 		pose = _poses[_weapon]
 		pose.origin += skeleton.get_bone_global_pose(_shoulder).origin - _poses[_shoulder].origin
+	pose.basis *= _socket_rotation
 	var world := skeleton.global_transform * pose
 	return Transform3D(world.basis.orthonormalized(), world.origin)
 
 
 ## Run after AnimationPlayer so it cannot overwrite the aimed hand later in the render frame.
 func _process_modification_with_delta(_delta: float) -> void:
+	release_pose()
 	if not is_instance_valid(controller) or controller._pose_weapon.is_empty() \
 			or not is_instance_valid(controller._mounted):
 		return
@@ -80,7 +88,21 @@ func _process_modification_with_delta(_delta: float) -> void:
 		var rotation := anchor * source.affine_inverse()
 		var inverse := skeleton.global_transform.affine_inverse()
 		for bone in _poses:
+			_base_poses[bone] = skeleton.get_bone_pose(bone)
 			var pose := _poses[bone]
 			pose.origin += offset
 			skeleton.set_bone_global_pose(bone, inverse * rotation * skeleton.global_transform * pose)
+			_written_poses[bone] = skeleton.get_bone_pose(bone)
 	controller._position_mount(anchor, controller._pose_weapon)
+
+
+## Static/omitted animation tracks may retain our last frame's writes. Restore
+## only unchanged outputs, never a new pose supplied by AnimationPlayer or melee.
+func release_pose() -> void:
+	var skeleton := get_skeleton()
+	if skeleton != null:
+		for bone in _written_poses:
+			if skeleton.get_bone_pose(bone).is_equal_approx(_written_poses[bone]):
+				skeleton.set_bone_pose(bone, _base_poses[bone])
+	_base_poses.clear()
+	_written_poses.clear()

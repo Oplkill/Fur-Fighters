@@ -578,7 +578,7 @@ func _advance_death_camera(delta: float) -> void:
 	if replay != null or _time_attack_failed or get_tree().paused or not is_instance_valid(player) \
 			or not is_instance_valid(current_level) or player.health > 0:
 		return
-	var focus := player.rescue_pose().origin + Vector3.UP * 0.55
+	var focus := player.defeat_focus()
 	if _death_camera == null:
 		var active_view := get_viewport().get_camera_3d()
 		if active_view == null:

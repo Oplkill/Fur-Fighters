@@ -46,6 +46,13 @@ signal return_requested
 
 var _selected_bot := 0
 var _selected_skins: Dictionary = {}
+var _victory_panel: VBoxContainer
+var _victory_title: Label
+var _victory_hint: Label
+var _game_mode: OptionButton
+var _team: OptionButton
+var _bot_team: OptionButton
+var _rebalance: CheckBox
 
 
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
@@ -53,6 +60,19 @@ var _selected_skins: Dictionary = {}
 func _ready() -> void:
 	$PerformanceOverlay.read_context = _performance_context
 	$Chat.bind(arena)
+	_victory_panel = VBoxContainer.new()
+	$Overlay.add_child(_victory_panel)
+	_victory_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_victory_panel.offset_top = 40
+	_victory_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_victory_title = Label.new()
+	_victory_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_victory_title.add_theme_font_size_override("font_size", 34)
+	_victory_panel.add_child(_victory_title)
+	_victory_hint = Label.new()
+	_victory_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_victory_panel.add_child(_victory_hint)
+	_victory_panel.hide()
 	var navigation: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://generated/navigation.json"))
 	if navigation is Dictionary:
 		for key: String in navigation.get("levels", {}):
@@ -71,6 +91,7 @@ func _ready() -> void:
 	character.select(0)
 	var settings := Settings.read()
 	var saved: Dictionary = settings.arena
+	_build_room_options(saved)
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
 	address.text = saved.address
@@ -137,7 +158,7 @@ func _host() -> void:
 	_save_preferences()
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
-		_selected_skins.get(character.selected, &""))
+		_selected_skins.get(character.selected, &""), _team.selected)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
@@ -148,7 +169,7 @@ func _host() -> void:
 func _join() -> void:
 	_save_preferences()
 	var result := arena.join(address.text, int(port.value), name_entry.text, character.selected,
-		_selected_skins.get(character.selected, &""))
+		_selected_skins.get(character.selected, &""), _team.selected)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_CONNECTING")
 	else:
@@ -167,6 +188,9 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"duration": int(duration.value),
 		"score_limit": int(score_limit.value),
 		"rules": _rules(),
+		"rebalance": _rebalance.button_pressed,
+		"team_mode": _game_mode.selected == 1,
+		"team": _team.selected,
 		"skins": _selected_skins.duplicate(),
 	}
 	Settings.write(state)
@@ -266,7 +290,62 @@ func _rules() -> int:
 		flags |= PortArenaSession.EquipmentRule.KEEP
 	if $Center/Panel/Content/EquipmentRules/Fast.button_pressed:
 		flags |= PortArenaSession.EquipmentRule.FAST_RETURN
+	if _rebalance.button_pressed:
+		flags |= PortArenaSession.EquipmentRule.REBALANCE
+	if _game_mode.selected == 1:
+		flags |= PortArenaSession.EquipmentRule.TEAM
 	return flags
+
+
+func _build_room_options(saved: Dictionary) -> void:
+	var table := VBoxContainer.new()
+	var content := $Center/Panel/Content
+	content.add_child(table)
+	content.move_child(table, content.get_node("Connection").get_index())
+	var choices := HBoxContainer.new()
+	choices.add_theme_constant_override("separation", 10)
+	table.add_child(choices)
+	var label := Label.new()
+	label.text = "PORT_ARENA_MODE"
+	choices.add_child(label)
+	_game_mode = OptionButton.new()
+	_game_mode.add_item("Fluffmatch")
+	_game_mode.add_item("Team Fluffmatch")
+	_game_mode.select(1 if saved.get("team_mode", false) else 0)
+	_game_mode.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choices.add_child(_game_mode)
+	label = Label.new()
+	label.text = "PORT_ARENA_TEAM"
+	choices.add_child(label)
+	_team = _team_picker()
+	_team.select(int(saved.get("team", 0)))
+	choices.add_child(_team)
+	_rebalance = CheckBox.new()
+	_rebalance.text = "PORT_ARENA_REBALANCE"
+	_rebalance.set_pressed_no_signal(saved.get("rebalance", true))
+	table.add_child(_rebalance)
+	label = Label.new()
+	label.text = "PORT_ARENA_TEAM"
+	$Overlay/BotsMenu/Content/Fields.add_child(label)
+	_bot_team = _team_picker()
+	$Overlay/BotsMenu/Content/Fields.add_child(_bot_team)
+	_game_mode.item_selected.connect(_room_rules_changed)
+	_rebalance.toggled.connect(_room_rules_changed)
+	_team.item_selected.connect(func(team: int) -> void:
+		_save_preferences()
+		arena.set_team(team))
+
+
+func _team_picker() -> OptionButton:
+	var picker := OptionButton.new()
+	for key in ["PORT_ARENA_TEAM_AUTO", "PORT_ARENA_TEAM_RED", "PORT_ARENA_TEAM_BLUE"]:
+		picker.add_item(key)
+	return picker
+
+
+func _room_rules_changed(_value: Variant) -> void:
+	_save_preferences()
+	arena.configure_room(_game_mode.selected == 1, _rebalance.button_pressed)
 
 
 ## Refresh the player list and gate the host start button on participant readiness.
@@ -276,7 +355,13 @@ func _update_roster(roster: Dictionary) -> void:
 	for peer in roster:
 		var item: Dictionary = roster[peer]
 		var readiness := tr(&"PORT_ARENA_READY") if item.ready else tr(&"PORT_ARENA_WAITING")
-		roster_list.add_item("%s  ·  %s" % [item.name, readiness])
+		var team := int(item.get("team", 0))
+		var title := "%s  ·  %s" % [item.name, readiness]
+		if arena.team_mode():
+			title += "  ·  " + arena.team_name(team)
+		var row := roster_list.add_item(title)
+		if arena.team_mode():
+			roster_list.set_item_custom_fg_color(row, PortArenaSession.TeamColors.color(team))
 		all_ready = all_ready and bool(item.ready)
 	start.visible = arena.is_host()
 	start.disabled = not all_ready
@@ -284,6 +369,13 @@ func _update_roster(roster: Dictionary) -> void:
 	ready_box.disabled = not roster.has(allocation)
 	if roster.has(allocation):
 		ready_box.set_pressed_no_signal(roster[allocation].ready)
+		_team.select(int(roster[allocation].get("team", 0)))
+	var connected := arena._peer != null
+	_game_mode.disabled = connected and not arena.is_host()
+	_rebalance.disabled = connected and not arena.is_host()
+	if connected:
+		_game_mode.select(1 if arena.team_mode() else 0)
+		_rebalance.set_pressed_no_signal(bool(arena._rules & PortArenaSession.EquipmentRule.REBALANCE))
 	if arena.phase == PortArenaSession.Phase.LOBBY and not roster.is_empty():
 		status.text = tr(&"PORT_ARENA_WAITING")
 	if bots_menu.visible:
@@ -293,6 +385,15 @@ func _update_roster(roster: Dictionary) -> void:
 ## Keep the minimal numeric HUD current between network score updates.
 func _process(_delta: float) -> void:
 	_update_player_status()
+	# Keep the setup form usable at the project's 1280x720 logical resolution.
+	status.visible = not status.text.is_empty()
+	$Center/Panel/Content.add_theme_constant_override("separation", 6 if options.visible else 12)
+	options.add_theme_constant_override("v_separation", 4 if options.visible else 8)
+	if arena.phase == PortArenaSession.Phase.VICTORY:
+		_victory_title.text = arena.result_message()
+		var remaining := arena.victory_skip_remaining()
+		_victory_hint.text = tr(&"PORT_ARENA_VICTORY_WAIT").format({"seconds": remaining}) if remaining > 0 \
+			else tr(&"PORT_ARENA_VICTORY_CONTINUE").format({"seconds": maxi(0, ceili(arena.VICTORY_TIMEOUT - arena._victory_elapsed))})
 
 
 func _update_player_status() -> void:
@@ -396,7 +497,10 @@ func _refresh_bots() -> void:
 	bot_list.clear()
 	var selected_row := -1
 	for id in ids:
-		var row := bot_list.add_item(arena.roster[id].name)
+		var title := String(arena.roster[id].name)
+		if arena.team_mode():
+			title += " · " + arena.team_name(int(arena.roster[id].get("team", 0)))
+		var row := bot_list.add_item(title)
 		bot_list.set_item_metadata(row, id)
 		if id == _selected_bot:
 			selected_row = row
@@ -423,6 +527,7 @@ func _select_bot(index: int) -> void:
 	bot_character.select(int(entry.character))
 	_refresh_bot_skin_options(int(entry.character), StringName(entry.get("skin", "")))
 	bot_skill.select(int(entry.get("skill", 1)))
+	_bot_team.select(int(entry.get("team", 0)))
 	$Overlay/BotsMenu/Content/Actions/Apply.disabled = false
 	$Overlay/BotsMenu/Content/Actions/Remove.disabled = false
 
@@ -430,17 +535,19 @@ func _select_bot(index: int) -> void:
 ## Add a bot using the current editor fields.
 func _add_bot() -> void:
 	var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
-	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin)
+	var chosen_team := _bot_team.selected
+	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin, _bot_team.selected)
 	if id != 0:
 		_selected_bot = id
 		_refresh_bots()
+		_bot_team.select(chosen_team)
 
 
 ## Apply the editor fields to the selected live bot.
 func _update_bot() -> void:
 	if _selected_bot != 0:
 		var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
-		arena.update_bot(_selected_bot, bot_name.text, bot_character.selected, bot_skill.selected, skin)
+		arena.update_bot(_selected_bot, bot_name.text, bot_character.selected, bot_skill.selected, skin, _bot_team.selected)
 
 
 ## Populate skins compatible with the bot's selected character.
@@ -480,15 +587,20 @@ func _remove_bot() -> void:
 ## Switch visibility between the in-round overlay and the lobby panel.
 func _update_phase(phase: int) -> void:
 	var playing := phase == PortArenaSession.Phase.PLAYING
-	panel.visible = not playing
-	$Backdrop.visible = not playing
+	var victory := phase == PortArenaSession.Phase.VICTORY
+	panel.visible = not playing and not victory
+	$Backdrop.visible = not playing and not victory
+	_victory_panel.visible = victory
 	$Overlay/Board.visible = playing
 	if not playing:
 		$Chat.set_menu_open(false)
+		$Chat._close()
 		settings_panel.hide()
 		bots_menu.hide()
 		pause_menu.hide()
 		pause_shade.hide()
+		character_menu.hide()
+		character_shade.hide()
 		arena.set_input_suspended(false)
 		start.text = "PORT_ARENA_REMATCH"
 
@@ -497,14 +609,17 @@ func _update_phase(phase: int) -> void:
 func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 	var lines := PackedStringArray()
 	lines.append(tr(&"PORT_ARENA_TIME_UNLIMITED") if seconds < 0 else tr(&"PORT_ARENA_TIME").format({"seconds": seconds}))
+	if arena.team_mode() and arena._round != null:
+		for team in [1, 2]:
+			lines.append("%s: %d" % [arena.team_name(team), int(arena._round.team_scores.get(team, 0))])
 	for peer in scores:
 		if arena.roster.has(peer):
-			lines.append("%s  %d" % [arena.roster[peer].name, scores[peer]])
+			var prefix := ("[" + arena.team_name(int(arena.roster[peer].get("team", 0))) + "] ") if arena.team_mode() else ""
+			lines.append("%s%s  %d" % [prefix, arena.roster[peer].name, scores[peer]])
 	scoreboard.text = "\n".join(lines)
 	_update_player_status()
-	if arena.phase == PortArenaSession.Phase.RESULTS:
-		status.text = tr(&"PORT_ARENA_WINNER").format({"name": arena.roster[winner].name}) \
-			if winner != 0 and arena.roster.has(winner) else tr(&"PORT_ARENA_TIE")
+	if arena.phase in [PortArenaSession.Phase.VICTORY, PortArenaSession.Phase.RESULTS]:
+		status.text = arena.result_message()
 		roster_list.clear()
 		for line in lines.slice(1):
 			roster_list.add_item(line)
@@ -512,6 +627,7 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 
 ## Return the interface to a disconnected lobby state.
 func _on_disconnected() -> void:
+	_victory_panel.hide()
 	$Chat.set_menu_open(false)
 	settings_panel.hide()
 	bots_menu.hide()

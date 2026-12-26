@@ -201,14 +201,15 @@ func _observe(avatar: PortCampaignPlayer, bot_id: int, actors: Dictionary[int, P
 		_target_id = best
 		_last_seen = actors[best].global_position
 		_memory_left = MEMORY_TIME
-	elif not is_instance_valid(actors.get(_target_id)) or actors[_target_id].health <= 0 or _memory_left <= 0.0:
+	elif not is_instance_valid(actors.get(_target_id)) or actors[_target_id].health <= 0 \
+			or avatar.is_teammate(actors[_target_id]) or _memory_left <= 0.0:
 		_target_id = 0
 		_memory_left = 0.0
 		_last_seen = Vector3.INF
 
 
 func _can_see(avatar: PortCampaignPlayer, target: PortCampaignPlayer, field_of_view: bool) -> bool:
-	if not is_instance_valid(target) or target.health <= 0:
+	if not is_instance_valid(target) or target.health <= 0 or avatar.is_teammate(target):
 		return false
 	var origin := avatar.global_position + Vector3.UP * avatar.eye_height
 	var offset := target.arena_aim_point() - origin

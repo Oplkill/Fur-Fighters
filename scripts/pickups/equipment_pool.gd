@@ -183,7 +183,7 @@ func available_items() -> Array[Pickup]:
 
 
 ## Set the replica active.
-func set_replica_active(id: StringName, enabled: bool, local_collector: Combat = null) -> void:
+func set_replica_active(id: StringName, enabled: bool, collector: Combat = null, at := Vector3.INF) -> void:
 	if not _by_id.has(id):
 		return
 	var item := _by_id[id]
@@ -192,8 +192,11 @@ func set_replica_active(id: StringName, enabled: bool, local_collector: Combat =
 			_play_return(item.pickup_id)
 		item.restore()
 	else:
-		if item.active and local_collector != null:
-			local_collector.play_equipment_pickup(_collection_sample(item.pickup_id))
+		if item.active and collector != null:
+			if item.pickup_id in range(1, 5):
+				collector.play_health_pickup(at)
+			else:
+				collector.play_equipment_pickup(_collection_sample(item.pickup_id))
 		item.consume(-1)
 
 
@@ -243,6 +246,8 @@ func _apply(item: Pickup, player: Node3D, health: int, weapon: Combat) -> bool:
 				player.set("health", 100)
 			4:
 				player.set("health", 200)
+		if is_instance_valid(weapon):
+			weapon.play_health_pickup()
 		return true
 	if not is_instance_valid(weapon):
 		return false

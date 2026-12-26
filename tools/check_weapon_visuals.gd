@@ -71,6 +71,7 @@ func _check() -> void:
 	print("Checking additional effects, homing, settings and picker lighting.")
 	await _test_extended()
 	print("Checking ENet shot presentation.")
+	_test_spawn_permutations()
 	await _test_replication()
 	_camera.make_current()
 	_showcase()
@@ -84,6 +85,12 @@ func _check() -> void:
 		if argument.begins_with("--capture-effects=") and DisplayServer.get_name() != "headless":
 			_effects_showcase()
 			await _capture_requested("--capture-effects=")
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--capture-melee=") and DisplayServer.get_name() != "headless":
+			for player in _players:
+				player.combat.select_weapon(Weapon.Id.MELEE)
+				player.combat.step(0, false, player.global_position + Vector3.UP, Vector3.FORWARD, false)
+			await _capture_requested("--capture-melee=")
 	_world.queue_free()
 	await _frames(5)
 	if _failures == 0:
@@ -120,22 +127,32 @@ func _test_pose(player: PortCampaignPlayer) -> void:
 	var skeleton := combat._skeleton
 	var lower := skeleton.find_bone("joint_%02d" % int(combat._profile.lower[0]))
 	var leg := skeleton.get_bone_global_pose(lower)
+	var relaxed := {}
+	for bone in pose._poses:
+		relaxed[bone] = skeleton.get_bone_pose(bone)
 	var target_direction := Vector3(0.2, 0.3, -1.0).normalized()
 	combat.step(0.0, false, player.global_position + Vector3.UP * 1.5, target_direction, false, true, true)
 	pose._process_modification_with_delta(0.0)
 	_expect(pose.holds_weapon(), "Ordinary locomotion did not receive the ready-arm pose.")
 	_expect(skeleton.get_bone_global_pose(lower).is_equal_approx(leg), "Weapon layer changed leg animation.")
-	var anchor := skeleton.global_transform * skeleton.get_bone_global_pose(combat._weapon_bone)
-	_expect(anchor.origin.distance_to(pose.source_anchor(false).origin) < 0.001, "Rendered weapon joint is inconsistent.")
+	var anchor := pose.source_anchor(false)
+	_expect(anchor.origin.distance_to((skeleton.global_transform * skeleton.get_bone_global_pose(combat._weapon_bone)).origin) < 0.001,
+		"Rendered weapon socket moved away from its hand.")
 	var scale_factor := skeleton.global_basis.get_scale().abs().x
 	var barrel := combat.ShotMath.vector(combat._definitions[combat.selected_weapon].barrel) * scale_factor
 	_expect((anchor * barrel).distance_to(combat.muzzle_position) < 0.001, "Weapon/muzzle detached from the posed hand.")
 	_expect(combat.muzzle_direction.dot(target_direction) > 0.99, "Armed hand does not follow vertical/horizontal aim.")
+	_expect(combat._mounted.global_basis.y.normalized().dot(Vector3.UP) > 0.85,
+		"Character %d holds the pistol upside down (socket roll)." % player.character_index)
 	player._current_clip = player._profile.rescue_animation
 	_expect(not pose.holds_weapon(), "Weapon layer overrides rescue/full-body clips.")
 	player._current_clip = &"idle"
 	combat.select_weapon(Weapon.Id.MELEE)
 	_expect(not pose.holds_weapon(), "Weapon layer overrides an unarmed/melee pose.")
+	pose._process_modification_with_delta(0)
+	for bone in relaxed:
+		_expect(skeleton.get_bone_pose(bone).is_equal_approx(relaxed[bone]),
+			"Character %d keeps a stale ready arm after selecting melee." % player.character_index)
 	combat.select_weapon(Weapon.Id.PISTOL)
 	player._animation.play(&"idle")
 	player._animation.advance(0.0)
@@ -159,7 +176,7 @@ func _test_hurt(player: PortCampaignPlayer) -> void:
 	player.combat._weapon_pose._process_modification_with_delta(0.0)
 	_expect(player.combat._skeleton.get_bone_global_pose(bone).is_equal_approx(source),
 		"Weapon layer modifies the full-body hit animation.")
-	var anchor := player.combat._skeleton.global_transform * source
+	var anchor := player.combat._weapon_pose.source_anchor(false)
 	var barrel := player.combat.ShotMath.vector(player.combat._definitions[player.combat.selected_weapon].barrel) \
 		* player.combat._skeleton.global_basis.get_scale().abs().x
 	_expect(player.combat.muzzle_position.distance_to(anchor * barrel) < 0.001,
@@ -251,6 +268,25 @@ func _test_projectiles() -> void:
 	target.queue_free()
 
 
+func _test_spawn_permutations() -> void:
+	var ids: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8]
+	var first_points := {}
+	for seed_value in 128:
+		var positions := PortArenaSession._initial_spawn_indices(8, ids, seed_value)
+		_expect(positions == PortArenaSession._initial_spawn_indices(8, ids, seed_value),
+			"Initial spawn seed is not reproducible across peers.")
+		var used := {}
+		for index in positions.values():
+			used[index] = true
+		_expect(used.size() == 8, "Initial spawn permutation overlaps before using all markers.")
+		first_points[positions[1]] = true
+	_expect(first_points.size() == 8, "First player is tied to a fixed/partial set of spawns.")
+	var crowded := PortArenaSession._initial_spawn_indices(1, ids, 12)
+	_expect(crowded.size() == 8 and crowded.values().all(func(index: int) -> bool: return index == 0),
+		"More players than spawn points breaks the initial draw.")
+	print("Spawn permutations: 128 seeds, all eight first-player positions, no initial overlap.")
+
+
 func _test_replication() -> void:
 	var host := PortArenaSession.new()
 	var client := PortArenaSession.new()
@@ -271,8 +307,14 @@ func _test_replication() -> void:
 			if not entry.ready:
 				return false
 		return host.roster.size() == 2)
+	host._spawn_random.seed = 7341
 	host.request_start()
 	await _until(func() -> bool: return client.phase == PortArenaSession.Phase.PLAYING and client.actors.has(1))
+	for id in host.roster:
+		_expect(host.roster[id].spawn == client.roster[id].spawn, "Peers disagree about initial random spawns.")
+	_expect(host.roster[1].spawn != host.roster[client._api.get_unique_id()].spawn,
+		"Two initial players share a spawn despite free markers.")
+	await _test_respawn_choices(host, client)
 	host.local_player.combat.grant_weapon(Weapon.Id.PLASMA_GUN, 30)
 	host.local_player.combat.select_weapon(Weapon.Id.PLASMA_GUN)
 	host.local_player.combat.cooldown = 0
@@ -354,7 +396,7 @@ func _test_replication() -> void:
 		and not client.actors[1].presentation.visible, "Client did not receive host-approved gibs.")
 	await _until(func() -> bool: return client.actors[1].health == 0,
 		"Cosmetic gib event replaced authoritative health replication.")
-	host._respawn.rpc(1)
+	host._respawn.rpc(1, host._random_spawn_index(1))
 	await _until(func() -> bool: return client.actors[1].health == 100 \
 		and not client.actors[1]._was_gibbed and client.actors[1].presentation.visible,
 		"Client respawn retained the gibbed/hidden body.")
@@ -365,6 +407,49 @@ func _test_replication() -> void:
 	host.queue_free()
 	client.queue_free()
 	await _frames(5)
+
+
+func _test_respawn_choices(host: PortArenaSession, client: PortArenaSession) -> void:
+	var previous_processing := {}
+	for id in host.actors:
+		previous_processing[id] = host.actors[id].is_physics_processing()
+		host.actors[id].set_physics_process(false)
+	host._spawn_random.seed = 7341
+	var other_id := client._api.get_unique_id()
+	host.actors[other_id].health = 100
+	host.actors[other_id].global_position = host._map.spawn_pose(0).origin - Vector3.UP * 0.5
+	var chosen := {}
+	for draw in 12:
+		var index := host._random_spawn_index(1)
+		_expect(index != 0 or host._map.spawns.size() == 1, "Random respawn ignored an occupied marker.")
+		chosen[index] = true
+		host._respawn.rpc(1, index)
+		var expected := host._map.spawn_pose(index).origin - Vector3.UP * 0.5
+		await _until(func() -> bool: return client.roster[1].spawn == index \
+			and client.actors[1].global_position.distance_to(expected) < 0.1,
+			"Client rerolled/failed to apply the host's random respawn.")
+		_expect(host.actors[1].global_position.distance_to(expected) < 0.001,
+			"Host did not apply its chosen respawn.")
+	_expect(chosen.size() > 2, "Repeated respawn always selects the player's lobby slot.")
+	print("ENet respawn: ", chosen.size(), " different points in twelve draws; host/client placement agrees.")
+	# All points occupied still permits a valid draw rather than an empty candidate failure.
+	var blockers: Array[PortCampaignPlayer] = []
+	for index in host._map.spawns.size():
+		var blocker := PLAYER.instantiate() as PortCampaignPlayer
+		blocker.health = 100
+		blocker.local_audio_listener = false
+		root.add_child(blocker)
+		blocker.set_physics_process(false)
+		blocker.global_position = host._map.spawn_pose(index).origin - Vector3.UP * 0.5
+		host.actors[10000 + index] = blocker
+		blockers.append(blocker)
+	var fallback := host._random_spawn_index(1)
+	_expect(fallback >= 0 and fallback < host._map.spawns.size(), "Fully occupied spawns cannot respawn.")
+	for index in blockers.size():
+		host.actors.erase(10000 + index)
+		preload("res://scripts/materials/material_lifetime.gd").retire(blockers[index])
+	for id in previous_processing:
+		host.actors[id].set_physics_process(previous_processing[id])
 
 
 func _test_extended() -> void:

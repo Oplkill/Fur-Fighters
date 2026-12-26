@@ -271,6 +271,16 @@ func _gore() -> void:
 			effect = node
 	if effect != null:
 		_expect(effect._parts.size() == 13 and effect._parts[0].node.mesh is ArrayMesh, "Missing baked head or textured debris.")
+		var silhouettes := {}
+		for index in range(1, effect._parts.size()):
+			var mesh: Mesh = effect._parts[index].node.mesh
+			var flesh := mesh.surface_get_material(0) as StandardMaterial3D
+			_expect(flesh != null and flesh.albedo_texture == null and flesh.albedo_color.r > 0.2 \
+				and flesh.albedo_color.r >= 0.45 and flesh.albedo_color.r <= 0.62 \
+				and flesh.albedo_color.g < 0.08 and flesh.albedo_color.b < 0.08,
+				"Loose flesh does not have a private dark-red material.")
+			silhouettes[mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()] = true
+		_expect(silhouettes.size() == 4, "Gibs still use identical cube silhouettes.")
 		_expect(effect._audio.playing, "Missing gib sound.")
 		effect.set_physics_process(false)
 		effect._physics_process(0.10)

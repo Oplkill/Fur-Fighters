@@ -14,6 +14,7 @@ signal shot_fired(weapon_id: int, origin: Vector3)
 signal weapon_visual_fired(weapon_id: int, rounds: Array, target: Node3D)
 ## Notifies listeners of the melee finished event.
 signal melee_finished
+signal health_pickup_voice(sample: int)
 ## Supplies the damage packet produced by a projectile contact.
 signal projectile_hit(packet: DamagePacket)
 ## Reports a projectile detonation and its world-space blast range.
@@ -314,6 +315,10 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	var weapon: Dictionary = _definitions[selected_weapon]
 	var direction := aim_direction.normalized()
 	var melee := selected_weapon == Weapon.Id.MELEE or melee_only
+	if melee:
+		_weapon_pose.release_pose()
+		_pose_weapon = {}
+		_pose_aim = false
 	var was_melee := _melee_active
 	if not fire_allowed:
 		_end_melee()
@@ -534,6 +539,10 @@ func select_weapon(weapon_id: int) -> bool:
 	if weapon_id != selected_weapon and not _mount(weapon_id):
 		return false
 	selected_weapon = weapon_id as Weapon.Id
+	if selected_weapon == Weapon.Id.MELEE and is_instance_valid(_weapon_pose):
+		_weapon_pose.release_pose()
+		_pose_weapon = {}
+		_pose_aim = false
 	_mounted.visible = selected_weapon != Weapon.Id.MELEE
 	weapon_changed.emit(weapon_id)
 	ammo_changed.emit(weapon_id, rounds_for(weapon_id))
@@ -682,6 +691,8 @@ func can_lock_on(target: Node3D) -> bool:
 	if not is_instance_valid(target) or target == _shooter or target.is_queued_for_deletion():
 		return false
 	if target is PortCampaignPlayer:
+		if _shooter is PortCampaignPlayer and _shooter.is_teammate(target):
+			return false
 		return target.health > 0 and (target.collision_layer & receiver_collision_mask) != 0
 	var health: Variant = target.get("health")
 	return target.is_in_group(&"prototype_enemy") and (not (health is int or health is float) or health > 0)
@@ -1278,7 +1289,10 @@ func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hi
 
 ## Return the hit receiver for the supplied arguments.
 func _hit_receiver(hit: Dictionary, world: bool) -> Node:
-	var collider := hit["collider"] as Node
+	var object: Variant = hit.get("collider")
+	if not is_instance_valid(object):
+		return null
+	var collider := object as Node
 	if world and collider != null and collider.has_meta(&"prototype_damage_owner"):
 		return collider.get_meta(&"prototype_damage_owner") as Node
 	return _receiver(collider)
@@ -1471,6 +1485,21 @@ func _play_weapon_sound(path: String, pitch: float) -> void:
 func play_equipment_pickup(sample: int) -> void:
 	if sample > 0 and _is_local_listener():
 		_play_centered(EFFECT_SAMPLE % sample, 1.0, 1.0)
+
+
+## Health cans have a character voice, not the generic equipment cue.
+## Addon skins keep the standard rig; Temple/Spacesuit models remain silent.
+func play_health_pickup(at := Vector3.INF) -> void:
+	var player := _shooter as PortCampaignPlayer
+	if player == null or player.character_variant != PortCharacterProfile.ModelVariant.STANDARD:
+		return
+	var samples := [28, 12, 4, 44, 35, 19]
+	var sample: int = samples[player.character_index]
+	health_pickup_voice.emit(sample)
+	if _is_local_listener():
+		_play_centered(EFFECT_SAMPLE % sample, 1.0, 1.0)
+	else:
+		_start_voice(EFFECT_SAMPLE % sample, at if at.is_finite() else player.global_position, 1.0, false)
 
 
 ## 004AF54C dispatches both cues immediately after a successful ground jump.

@@ -87,6 +87,9 @@ var first_person := false:
 			view.fov = _first_person_fov if first_person else _follow_fov
 var character_index := PortCharacterProfile.Character.ROOFUS
 var character_variant := PortCharacterProfile.ModelVariant.STANDARD
+var arena_team := 0
+var arena_rebalance := false
+var _defeat_focus := Vector3.ZERO
 var character_skins: Dictionary = {}
 var space_character_voice := false
 var local_audio_listener := true
@@ -281,6 +284,7 @@ func apply_view_settings(fov: float, sensitivity: float, controller_sensitivity 
 
 ## Update ice water shell, current clip, and bullet damage remainder.
 func enter(start: Transform3D) -> void:
+	_defeat_focus = start.origin + Vector3.UP * 0.7
 	if _was_gibbed:
 		presentation.visible = not first_person
 	_was_gibbed = false
@@ -404,6 +408,8 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	if local and health <= 0:
 		_age_units = 0.0 if previous_health > 0 else _age_units + delta * TIME_UNITS_PER_SECOND
 		first_person = false
+	if previous_health > 0 and health <= 0:
+		_defeat_focus = global_position + Vector3.UP * 1.2
 	if health <= 0:
 		_was_gibbed = bool(pose[8]) if pose.size() > 8 else false
 		presentation.visible = not first_person and not (_was_gibbed and Settings.gibbing)
@@ -821,6 +827,9 @@ func can_recover() -> bool:
 func receive_damage(packet: PortDamagePacket) -> void:
 	if health <= 0:
 		return
+	var attacker := packet.source_actor as PortCampaignPlayer
+	if packet.amount > 0 and attacker != self and is_teammate(attacker):
+		return
 	if packet.amount < 0:
 		health = mini(200, health - packet.amount)
 		return
@@ -833,6 +842,8 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	if not on_hazard and _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
+	if arena_rebalance and attacker != null and attacker.arena_rebalance:
+		amount_before_shield = preload("res://scripts/arena/weapon_balance.gd").damage(packet, attacker)
 	var abilities := _profile.combat_abilities if _profile != null else null
 	if abilities != null:
 		var source := packet.source_actor
@@ -844,7 +855,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		if packet.kind == PortDamagePacket.Kind.BULLET and abilities.bullet_damage_multiplier != 1.0:
 			# Health uses integer units. Carry fractional damage so two-point
 			# bullets still lose exactly 25 percent over successive hits.
-			var scaled := packet.amount * abilities.bullet_damage_multiplier + _bullet_damage_remainder
+			var scaled := amount_before_shield * abilities.bullet_damage_multiplier + _bullet_damage_remainder
 			amount_before_shield = floori(scaled + 0.00001)
 			_bullet_damage_remainder = maxf(0.0, scaled - amount_before_shield)
 			if amount_before_shield == 0:
@@ -878,6 +889,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		if health == 0:
 			combat.play_damage_voice(character_index, true, space_character_voice)
 	if health == 0:
+		_defeat_focus = global_position + Vector3.UP * 1.2
 		_age_units = 0.0
 		first_person = false
 		presentation.show()
@@ -892,6 +904,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 
 
 func present_gibs(at: Vector3, direction: Vector3, strength: float) -> void:
+	_defeat_focus = at
 	_was_gibbed = true
 	if Settings.gibbing:
 		preload("res://scripts/combat/gib_effect.gd").present(get_parent(), _model, at, direction, strength)
@@ -900,6 +913,21 @@ func present_gibs(at: Vector3, direction: Vector3, strength: float) -> void:
 
 func gibbed_body_hidden() -> bool:
 	return _was_gibbed and Settings.gibbing
+
+
+func is_teammate(other: PortCampaignPlayer) -> bool:
+	return is_instance_valid(other) and arena_team != 0 and other.arena_team == arena_team
+
+
+func set_arena_team(team: int) -> void:
+	arena_team = clampi(team, 0, 2)
+	if is_instance_valid(_model):
+		preload("res://scripts/arena/team_colors.gd").apply(_model, arena_team,
+			combat._mounted if is_instance_valid(combat) else null)
+
+
+func defeat_focus() -> Vector3:
+	return _defeat_focus if gibbed_body_hidden() else global_position + Vector3.UP * 1.2
 
 
 ## Report whether the disguise rejects condition is satisfied.
@@ -960,6 +988,7 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_climb.lockout = false
 	character_index = profile.character_index
 	character_variant = profile.variant
+	set_arena_team(arena_team)
 	maximum_speed = profile.maximum_speed
 	var sphere := SphereShape3D.new()
 	sphere.radius = profile.radius
@@ -1075,7 +1104,11 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_toward(velocity.z, 0.0, gravity * delta)
 			move_and_slide()
 		if combat != null:
+			# Released shots must continue simulating after their owner dies.
+			# Otherwise a frozen rocket remains beside the orbit camera until respawn.
+			combat.step(delta, false, view.global_position, -view.global_basis.z, false)
 			combat.hide_reticle()
+			_update_animation()
 		_update_view(units)
 		if not was_recoverable and can_recover():
 			recovery_available.emit()
@@ -1726,7 +1759,7 @@ func _update_view(units: float) -> void:
 	if _authored_camera:
 		return
 	if health <= 0 and Settings.death_orbit:
-		view.orbit_defeat(global_position + Vector3.UP * 1.2, _yaw + _age_units * 0.018)
+		view.orbit_defeat(defeat_focus(), _yaw + _age_units * 0.018)
 		return
 	var limit := FIRST_PERSON_PITCH_LIMIT if first_person else FOLLOW_PITCH_LIMIT
 	_pitch = clampf(_pitch, -limit, limit)
