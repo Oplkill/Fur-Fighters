@@ -17,7 +17,6 @@ const FREE_CRATE := 0x3ee6
 const TILTING_SUPPORT := 0x8867
 const CONTACT_BODIES := [PUSH_SLIDER, PUSH_HINGE, FREE_CRATE, TILTING_SUPPORT]
 const TRACK_TREAD := 0x0d01
-const SCRIPTED_HULL := 0x9871
 const GROUND_VEHICLE := 0x56e4
 const HELD_SWITCH := 0xa8c9
 const SOURCE_PI := 3.1415927410125732
@@ -181,8 +180,6 @@ func advance(delta: float) -> void:
 	var ticks := floori(_clock)
 	_clock -= ticks
 	match _source.actor_type:
-		SCRIPTED_HULL:
-			global_transform = _source.global_transform
 		DIAL, AIM:
 			for tick in ticks:
 				_advance_angle()

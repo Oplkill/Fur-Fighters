@@ -137,7 +137,9 @@ func _init(key: StringName, placements: Node, tracks: Array[PortScriptTrack],
 			var section := child as PortSectionMotion
 			if section == null or not by_id.has(section.placement_id):
 				continue
-			if _machinery.has(section.placement_id):
+			# Older vehicle scenes also baked 9871 script indices as geometry.
+			# Their children must follow the live placement directly.
+			if _machinery.has(section.placement_id) or by_id[section.placement_id].actor_type == HubRoutes.MOVER:
 				# A map-specific section takes precedence over its shared copy.
 				# The rejected copy must not leave a collider at the authored pose.
 				section.collision_layer = 0
@@ -384,6 +386,20 @@ func _bind_city_path(id: StringName, section: PortSectionMotion, tracks: Node3D)
 	var motion := SectionPath.new()
 	motion.bind(placement, section, points)
 	_city_paths[id] = motion
+
+
+## Capture section offsets only once the rig has evaluated its initial joint poses.
+## APOS joint markers can be far from the bones they represent in the editor.
+func bind_joint_sections(joints: Array[PortPlacement]) -> Array[PortSectionMotion]:
+	var followers: Array[PortSectionMotion] = []
+	for section in _moving_sections:
+		if section.follow_parent_id.is_empty():
+			continue
+		var joint: PortPlacement = _placements.get(section.follow_parent_id)
+		if joint != null and joint in joints:
+			section.bind_follow(joint)
+			followers.append(section)
+	return followers
 
 
 ## Advance the sections. Update origin, basis, and global transform.

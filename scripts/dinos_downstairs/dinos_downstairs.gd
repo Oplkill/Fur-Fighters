@@ -73,14 +73,12 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 			var rig := _rigs[actor.parent_id]
 			if actor.parameters[0] not in range(rig.skeleton.get_bone_count()):
 				return false
+			rig.update_joint_pose(actor)
 			_bones.append(actor)
+	_bone_followers = world.bind_joint_sections(_bones)
 	for section: PortSectionMotion in world._machinery.values():
 		if section is SourceSection and not section.setup(player, world.placement_node, world._receive):
 			return false
-		if section.motion == PortSectionMotion.Motion.FOLLOW:
-			var parent: PortPlacement = world._placements.get(section.follow_parent_id)
-			if parent != null and parent in _bones:
-				_bone_followers.append(section)
 	for id: StringName in TEXTURE_CONTROLS:
 		var source: PortPlacement = world._placements.get(id)
 		if source == null or source.actor_type != 0x721c or not world._machinery.has(source.parent_id):
@@ -119,12 +117,9 @@ func advance_after(delta: float) -> void:
 	for rig: StoryRig in _rigs.values():
 		rig.advance(_ticks, _world._receive)
 	for joint in _bones:
-		var rig := _rigs[joint.parent_id]
-		var pose := rig.skeleton.get_bone_global_pose(joint.parameters[0])
-		pose.origin *= joint.parameters[2] / 128.0
-		joint.global_transform = rig.global_transform * pose
+		_rigs[joint.parent_id].update_joint_pose(joint)
 	for section in _bone_followers:
-		section.advance(0.0)
+		section.refresh_attachment()
 	for id: StringName in TEXTURE_CONTROLS:
 		var actor: PortPlacement = _world._placements[id]
 		var units := delta * 30.0 * _texture_multipliers[id]

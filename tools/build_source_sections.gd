@@ -104,7 +104,9 @@ const WORLD_QUACK_POSTER := {816: 0x18d9}
 const VEHICLE_PARTS_DIRECTORY := "res://scenes/vehicle_parts/"
 # Missing chassis owners and attachments identified by the campaign's source parent links.
 const VEHICLE_PARTS := {
-	&"angkr_l3": {217: 0x9871, 220: 0x0d01, 225: 0x0d01, 303: 0x0d01, 304: 0x0d01},
+	# APOS217 is a scripted transform. Its first parameter selects SCPT20,
+	# not geometry 20, which belongs to the stationary target APOS113.
+	&"angkr_l3": {220: 0x0d01, 225: 0x0d01, 303: 0x0d01, 304: 0x0d01},
 	&"dam_l2": {117: 0xe4cc, 123: 0xf11a, 526: 0x0d01, 527: 0x0d01, 528: 0x0d01, 529: 0x0d01},
 	&"space_l1": {623: 0x56e4, 624: 0xd270, 625: 0xd270, 626: 0xd270, 627: 0xd270,
 		628: 0xd270, 629: 0xd270, 633: 0xd890, 638: 0x461b, 639: 0x461b, 640: 0x461b,

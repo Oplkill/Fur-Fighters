@@ -113,6 +113,14 @@ func _find_skeleton(node: Node) -> Skeleton3D:
 	return null
 
 
+## Publish a 5CC4 attachment using its authored translation scale. The section
+## must bind against this same coordinate frame before animation begins.
+func update_joint_pose(joint: PortPlacement) -> void:
+	var pose := skeleton.get_bone_global_pose(joint.parameters[0])
+	pose.origin *= joint.parameters[2] / 128.0
+	joint.global_transform = global_transform * pose
+
+
 ## Perform the pose model step for the cinematic actor.
 func pose_model() -> void:
 	if animation == null or clips.is_empty():

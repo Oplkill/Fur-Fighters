@@ -108,12 +108,14 @@ func _bind_stage(level: Node3D, player: PortCampaignPlayer, world: PortAuthoredW
 			if actor_parent == null or actor_parent.skeleton == null:
 				continue
 			var bone := actor.parameters[0]
-			if bone < actor_parent.skeleton.get_bone_count():
+			if bone in range(actor_parent.skeleton.get_bone_count()):
+				actor_parent.update_joint_pose(actor)
 				_joint_points.append(actor)
 		elif actor.actor_type == 0x494f and _actors.has(actor.parent_id):
 			_linked_points[actor.source_id] = _pose(actor.parent_id).affine_inverse() * actor.global_transform
 			if actor.flags & 2:
 				_translation_offsets[actor.source_id] = actor.global_position - _pose(actor.parent_id).origin
+	world.bind_joint_sections(_joint_points)
 	if _presentation.configure_presentation(_actors, tracks, player) != OK:
 		return false
 	_presentation.bind_sections(_sections)
@@ -152,9 +154,7 @@ func advance_world(delta: float) -> void:
 				actor.tick(_pose(actor.parent_id), _world._receive)
 			for actor in _joint_points:
 				var parent := _actors[actor.parent_id] as Cast
-				var joint := parent.skeleton.get_bone_global_pose(actor.parameters[0])
-				joint.origin *= actor.parameters[2] / 128.0
-				actor.global_transform = parent.global_transform * joint
+				parent.update_joint_pose(actor)
 			_dialogue.step()
 			_step_chapter()
 	if not _dialogue.fault.is_empty():

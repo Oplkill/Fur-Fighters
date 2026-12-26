@@ -217,6 +217,16 @@ func bind_follow(parent: Node3D) -> void:
 		_previous_parent_pose = parent.global_transform
 
 
+## Reapply a joint's pose after animation without ticking a button's script twice.
+func refresh_attachment() -> void:
+	if _retired or _external_motion or _follow_parent == null:
+		return
+	if motion == Motion.FOLLOW and _following:
+		_apply_pose(Transform3D.IDENTITY)
+	elif motion == Motion.SCRIPTED_PUSH:
+		_apply_pose(Transform3D(Basis.IDENTITY, Vector3.BACK * _step_phase))
+
+
 ## Advance the rolling. Update roll angle and previous parent pose.
 func _advance_rolling() -> void:
 	if _follow_parent == null or rolling_radius <= 0.0:
@@ -406,9 +416,8 @@ func advance(delta: float) -> void:
 	elif motion == Motion.HINGE:
 		_advance_hinge(delta)
 	elif motion == Motion.FOLLOW:
-		if _following and _follow_parent != null:
-			global_transform = _follow_parent.global_transform * _follow_local
-	elif motion == Motion.SLIDE and (_slide_enabled or city_mechanism):
+		refresh_attachment()
+	elif motion == Motion.SLIDE:
 		_advance_slide(delta)
 	elif motion in [Motion.STEP_TURN, Motion.STEP_SLIDE]:
 		_advance_step_motion(delta)
@@ -538,14 +547,16 @@ func _advance_slide(delta: float) -> void:
 	if city_mechanism:
 		_advance_slide_or_hinge(delta)
 		return
-	var target := 0.0 if _slide_state in [SlideState.CLOSING, SlideState.CLOSED] else 1.0
-	var next := move_toward(_slide_phase, target, delta / slide_duration) if slide_duration > 0.0 else target
-	if _slide_state != SlideState.CLOSED and _slide_state != SlideState.OPEN and next == target:
-		_slide_state = SlideState.CLOSED if _slide_state == SlideState.CLOSING else SlideState.OPEN
-	if next != _slide_phase:
-		_slide_phase = next
+	var previous := _slide_phase
+	if _slide_enabled:
+		var target := 0.0 if _slide_state in [SlideState.CLOSING, SlideState.CLOSED] else 1.0
+		_slide_phase = move_toward(_slide_phase, target, delta / slide_duration) if slide_duration > 0.0 else target
+		if _slide_phase == target:
+			_slide_state = SlideState.CLOSED if target == 0.0 else SlideState.OPEN
+	# A stationary or locked slide still travels with its moving support.
+	if previous != _slide_phase or _follow_parent != null:
 		var phase := _eased_phase(_slide_phase) if eased_slide else _slide_phase
-		transform = _baseline.translated_local(Vector3(phase * slide_distance, 0.0, 0.0))
+		_apply_pose(Transform3D(Basis.IDENTITY, Vector3.RIGHT * (phase * slide_distance)))
 
 
 ## Advance the hinge. Update slide phase, slide state, and hinge timer.
@@ -615,7 +626,7 @@ func settle_at_goal() -> void:
 		elif city_mechanism:
 			_advance_slide_or_hinge(0.0)
 		else:
-			transform = _baseline.translated_local(Vector3(_slide_phase * slide_distance, 0.0, 0.0))
+			_apply_pose(Transform3D(Basis.IDENTITY, Vector3.RIGHT * (_slide_phase * slide_distance)))
 
 
 ## Advance the step motion.

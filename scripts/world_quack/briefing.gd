@@ -22,7 +22,6 @@ const COUNTERWEIGHT_RESET := &"apos_0338"
 const COUNTERWEIGHT_FIRST_BUTTON := &"apos_0200"
 const COUNTERWEIGHT_SECOND_BUTTON := &"apos_0201"
 const COUNTERWEIGHT_SETTLED_SECTIONS := [&"apos_0199", COUNTERWEIGHT_TILT, &"apos_0810"]
-const COUNTERWEIGHT_START_CONTACTS := [&"apos_0432", &"apos_0435"]
 const SCOPED_DESTRUCTION := [
 	&"apos_0083", &"apos_0661", &"apos_0662", &"apos_0706", &"apos_0707", &"apos_0709",
 ]
@@ -36,7 +35,7 @@ signal memory_written(pid: int)
 @export var memory_ids: Dictionary[StringName, int]
 ## General rates used by this scene, in authored order.
 @export var general_rates: Array[float]
-## Number of settled SCPT21 alternating presses present before play begins.
+## Number of alternating SCPT21 presses to skip when the rooftop challenge begins.
 @export_range(0, 5, 1) var counterweight_start_stage := 3
 
 @onready var _voice: AudioStreamPlayer = $Voice
@@ -55,6 +54,7 @@ var _destruction := Destruction.new()
 var _story_recipients: Dictionary[StringName, StoryActor] = {}
 var _finale: Crossing
 var _counterweight_track: PortScriptTrack
+var _starting_tilt: PortScriptCommand
 var _clock := 0.0
 var _ticks := 0
 
@@ -102,7 +102,6 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 	world.bind_recipient(receive)
 	world.bind_script_recipient(_receive_script)
 	_seed_counterweight()
-	_align_counterweight_start_contacts()
 	_memory.advance(1, world._submit)
 	return true
 
@@ -182,7 +181,7 @@ func _receive_script(command: PortScriptCommand, sender: StringName) -> bool:
 	return _speech.receive(command.target_id, command.message, command.argument, sender)
 
 
-## Perform the seed counterweight step for the city briefing.
+## Restore the skipped presses without tilting the lift shafts away from the lobby.
 func _seed_counterweight() -> void:
 	if counterweight_start_stage == 0:
 		return
@@ -198,27 +197,19 @@ func _seed_counterweight() -> void:
 				or (command.selector == previous.selector and command.frame >= previous.frame):
 			goals[command.target_id] = command
 	for target: StringName in COUNTERWEIGHT_SETTLED_SECTIONS:
-		if goals.has(target):
+		if target == COUNTERWEIGHT_TILT:
+			_starting_tilt = goals.get(target)
+		elif goals.has(target):
 			_world._submit(goals[target], COUNTERWEIGHT)
 			_world._machinery[target].settle_at_goal()
 	_world._receive(COUNTERWEIGHT, 35, counterweight_start_stage)
 
 
-## Align counterweight start contacts.
-func _align_counterweight_start_contacts() -> void:
-	# The two optional intro volumes keep their original script parent. Their
-	# position follows the initial platform tilt so approaching either button
-	# still starts SCPT41 before a button can be pressed.
-	var authored: PortPlacement = _world._placements[COUNTERWEIGHT_TILT]
-	var moved: Node3D = _world.placement_node(COUNTERWEIGHT_TILT)
-	var adjustment := moved.global_transform * authored.global_transform.affine_inverse()
-	for id: StringName in COUNTERWEIGHT_START_CONTACTS:
-		var contact: PortPlacement = _world._placements[id]
-		contact.global_transform = adjustment * contact.global_transform
-
-
-## Enable counterweight start button.
+## SCPT41 starts the tilt at the buttons. Keep the normal rotation speed to
+## avoid snapping the platform under the player on entry or after a failed attempt.
 func _enable_counterweight_start_button() -> void:
+	if _starting_tilt != null:
+		_world._submit(_starting_tilt, COUNTERWEIGHT)
 	var left_starts := counterweight_start_stage % 2 == 1
 	_world._receive(COUNTERWEIGHT_FIRST_BUTTON, 18 if left_starts else 17, 0)
 	_world._receive(COUNTERWEIGHT_SECOND_BUTTON, 17 if left_starts else 18, 0)
