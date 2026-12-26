@@ -65,6 +65,8 @@ static func read() -> Dictionary:
 		"controller_bindings": controller_bindings if controller_bindings is Dictionary else {},
 		"arena": {
 			"player_name": String(file.get_value("arena", "player_name", "")),
+			"internet": bool(file.get_value("arena", "internet", false)),
+			"relay_url": String(file.get_value("arena", "relay_url", "ws://127.0.0.1:9081/relay")),
 			"address": String(file.get_value("arena", "address", "127.0.0.1")),
 			"port": clampi(int(file.get_value("arena", "port", 31400)), 1024, 65535),
 			"map": StringName(file.get_value("arena", "map", "")),
@@ -113,6 +115,8 @@ static func write(state: Dictionary) -> Error:
 	var arena: Dictionary = state.get("arena", {})
 	if not arena.is_empty():
 		file.set_value("arena", "player_name", arena.get("player_name", ""))
+		file.set_value("arena", "internet", bool(arena.get("internet", false)))
+		file.set_value("arena", "relay_url", arena.get("relay_url", "ws://127.0.0.1:9081/relay"))
 		file.set_value("arena", "address", arena.get("address", "127.0.0.1"))
 		file.set_value("arena", "port", clampi(int(arena.get("port", 31400)), 1024, 65535))
 		file.set_value("arena", "map", String(arena.get("map", "")))

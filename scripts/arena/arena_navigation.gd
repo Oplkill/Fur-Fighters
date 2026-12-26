@@ -85,7 +85,10 @@ func build(arena: Node3D) -> void:
 		_install()
 	else:
 		baking = true
-		NavigationServer3D.bake_from_source_geometry_data_async(_mesh, _source, _baked)
+		if OS.has_feature("web") and not OS.has_feature("threads"):
+			NavigationServer3D.bake_from_source_geometry_data(_mesh, _source, _baked)
+		else:
+			NavigationServer3D.bake_from_source_geometry_data_async(_mesh, _source, _baked)
 
 
 ## Exclude entire moving subtrees, including auxiliary colliders owned by mechanisms.

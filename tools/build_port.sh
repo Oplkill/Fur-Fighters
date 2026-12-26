@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if (( $# != 2 )); then
-  printf 'Usage: %s GODOT_EXECUTABLE EXPORT_TEMPLATES\n' "$0" >&2
+target=${3:-desktop}
+if (( $# < 2 || $# > 3 )) || [[ ! "$target" =~ ^(desktop|web|all)$ ]]; then
+  printf 'Usage: %s GODOT_EXECUTABLE EXPORT_TEMPLATES [desktop|web|all]\n' "$0" >&2
   exit 2
 fi
 
@@ -29,6 +30,8 @@ ln -s -- "$templates_path" "$XDG_DATA_HOME/godot/export_templates/$version"
 
 stage="$work/project"
 python3 "$project_dir/tools/stage_port_project.py" "$stage"
+# Include dynamically selected cast models and their imported sidecars.
+cp -a --reflink=auto -- "$project_dir/generated/." "$stage/generated/"
 
 run_godot() {
   local log="$work/godot-command.log"
@@ -42,6 +45,13 @@ run_godot() {
 run_godot --import
 run_godot --check-only --script res://scripts/session.gd
 run_godot --check-only --script res://scripts/frontend.gd
-run_godot --export-release Linux "$work/fur-fighters-ge.x86_64"
-run_godot --export-release Windows "$work/fur-fighters-ge.exe"
-mv -- "$work/fur-fighters-ge.x86_64" "$work/fur-fighters-ge.exe" "$project_dir/build/"
+if [[ "$target" != desktop ]]; then
+  mkdir -p "$work/web" "$project_dir/build/web"
+  run_godot --export-release Web "$work/web/index.html"
+  cp -a -- "$work/web/." "$project_dir/build/web/"
+fi
+if [[ "$target" != web ]]; then
+  run_godot --export-release Linux "$work/fur-fighters-ge.x86_64"
+  run_godot --export-release Windows "$work/fur-fighters-ge.exe"
+  mv -- "$work/fur-fighters-ge.x86_64" "$work/fur-fighters-ge.exe" "$project_dir/build/"
+fi

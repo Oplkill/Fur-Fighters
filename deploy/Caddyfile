@@ -1,0 +1,11 @@
+{$GAME_DOMAIN} {
+	handle /relay {
+		reverse_proxy relay:9081
+	}
+	handle {
+		root * /srv
+		encode zstd gzip
+		header Cache-Control "no-cache"
+		file_server
+	}
+}

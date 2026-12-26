@@ -26,6 +26,10 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 ### Multiplayer
 
+**Browser and desktop players can both host and join.** Open **Multiplayer arenas**, choose **Internet** on desktop and enter the site's relay address, for example `wss://play.example.org/relay`. The browser uses the current site automatically. Choose **Host** and share the room code, or select **Find rooms** and **Join**. Add a password before hosting to keep a room out of the public list. Desktop **Direct IP** rooms still use ENet and are separate from Internet rooms.
+
+See the [Web build, local preview and HTTPS deployment guide](deploy/README.md).
+
 Use **arena protocol 16** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
 
 | Mode | Objective |
@@ -132,7 +136,7 @@ Run from the project root.
 ```bash
 ./tools/build_port.sh \
   '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/godot.x11.opt.tools.64' \
-  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/editor_data/export_templates/4.7.2.stable'
+  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/editor_data/export_templates/4.8.stable'
 ```
 
-The script produces `build/fur-fighters-ge.x86_64` and `build/fur-fighters-ge.exe`. It exports from a clean temporary copy of the project and uses isolated settings directories.
+The script produces `build/fur-fighters-ge.x86_64` and `build/fur-fighters-ge.exe`. Pass a third argument of `web` for `build/web/index.html` and its companion files, or `all` for all three platforms. It exports from a clean temporary copy of the project and uses isolated settings directories.

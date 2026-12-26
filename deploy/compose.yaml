@@ -1,0 +1,20 @@
+services:
+  relay:
+    build: ./relay
+    command: ["--origin", "https://${GAME_DOMAIN:?Set GAME_DOMAIN to the public hostname}"]
+    restart: unless-stopped
+  site:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [relay]
+    environment:
+      GAME_DOMAIN: ${GAME_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../build/web:/srv:ro
+      - certificates:/data
+volumes:
+  certificates:
