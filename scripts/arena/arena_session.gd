@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 16
+const PROTOCOL := 17
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
 const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
@@ -314,6 +314,7 @@ func _change_spectator(id: int, enabled: bool) -> void:
 		return
 	var entry: Dictionary = roster[id].duplicate(true) if enabled else _spectator_entries[id]
 	if enabled:
+		entry.life = actors[id].arena_life + 1
 		# Spectating must not cure infection or revive a survivor in the same wave.
 		if id in objectives.infected:
 			entry.infected = true
@@ -336,6 +337,7 @@ func _change_spectator(id: int, enabled: bool) -> void:
 ## Hide or restore a participant without disconnecting their ENet peer.
 @rpc("authority", "call_local", "reliable", 0)
 func _spectator_presence(id: int, spectating: bool, entry: Dictionary) -> void:
+	_snapshots.erase(id)
 	if spectating:
 		objectives.remove(id)
 		_spectator_entries[id] = entry.duplicate(true)
@@ -345,7 +347,7 @@ func _spectator_presence(id: int, spectating: bool, entry: Dictionary) -> void:
 		var avatar := actors.get(id) as PortCampaignPlayer
 		if avatar != null:
 			actors.erase(id)
-			avatar.queue_free()
+			preload("res://scripts/materials/material_lifetime.gd").retire(avatar)
 			if id == _api.get_unique_id():
 				local_player = null
 		roster.erase(id)
@@ -580,6 +582,8 @@ func _bot_updated(id: int, entry: Dictionary) -> void:
 		if not avatar.apply_character(profile):
 			return
 		avatar.health = 100
+		avatar.arena_life += 1
+		_snapshots.erase(id)
 		avatar.enter(_map.spawn_pose(int(entry.spawn)))
 		if is_host():
 			_spawn_inventory[id] = avatar.combat.inventory_state()
@@ -676,6 +680,7 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 func _spawn(id: int) -> bool:
 	var avatar := PLAYER_SCENE.instantiate() as PortCampaignPlayer
 	avatar.name = "Peer_%d" % id
+	avatar.arena_life = int(roster[id].get("life", 0))
 	var presentation_only := not is_host()
 	var local := id == _api.get_unique_id()
 	avatar.local_audio_listener = local
@@ -736,6 +741,8 @@ func _physics_process(delta: float) -> void:
 		_advance_victory(delta)
 		return
 	if phase != Phase.PLAYING:
+		return
+	if _peer == null or _peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
 		return
 	_water_impacts.advance(delta * 30.0)
 	_advance_spectator(delta)
@@ -948,7 +955,13 @@ func _advance_host(delta: float) -> void:
 			# Repeated pose fields compress well enough to keep wave updates below the ENet MTU.
 			var frame := var_to_bytes([data, sections, remaining, _round.scores,
 				_round.team_scores, objectives.snapshot()])
-			_snapshots_sent.rpc(_round_number, frame.compress(FileAccess.COMPRESSION_DEFLATE))
+			var packet := frame.compress(FileAccess.COMPRESSION_DEFLATE)
+			# SceneMultiplayer can still list a peer whose ENet channels were reset
+			# until the next poll. Broadcasting to that peer emits max channels: 0.
+			for peer_id in _api.get_peers():
+				var transport := _peer.get_peer(peer_id)
+				if transport != null and transport.get_state() == ENetPacketPeer.STATE_CONNECTED:
+					_snapshots_sent.rpc_id(peer_id, _round_number, packet)
 		round_changed.emit(remaining, _round.scores, 0)
 
 
@@ -991,6 +1004,8 @@ func _respawn(id: int, spawn_index: int) -> void:
 		return
 	var avatar := actors[id]
 	avatar.health = 100
+	avatar.arena_life += 1
+	_snapshots.erase(id)
 	roster[id].spawn = spawn_index
 	avatar.enter(_map.spawn_pose(spawn_index))
 	if is_host() and not (_rules & EquipmentRule.KEEP):
@@ -1114,14 +1129,25 @@ func _blood_hit(number: int, at: Vector3, direction: Vector3, amount: int) -> vo
 
 func _publish_gibs(at: Vector3, direction: Vector3, strength: float, id: int) -> void:
 	if is_host() and phase == Phase.PLAYING and not _api.get_peers().is_empty():
-		_gibs.rpc(_round_number, id, at, direction, strength)
+		var actor: PortCampaignPlayer = actors[id]
+		var pose := var_to_bytes(actor._gib_pose).compress(FileAccess.COMPRESSION_DEFLATE)
+		_gibs.rpc(_round_number, id, at, direction, strength, actor._gib_seed, actor.read_arena_pose(), pose)
 
 
 @rpc("authority", "call_remote", "reliable", 0)
-func _gibs(number: int, id: int, at: Vector3, direction: Vector3, strength: float) -> void:
+func _gibs(number: int, id: int, at: Vector3, direction: Vector3, strength: float,
+		seed_value: int, death_pose: Array, packet: PackedByteArray) -> void:
 	if phase == Phase.PLAYING and number == _round_number and actors.has(id) \
 			and at.is_finite() and direction.is_finite() and is_finite(strength):
-		actors[id].present_gibs(at, direction, strength)
+		var actor: PortCampaignPlayer = actors[id]
+		if death_pose.size() < 11 or int(death_pose[10]) != actor.arena_life:
+			return
+		var pose: Variant = bytes_to_var(packet.decompress_dynamic(1024 * 1024, FileAccess.COMPRESSION_DEFLATE))
+		if not pose is Dictionary:
+			return
+		_snapshots.erase(id)
+		actor.apply_arena_pose(death_pose, actor == local_player, 1.0, 0.0)
+		actor.present_gibs(at, direction, strength, seed_value, pose)
 
 
 ## Replicate a detonation so every peer presents the same blast position and radius.
@@ -1335,7 +1361,7 @@ func _remove_player(id: int) -> void:
 	roster.erase(id)
 	_bots.erase(id)
 	if actors.has(id):
-		actors[id].queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(actors[id])
 		actors.erase(id)
 	_input_seen.erase(id)
 	_input_time.erase(id)
@@ -1375,8 +1401,8 @@ func _clear_world() -> void:
 		remove_child(_map)
 		_map = null
 	for actor in actors.values():
+		preload("res://scripts/materials/material_lifetime.gd").retire(actor)
 		remove_child(actor)
-		actor.queue_free()
 	actors.clear()
 	objectives = null
 	_bots.clear()

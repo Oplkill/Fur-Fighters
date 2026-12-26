@@ -7,6 +7,8 @@ const CONTROLLER := &"controller_bindings"
 
 ## Requests back from the owning scene.
 signal back_requested
+## Save through the owning settings panel, including its other pending changes.
+signal apply_requested
 
 var _draft: Dictionary
 var _desktop_buttons: Dictionary[StringName, Button] = {}
@@ -66,6 +68,11 @@ func _ready() -> void:
 	_back.text = "PORT_SETTINGS_CONTROL_BACK"
 	_back.pressed.connect(back_requested.emit)
 	footer.add_child(_back)
+	var apply := Button.new()
+	apply.text = "PORT_SETTINGS_APPLY"
+	apply.theme_type_variation = &"ActionButton"
+	apply.pressed.connect(apply_requested.emit)
+	footer.add_child(apply)
 	hide()
 
 

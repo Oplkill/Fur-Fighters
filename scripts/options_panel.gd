@@ -107,6 +107,7 @@ func _ready() -> void:
 	_button(footer, "PORT_SETTINGS_APPLY", _commit).theme_type_variation = &"ActionButton"
 	_controls = ControlsPage.new()
 	_controls.back_requested.connect(_close_controls)
+	_controls.apply_requested.connect(_commit)
 	pages.add_child(_controls)
 	hide()
 
@@ -238,6 +239,7 @@ func _commit() -> void:
 		_configuration[code] = _effect_toggles[code].button_pressed
 	if Settings.write(_configuration) != OK:
 		_status.text = tr(&"PORT_PROFILE_ERROR")
+		_close_controls()
 		return
 	Settings.apply(_configuration)
 	saved.emit(_configuration)

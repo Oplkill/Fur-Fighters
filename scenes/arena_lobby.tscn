@@ -112,17 +112,6 @@ max_value = 100.0
 value = 10.0
 rounded = true
 
-[node name="EquipmentRules" type="VBoxContainer" parent="Center/Panel/Content"]
-
-[node name="Ammo" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
-text = "PORT_ARENA_AMMO_X5"
-
-[node name="Keep" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
-text = "PORT_ARENA_KEEP_EQUIPMENT"
-
-[node name="Fast" type="CheckBox" parent="Center/Panel/Content/EquipmentRules"]
-text = "PORT_ARENA_FAST_RETURN"
-
 [node name="Connection" type="HBoxContainer" parent="Center/Panel/Content"]
 theme_override_constants/separation = 8
 

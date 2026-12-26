@@ -5,6 +5,16 @@ var _materials: Array[Material] = []
 var _until := 0
 
 
+## Overrides can also be replaced before RenderingServer consumes the old RID.
+static func retain(context: Node, materials: Array[Material]) -> void:
+	if materials.is_empty() or not context.is_inside_tree():
+		return
+	var guard := new()
+	guard._materials = materials
+	guard._until = Engine.get_process_frames() + 2
+	context.get_tree().root.add_child(guard)
+
+
 static func retire(model: Node3D) -> void:
 	if not model.is_inside_tree():
 		model.queue_free()

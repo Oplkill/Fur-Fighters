@@ -34,7 +34,17 @@ Pickup utilities combine health/ammo/weapon need with actual path length. A curr
 
 Aim/fire can continue independently while seeking equipment. Fire requires actual line of sight, reaction completion and sufficiently aligned aim. Weapon selection checks ownership, actual balanced ammo costs and distance. Ammunition for unowned weapons is not a goal.
 
-Death/respawn, character changes, teleports, bot removal and rematches discard stale bot decisions. Clients receive authoritative actor/inventory/pickup snapshots, not AI state. All peers need arena protocol 16. The host compresses snapshots containing poses, inventory, scores, flag carriers, dropped flag positions, beam reload timers, infection status and wave progress. Bots chase the flag or its carrier in CTF and track opposing players in Predator and zombie rounds. The host creates and removes wave attackers automatically.
+Death/respawn, character changes, teleports, bot removal and rematches discard stale bot decisions. Clients receive authoritative actor/inventory/pickup snapshots, not AI state. All peers need arena protocol 17. The host compresses snapshots containing poses, inventory, scores, flag carriers, dropped flag positions, beam reload timers, infection status and wave progress. Bots chase the flag or its carrier in CTF and track opposing players in Predator and zombie rounds. The host creates and removes wave attackers automatically.
+
+Snapshot sends now target only ENet peers still in `STATE_CONNECTED`. SceneMultiplayer can briefly retain a disconnected peer after its channels have been reset; sending during that interval reproduces the reported channel/peer error. Replaced team materials and retired actors retain their material references for two process frames. The original client process crash was not reproduced; these changes fix the reproduced stale-peer send and guard renderer resource replacement, rather than establish the crash's root cause.
+
+`tools/check_client_fixes.gd` exercises a full 16-participant team roster, repeated model/team rebuilds, removals, stale ENet peer sends, authoritative gib/respawn ordering, spectator rejoin, costume idles and the settings UI. Run its normal suite with an isolated settings directory:
+
+```bash
+XDG_DATA_HOME=/tmp/opencode/client-fixes-user godot --headless --path . --audio-driver Dummy --script res://tools/check_client_fixes.gd -- --no-mouse-capture
+```
+
+For separate-process ENet/renderer checks, run the same script in two processes with `--peer-host` and `--peer-client` after `--`. They use loopback UDP port 39877; the client may be windowed on the left monitor. Keep `--audio-driver Dummy` before `--` and `--no-mouse-capture` after it. The standalone client observes live bot additions/rebuilds/removals (including NPC/enemy costumes) and a gib/respawn cycle.
 
 In Team Fluffmatch, bots ignore teammates for sight/target memory and seeker locks. Their team can be selected in the host bot editor; Auto prefers the smaller team and stays Auto across repeated Add. Team changes reset stale decisions. Friendly fire/status effects are suppressed at the authoritative player receiver, while self damage remains possible unless rocket jumping is enabled. Team frags determine the frag limit and victory message; individual scores remain available. See [damage sources, tuning and team rules](arena_weapon_balance.md).
 

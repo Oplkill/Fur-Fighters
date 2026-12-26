@@ -26,7 +26,6 @@ signal return_requested
 @onready var character_preview_name: Label = $Overlay/CharacterMenu/Content/Body/Preview/Name
 @onready var duration: SpinBox = $Center/Panel/Content/Options/Duration
 @onready var score_limit: SpinBox = $Center/Panel/Content/Options/ScoreLimit
-@onready var equipment_rules: VBoxContainer = $Center/Panel/Content/EquipmentRules
 @onready var mode: HBoxContainer = $Center/Panel/Content/Connection
 @onready var status: Label = $Center/Panel/Content/Status
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
@@ -108,9 +107,6 @@ func _ready() -> void:
 	port.value = saved.port
 	duration.value = saved.duration
 	score_limit.value = saved.score_limit
-	$Center/Panel/Content/EquipmentRules/Ammo.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.AMMO_X5))
-	$Center/Panel/Content/EquipmentRules/Keep.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.KEEP))
-	$Center/Panel/Content/EquipmentRules/Fast.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.FAST_RETURN))
 	for index in map.item_count:
 		if map.get_item_metadata(index) == saved.map:
 			map.select(index)
@@ -164,9 +160,6 @@ func _ready() -> void:
 	character.item_selected.connect(_select_character)
 	duration.value_changed.connect(_save_preferences)
 	score_limit.value_changed.connect(_save_preferences)
-	for rule: CheckBox in [$Center/Panel/Content/EquipmentRules/Ammo,
-			$Center/Panel/Content/EquipmentRules/Keep, $Center/Panel/Content/EquipmentRules/Fast]:
-		rule.toggled.connect(_save_preferences)
 
 
 ## Camera choice belongs to this player and survives rematches and spectator re-entry.
@@ -343,7 +336,6 @@ func _menu_skin(index: int) -> void:
 func _enter_room(label: StringName) -> void:
 	_close_character_menu()
 	options.hide()
-	equipment_rules.hide()
 	mode.hide()
 	status.text = tr(label)
 	roster_list.show()
@@ -354,12 +346,6 @@ func _enter_room(label: StringName) -> void:
 ## Combine the checked equipment rules into the lobby bitmask.
 func _rules() -> int:
 	var flags := 0
-	if $Center/Panel/Content/EquipmentRules/Ammo.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.AMMO_X5
-	if $Center/Panel/Content/EquipmentRules/Keep.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.KEEP
-	if $Center/Panel/Content/EquipmentRules/Fast.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.FAST_RETURN
 	if _rebalance.button_pressed:
 		flags |= PortArenaSession.EquipmentRule.REBALANCE
 	var popup := _modifiers.get_popup()
@@ -424,12 +410,15 @@ func _build_room_options(saved: Dictionary) -> void:
 	toggles.add_child(_modifiers)
 	var popup := _modifiers.get_popup()
 	popup.hide_on_checkable_item_selection = false
+	popup.add_check_item(tr(&"PORT_ARENA_AMMO_X5"), PortArenaSession.EquipmentRule.AMMO_X5)
+	popup.add_check_item(tr(&"PORT_ARENA_KEEP_EQUIPMENT"), PortArenaSession.EquipmentRule.KEEP)
+	popup.add_check_item(tr(&"PORT_ARENA_FAST_RETURN"), PortArenaSession.EquipmentRule.FAST_RETURN)
 	for key in Rules.Modifier:
 		popup.add_check_item(tr(StringName("PORT_MOD_" + key)), Rules.Modifier[key])
 	popup.index_pressed.connect(func(index: int) -> void:
 		popup.set_item_checked(index, not popup.is_item_checked(index))
 		_room_rules_changed(index))
-	_display_modifiers(saved.modifiers)
+	_display_modifiers(saved.modifiers | saved.rules)
 	label = Label.new()
 	label.text = "PORT_ARENA_TEAM"
 	$Overlay/BotsMenu/Content/Fields.add_child(label)
