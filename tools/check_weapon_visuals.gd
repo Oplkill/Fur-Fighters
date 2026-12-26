@@ -336,6 +336,30 @@ func _test_replication() -> void:
 	host.local_player._animation.play(&"idle")
 	await _until(func() -> bool: return client.actors[1]._frozen_effect == null,
 		"Client retains an ice shell after thaw.")
+	var old_gibbing := Settings.gibbing
+	var client_gibs := [0]
+	var observe_gibs := func(node: Node) -> void:
+		if node.get_script() == preload("res://scripts/combat/gib_effect.gd") and node.get_parent() == client:
+			client_gibs[0] += 1
+	node_added.connect(observe_gibs)
+	Settings.gibbing = false
+	packet.amount = 300
+	packet.kind = PortDamagePacket.Kind.EXPLOSION
+	packet.category = 5
+	host.local_player.receive_damage(packet)
+	_expect(host.local_player._was_gibbed and host.local_player.presentation.visible,
+		"Host's disabled gib preference changed its death presentation/gameplay event.")
+	Settings.gibbing = true
+	await _until(func() -> bool: return client_gibs[0] == 1 and client.actors[1]._was_gibbed \
+		and not client.actors[1].presentation.visible, "Client did not receive host-approved gibs.")
+	await _until(func() -> bool: return client.actors[1].health == 0,
+		"Cosmetic gib event replaced authoritative health replication.")
+	host._respawn.rpc(1)
+	await _until(func() -> bool: return client.actors[1].health == 100 \
+		and not client.actors[1]._was_gibbed and client.actors[1].presentation.visible,
+		"Client respawn retained the gibbed/hidden body.")
+	node_added.disconnect(observe_gibs)
+	Settings.gibbing = old_gibbing
 	host._connection_closed()
 	client._connection_closed()
 	host.queue_free()

@@ -34,9 +34,11 @@ Pickup utilities combine health/ammo/weapon need with actual path length. A curr
 
 Aim/fire can continue independently while seeking equipment. Fire requires actual line of sight, reaction completion and sufficiently aligned aim. Weapon selection checks ownership, actual balanced ammo costs and distance. Ammunition for unowned weapons is not a goal.
 
-Death/respawn, character changes, teleports, bot removal and rematches discard stale bot decisions. Clients receive authoritative actor/inventory/pickup snapshots, not AI state. Arena protocol 9 also replicates cosmetic weapon launches and optional blood events for humans and bots; all peers must use the same protocol version.
+Death/respawn, character changes, teleports, bot removal and rematches discard stale bot decisions. Clients receive authoritative actor/inventory/pickup snapshots, not AI state. Arena protocol 11 includes frozen-player and explosive-death flags alongside cosmetic launches/blood/gib events; all peers must use the same protocol version.
 
-An empty bot name requests a random nickname, character and compatible skin (including installed texture addons). The host resolves these fields once and clients use that concrete identity, never rerolling it locally. Names come from `assets/bot_names.txt`; occupied names are excluded while unused names remain. Explicit names preserve manual character/skin choices.
+An empty bot name requests a random nickname, character and compatible skin (including installed texture addons), and remains empty after adding the bot. The host resolves these fields once and clients never reroll them. Names come from `user://bot_names.txt` beside the user config; bundled names only seed a missing file. Edits are read on the next selection and occupied names are excluded while unused names remain. Explicit names preserve manual character/skin choices.
+
+At body-contact distance bots can switch to normal melee input, rather than aiming a barrel beyond an opponent or refusing to fire explosives. Melee range/alignment uses the horizontal body/swing geometry rather than eye-to-centre distance. Shorter retreat/side-step route candidates provide spacing when a long backpedal is unreachable. The navigation agent's height offset follows the current feet at decision ticks, preventing a bot standing on another body from waiting at a path's first point on the floor below. This does not bypass collision, damage, evasion or legitimate stun effects.
 
 ## First-version limits
 
@@ -68,7 +70,7 @@ godot --headless --audio-driver Dummy --path . \
   --script res://tools/check_merge_resolution.gd -- --no-mouse-capture
 ```
 
-The navigation fixture covers transformed arenas, static wall detours, reversed-winding two-sided floors, disconnected islands, wrong-floor projections, damaging floors, cache reuse/invalidation and leaving a round during an in-flight bake. The AI fixture covers physical traversal to a pickup behind a wall, useful ammo, acquisition/reaction, ordinary fire, occlusion, memory expiry, stuck recovery and reset. The ENet check covers host-only AI, client replication, character/skill changes, respawn, a full 16-participant round, bot removal and rematch/cache reuse. `--arenas-only` checks baking and grounded spawn connectivity on all 13 arenas; add `--arena=homew_dm` to select one.
+The navigation fixture covers transformed arenas, static wall detours, reversed-winding two-sided floors, disconnected islands, wrong-floor projections, damaging floors, cache reuse/invalidation and leaving a round during an in-flight bake. The AI fixtures cover physical traversal to a pickup behind a wall, useful ammo, acquisition/reaction, ordinary fire, occlusion, memory expiry, stuck recovery/reset and actual close melee pressure with counterattacks and physical spacing. The ENet check covers host-only AI, client replication, character/skill changes, respawn, a full 16-participant round, bot removal and rematch/cache reuse. `--arenas-only` checks baking and grounded spawn connectivity on all 13 arenas; add `--arena=homew_dm` to select one.
 
 ### Merge resolution and validation
 

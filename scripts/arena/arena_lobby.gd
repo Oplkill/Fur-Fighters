@@ -369,6 +369,7 @@ func _apply_saved_options(state: Dictionary) -> void:
 func _open_bots() -> void:
 	if not arena.is_host():
 		return
+	PortArenaSession.BotIdentity.names()
 	pause_menu.hide()
 	bots_menu.show()
 	_refresh_bots()

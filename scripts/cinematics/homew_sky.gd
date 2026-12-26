@@ -4,25 +4,27 @@ extends Node3D
 const Motion := preload("res://scripts/cinematics/cinematic_motion.gd")
 const SOURCE_SHADER := """
 shader_type spatial;
-render_mode unshaded, depth_draw_never, fog_disabled, cull_back, blend_mix;
+render_mode unshaded, depth_draw_never, fog_disabled, cull_disabled, blend_mix;
 
 uniform sampler2D source_texture : source_color, filter_linear, repeat_enable;
 uniform vec4 source_fog : source_color;
 uniform float fog_radius = 18.0;
 uniform float ambient_gain = 0.87109375;
 uniform bool additive = false;
+varying vec3 sky_offset;
 
 void vertex() {
+	sky_offset = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz;
 	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	POSITION.z = (CLIP_SPACE_FAR + 0.00002) * POSITION.w;
 }
 
 void fragment() {
-	vec4 texel = texture(source_texture, UV);
+	vec4 texel = texture(source_texture, UV) * COLOR;
 	if (!additive && texel.a < (128.0 / 255.0)) {
 		discard;
 	}
-	float fog = clamp((abs(VERTEX.z) + fog_radius * 5.0) / (fog_radius * 10.0), 0.0, 1.0);
+	float fog = clamp((length(sky_offset) + fog_radius * 5.0) / (fog_radius * 10.0), 0.0, 1.0);
 	ALBEDO = mix(texel.rgb * ambient_gain, source_fog.rgb, fog);
 	ALPHA = additive ? texel.a : 1.0;
 }
@@ -68,13 +70,19 @@ func configure() -> bool:
 			var mesh := node as MeshInstance3D
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mesh.ignore_occlusion_culling = true
+			# Camera-centred vertices must not pick distant low-detail LODs from the
+			# untranslated CPU-side instance origin as the player travels through a map.
+			mesh.lod_bias = 128.0
+			mesh.visibility_range_begin = 0.0
+			mesh.visibility_range_end = 0.0
 			mesh.custom_aabb = AABB(Vector3(-1000000.0, -1000000.0, -1000000.0),
 				Vector3(2000000.0, 2000000.0, 2000000.0))
 			for surface in range(mesh.mesh.get_surface_count()):
 				var base := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 				if base == null or base.albedo_texture == null:
 					return false
-				var add := base.resource_name.contains("damsky6")
+				var extras: Dictionary = base.get_meta(&"extras", {})
+				var add := bool(extras.get("native_additive", false)) or int(extras.get("native_material", 0)) == 2
 				var material := ShaderMaterial.new()
 				material.shader = additive if add else opaque
 				material.render_priority = -126 + i

@@ -37,7 +37,13 @@ func raise_over_step(body: CharacterBody3D, advance: Vector3, max_rise: float) -
 	if tread.is_empty() or deep_tread.is_empty():
 		return false
 	var height := (Vector3(tread.position) - pose.origin).dot(up)
-	if height < MIN_RISE or absf((Vector3(deep_tread.position) - Vector3(tread.position)).dot(up)) > 0.12:
+	var deep_height := (Vector3(deep_tread.position) - pose.origin).dot(up)
+	# Ramps and consecutive narrow treads need not have equal sample heights.
+	# Both samples still need walkable tops within the configured maximum rise.
+	if deep_height < height - 0.12:
+		return false
+	height = maxf(height, deep_height)
+	if height < MIN_RISE:
 		return false
 
 	# The tread rays establish a walkable top, while shape sweeps protect against
@@ -46,11 +52,9 @@ func raise_over_step(body: CharacterBody3D, advance: Vector3, max_rise: float) -
 	if body.test_move(pose, rise, null, body.safe_margin):
 		return false
 	pose.origin += rise
-	var tread_distance := (front - pose.origin).dot(inward) / approach
-	# The capsule reaches the next riser before its center reaches a narrow
-	# moving tread. Sweep only this tick's motion so each riser can be solved in turn.
-	var room := advance if obstacle is AnimatableBody3D else direction * maxf(tread_distance, advance.length())
-	if body.test_move(pose, room, null, body.safe_margin):
+	# Sweeping all the way to the sphere's centre hits the next riser on narrow
+	# static stairs too. Validate this tick, then solve the next rise on its own tick.
+	if body.test_move(pose, advance, null, body.safe_margin):
 		return false
 	body.global_position += rise
 	return true
@@ -69,9 +73,9 @@ func _tread(body: CharacterBody3D, position: Vector3, height: float, floor_cos: 
 
 ## Treat authored moving stairs like static treads, including their split collision layers.
 func _supports_step(collider: Object) -> bool:
+	var section := PortSectionMotion.collision_owner(collider)
+	if section != null:
+		return section.allows_stair_step
 	if collider is AnimatableBody3D:
-		var section := collider as PortSectionMotion
-		if section == null:
-			section = collider.get_parent() as PortSectionMotion
-		return section != null and section.allows_stair_step
+		return false
 	return collider is StaticBody3D

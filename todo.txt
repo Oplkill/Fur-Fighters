@@ -1,43 +1,12 @@
 # This is temporar TODO list. 
-
-Добавь fps limit в настройки.
-
-В оригинале персонаж наступая на ступеньки всё же мог дальше по ним подниматься, но здесь почему-то физика по-другому, персонаж стопориться.
-
-Некоторые текстуры должны быть анимированы, например на уровне Fluff Ressurection есть такие.
-
-fix all blending bugs in all textures.
-
-in Fluffraiser skybox есть culling проблемы в зависимости от дистанции игрока.
-fog also seem acting weird, especially when looking in different ways.
-
-Когда персонаж погибает, камера вращалась вокруг него. Сделать опциональной опцией в настройках + включено по умолчанию.
-
-Проверить, что камера в режиме наблюдателя (особенно в режиме free cam наблюдателя) пусть берёт fov'ы соотвествующие из настройки игрока, как для первого, так и третьего лица.
-
-На уровне Gangsta Fluffin надо проверить плипание к платформе, это глобальная триггерная фича скорее всего.
-
-Blood cheat re-implenetation even works? Scale a bit up blood sprites if such exist? Add optional option for gibbing models (like quake 3 were) (example, blowing character and it's head and some primitives of it's skin texture by velocity splitting away with bloodsplat sfx etc)
-
-Добавить обводку к субтитрам синглплеера подобно мультиплеерному чату.
-
 ---
 Add optional option to voice them using audio/samples/ of player current character when sent the msg!
 Option to hear only other players voice samples.
 
-
-
-
-
 ---
 bots:
 Manual waypoints recording, setting coords whatever.
-if bots out of ammo, they search it, if player very close to them, proceed melee attacking.
-bots behavior: Predict rockets flying and avoid them.
 Hide in near wall and stop there for some seconds if player keeps shooting near latest wall spot from the side bot entered or opposite side.
-Auto switch to melee if more than 2 sec player attacks in front.
-Use far shooting weapons in far distance (pistol, minigun, plasma, etc) ,
-and shotgun in near, laser in air.
 Coop bot follows player. If lost in far distance more than 10 sec - teleport to player.
 Simple commands: stay in place, follow player.
 Bots can use each char special ability: Rico can swim underwater. Juliette can use her trigger ladders etc..
@@ -68,12 +37,10 @@ Replay system for multiplayer (with rewind, slomo?)
 - Missing ice effect on the space-themed DM level
 - Fluff Resurrection: textures should be animated
 
-## Gameplay / Physics
-- Recover weapon-hold clip roles and vertical aim stabilization; keep the original receiver behavior until then
-
 ## Levels / Map Bugs
 - "You Only Fluff Twice" (`final_dm`): jump pads are not working
 - "King Solomon Fluff": the button should depress/move inward
+
 На уровне Fur Fighters village.
 Также на том же уровне футбольный мяч слегка увеличен по размеру.
 Там же в бильярдном столе шары выглядят здоровыми.

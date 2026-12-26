@@ -7,6 +7,7 @@ const WetFootprints := preload("res://scripts/environment/wet_footprints.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
 const LevelSky := preload("res://scripts/environment/level_sky.gd")
 const BotNavigation := preload("res://scripts/arena/arena_navigation.gd")
+const SurfaceFrames := preload("res://scripts/materials/surface_frame_player.gd")
 
 ## Canonical arena key used by the lobby and multiplayer session.
 @export var arena_key: StringName
@@ -21,6 +22,7 @@ var _footprints: Dictionary[int, WetFootprints] = {}
 var _bullet_marks := BulletMarks.new()
 var _surface_wave_time := 0.0
 var bot_navigation: BotNavigation
+var _surface_frames := SurfaceFrames.new()
 
 
 ## Called exclusively by the host when it spawns its first bot, never by campaign or clients.
@@ -38,12 +40,13 @@ func _ready() -> void:
 	LevelSky.bind(self, arena_key)
 	if logic != null:
 		logic.bind(arena_key, $Geometry)
+	_surface_frames.bind(arena_key, self)
 	var water_layer := get_node_or_null("Water")
 	if water_layer != null:
 		for water: PortWaterArea in water_layer.get_children():
 			_waters.push_front(water)
 			water.bind_vertex_waves(water.source_flags)
-	set_physics_process(not _waters.is_empty())
+	set_physics_process(not _waters.is_empty() or not _surface_frames._bindings.is_empty())
 
 
 ## Resolve the requested spawn index to an authored transform.
@@ -54,6 +57,8 @@ func spawn_pose(slot: int) -> Transform3D:
 ## Bind wet footprints and world impact marks. Supply the arena water queries when the map has water
 ## volumes.
 func bind_player_water(player: PortCampaignPlayer) -> void:
+	if logic != null:
+		player.bind_lift_supports(logic._world._machinery.values())
 	player.space_character_voice = false
 	var footprints := WetFootprints.new()
 	footprints.bind(player, water_depth)
@@ -86,6 +91,7 @@ func impose_water_impulse(point: Vector3, amplitude: float) -> void:
 
 ## Run the arena map update on the physics clock.
 func _physics_process(delta: float) -> void:
+	_surface_frames.advance(delta)
 	_surface_wave_time += delta * 30.0
 	for water in _waters:
 		water.advance_vertex_waves(delta * 30.0)

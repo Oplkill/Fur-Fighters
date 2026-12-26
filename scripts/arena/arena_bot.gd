@@ -128,6 +128,11 @@ func advance(delta: float, bot_id: int, actors: Dictionary[int, PortCampaignPlay
 		_think_left = 0.0
 	if _think_left <= 0.0:
 		_think_left = REACTION[skill] * _random.randf_range(0.85, 1.15)
+		# The body can temporarily stand on another player while its path starts on
+		# the floor below. Align the agent's path height to the current feet; otherwise
+		# it waits forever at a vertically unreachable first waypoint and emits zero input.
+		var surface := NavigationServer3D.map_get_closest_point(_navigation.map_rid(), avatar.global_position)
+		_agent.path_height_offset = surface.y - avatar.global_position.y
 		_observe(avatar, bot_id, actors)
 		var enemy := actors.get(_target_id) as PortCampaignPlayer
 		var distance := avatar.global_position.distance_to(_last_seen) if _memory_left > 0.0 else 20.0

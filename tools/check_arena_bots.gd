@@ -143,6 +143,8 @@ func _close_combat_fixture() -> void:
 	_box(world, Vector3(0, -1, 0), Vector3(50, 2, 50))
 	var avatar := _player(world, Vector3.ZERO)
 	var enemy := _player(world, Vector3(0, 0, -2.5))
+	avatar.collision_layer = 4 | PortCombatController.MASK_RECEIVERS
+	enemy.collision_layer = 4 | PortCombatController.MASK_RECEIVERS
 	enemy.apply_character(load("res://generated/characters/profiles/1.tres"))
 	avatar.health = 100
 	enemy.health = 100
@@ -167,7 +169,8 @@ func _close_combat_fixture() -> void:
 	_expect(avatar.combat.total_shots > 0 and enemy.health < 100,
 		"A bot under actual close melee input never counterattacks: HP %d/%d, shots %d, buttons %d, movement %.2f, %s." % [
 			avatar.health, enemy.health, avatar.combat.total_shots, avatar._remote_buttons, moved, bot.diagnostics()])
-	_expect(moved > 1.0, "A pressured bot stays rooted instead of using a reachable spacing route.")
+	_expect(moved > 1.0, "A pressured bot stays rooted: start %s, end %s, input %s, yaw %s, clip %s, physics %s." % [
+		start, avatar.global_position, avatar._remote_motion, avatar.arena_look(), avatar._current_clip, avatar.is_physics_processing()])
 	world.controller = null
 	world.queue_free()
 	await _frames(5)

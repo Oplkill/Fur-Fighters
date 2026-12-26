@@ -15,6 +15,7 @@ var _fullscreen: CheckBox
 var _view_model: CheckBox
 var _language: OptionButton
 var _bullet_style: OptionButton
+var _fps_limit: SpinBox
 var _locales := PackedStringArray()
 var _audio_toggles: Dictionary[String, CheckBox] = {}
 var _effect_toggles: Dictionary[String, CheckBox] = {}
@@ -57,6 +58,15 @@ func _ready() -> void:
 	_add_range(table, "first_person_fov", "PORT_SETTINGS_FIRST_PERSON_FOV", 45.0, 110.0)
 	_add_range(table, "view_model_distance", "PORT_SETTINGS_WEAPON_DISTANCE", 50.0, 160.0)
 	_add_range(table, "hud", "PORT_SETTINGS_HUD", 75.0, 160.0)
+	var fps_label := Label.new()
+	fps_label.text = "PORT_SETTINGS_FPS_LIMIT"
+	table.add_child(fps_label)
+	_fps_limit = SpinBox.new()
+	_fps_limit.min_value = 5
+	_fps_limit.max_value = 1000
+	_fps_limit.allow_greater = true
+	_fps_limit.step = 1
+	table.add_child(_fps_limit)
 	var bullet_label := Label.new()
 	bullet_label.text = "PORT_SETTINGS_BULLET_STYLE"
 	table.add_child(bullet_label)
@@ -114,6 +124,7 @@ func open(state: Dictionary) -> void:
 	_fullscreen.set_pressed_no_signal(_configuration.fullscreen)
 	_view_model.set_pressed_no_signal(_configuration.view_model)
 	_bullet_style.select(_configuration.get("bullet_style", Settings.BulletStyle.FULL))
+	_fps_limit.value = _configuration.get("fps_limit", 144)
 	_locales = TranslationServer.get_loaded_locales()
 	_locales.sort()
 	_language.clear()
@@ -128,7 +139,7 @@ func open(state: Dictionary) -> void:
 	for code in _audio_toggles:
 		_audio_toggles[code].set_pressed_no_signal(_configuration.get(code, false))
 	for code in _effect_toggles:
-		_effect_toggles[code].set_pressed_no_signal(_configuration.get(code, false))
+		_effect_toggles[code].set_pressed_no_signal(_configuration.get(code, code == "death_orbit"))
 	show()
 	_fullscreen.grab_focus()
 
@@ -202,12 +213,15 @@ func _open_config_folder() -> void:
 	if result == OK and not FileAccess.file_exists(Settings.PATH):
 		result = Settings.write(Settings.read())
 	if result == OK:
+		preload("res://scripts/arena/bot_identity.gd").names()
+	if result == OK:
 		result = OS.shell_open(folder)
 	_status.text = "" if result == OK else tr(&"PORT_SETTINGS_FOLDER_ERROR")
 
 
 ## Update fullscreen, locale, and text.
 func _commit() -> void:
+	_fps_limit.apply()
 	for field: String in Settings.VOLUMES.values():
 		_configuration.audio[field] = _ranges[field].value
 	for field: String in ["sensitivity", "controller_sensitivity", "fov", "first_person_fov", "view_model_distance", "hud"]:
@@ -215,6 +229,7 @@ func _commit() -> void:
 	_configuration.fullscreen = _fullscreen.button_pressed
 	_configuration.view_model = _view_model.button_pressed
 	_configuration.bullet_style = _bullet_style.selected
+	_configuration.fps_limit = maxi(5, int(_fps_limit.value))
 	if _language.selected in range(_locales.size()):
 		_configuration.locale = _locales[_language.selected]
 	for code in _audio_toggles:

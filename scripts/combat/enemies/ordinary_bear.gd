@@ -529,6 +529,12 @@ func receive_damage(packet: Packet) -> void:
 	if health <= 0:
 		_cue(Cues.DEATH, global_position)
 		_die(from_player, behind, packet.category)
+		if packet.is_explosive() and preload("res://scripts/game_settings.gd").gibbing:
+			preload("res://scripts/combat/gib_effect.gd").present(get_parent(), _model,
+				global_position, packet.direction, clampf(float(packet.amount) / 80.0, 1.0, 2.0))
+			_model.hide()
+			if _hat != null:
+				_hat.hide()
 	elif from_player:
 		var tick := Engine.get_physics_frames()
 		if tick != _last_hurt_cue:

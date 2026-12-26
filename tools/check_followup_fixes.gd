@@ -44,15 +44,18 @@ func _check() -> void:
 	await _test_freeze()
 	await _test_death_volume()
 	await _test_homing()
+	print("Checking repeated random-bot menu.")
 	await _test_random_menu()
+	print("Checking authored sky layer selection.")
 	await _test_sky()
+	print("Presentation fixtures complete.")
 	_camera.make_current()
 	await _frames(5)
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--capture=") and DisplayServer.get_name() != "headless":
 			await RenderingServer.frame_post_draw
 			_expect(root.get_texture().get_image().save_png(argument.trim_prefix("--capture=")) == OK, "Capture failed.")
-	_world.queue_free()
+	preload("res://scripts/materials/material_lifetime.gd").retire(_world)
 	await _frames(5)
 	if _failures == 0:
 		print("PASS: all 35 pickup models, freeze/thaw/respawn, falling death volume, terminal seeker hits, user names, repeat random bots and authored sky layers.")
@@ -202,8 +205,7 @@ func _test_random_menu() -> void:
 	_expect(result == OK, "Could not host random-menu check.")
 	if result == OK:
 		lobby.arena.request_start()
-		await process_frame
-		await process_frame
+		await _frames(12)
 		lobby.bot_name.clear()
 		lobby._add_bot()
 		var first: int = lobby._selected_bot
@@ -216,8 +218,7 @@ func _test_random_menu() -> void:
 		_expect(lobby.arena.roster[first].name != lobby.arena.roster[second].name, "Repeated random Add duplicates its nickname.")
 		lobby._select_bot(0)
 		_expect(not lobby.bot_name.text.is_empty(), "Explicit bot selection cannot edit its nickname.")
-		await process_frame
-		await process_frame
+		await _frames(12)
 		lobby.arena._connection_closed()
 	lobby.queue_free()
 	await _frames(5)
@@ -236,6 +237,7 @@ func _test_sky() -> void:
 	_expect((sky.get_child(1) as Node3D).basis.is_equal_approx(still), "Secondary sky rotates instead of the primary layer.")
 	_expect(sky.rotation_per_tick.is_equal_approx(Vector3(0.002, 0.004, 0)),
 		"Authored Fluffraiser multi-axis rotation was silently replaced.")
+	await _frames(3)
 	preload("res://scripts/materials/material_lifetime.gd").retire(sky)
 
 

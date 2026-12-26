@@ -6,6 +6,7 @@ extends CharacterBody3D
 signal time_attack_credit
 ## Actual health loss; sent even when this peer's optional blood presentation is disabled.
 signal blood_hit(at: Vector3, direction: Vector3, amount: int)
+signal gib_requested(at: Vector3, direction: Vector3, strength: float)
 
 const TIME_UNITS_PER_SECOND := 30.0
 const HURT_VOICE_COOLDOWN := 25.0
@@ -101,6 +102,7 @@ var _terrain_damage_clock := 0.0
 var _terrain_damage_material := 0
 var _frozen_units := 0.0
 var _frozen_effect: Node3D
+var _was_gibbed := false
 var _bullet_damage_remainder := 0.0
 var _damage_random := RandomNumberGenerator.new()
 var _yaw := 0.0
@@ -279,6 +281,9 @@ func apply_view_settings(fov: float, sensitivity: float, controller_sensitivity 
 
 ## Update ice water shell, current clip, and bullet damage remainder.
 func enter(start: Transform3D) -> void:
+	if _was_gibbed:
+		presentation.visible = not first_person
+	_was_gibbed = false
 	if is_instance_valid(_ice_water_shell):
 		_ice_water_shell.queue_free()
 		_ice_water_shell = null
@@ -385,7 +390,7 @@ func arena_aim_point() -> Vector3:
 ## Read the arena pose.
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
-		combat.inventory_state() if combat != null else {}, _frozen_units]
+		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
@@ -393,7 +398,18 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	var target: Vector3 = pose[0]
 	global_position = target if global_position.distance_squared_to(target) > 100.0 else global_position.lerp(target, blend)
 	velocity = pose[1]
+	var previous_health := health
 	health = int(pose[4])
+	if local and health <= 0:
+		_age_units = 0.0 if previous_health > 0 else _age_units + delta * TIME_UNITS_PER_SECOND
+		first_person = false
+	if health <= 0:
+		_was_gibbed = bool(pose[8]) if pose.size() > 8 else false
+		presentation.visible = not first_person and not (_was_gibbed and Settings.gibbing)
+	elif previous_health <= 0:
+		_was_gibbed = false
+		presentation.visible = not first_person
+		view.reset_follow()
 	var was_frozen := _frozen_units > 0.0
 	_frozen_units = maxf(0.0, float(pose[7])) if pose.size() > 7 and health > 0 else 0.0
 	_sync_frozen_visual()
@@ -863,7 +879,23 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		presentation.show()
 		view.reset_follow()
 		_update_animation()
+		if packet.is_explosive() and not is_instance_valid(_ice_water_shell):
+			var at := global_position + Vector3.UP
+			var strength := clampf(float(amount) / 80.0, 1.0, 2.0)
+			present_gibs(at, packet.direction, strength)
+			gib_requested.emit(at, packet.direction, strength)
 		defeated.emit(packet.source_actor)
+
+
+func present_gibs(at: Vector3, direction: Vector3, strength: float) -> void:
+	_was_gibbed = true
+	if Settings.gibbing:
+		preload("res://scripts/combat/gib_effect.gd").present(get_parent(), _model, at, direction, strength)
+		presentation.hide()
+
+
+func gibbed_body_hidden() -> bool:
+	return _was_gibbed and Settings.gibbing
 
 
 ## Report whether the disguise rejects condition is satisfied.
@@ -1234,7 +1266,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not swimming:
 		var support := ClimbMotion.trace(self, global_position + up_direction * 0.3, global_position - up_direction * 0.29)
 		_support_material = (int(support.get("flags", 0)) >> 4) & 15
-		var section := support.get("collider") as PortSectionMotion
+		var section := PortSectionMotion.collision_owner(support.get("collider"))
 		if section != null and section.carries_lift_passengers:
 			_lift_cabin = section
 		elif not support.is_empty():
@@ -1338,9 +1370,16 @@ func _carry_outside_lift_collision(lift: PortSectionMotion, displacement: Vector
 	if displacement.is_zero_approx():
 		return 0.0
 	var before := global_position.y
-	add_collision_exception_with(lift)
+	var ignored: Array[PhysicsBody3D] = []
+	var bodies := lift.find_children("*", "PhysicsBody3D", true, false)
+	bodies.push_front(lift)
+	for body: PhysicsBody3D in bodies:
+		if body != self and body not in get_collision_exceptions():
+			add_collision_exception_with(body)
+			ignored.append(body)
 	move_and_collide(displacement)
-	remove_collision_exception_with(lift)
+	for body in ignored:
+		remove_collision_exception_with(body)
 	return global_position.y - before
 
 
@@ -1361,7 +1400,7 @@ func _catch_rising_floor() -> float:
 	var clearance := safe_margin * 2.0
 	var probe := Vector3.UP * (tallest_rise + clearance)
 	var hit := ClimbMotion.trace(self, foot + probe, foot - probe)
-	var lift := hit.get("collider") as PortSectionMotion
+	var lift := PortSectionMotion.collision_owner(hit.get("collider"))
 	if lift == null or not lift.carries_lift_passengers or Vector3(hit.normal).y < cos(floor_max_angle):
 		return 0.0
 	var local_contact := _lift_physics_pose(lift).affine_inverse() * Vector3(hit.position)
@@ -1676,6 +1715,9 @@ func _step_debug_flight(delta: float, units: float, fire: bool, weapon_input: bo
 ## Update the view.
 func _update_view(units: float) -> void:
 	if _authored_camera:
+		return
+	if health <= 0 and Settings.death_orbit:
+		view.orbit_defeat(global_position + Vector3.UP * 1.2, _yaw + _age_units * 0.018)
 		return
 	var limit := FIRST_PERSON_PITCH_LIMIT if first_person else FOLLOW_PITCH_LIMIT
 	_pitch = clampf(_pitch, -limit, limit)

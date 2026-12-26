@@ -148,6 +148,16 @@ var contact_action: Callable
 var previous_lift_pose := Transform3D.IDENTITY
 
 
+## Split collision layers belong to the same moving section as their parent body.
+static func collision_owner(collider: Object) -> PortSectionMotion:
+	var node := collider as Node
+	while node != null:
+		if node is PortSectionMotion:
+			return node
+		node = node.get_parent()
+	return null
+
+
 ## Capture the authored baseline pose and bind the visual and collision section.
 func bind(placement: PortPlacement, geometry: Node3D) -> void:
 	_baseline = get_parent_node_3d().global_transform.affine_inverse() * placement.global_transform
@@ -161,6 +171,8 @@ func bind(placement: PortPlacement, geometry: Node3D) -> void:
 	_hinge_timer = -1.0
 	transform = _baseline
 	carries_lift_passengers = passenger_space.has_volume() \
+		or motion in [Motion.HINGE, Motion.ROTATION, Motion.FOLLOW, Motion.PATH,
+			Motion.STEP_TURN, Motion.STEP_SLIDE, Motion.ROCKING, Motion.ROLLING, Motion.REEL] \
 		or (motion == Motion.SLIDE and absf(global_basis.x.y) > 0.95)
 	previous_lift_pose = global_transform
 	var visual := geometry.get_node_or_null(geometry_section) as Node3D

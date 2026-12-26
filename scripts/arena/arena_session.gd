@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4 }
 
-const PROTOCOL := 10
+const PROTOCOL := 11
 const MAX_PLAYERS := 16
 const SNAPSHOT_INTERVAL := 0.05
 const INPUT_TIMEOUT := 350
@@ -559,6 +559,7 @@ func _spawn(id: int) -> bool:
 		avatar.defeated.connect(_death.bind(id))
 		avatar.ground_jump_accepted.connect(_publish_jump.bind(id))
 		avatar.blood_hit.connect(_publish_blood)
+		avatar.gib_requested.connect(_publish_gibs.bind(id))
 		avatar.combat.projectile_detonated.connect(_publish_detonation)
 		avatar.combat.weapon_visual_fired.connect(_publish_weapon_visual.bind(id))
 		avatar.combat.water_impacted.connect(_publish_water_impact)
@@ -596,6 +597,9 @@ func _physics_process(delta: float) -> void:
 func _advance_spectator(delta: float) -> void:
 	if not is_instance_valid(_spectator_camera):
 		return
+	# Spectators use the viewer's preferences, never the followed player's/current FOV.
+	const ViewSettings := preload("res://scripts/game_settings.gd")
+	_spectator_camera.fov = ViewSettings.first_person_fov if _spectator_free or _spectator_first else ViewSettings.follow_fov
 	if not _spectator_free:
 		var target := actors.get(_spectator_target) as PortCampaignPlayer
 		if not is_instance_valid(target):
@@ -639,7 +643,7 @@ func _update_follow_presentation(target: PortCampaignPlayer) -> void:
 			"camera": target.combat.reticle_camera, "enabled": target.combat.view_model_enabled,
 			"distance": target.combat.view_model_distance, "first": target.first_person,
 		}
-		target.presentation.visible = not _spectator_first
+		target.presentation.visible = not _spectator_first and not target.gibbed_body_hidden()
 		target.combat.reticle_camera = _spectator_camera if _spectator_first else null
 		target.combat.view_model_enabled = _spectator_view_model and _spectator_first
 		target.combat.view_model_distance = _spectator_view_distance
@@ -652,7 +656,7 @@ func _update_follow_presentation(target: PortCampaignPlayer) -> void:
 func _restore_follow_presentation() -> void:
 	var target := _follow_backup.get("target") as PortCampaignPlayer
 	if is_instance_valid(target):
-		target.presentation.visible = _follow_backup.visible
+		target.presentation.visible = _follow_backup.visible and not target.gibbed_body_hidden()
 		target.combat.reticle_camera = _follow_backup.camera
 		target.combat.view_model_enabled = _follow_backup.enabled
 		target.combat.view_model_distance = _follow_backup.distance
@@ -861,6 +865,18 @@ func _publish_blood(at: Vector3, direction: Vector3, amount: int) -> void:
 func _blood_hit(number: int, at: Vector3, direction: Vector3, amount: int) -> void:
 	if phase == Phase.PLAYING and number == _round_number and at.is_finite() and direction.is_finite():
 		preload("res://scripts/combat/blood_effect.gd").present(self, at, direction, amount)
+
+
+func _publish_gibs(at: Vector3, direction: Vector3, strength: float, id: int) -> void:
+	if is_host() and phase == Phase.PLAYING and not _api.get_peers().is_empty():
+		_gibs.rpc(_round_number, id, at, direction, strength)
+
+
+@rpc("authority", "call_remote", "reliable", 0)
+func _gibs(number: int, id: int, at: Vector3, direction: Vector3, strength: float) -> void:
+	if phase == Phase.PLAYING and number == _round_number and actors.has(id) \
+			and at.is_finite() and direction.is_finite() and is_finite(strength):
+		actors[id].present_gibs(at, direction, strength)
 
 
 ## Replicate a detonation so every peer presents the same blast position and radius.
