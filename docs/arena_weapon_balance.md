@@ -54,7 +54,7 @@ Changing the runtime table on the host controls actual authoritative health loss
 - At completion, the camera orbits a representative of the winning team and shows **“Team Red/Blue wins”**. The same team result remains in the results lobby. Team ties show a draw. The existing five-second Attack lockout and fifteen-second automatic return are unchanged.
 - A host may select the next mode/preset between rounds without changing the previous match's cached result.
 
-All peers need **arena protocol 15**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
+All peers need **arena protocol 16**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
 
 ## Death camera and released rockets
 

@@ -14,6 +14,12 @@ var _view := Vector3.FORWARD
 var _up := Vector3.UP
 var debug_noclip := false
 var extra_arm_length := 0.0
+## Zero keeps the standard chase camera. Multiplayer can select either shoulder.
+var shoulder := 0:
+	set(side):
+		if shoulder != side:
+			shoulder = clampi(side, -1, 1)
+			reset_follow()
 
 
 ## Reset the follow.
@@ -31,15 +37,23 @@ func rebase_follow(old_root: Vector3, new_root: Vector3, rotation: Basis) -> voi
 
 ## Update the view. Update active, view, and up.
 func update_view(root: Vector3, direction: Vector3, body_velocity: Vector3,
-		units: float, first_person: bool, eye_height: float) -> void:
+		units: float, first_person: bool, eye_height: float, yaw := 0.0, full_pitch := false) -> void:
+	# Yaw supplies a stable right axis at both poles where world up is parallel to aim.
+	var right := Vector3.RIGHT.rotated(Vector3.UP, yaw)
+	var up := right.cross(direction).normalized() if full_pitch else Vector3.UP
 	if first_person:
 		_active = false
 		var eye := _clip(root + Vector3.UP * eye_height * 0.5, root + Vector3.UP * eye_height)
-		look_at_from_position(eye, eye + direction, Vector3.UP)
+		global_transform = Transform3D(Basis.looking_at(direction, up), eye)
 		return
 
 	var focus := _clip(root + Vector3.UP, root + Vector3.UP * 2.5)
-	var goal := _clip(focus, focus - direction * (ARM_LENGTH + extra_arm_length))
+	var arm := ARM_LENGTH + extra_arm_length
+	if shoulder != 0:
+		arm = 5.25
+		var offset := right * shoulder * 1.45 * sqrt(maxf(0.0, 1.0 - direction.y * direction.y))
+		focus = _clip(focus, focus + offset)
+	var goal := _clip(focus, focus - direction * arm)
 	var eye := global_position
 	if not _active or eye.distance_to(goal) >= SNAP_DISTANCE:
 		eye = goal
@@ -54,7 +68,11 @@ func update_view(root: Vector3, direction: Vector3, body_velocity: Vector3,
 
 	var up_goal := Vector3(body_velocity.x * 0.035, 1.0, body_velocity.z * 0.035)
 	_up = _up.lerp(up_goal, 1.0 - pow(0.6, units))
-	look_at_from_position(eye, eye + _view, _up)
+	if full_pitch:
+		_view = direction
+		global_transform = Transform3D(Basis.looking_at(direction, up), eye)
+	else:
+		look_at_from_position(eye, eye + _view, _up)
 
 
 ## Orbit the fallen actor while respecting the same obstructions as the chase camera.

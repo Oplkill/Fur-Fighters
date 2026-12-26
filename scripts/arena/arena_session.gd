@@ -20,7 +20,9 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 15
+const PROTOCOL := 16
+const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
+const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
 const Objectives := preload("res://scripts/arena/arena_objectives.gd")
 const Projectile := preload("res://scripts/combat/projectile.gd")
@@ -583,7 +585,7 @@ func _bot_updated(id: int, entry: Dictionary) -> void:
 			_spawn_inventory[id] = avatar.combat.inventory_state()
 	roster[id] = entry.duplicate(true)
 	if avatar != null:
-		objectives.equip(id)
+		objectives.equip(id, rebuild)
 	if _round != null and team_mode():
 		_round.teams[id] = int(entry.get("team", 0))
 	if is_host() and _bots.has(id):
@@ -617,6 +619,11 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	if _map == null or _map.spawns.is_empty():
 		disconnected.emit()
 		return
+	# Remove the entire pickup subtree before any models, respawn timers or bot targets bind.
+	if Rules.mode(rules) == Rules.Mode.INSTAGIB:
+		var pickups := _map.get_node_or_null("ArenaEquipment")
+		if pickups != null:
+			pickups.free()
 	add_child(_map)
 	var ids: Array[int] = []
 	ids.assign(roster.keys())
@@ -700,7 +707,7 @@ func _spawn(id: int) -> bool:
 	actors[id] = avatar
 	if roster[id].get("managed", false) and id not in objectives.infected:
 		objectives.infected.append(id)
-	objectives.equip(id)
+	objectives.equip(id, true)
 	if local:
 		local_player_spawned.emit(avatar)
 	if is_host():
@@ -783,8 +790,8 @@ func _advance_spectator(delta: float) -> void:
 	var motion := basis * Vector3(input.x, 0.0, -input.y)
 	var rise := Input.get_axis(&"port_walk", &"jump")
 	motion.y += rise
-	var speed := 10.0
-	_spectator_camera.global_position += motion * speed * delta
+	var speed := 30.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 10.0
+	_spectator_camera.global_position += motion.limit_length() * speed * delta
 
 
 
@@ -988,7 +995,7 @@ func _respawn(id: int, spawn_index: int) -> void:
 	avatar.enter(_map.spawn_pose(spawn_index))
 	if is_host() and not (_rules & EquipmentRule.KEEP):
 		avatar.combat.restore_inventory(_spawn_inventory[id])
-	objectives.equip(id)
+	objectives.equip(id, true)
 	if is_host() and _bots.has(id):
 		_bots[id].reset()
 
@@ -1042,6 +1049,20 @@ func _death(attacker: Node3D, victim: int) -> void:
 			owner = id
 			break
 	objectives.death(victim, owner)
+
+
+## One reliable, ordered event per pickup or score. All participants hear the
+## same cue, including spectators and the host, even if a pose snapshot is lost.
+@rpc("authority", "call_local", "reliable", 0)
+func flag_cue(number: int, scored: bool) -> void:
+	if number != _round_number or phase != Phase.PLAYING or objectives.mode != Rules.Mode.CTF:
+		return
+	var sound := AudioStreamPlayer.new()
+	sound.stream = FLAG_SCORED_SOUND if scored else FLAG_TAKEN_SOUND
+	sound.bus = &"Effects"
+	_map.add_child(sound)
+	sound.finished.connect(sound.queue_free, CONNECT_ONE_SHOT)
+	sound.play()
 
 
 ## Replicate a water contact and apply its shader impulse on every peer.

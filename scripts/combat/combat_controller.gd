@@ -86,6 +86,10 @@ var _ammo := PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 var _owned := 3
 ## A round can restrict both local and replicated weapon selection.
 var arena_weapon := -1
+const INSTAGIB_RELOAD_SECONDS := 3.0
+var instagib_reload := 0.0
+## Imported arena costumes keep movement and weapon effects without hero vocals.
+var hero_voice_enabled := true
 var _shooter: CollisionObject3D
 var _player_model: Node3D
 var _skeleton: Skeleton3D
@@ -309,6 +313,9 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	_native_tick += ticks
 	var space := get_world_3d().direct_space_state
 	_advance_existing(space, units, ticks)
+	# A shot may start between 30 Hz weapon ticks. Measure its own elapsed
+	# simulation time so the first partial tick cannot shorten the reload.
+	instagib_reload = maxf(0.0, instagib_reload - delta)
 	cooldown = maxi(0, cooldown - ticks)
 	neutron_cooldown = maxi(0, neutron_cooldown - ticks)
 	recoil = maxf(0.0, recoil - float(_profile["recoil_decay_per_time_unit"]) * units)
@@ -316,7 +323,9 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	_last_fire = fire_down
 	var weapon: Dictionary = _definitions[selected_weapon]
 	var direction := aim_direction.normalized()
-	var melee := selected_weapon == Weapon.Id.MELEE or melee_only
+	if melee_only and arena_weapon == Weapon.Id.BEAM_GUN:
+		fire_allowed = false
+	var melee := selected_weapon == Weapon.Id.MELEE or (melee_only and arena_weapon < 0)
 	if melee:
 		_weapon_pose.release_pose()
 		_pose_weapon = {}
@@ -334,6 +343,8 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	var attack := press if not melee and selected_weapon == Weapon.Id.PISTOL else fire_down
 	var ready := (neutron_cooldown if not melee and selected_weapon == Weapon.Id.NEUTRON_GUN else cooldown) == 0
 	ready = ready and (melee or selected_weapon != 11 or _last_beam_tick != _native_tick)
+	if arena_weapon == Weapon.Id.BEAM_GUN:
+		ready = instagib_reload <= 0.000001
 	if attack and fire_allowed and ready and not _melee_active and not was_melee:
 		if melee:
 			_start_melee()
@@ -989,7 +1000,9 @@ func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
 	var family := int(weapon["family"])
 	if not debug_infinite_ammo:
 		_ammo[family] -= int(weapon["ammo_cost"])
-	if selected_weapon == Weapon.Id.NEUTRON_GUN:
+	if arena_weapon == Weapon.Id.BEAM_GUN:
+		instagib_reload = INSTAGIB_RELOAD_SECONDS
+	elif selected_weapon == Weapon.Id.NEUTRON_GUN:
 		neutron_cooldown = int(weapon["cooldown_ticks"])
 	else:
 		cooldown = int(weapon["cooldown_ticks"])
@@ -1495,7 +1508,7 @@ func play_equipment_pickup(sample: int) -> void:
 ## Addon skins keep the standard rig; Temple/Spacesuit models remain silent.
 func play_health_pickup(at := Vector3.INF) -> void:
 	var player := _shooter as PortCampaignPlayer
-	if player == null or player.character_variant != PortCharacterProfile.ModelVariant.STANDARD:
+	if not hero_voice_enabled or player == null or player.character_variant != PortCharacterProfile.ModelVariant.STANDARD:
 		return
 	var samples := [28, 12, 4, 44, 35, 19]
 	var sample: int = samples[player.character_index]
@@ -1509,7 +1522,7 @@ func play_health_pickup(at := Vector3.INF) -> void:
 ## 004AF54C dispatches both cues immediately after a successful ground jump.
 func play_movement_jump(character: int, grunt: bool, space_voice := false) -> void:
 	_play_player_cue(EFFECT_SAMPLE % 0x4e, 1.0, 50.0 / 255.0)
-	if grunt:
+	if grunt and hero_voice_enabled:
 		var path := SPACE_JUMP_VOICE if space_voice and character == 1 else EFFECT_SAMPLE % JUMP_VOICES[character]
 		_jump_voice_seed = (_jump_voice_seed * 214013 + 2531011) & 0xffffffff
 		var random := (_jump_voice_seed >> 16) & 32767
@@ -1519,6 +1532,8 @@ func play_movement_jump(character: int, grunt: bool, space_voice := false) -> vo
 
 ## Damage voices use their own pitch stream and the same Effects bus as jumping.
 func play_damage_voice(character: int, death: bool, space_voice: bool) -> void:
+	if not hero_voice_enabled:
+		return
 	var sample: int = DEATH_VOICES[character] if death else HURT_VOICES[character]
 	var path := EFFECT_SAMPLE % sample
 	if space_voice and character == 1:

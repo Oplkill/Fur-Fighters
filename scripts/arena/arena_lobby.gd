@@ -46,12 +46,14 @@ signal return_requested
 @onready var bot_skill: OptionButton = $Overlay/BotsMenu/Content/Fields/Skill
 @onready var bot_preview = $Overlay/BotsMenu/Content/Model
 
+var _score_rows := VBoxContainer.new()
 var _selected_bot := 0
 var _selected_skins: Dictionary = {}
 var _victory_panel: VBoxContainer
 var _victory_title: Label
 var _victory_hint: Label
 var _game_mode: OptionButton
+var _camera_style := OptionButton.new()
 var _category := OptionButton.new()
 var _modifiers := MenuButton.new()
 var _team: OptionButton
@@ -62,6 +64,9 @@ var _rebalance: CheckBox
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
 ## read the resource catalog.
 func _ready() -> void:
+	scoreboard.get_parent().add_child(_score_rows)
+	_score_rows.add_theme_constant_override("separation", 0)
+	scoreboard.reparent(_score_rows)
 	$PerformanceOverlay.read_context = _performance_context
 	$Chat.bind(arena)
 	_victory_panel = VBoxContainer.new()
@@ -95,6 +100,7 @@ func _ready() -> void:
 	character.select(0)
 	var settings := Settings.read()
 	var saved: Dictionary = settings.arena
+	_build_camera_picker(saved.shoulder)
 	_build_room_options(saved)
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
@@ -163,6 +169,40 @@ func _ready() -> void:
 		rule.toggled.connect(_save_preferences)
 
 
+## Camera choice belongs to this player and survives rematches and spectator re-entry.
+func _build_camera_picker(side: int) -> void:
+	var menu := pause_menu.get_node("Content")
+	menu.add_child(_camera_style)
+	menu.move_child(_camera_style, menu.get_node("Settings").get_index())
+	for key in ["PORT_CAMERA_CHASE", "PORT_CAMERA_LEFT", "PORT_CAMERA_RIGHT"]:
+		_camera_style.add_item(key)
+	_camera_style.select([0, -1, 1].find(side))
+	_camera_style.item_selected.connect(_choose_camera)
+	arena.local_player_spawned.connect(_apply_camera)
+
+
+## Encode the selected menu row as a signed horizontal offset.
+func _camera_side() -> int:
+	return [0, -1, 1][_camera_style.selected]
+
+
+## Preserve the peer's own host preferences when adjusting a client camera.
+func _choose_camera(_index: int) -> void:
+	var state := Settings.read()
+	state.arena.shoulder = _camera_side()
+	Settings.write(state)
+	if is_instance_valid(arena.local_player):
+		_apply_camera(arena.local_player)
+		arena.local_player.first_person = false
+		if arena.local_player.health > 0:
+			arena.local_player.presentation.visible = true
+
+
+## Restore third-person framing when a new local avatar appears.
+func _apply_camera(player: PortCampaignPlayer) -> void:
+	player.view.shoulder = _camera_side()
+
+
 ## Open a room using the selected arena, player entry and equipment rules.
 func _host() -> void:
 	if map.selected < 0:
@@ -204,6 +244,7 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"team_mode": _game_mode.selected == Rules.Mode.TEAM,
 		"match_mode": _game_mode.selected,
 		"modifiers": _rules() & Rules.MODIFIERS,
+		"shoulder": _camera_side(),
 		"team": _team.selected,
 		"skins": _selected_skins.duplicate(),
 	}
@@ -477,7 +518,10 @@ func _update_player_status() -> void:
 	if show_status:
 		health_label.text = str(player.health)
 		var combat := player.combat
-		ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
+		if Rules.mode(arena._rules) == Rules.Mode.INSTAGIB:
+			ammo_label.text = "%.1f" % (ceilf(combat.instagib_reload * 10.0) / 10.0) if combat.instagib_reload > 0.000001 else "∞"
+		else:
+			ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
 
 
 ## Supply the current arena key and local player position for performance diagnostics.
@@ -570,9 +614,12 @@ func _refresh_bots() -> void:
 	var selected_row := -1
 	for id in ids:
 		var title := String(arena.roster[id].name)
-		if arena.team_mode():
-			title += " · " + arena.team_name(int(arena.roster[id].get("team", 0)))
+		var side := arena.objectives.side_for(id) if arena.objectives != null else 0
+		if side != 0:
+			title += " · " + arena.team_name(side)
 		var row := bot_list.add_item(title)
+		if side != 0:
+			bot_list.set_item_custom_fg_color(row, PortArenaSession.TeamColors.color(side).lightened(0.3))
 		bot_list.set_item_metadata(row, id)
 		if id == _selected_bot:
 			selected_row = row
@@ -685,20 +732,42 @@ func _update_round(seconds: int, scores: Dictionary, winner: int) -> void:
 		var objective := arena.objectives.summary()
 		if not objective.is_empty():
 			lines.append(objective)
+	scoreboard.text = "\n".join(lines)
+	var sides: Array[int] = []
 	if arena.team_mode() and arena._round != null:
 		for team in [1, 2]:
 			lines.append("%s: %d" % [arena.team_name(team), int(arena._round.team_scores.get(team, 0))])
+			sides.append(team)
 	for peer in scores:
 		if arena.roster.has(peer):
-			var prefix := ("[" + arena.team_name(int(arena.roster[peer].get("team", 0))) + "] ") if arena.team_mode() else ""
+			var side := arena.objectives.side_for(peer) if arena.objectives != null else 0
+			var prefix := ("[" + arena.team_name(side) + "] ") if side != 0 else ""
 			lines.append("%s%s  %d" % [prefix, arena.roster[peer].name, scores[peer]])
-	scoreboard.text = "\n".join(lines)
+			sides.append(side)
+	_refresh_score_rows(lines, sides)
 	_update_player_status()
 	if arena.phase in [PortArenaSession.Phase.VICTORY, PortArenaSession.Phase.RESULTS]:
 		status.text = arena.result_message()
 		roster_list.clear()
-		for line in lines.slice(1):
-			roster_list.add_item(line)
+		for i in range(1, lines.size()):
+			var row := roster_list.add_item(lines[i])
+			var index := i - (lines.size() - sides.size())
+			if index >= 0 and sides[index] != 0:
+				roster_list.set_item_custom_fg_color(row, PortArenaSession.TeamColors.color(sides[index]).lightened(0.3))
+
+
+## Reuse one plain label per score. Nicknames are always text, including brackets.
+func _refresh_score_rows(lines: PackedStringArray, sides: Array[int]) -> void:
+	while _score_rows.get_child_count() <= sides.size():
+		var label := Label.new()
+		label.theme_type_variation = scoreboard.theme_type_variation
+		_score_rows.add_child(label)
+	for i in range(_score_rows.get_child_count() - 1):
+		var label := _score_rows.get_child(i + 1) as Label
+		label.visible = i < sides.size()
+		if label.visible:
+			label.text = lines[lines.size() - sides.size() + i]
+			label.self_modulate = PortArenaSession.TeamColors.color(sides[i]).lightened(0.3)
 
 
 ## Return the interface to a disconnected lobby state.

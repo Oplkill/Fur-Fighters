@@ -78,6 +78,7 @@ static func read() -> Dictionary:
 				1 if file.get_value("arena", "team_mode", false) else 0)), 0, 6),
 			"modifiers": int(file.get_value("arena", "modifiers", 0)) & 0x1e0,
 			"team": clampi(int(file.get_value("arena", "team", 0)), 0, 2),
+			"shoulder": clampi(int(file.get_value("arena", "shoulder", 0)), -1, 1),
 			"skins": arena_skins if arena_skins is Dictionary else {},
 		},
 	}
@@ -124,6 +125,7 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "match_mode", int(arena.get("match_mode", 0)))
 		file.set_value("arena", "modifiers", int(arena.get("modifiers", 0)) & 0x1e0)
 		file.set_value("arena", "team", clampi(int(arena.get("team", 0)), 0, 2))
+		file.set_value("arena", "shoulder", clampi(int(arena.get("shoulder", 0)), -1, 1))
 		if file.has_section_key("arena", "weapon_balance"):
 			file.erase_section_key("arena", "weapon_balance")
 		file.set_value("arena", "skins", arena.get("skins", {}))

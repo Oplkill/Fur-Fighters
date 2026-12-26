@@ -24,22 +24,64 @@ var _bullet_marks := BulletMarks.new()
 var _surface_wave_time := 0.0
 var bot_navigation: BotNavigation
 var _surface_frames := SurfaceFrames.new()
-var _scaled := false
 
 
-## Scale the arena layers before collision, water and navigation are registered.
-## Spawn bases, weapon models, pickup radii and avatars keep their normal size.
-func _enter_tree() -> void:
-	if arena_key != &"final_d2" or _scaled:
-		return
-	_scaled = true
+## Run after editable geometry has reconciled individual pieces with their
+## source collision. An earlier scale looks like an edit to every piece and
+## transforms matching triangles twice, leaving holes in the dojo floor.
+func _scale_dojo() -> void:
 	for path in ["Geometry", "GeometryParts", "Collision", "ArenaLogic", "Water"]:
 		var layer := get_node(path) as Node3D
 		layer.transform = layer.transform.scaled(Vector3.ONE * 0.5)
+	_add_roof_supports($Geometry)
+	_add_roof_supports($GeometryParts)
 	for spawn in spawns:
 		spawn.position *= 0.5
-	for pickup: Node3D in $ArenaEquipment/Equipment.get_children():
-		pickup.position *= 0.5
+	var items := get_node_or_null("ArenaEquipment/Equipment")
+	if items != null:
+		for pickup: Node3D in items.get_children():
+			pickup.position *= 0.5
+
+
+## Rocket jumps can reach the upper tiled roofs. These faces have no movement
+## collider in the map. Use only the visible batch, leaving scenery and water open.
+func _add_roof_supports(layer: Node3D) -> void:
+	for piece: MeshInstance3D in layer.find_children("*", "MeshInstance3D", true, false):
+		if not piece.visible or piece.mesh == null:
+			continue
+		var faces := PackedVector3Array()
+		for surface in piece.mesh.get_surface_count():
+			var material := piece.get_active_material(surface)
+			if material == null or material.resource_name.get_slice(":", 0) != "dojo_roof1":
+				continue
+			var arrays := piece.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var count := vertices.size() if indices.is_empty() else indices.size()
+			for i in range(0, count, 3):
+				var a := vertices[i if indices.is_empty() else indices[i]]
+				var b := vertices[i + 1 if indices.is_empty() else indices[i + 1]]
+				var c := vertices[i + 2 if indices.is_empty() else indices[i + 2]]
+				if (c - a).cross(b - a).normalized().y < 0.6:
+					continue
+				# Lower tiles below 80 in source units already have collision.
+				var height := (piece.transform * ((a + b + c) / 3.0)).y
+				if height < 80.0:
+					continue
+				faces.append_array(PackedVector3Array([a, b, c]))
+		if faces.is_empty():
+			continue
+		var support := StaticBody3D.new()
+		support.name = "DojoSupport"
+		support.collision_layer = 1 | 2 | 8
+		support.collision_mask = 0
+		var shape := ConcavePolygonShape3D.new()
+		shape.set_faces(faces)
+		shape.backface_collision = true
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		support.add_child(collider)
+		piece.add_child(support)
 
 
 ## Called exclusively by the host when it spawns its first bot, never by campaign or clients.
@@ -54,6 +96,8 @@ func ensure_bot_navigation() -> BotNavigation:
 
 ## Initialize the arena map after its scene children become available.
 func _ready() -> void:
+	if arena_key == &"final_d2":
+		_scale_dojo()
 	LevelSky.bind(self, arena_key)
 	if logic != null:
 		if arena_key == &"final_dm":

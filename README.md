@@ -26,29 +26,31 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 ### Multiplayer
 
-Use **arena protocol 15** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+Use **arena protocol 16** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
 
 | Mode | Objective |
 | --- | --- |
 | Fluffmatch | Score one point per kill. Suicides cost one point. |
 | Team Fluffmatch | Choose Red, Blue or Auto. Team frags decide the winner. Friendly fire is off. |
-| Instagib | Use the beam gun with unlimited ammunition. One hit kills after spawn protection. |
-| Predator | Only the red Predator scores and kills in one hit. Kill the Predator to take the role. |
-| Capture the flag | Bring the enemy flag back while your flag is at home. A dead carrier returns the flag to its base. The capture limit decides the match. |
+| Instagib | One hit kills after spawn protection. The beam gun reloads in three seconds. The HUD counts down to the next shot. There are no pickups. |
+| Predator | The red Predator gets 200 HP and 1.5× movement speed. Only the Predator scores and kills in one hit. Defeat the Predator to take the role. |
+| Capture the flag | Bring the enemy flag back while your flag is at home. A fallen carrier drops the flag. The attacking team has ten seconds to recover it before it returns home. Everyone hears distinct pickup and capture cues. The capture limit decides the match. |
 | Zombies · Infection | One participant starts infected. Fallen survivors join the melee-only zombies. Survive until time runs out. A zero timer gives five minutes. Solo play adds an infected bot. |
 | Zombies · Survival | Clear the waves before the team falls or time runs out. Fallen allies return at the next wave. Set the wave count before hosting. Zero selects ten waves. Leave at least one slot free for zombies. |
 
-**Mutators** include explosion knockback, rocket jumps with immunity to self-damage and fall damage, air strafing with automatic jumps while holding Jump, and half-speed simulation with matching audio playback. Rocket jumps grant a launcher when the mode allows it. Instagib and infected players keep their locked weapons.
+**Mutators** include explosion knockback, rocket jumps with immunity to self-damage and fall damage, air strafing with automatic jumps while holding Jump, and half-speed simulation with matching audio playback. Rocket jumps allow ±90° vertical aim and grant a launcher when the mode allows it. Instagib and infected players keep their locked weapons.
 
-In the character picker, choose a hero for abilities and collision, then select a hero skin, enemy or NPC for appearance. The same models are available in **Esc → Bots**. Characters without a dedicated movement or attack clip use their available idle pose.
+In the arena pause menu, select **Camera** to switch between the standard view and a close left or right shoulder view. Each player keeps their own setting between matches. Hold **Shift** to triple free spectator camera speed. **Ctrl** descends and **Space** ascends with the default bindings.
 
-**Live and Let Fluff** (`final_d2`) loads at half scale. Characters, weapons and pickup radii retain their normal size. **You Only Fluff Twice** (`final_dm`) has five aquarium volumes shared by fish movement and water queries. Both changes use the existing map files.
+In the character picker, choose a hero for abilities and collision, then select a hero skin, enemy or NPC for appearance. The same models are available in **Esc → Bots**. Characters without a dedicated movement or attack clip use their available idle pose. Enemy and NPC costumes skip the underlying hero’s voice lines.
+
+**Live and Let Fluff** (`final_d2`) loads at half scale. The arena scales after individual geometry edits have been applied to collision. Upper tiled roofs have additional support for rocket jumps. Characters, weapons and pickup radii retain their normal size. **You Only Fluff Twice** (`final_dm`) has five aquarium volumes shared by fish movement and water queries. Both changes use the existing map files.
 
 Arena players have one second of spawn protection and numeric HP/ammo indicators. **T** opens chat; the binding is editable in Controls. Messages are limited to 28 characters and 1.5 seconds between sends. The log auto-hides after five idle seconds, auto-scrolls to new messages, supports PageUp/PageDown, and can be resized by its lower-right corner in the ESC menu. Its size is saved in `settings.cfg`. Spectator messages carry a spectator label. Optional typing and backspace sounds are enabled by default in Settings. The mouse wheel adjusts third-person spectator follow distance while preserving camera collision.
 
 Arena start positions are randomly permuted each round instead of being assigned by lobby slot. Respawns, new bots, rebuilt bot models and spectator rejoining use host-selected random markers, preferring unoccupied points; clients receive the same choice.
 
-The host controls **Weapon rebalance**, enabled by default for arena PvP. The team color overlay uses 40% strength. Bots and homing locks ignore teammates. See [multiplayer balance and teams](docs/arena_weapon_balance.md) for the damage sources, comparison table and editable runtime tuning.
+The host controls **Weapon rebalance**, enabled by default for arena PvP. The team color overlay uses 40% strength. Predator and zombie matches use red for the Predator or infected side and blue for the opposing team. Bots and homing locks ignore teammates. See [multiplayer balance and teams](docs/arena_weapon_balance.md) for the damage sources, comparison table and editable runtime tuning.
 
 Arena bots use host-only `NavigationAgent3D` path following and a small GDScript state machine. Adding the first bot automatically bakes a walking navmesh from the arena's static movement collision in the background; unchanged meshes are reused between rounds during the same game session. No AI plugins or manual baking are required. Bots seek useful equipment, remember recently seen opponents, choose weapons/distances, and recover from blocked movement using ordinary player input. Campaign AI is unchanged. See [arena bot notes](docs/arena_bots.md) for limitations, diagnostics and focused checks.
 

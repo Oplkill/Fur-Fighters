@@ -8,6 +8,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 uniform sampler2D skin_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform bool textured = false;
+uniform bool vertex_alpha = false;
 uniform bool cutout = false;
 uniform float cutoff = 0.5;
 uniform float source_alpha = 1.0;
@@ -16,7 +17,8 @@ uniform vec4 team_color : source_color;
 uniform float strength = 0.5;
 void fragment() {
 	if (one_sided && !FRONT_FACING) { discard; }
-	float alpha = source_alpha * COLOR.a;
+	float alpha = source_alpha;
+	if (vertex_alpha) { alpha *= COLOR.a; }
 	if (textured) { alpha *= texture(skin_texture, UV).a; }
 	if (cutout && alpha < cutoff) { discard; }
 	ALBEDO = team_color.rgb;
@@ -30,6 +32,8 @@ static func color(team: int) -> Color:
 	return RED if team == 1 else BLUE if team == 2 else Color.WHITE
 
 
+## Opaque imported rigs often store unrelated data in texture alpha. Match
+## material transparency so those channels cannot erase the team pass.
 static func apply(model: Node3D, team: int, weapon: Node3D = null) -> void:
 	if _shader == null:
 		_shader = Shader.new()
@@ -53,8 +57,10 @@ static func apply(model: Node3D, team: int, weapon: Node3D = null) -> void:
 			overlay.set_shader_parameter("team_color", color(team))
 			overlay.set_shader_parameter("strength", STRENGTH)
 			overlay.set_shader_parameter("skin_texture", source.albedo_texture)
-			overlay.set_shader_parameter("textured", source.albedo_texture != null)
-			overlay.set_shader_parameter("source_alpha", source.albedo_color.a)
+			var transparent := source.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+			overlay.set_shader_parameter("textured", transparent and source.albedo_texture != null)
+			overlay.set_shader_parameter("vertex_alpha", transparent and source.vertex_color_use_as_albedo)
+			overlay.set_shader_parameter("source_alpha", source.albedo_color.a if transparent else 1.0)
 			overlay.set_shader_parameter("cutout", source.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR)
 			overlay.set_shader_parameter("cutoff", source.alpha_scissor_threshold)
 			overlay.set_shader_parameter("one_sided", source.cull_mode != BaseMaterial3D.CULL_DISABLED)

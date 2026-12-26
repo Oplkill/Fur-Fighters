@@ -26,6 +26,8 @@ const ARENA_JUMP := 1
 const ARENA_WALK := 2
 const ARENA_FIRE := 4
 const ARENA_FIRST_PERSON := 8
+const ARENA_SHOULDER_LEFT := 16
+const ARENA_SHOULDER_RIGHT := 32
 const NEXT_WEAPON_SLOT := 8
 const CYCLE_WEAPON_UP := 9
 const CYCLE_WEAPON_DOWN := 10
@@ -376,8 +378,10 @@ func set_arena_input(motion: Vector2, yaw: float, pitch: float, buttons: int) ->
 	_remote_motion = motion.limit_length()
 	_remote_buttons = buttons & 15
 	_yaw = wrapf(yaw, -PI, PI)
-	_pitch = clampf(pitch, -FIRST_PERSON_PITCH_LIMIT, FIRST_PERSON_PITCH_LIMIT)
 	first_person = bool(buttons & ARENA_FIRST_PERSON)
+	var limit := PI * 0.5 if arena_rules & MatchRules.Modifier.ROCKET else FIRST_PERSON_PITCH_LIMIT
+	_pitch = clampf(pitch, -limit, limit)
+	view.shoulder = int(bool(buttons & ARENA_SHOULDER_RIGHT)) - int(bool(buttons & ARENA_SHOULDER_LEFT))
 
 
 ## Read the arena input.
@@ -402,7 +406,8 @@ func arena_aim_point() -> Vector3:
 ## Read the arena pose.
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
-		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed]
+		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed,
+		combat.instagib_reload if combat != null else 0.0]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
@@ -451,6 +456,8 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		_update_view(delta * TIME_UNITS_PER_SECOND)
 		_update_underwater()
 	if combat != null and pose.size() > 6:
+		if pose.size() > 9:
+			combat.instagib_reload = float(pose[9])
 		var inventory: Dictionary = pose[6]
 		if inventory != combat.inventory_state():
 			combat.restore_inventory(inventory)
@@ -472,13 +479,16 @@ func allows_weapon_pose() -> bool:
 
 ## Return the local buttons from the current state.
 func _local_buttons() -> int:
+	var camera_bits := ARENA_FIRST_PERSON if first_person else 0
+	if view.shoulder != 0:
+		camera_bits |= ARENA_SHOULDER_LEFT if view.shoulder < 0 else ARENA_SHOULDER_RIGHT
 	if arena_input_blocked:
-		return ARENA_FIRST_PERSON if first_person else 0
+		return camera_bits
 	var jump := ARENA_JUMP if Input.is_action_pressed(&"jump") else 0
 	var walk := ARENA_WALK if Input.is_action_pressed(&"port_walk") else 0
 	var can_fire := not GameplayPointer.capture_disabled or accepts_live_pointer()
 	var fire := ARENA_FIRE if can_fire and Input.is_action_pressed(&"port_fire") else 0
-	return jump | walk | fire | (ARENA_FIRST_PERSON if first_person else 0)
+	return jump | walk | fire | camera_bits
 
 
 ## Begin authored guidance. Update authored talking, authored guidance, and authored target.
@@ -999,7 +1009,6 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_climb.lockout = false
 	character_index = profile.character_index
 	character_variant = profile.variant
-	set_arena_team(arena_team)
 	maximum_speed = profile.maximum_speed
 	var sphere := SphereShape3D.new()
 	sphere.radius = profile.radius
@@ -1009,11 +1018,15 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_animation = players[0] as AnimationPlayer if not players.is_empty() else null
 	_current_clip = &""
 	_update_animation()
+	combat.hero_voice_enabled = true
 	if String(skin).begins_with("cast:"):
 		var entry := PortAddons.skin_entry(character_index, skin)
 		if entry.get("kind") == "cast":
 			var costume := preload("res://scripts/arena/cast_body.gd").new()
 			costume.bind(self, _model, combat._mounted, entry)
+			combat.hero_voice_enabled = false
+	# Apply the tint to the visible costume after it has replaced the hero meshes.
+	set_arena_team(arena_team)
 	powerups.bind_model(presentation, _model, character_index, profile.radius)
 	return true
 
@@ -1044,6 +1057,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pitch -= event.relative.y * PITCH_PER_PIXEL * _mouse_sensitivity
 
 
+## Rocket jumping uses the full vertical arc on both the client and host.
+func _pitch_limit() -> float:
+	if arena_rules & MatchRules.Modifier.ROCKET:
+		return PI * 0.5
+	return FIRST_PERSON_PITCH_LIMIT if first_person else FOLLOW_PITCH_LIMIT
+
+
 ## Advance the controller look. Update yaw and pitch.
 func advance_controller_look(delta: float) -> void:
 	if arena_input_blocked or _remote_controls or health <= 0 or _frozen_units > 0.0 or _rescuing or _dig_state != DigPhase.IDLE or _guide \
@@ -1054,7 +1074,7 @@ func advance_controller_look(delta: float) -> void:
 	const YAW_RADIANS_PER_SECOND := 2.8
 	const PITCH_RADIANS_PER_SECOND := 2.0
 	_yaw -= stick.x * YAW_RADIANS_PER_SECOND * _controller_sensitivity * delta
-	var limit := FIRST_PERSON_PITCH_LIMIT if first_person else FOLLOW_PITCH_LIMIT
+	var limit := _pitch_limit()
 	_pitch = clampf(_pitch - stick.y * PITCH_RADIANS_PER_SECOND * _controller_sensitivity * delta, -limit, limit)
 
 
@@ -1797,8 +1817,9 @@ func _update_view(units: float) -> void:
 	if health <= 0 and Settings.death_orbit:
 		view.orbit_defeat(defeat_focus(), _yaw + _age_units * 0.018)
 		return
-	var limit := FIRST_PERSON_PITCH_LIMIT if first_person else FOLLOW_PITCH_LIMIT
+	var limit := _pitch_limit()
 	_pitch = clampf(_pitch, -limit, limit)
 	var direction := Vector3.FORWARD.rotated(Vector3.RIGHT, _pitch).rotated(Vector3.UP, _yaw)
 	view.update_view(global_position + Vector3.UP * 0.5, direction,
-		velocity / TIME_UNITS_PER_SECOND, units, first_person, eye_height)
+		velocity / TIME_UNITS_PER_SECOND, units, first_person, eye_height, _yaw,
+		bool(arena_rules & MatchRules.Modifier.ROCKET))

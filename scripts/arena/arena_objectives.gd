@@ -6,6 +6,9 @@ const Rules := preload("res://scripts/arena/match_rules.gd")
 const Weapon := preload("res://scripts/combat/weapon.gd")
 const TeamColors := preload("res://scripts/arena/team_colors.gd")
 const FLAG_REACH := 3.2
+const FLAG_RETURN_SECONDS := 10.0
+const PREDATOR_HEALTH := 200
+const PREDATOR_SPEED := 1.5
 const WAVE_DELAY := 5.0
 const WAVE_SKINS := [&"cast:enemies-hellbear", &"cast:enemies-helldfox", &"cast:enemies-hellcroc",
 	&"cast:enemies-hellarma", &"cast:enemies-hellcham"]
@@ -19,6 +22,9 @@ var _round: PortArenaRound
 var _flags: Dictionary = {}
 var _bases: Dictionary = {}
 var _carriers := {1: 0, 2: 0}
+# Absence from both carriers and drops means that the flag is home.
+var _drops: Dictionary = {}
+var _return_in: Dictionary = {}
 var _next_wave := 0.0
 var _roles: Dictionary = {}
 
@@ -48,19 +54,33 @@ func start() -> void:
 	refresh_roles()
 
 
+## Dynamic roles define sides independently of pre-match team preferences.
+func side_for(id: int) -> int:
+	match mode:
+		Rules.Mode.PREDATOR:
+			return 1 if id == predator else 2
+		Rules.Mode.INFECTION, Rules.Mode.SURVIVAL:
+			return 1 if id in infected else 2
+		Rules.Mode.TEAM, Rules.Mode.CTF:
+			return int(_game.roster[id].team)
+	return 0
+
+
 ## Enforce a mode's loadout on spawn, on conversion and after changing an avatar.
-func equip(id: int) -> void:
+func equip(id: int, fresh_spawn := false) -> void:
 	var avatar := _game.actors[id]
 	avatar.arena_rules = _game._rules
-	avatar.arena_predator = id == predator
+	var was_predator := avatar.arena_predator
+	avatar.arena_predator = mode == Rules.Mode.PREDATOR and id == predator
+	if mode == Rules.Mode.PREDATOR:
+		# Always derive speed from the profile so repeated snapshots cannot compound it.
+		avatar.maximum_speed = avatar._profile.maximum_speed * (PREDATOR_SPEED if avatar.arena_predator else 1.0)
+		if avatar.arena_predator and (fresh_spawn or not was_predator) and avatar.health > 0:
+			avatar.health = PREDATOR_HEALTH
 	avatar.arena_infected = id in infected
 	var combat := avatar.combat
 	combat.arena_weapon = -1
-	var team := int(_game.roster[id].team) if _game.team_mode() else 0
-	if mode == Rules.Mode.PREDATOR:
-		team = 1 if avatar.arena_predator else 2
-	elif mode in [Rules.Mode.INFECTION, Rules.Mode.SURVIVAL]:
-		team = 1 if avatar.arena_infected else 2
+	var team := side_for(id)
 	avatar.set_arena_team(team)
 	if avatar.arena_infected:
 		combat.arena_weapon = Weapon.Id.MELEE
@@ -79,7 +99,7 @@ func equip(id: int) -> void:
 func refresh_roles() -> void:
 	for id in _game.actors:
 		var a := _game.actors[id]
-		if not _roles.has(id) or a.arena_infected != (id in infected) or a.arena_predator != (id == predator):
+		if _roles.get(id) != side_for(id) or a.arena_team != side_for(id):
 			equip(id)
 
 
@@ -99,7 +119,7 @@ func death(victim: int, attacker: int) -> void:
 		Rules.Mode.CTF:
 			for team in _carriers:
 				if _carriers[team] == victim:
-					_carriers[team] = 0
+					_drop_flag(team, victim)
 			if frag:
 				_round.scores[attacker] += 1
 		Rules.Mode.INFECTION, Rules.Mode.SURVIVAL:
@@ -120,7 +140,7 @@ func can_respawn() -> bool:
 ## Reconcile disconnects, update objectives and handle zombie round endings.
 func advance(delta: float) -> void:
 	if mode == Rules.Mode.CTF:
-		_flags_step()
+		_flags_step(delta)
 	elif mode == Rules.Mode.PREDATOR and not _game.actors.has(predator):
 		predator = _game.actors.keys().front() if not _game.actors.is_empty() else 0
 		refresh_roles()
@@ -194,8 +214,8 @@ func remove(id: int) -> void:
 	infected.erase(id)
 	_roles.erase(id)
 	for team in _carriers:
-		if _carriers[team] == id:
-			_carriers[team] = 0
+		if _carriers[team] == id and _game.is_host():
+			_drop_flag(team, id)
 
 
 ## Choose the most widely separated pair of starts on this particular arena.
@@ -267,25 +287,48 @@ func spawn_choices(team: int, available: Array[int]) -> Array[int]:
 	return neutral if not neutral.is_empty() else available
 
 
-## Touch the enemy flag, then bring it home while your own flag is present.
-func _flags_step() -> void:
+## Leave the flag at the carrier's last position, including out-of-bounds deaths.
+## A short downward trace settles airborne drops without moving them through floors.
+func _drop_flag(team: int, id: int) -> void:
+	var runner := _game.actors.get(id) as PortCampaignPlayer
+	var point: Vector3 = runner.global_position if runner != null else _flags[team].global_position
+	var ray := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.5, point + Vector3.DOWN * 6.0, 1)
+	var hit := _game.get_world_3d().direct_space_state.intersect_ray(ray)
+	_carriers[team] = 0
+	_drops[team] = hit.get("position", point)
+	_return_in[team] = FLAG_RETURN_SECONDS
+
+
+## The host advances the timer even when no player can reach the drop.
+func _flags_step(delta := 0.0) -> void:
 	for team in [1, 2]:
+		if _drops.has(team):
+			_return_in[team] -= delta
+			if _return_in[team] <= 0.00001:
+				_drops.erase(team)
+				_return_in.erase(team)
+				continue
 		var carrier := int(_carriers[team])
 		if carrier != 0:
 			var runner := _game.actors.get(carrier) as PortCampaignPlayer
 			if runner == null or runner.health <= 0 or runner.arena_team == team:
-				_carriers[team] = 0
-			elif _carriers[3 - team] == 0 and runner.global_position.distance_to(_bases[3 - team]) < FLAG_REACH:
+				_drop_flag(team, carrier)
+			elif _carriers[3 - team] == 0 and not _drops.has(3 - team) \
+					and runner.global_position.distance_to(_bases[3 - team]) < FLAG_REACH:
 				_carriers[team] = 0
 				_round.team_scores[3 - team] += 1
 				_round.scores[carrier] += 1
+				_game.flag_cue.rpc(_game._round_number, true)
 				if _round.score_limit > 0 and _round.team_scores[3 - team] >= _round.score_limit:
 					_round.finished = true
 			continue
 		for id in _game.actors:
 			var a := _game.actors[id]
-			if a.health > 0 and a.arena_team == 3 - team and a.global_position.distance_to(_bases[team]) < FLAG_REACH:
+			if a.health > 0 and a.arena_team == 3 - team and a.global_position.distance_to(_drops.get(team, _bases[team])) < FLAG_REACH:
 				_carriers[team] = id
+				_drops.erase(team)
+				_return_in.erase(team)
+				_game.flag_cue.rpc(_game._round_number, false)
 				break
 
 
@@ -293,7 +336,7 @@ func _flags_step() -> void:
 func present() -> void:
 	for team in _flags:
 		var runner := _game.actors.get(_carriers[team]) as PortCampaignPlayer
-		_flags[team].global_position = runner.global_position + Vector3.UP * 2.0 if runner != null else _bases[team]
+		_flags[team].global_position = runner.global_position + Vector3.UP * 2.0 if runner != null else _drops.get(team, _bases[team])
 
 
 ## Give bots a destination even when there is no opponent in their view.
@@ -304,7 +347,7 @@ func bot_goal(id: int) -> Vector3:
 		var thief := _game.actors.get(_carriers[team]) as PortCampaignPlayer
 		if thief != null:
 			return thief.global_position
-		return _bases[team] if _carriers[3 - team] == id else _bases[3 - team]
+		return _bases[team] if _carriers[3 - team] == id else _drops.get(3 - team, _bases[3 - team])
 	if id in infected or mode == Rules.Mode.PREDATOR:
 		var target := Vector3.INF
 		var best := INF
@@ -320,7 +363,8 @@ func bot_goal(id: int) -> Vector3:
 
 ## Serialize only objective state. Avatar transforms use the normal snapshot.
 func snapshot() -> Dictionary:
-	return {"predator": predator, "infected": infected.duplicate(), "wave": wave, "flags": _carriers, "outcome": outcome}
+	return {"predator": predator, "infected": infected.duplicate(), "wave": wave,
+		"flags": _carriers, "drops": _drops, "outcome": outcome}
 
 
 ## Apply the authoritative role and marker state to this client.
@@ -331,6 +375,7 @@ func receive(data: Dictionary) -> void:
 	infected.assign(data.infected)
 	wave = data.wave
 	_carriers = data.flags
+	_drops = data.drops
 	outcome = data.outcome
 	refresh_roles()
 
@@ -342,7 +387,8 @@ func summary() -> String:
 			var line := PackedStringArray()
 			for team in [1, 2]:
 				var carrier: Dictionary = _game.roster.get(_carriers[team], {})
-				line.append("%s · %s" % [_game.team_name(team), carrier.get("name", tr(&"PORT_FLAG_HOME"))])
+				var place := tr(&"PORT_FLAG_DROPPED") if _drops.has(team) else tr(&"PORT_FLAG_HOME")
+				line.append("%s · %s" % [_game.team_name(team), carrier.get("name", place)])
 			return "   ".join(line)
 		Rules.Mode.PREDATOR:
 			return tr(&"PORT_MODE_PREDATOR") + " · " + str(_game.roster.get(predator, {}).get("name", ""))
