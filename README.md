@@ -30,7 +30,7 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 See the [Web build, local preview and HTTPS deployment guide](deploy/README.md).
 
-Use **arena protocol 18** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+Use **arena protocol 19** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
 
 **Allow joining a match in progress** is enabled by default. The host can change it in room setup or the live pause menu; the choice is saved. Late joiners receive current actor poses, lives, health/inventory, scores, remaining time, pickup availability and objective/machinery state without restarting existing players. Full rooms and the victory scene still reject new arrivals.
 
@@ -38,8 +38,8 @@ Use **arena protocol 18** on every peer. The host chooses the mode and any combi
 | --- | --- |
 | Fluffmatch | Score one point per kill. Suicides cost one point. |
 | Team Fluffmatch | Choose Red, Blue or Auto. Team frags decide the winner. Friendly fire is off. |
-| Instagib | One hit kills after spawn protection. The beam gun reloads in three seconds. The HUD counts down to the next shot. There are no pickups. |
-| Predator | The red Predator gets 200 HP and 1.5× movement speed. Only the Predator scores and kills in one hit. Defeat the Predator to take the role. |
+| Instagib | One hit kills after spawn protection. The beam gun reloads in 2.5 seconds. The HUD counts down to the next shot. There are no pickups. |
+| Predator | The red Predator gets 200 HP and 1.5× movement speed. Only the Predator scores; Defeat the Predator to take the role. |
 | Capture the flag | Bring the enemy flag back while your flag is at home. A fallen carrier drops the flag. The attacking team has ten seconds to recover it before it returns home. Everyone hears distinct pickup and capture cues. The capture limit decides the match. |
 | Zombies · Infection | One participant starts infected. Fallen survivors join the melee-only zombies. Survive until time runs out. A zero timer gives five minutes. Solo play adds an infected bot. |
 | Zombies · Survival | Clear the waves before the team falls or time runs out. Fallen allies return at the next wave. Set the wave count before hosting. Zero selects ten waves. Leave at least one slot free for zombies. |
@@ -61,6 +61,8 @@ Arena start positions are randomly permuted each round instead of being assigned
 The host controls **Weapon rebalance**, enabled by default for arena PvP. The team color overlay uses 40% strength. Predator and zombie matches use red for the Predator or infected side and blue for the opposing team. Bots and homing locks ignore teammates. See [multiplayer balance and teams](docs/arena_weapon_balance.md) for the damage sources, comparison table and editable runtime tuning.
 
 Arena bots use host-only `NavigationAgent3D` path following and a small GDScript state machine. Adding the first bot automatically bakes a walking navmesh from the arena's static movement collision in the background; unchanged meshes are reused between rounds during the same game session. No AI plugins or manual baking are required. Bots seek useful equipment, remember recently seen opponents, choose weapons/distances, and recover from blocked movement using ordinary player input. Campaign AI is unchanged. See [arena bot notes](docs/arena_bots.md) for limitations, diagnostics and focused checks.
+
+Bot spawns prefer walkable markers connected to living human players, including wave revivals and starts initially chosen before navigation finished baking. Zombie waves do not follow a closer helper on an unreachable island. Managed zombies stranded without a route for eight seconds can be relocated by the host to a reachable authored marker, preserving HP, ammo and scores; this is replicated, not a local client teleport.
 
 Weapon effects include selectable full-glow/spark or previous soft bullet tracers, additive plasma/ice glows, rotating freeze and neutron shots, and expanding 3D rocket/grenade and neutron impact effects. Settings can also retain legacy pistol effects and optionally enable larger cosmetic blood droplets and explosive-death gibs; these preferences are local. Gibs use a baked textured head and varied red flesh pieces with beveled triangular/box, rounded and capsule shapes, bounce and a short impact sound. Loose pieces are 25% larger and brighter red. Selecting melee releases the previous armed pose instead of leaving an invisible gun in the hand. Frozen characters have an ice/frost presentation replicated to arena clients, and dead airborne bodies continue falling through intangible hurt volumes. Pickups restore the imported additive and alpha material modes. See [weapon visual notes](docs/weapon_visuals.md) for details and focused checks.
 

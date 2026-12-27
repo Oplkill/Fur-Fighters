@@ -60,7 +60,7 @@ func side_for(id: int) -> int:
 		Rules.Mode.PREDATOR:
 			return 1 if id == predator else 2
 		Rules.Mode.INFECTION, Rules.Mode.SURVIVAL:
-			return 1 if id in infected else 2
+			return 1 if id in infected or _game.roster.get(id, {}).get("managed", false) else 2
 		Rules.Mode.TEAM, Rules.Mode.CTF:
 			return int(_game.roster[id].team)
 	return 0
@@ -349,15 +349,18 @@ func bot_goal(id: int) -> Vector3:
 			return thief.global_position
 		return _bases[team] if _carriers[3 - team] == id else _drops.get(3 - team, _bases[3 - team])
 	if id in infected or mode == Rules.Mode.PREDATOR:
-		var target := Vector3.INF
-		var best := INF
+		var candidates: Array[PortCampaignPlayer] = []
 		for other in _game.actors.values():
 			if other.health > 0 and not bot.is_teammate(other):
-				var dist := bot.global_position.distance_squared_to(other.global_position)
-				if dist < best:
-					target = other.global_position
-					best = dist
-		return target
+				candidates.append(other)
+		candidates.sort_custom(func(a: PortCampaignPlayer, b: PortCampaignPlayer) -> bool:
+			return bot.global_position.distance_squared_to(a.global_position) \
+				< bot.global_position.distance_squared_to(b.global_position))
+		var navigation := _game._map.bot_navigation
+		if is_instance_valid(navigation) and navigation.ready_for_paths():
+			for other in candidates:
+				if not navigation.route(bot.global_position, other.global_position).is_empty():
+					return other.global_position
 	return Vector3.INF
 
 

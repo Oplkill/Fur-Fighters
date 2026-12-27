@@ -20,6 +20,9 @@ var state := State.WAITING
 var _random := RandomNumberGenerator.new()
 var _navigation: Navigation
 var _navigation_seen := false
+var _spawn_checked := false
+var _spawn_check_left := 0.0
+var _unreachable_time := 0.0
 var _agent: NavigationAgent3D
 var _think_left := 0.0
 var _age := 0.0
@@ -80,6 +83,9 @@ func reset() -> void:
 	_goal_left = 0.0
 	_think_left = 0.0
 	_navigation_seen = false
+	_spawn_checked = false
+	_spawn_check_left = 0.0
+	_unreachable_time = 0.0
 	_repath_left = 0.0
 	_recover_left = 0.0
 	_progress_position = Vector3.INF
@@ -230,8 +236,10 @@ func _choose_goal(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer, equipme
 	if _recover_left > 0.0:
 		return
 	if objective.is_finite():
-		_set_goal(State.ENGAGE, objective, "objective", null)
-		return
+		var path := _navigation.route(avatar.global_position, objective)
+		if not path.is_empty():
+			_set_goal(State.ENGAGE, path[path.size() - 1], "objective", null)
+			return
 	for key in _blocked.keys():
 		if _blocked[key] <= _age:
 			_blocked.erase(key)

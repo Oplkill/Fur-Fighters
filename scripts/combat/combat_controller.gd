@@ -86,7 +86,7 @@ var _ammo := PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 var _owned := 3
 ## A round can restrict both local and replicated weapon selection.
 var arena_weapon := -1
-const INSTAGIB_RELOAD_SECONDS := 3.0
+const INSTAGIB_RELOAD_SECONDS := 2.5
 var instagib_reload := 0.0
 ## Imported arena costumes keep movement and weapon effects without hero vocals.
 var hero_voice_enabled := true

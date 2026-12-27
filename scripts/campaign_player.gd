@@ -874,8 +874,8 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	if not on_hazard and _age_units <= protection_units and packet.amount <= 99 and _frozen_units <= 0.0:
 		return
 	var amount_before_shield := packet.amount
-	var lethal := attacker != null and attacker != self and packet.amount > 0 and (
-		MatchRules.mode(arena_rules) == MatchRules.Mode.INSTAGIB or attacker.arena_predator)
+	var lethal := attacker != null and attacker != self and packet.amount > 0 \
+		and MatchRules.mode(arena_rules) == MatchRules.Mode.INSTAGIB
 	if arena_rebalance and attacker != null and attacker.arena_rebalance:
 		amount_before_shield = preload("res://scripts/arena/weapon_balance.gd").damage(packet, attacker)
 	var abilities := _profile.combat_abilities if _profile != null else null

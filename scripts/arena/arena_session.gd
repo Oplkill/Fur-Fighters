@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 18
+const PROTOCOL := 19
 ## The directory handshake is versioned separately from gameplay and direct ENet.
 const DIRECTORY_VERSION := 3
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
@@ -496,9 +496,10 @@ func add_bot(player_name: String, character: int, skill := 1, skin := &"", team 
 	var assigned_team := _resolve_team(team)
 	var entry := {"name": _name(player_name), "character": character, "slot": slot,
 		"ready": true, "bot": true, "managed": managed, "skill": clampi(skill, 0, 2),
-		"skin": PortAddons.skin_entry(character, skin).id, "spawn": _random_spawn_index(id, assigned_team),
+		"skin": PortAddons.skin_entry(character, skin).id,
 		"team": assigned_team}
 	roster[id] = entry
+	entry.spawn = _random_spawn_index(id, assigned_team)
 	if not _spawn(id):
 		roster.erase(id)
 		return 0
@@ -1064,7 +1065,11 @@ func _advance_bots(delta: float) -> void:
 			continue
 		if objectives.can_respawn() and actors[id].can_recover():
 			respawn_participant(id)
-		_bots[id].objective = objectives.bot_goal(id)
+		_check_bot_spawn(id, delta)
+		# Reachability can require path queries; refresh on decision ticks, not
+		# fifteen brains times sixty frames per second.
+		if _bots[id]._think_left <= delta:
+			_bots[id].objective = objectives.bot_goal(id)
 		_bots[id].advance(delta, id, actors, _equipment)
 
 
@@ -1182,9 +1187,136 @@ static func _initial_spawn_indices(count: int, ids: Array[int], seed_value: int,
 
 ## Only the authority rolls later spawns, then replicates the concrete index.
 ## Prefer unoccupied markers, but never block respawn when all points are busy.
+## Bot eligibility is filtered before occupancy, so a busy reachable marker is
+## preferable to an empty platform with no walking connection.
+func _bot_spawn_targets(id: int) -> Array[PortCampaignPlayer]:
+	var humans: Array[PortCampaignPlayer] = []
+	var bots: Array[PortCampaignPlayer] = []
+	var side := objectives.side_for(id)
+	var zombies := objectives.mode in [Rules.Mode.INFECTION, Rules.Mode.SURVIVAL]
+	for other in actors:
+		var actor := actors[other]
+		if other == id or actor.health <= 0:
+			continue
+		if zombies:
+			# A helper on an isolated island must not pull the wave away from
+			# the surviving human-controlled players.
+			if objectives.side_for(other) == 1:
+				continue
+		elif side != 0 and objectives.side_for(other) == side:
+			continue
+		if roster.get(other, {}).get("bot", false):
+			bots.append(actor)
+		else:
+			humans.append(actor)
+	return humans if not humans.is_empty() else bots
+
+
+func _bot_position_reachable(id: int, at: Vector3) -> bool:
+	var navigation := _map.bot_navigation
+	if navigation.route(at, at).is_empty():
+		return false
+	var targets := _bot_spawn_targets(id)
+	if targets.is_empty():
+		return true
+	for target in targets:
+		if not navigation.route(at, target.global_position).is_empty():
+			return true
+	return false
+
+
+func _bot_spawn_choices(id: int, candidates: Array[int]) -> Array[int]:
+	var navigation := _map.bot_navigation
+	if not is_instance_valid(navigation) or not navigation.ready_for_paths():
+		return candidates
+	var walkable: Array[int] = []
+	var connected: Array[int] = []
+	var targets := _bot_spawn_targets(id)
+	for index in candidates:
+		var at := _map.spawn_pose(index).origin - Vector3.UP * 0.5
+		if navigation.route(at, at).is_empty():
+			continue
+		walkable.append(index)
+		if targets.is_empty():
+			connected.append(index)
+			continue
+		for target in targets:
+			if not navigation.route(at, target.global_position).is_empty():
+				connected.append(index)
+				break
+	if not connected.is_empty():
+		return connected
+	# All players may be airborne or standing outside the walking mesh.
+	# Stay on a valid floor and retry after they return, rather than invent a
+	# teleport destination on a roof for which no authored marker exists.
+	return walkable if not walkable.is_empty() else candidates
+
+
+## Validate pre-bake starts once navigation synchronizes. Managed zombies also
+## get a slow, host-only stranded check; ordinary combat recovery still uses input.
+func _check_bot_spawn(id: int, delta: float) -> void:
+	var brain: ArenaBot = _bots[id]
+	brain._spawn_check_left -= delta
+	if brain._spawn_check_left > 0.0:
+		return
+	brain._spawn_check_left = 2.0
+	var actor := actors[id]
+	var navigation := _map.bot_navigation
+	if actor.health <= 0 or actor._frozen_units > 0.0 or not is_instance_valid(navigation) \
+			or not navigation.ready_for_paths():
+		return
+	var managed := bool(roster[id].get("managed", false)) \
+		and objectives.mode in [Rules.Mode.INFECTION, Rules.Mode.SURVIVAL]
+	if brain._spawn_checked and not managed:
+		return
+	if _bot_position_reachable(id, actor.global_position):
+		brain._spawn_checked = true
+		brain._unreachable_time = 0.0
+		return
+	brain._unreachable_time += 2.0
+	if brain._spawn_checked:
+		if brain._unreachable_time < 8.0:
+			return
+		for other in actors.values():
+			if other.health > 0 and other != actor and not actor.is_teammate(other) \
+					and actor.global_position.distance_squared_to(other.global_position) < 64.0:
+				return
+	var marker := _random_spawn_index(id)
+	var at := _map.spawn_pose(marker).origin - Vector3.UP * 0.5
+	if actor.global_position.distance_squared_to(at) < 1.0 or not _bot_position_reachable(id, at):
+		return
+	_relocate_bot.rpc(id, marker, actor.health)
+	brain._spawn_checked = true
+	brain._spawn_check_left = 2.0
+
+
+## Rescue is not a death/respawn: retain HP, ammo, scores and spawn-protection age.
+@rpc("authority", "call_local", "reliable", 0)
+func _relocate_bot(id: int, marker: int, hp: int) -> void:
+	if phase != Phase.PLAYING or not actors.has(id) or not roster.get(id, {}).get("bot", false) \
+			or marker < 0 or marker >= _map.spawns.size():
+		return
+	var actor := actors[id]
+	var age := actor._age_units
+	actor.health = maxi(1, hp)
+	actor.arena_life += 1
+	_snapshots.erase(id)
+	roster[id].spawn = marker
+	actor.combat._end_melee()
+	actor.enter(_map.spawn_pose(marker))
+	actor._age_units = age
+	objectives.equip(id)
+	if is_host() and _bots.has(id):
+		_bots[id].reset()
+
+
 func _random_spawn_index(id: int, team := 0) -> int:
+	var candidates: Array[int] = []
+	candidates.assign(range(_map.spawns.size()))
+	if roster.get(id, {}).get("bot", false):
+		candidates = _bot_spawn_choices(id, candidates)
 	var available: Array[int] = []
-	for index in _map.spawns.size():
+	for index in candidates:
 		var position := _map.spawn_pose(index).origin - Vector3.UP * 0.5
 		var occupied := false
 		for other in actors:
@@ -1194,7 +1326,7 @@ func _random_spawn_index(id: int, team := 0) -> int:
 		if not occupied:
 			available.append(index)
 	if available.is_empty():
-		available.assign(range(_map.spawns.size()))
+		available = candidates
 	if objectives != null:
 		var entry: Dictionary = roster.get(id, _spectator_entries.get(id, {}))
 		available = objectives.spawn_choices(entry.get("team", team), available)
