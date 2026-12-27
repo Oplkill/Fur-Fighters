@@ -12,16 +12,22 @@ and maintains a directory of rooms. Players do not need to open inbound ports.
    example `wss://play.example.org/relay`.
 2. Choose the arena, mode and rules, then select **Host**. All rooms are public.
 3. Open **Find rooms**. Double-click a room or select it and press **Enter**
-   or **Join**. **Refresh** requests a new list. Choose **Ready** after joining.
-   The host starts the round.
+   or **Join**. The list updates automatically every three seconds, even when
+   empty. Choose **Ready** after joining. The host starts the round.
 4. Click the game view to capture the pointer in the browser. Keep the hosting
    tab in the foreground. Background tabs can be throttled, slowing the match.
    Closing the host ends the room for everyone.
 
-Deploy the Web client, desktop clients and relay together. Directory version 2
-uses the same socket to list and join rooms. Each selection refers to the
-original listing, even if two hosts use the same name. Refresh after three
-minutes of inactivity or when a host leaves.
+Deploy the Web client, desktop clients and relay together. Directory version 3
+uses the same WebSocket to list and join rooms. Selection follows the host across
+updates even if two rooms have identical names. If the connection drops, the
+list reconnects automatically and clears the previous selection.
+
+The directory shows the host, arena, current game mode, connected players and
+ping. The client times the trip from its list request through the relay to the
+host's WebSocket and back. The relay returns each measurement separately after
+that host answers. A dash indicates a pending or unavailable measurement.
+The in-game ping also includes the host's game loop, so it can differ.
 
 Internet rooms use arena protocol 16 and support up to 16 participants. Running
 rounds are closed to new arrivals until results. Desktop **Direct IP** still

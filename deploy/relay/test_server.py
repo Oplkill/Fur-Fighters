@@ -20,23 +20,62 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
     async def request(self, op, version=16, **fields):
         ws = await connect(self.url, close_timeout=1)
         self.addAsyncCleanup(ws.close)
-        await ws.send(json.dumps(dict(op=op, version=version, directory=2, **fields)))
+        if op == "create":
+            fields.setdefault("mode", 0)
+        elif op == "list":
+            fields.setdefault("sample", 1)
+        await ws.send(json.dumps(dict(op=op, version=version, directory=3, **fields)))
         return ws, json.loads(await asyncio.wait_for(ws.recv(), 2))
 
     async def select(self, ws, row):
         """Join by activating a row on the same connection that supplied the list."""
         await ws.send(json.dumps({"op": "join", "row": row}))
-        return json.loads(await asyncio.wait_for(ws.recv(), 2))
+        return await self.read_update(ws)
+
+    async def read_update(self, ws):
+        """A probe may have completed between the directory snapshot and a selection."""
+        while True:
+            response = json.loads(await asyncio.wait_for(ws.recv(), 2))
+            if response["op"] != "pong":
+                return response
+
+    async def refresh(self, ws, sample):
+        await ws.send(json.dumps({"op": "list", "sample": sample}))
+        return (await self.read_update(ws))["rooms"]
+
+    async def test_live_directory(self):
+        """A single socket can track an empty list, host latency, a mode change and departure."""
+        browser, empty = await self.request("list")
+        self.assertEqual(empty["rooms"], [])
+        host, _ = await self.request("create", name="Host", map="final_d2", mode=4)
+        rooms = await self.refresh(browser, 2)
+        self.assertEqual(rooms[0]["mode"], 4)
+        self.assertEqual(json.loads(await asyncio.wait_for(browser.recv(), 2)),
+                         {"op": "pong", "row": 0, "sample": 2})
+        await host.send(json.dumps({"op": "mode", "mode": 6}))
+        # The mode update and directory requests travel over independent sockets.
+        for sample in range(3, 8):
+            updated = await self.refresh(browser, sample)
+            if updated[0]["mode"] == 6:
+                break
+        self.assertEqual(updated, [dict(rooms[0], mode=6)])
+        await host.close()
+        self.assertEqual(await self.refresh(browser, 8), [])
 
     async def test_duplicate_rooms(self):
         """An earlier host leaving must not redirect a stale selection to a namesake."""
         first, _ = await self.request("create", name="Same", map="final_d2")
         second, _ = await self.request("create", name="Same", map="final_d2")
         stale, directory = await self.request("list")
-        self.assertEqual(directory["rooms"], [{"name": "Same", "map": "final_d2", "players": 1}] * 2)
+        self.assertEqual(directory["rooms"], [
+            {"row": row, "name": "Same", "map": "final_d2", "players": 1, "mode": 0}
+            for row in (0, 1)
+        ])
         selected, _ = await self.request("list")
         await first.close()
         await self.request("create", name="Same", map="final_d2")
+        for ws in [stale, selected]:
+            self.assertEqual([r["row"] for r in await self.refresh(ws, 2)], [1, 2])
         self.assertEqual((await self.select(stale, 0))["reason"], "not_found")
         self.assertEqual((await self.select(selected, 1))["id"], 2)
         self.assertEqual(json.loads(await asyncio.wait_for(second.recv(), 2)), {"op": "add", "id": 2})
@@ -67,7 +106,7 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
         await host.send(server.HEADER.pack(2, 0, 2) + b"results")
         await asyncio.wait_for(guest.recv(), 2)
         _, directory = await self.request("list")
-        self.assertEqual(directory["rooms"], [{"name": "Host", "map": "final_d2", "players": 2}])
+        self.assertEqual(directory["rooms"], [{"row": 0, "name": "Host", "map": "final_d2", "players": 2, "mode": 0}])
         await host.close()
         await asyncio.wait_for(guest.wait_closed(), 2)
         self.assertFalse(server.rooms)

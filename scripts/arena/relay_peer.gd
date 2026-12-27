@@ -86,6 +86,12 @@ func _poll() -> void:
 		_fail("disconnected")
 
 
+## Keep the public mode in sync without forwarding private lobby state.
+func publish_mode(mode: int) -> void:
+	if _authority and _status == MultiplayerPeer.CONNECTION_CONNECTED:
+		socket.send_text(JSON.stringify({"op": "mode", "mode": mode}))
+
+
 ## Measure the full route to the player hosting the match, including both relay legs.
 func _send_ping(target: int, timestamp: int) -> void:
 	var frame := PackedByteArray()

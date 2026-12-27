@@ -22,7 +22,7 @@ enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM
 
 const PROTOCOL := 16
 ## The directory handshake is versioned separately from gameplay and direct ENet.
-const DIRECTORY_VERSION := 2
+const DIRECTORY_VERSION := 3
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
 const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
@@ -139,7 +139,7 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 		_api.multiplayer_peer = peer
 	else:
 		var result := _open_relay(relay_url, {"op": "create", "name": _name(player_name),
-			"map": key})
+			"map": key, "mode": int(Rules.mode(rules))})
 		if result != OK:
 			return result
 	_arena_key = key
@@ -195,6 +195,9 @@ func _open_relay(endpoint: String, request: Dictionary, directory: WebSocketPeer
 
 ## Gate the start button until the relay has reserved the host's room.
 func _room_ready() -> void:
+	# Catch changes made while the host was waiting for admission.
+	if is_host():
+		_peer.publish_mode(int(Rules.mode(_rules)))
 	roster_changed.emit(roster)
 
 
@@ -237,6 +240,8 @@ func configure_room(teams_enabled: bool, rebalance: bool, flags := -1) -> void:
 		(_rules & 7) | (EquipmentRule.REBALANCE if rebalance else 0))
 	if next == _rules:
 		return
+	if _peer is RelayPeer and Rules.mode(next) != Rules.mode(_rules):
+		_peer.publish_mode(int(Rules.mode(next)))
 	_rules = next
 	for id in roster:
 		if team_mode() and int(roster[id].get("team", 0)) == 0:

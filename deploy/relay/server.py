@@ -13,7 +13,9 @@ from websockets.legacy.server import serve
 MAX_PEERS = 16
 MAX_ROOMS = 256
 HEADER = struct.Struct("<iBB")  # destination on submission, authenticated sender on delivery
-DIRECTORY_VERSION = 2
+DIRECTORY_VERSION = 3
+MODE_COUNT = 7  # MatchRules.Mode in scripts/arena/match_rules.gd
+PROBE_TIMEOUT = 2.0
 
 
 @dataclass(eq=False)
@@ -22,6 +24,7 @@ class Room:
     name: str
     arena: str
     version: int
+    mode: int
     peers: dict = field(default_factory=dict)
     next_id: int = 2
     locked: bool = False
@@ -57,6 +60,14 @@ async def reject(ws, reason):
     await ws.close(1008, reason)
 
 
+def match_mode(data):
+    """Use enum values only. Each client translates the name in its own locale."""
+    mode = data.get("mode")
+    if type(mode) is not int or not 0 <= mode < MODE_COUNT:
+        raise ValueError
+    return mode
+
+
 async def forward(room, source, frame):
     """Guests may only address the host. Only the host can broadcast or kick."""
     if isinstance(frame, str):
@@ -65,6 +76,8 @@ async def forward(room, source, frame):
             raise ValueError
         if request.get("op") == "locked":
             room.locked = bool(request.get("value"))
+        elif request.get("op") == "mode":
+            room.mode = match_mode(request)
         elif request.get("op") == "kick":
             peer = request.get("id")
             if type(peer) is int and peer > 1 and peer in room.peers:
@@ -97,20 +110,53 @@ async def forward(room, source, frame):
             pass
 
 
-async def select_room(ws, version):
-    """Resolve a row against this connection's snapshot, never a reordered live list."""
-    snapshot = [room for room in rooms if room.available() and room.version == version]
-    entries = [{"name": room.name, "map": room.arena, "players": len(room.peers)}
-               for room in snapshot]
-    await ws.send(json.dumps({"op": "rooms", "rooms": entries}))
-    if not entries:
-        await wait_for_reader(ws)
-        return None
-    selection = command(await asyncio.wait_for(ws.recv(), 180))
-    row = selection.get("row")
-    if selection.get("op") != "join" or type(row) is not int or not 0 <= row < len(snapshot):
-        return await reject(ws, "not_found")
-    room = snapshot[row]
+async def probe_host(ws, host, row, sample):
+    """Return a sample to its requester only after the host answers a WebSocket ping."""
+    try:
+        pong = await host.ping()
+        await asyncio.wait_for(pong, PROBE_TIMEOUT)
+        await ws.send(json.dumps({"op": "pong", "row": row, "sample": sample}))
+    except (ConnectionClosed, asyncio.TimeoutError):
+        # Keep the room visible even if its host is temporarily unresponsive.
+        pass
+
+
+async def select_room(ws, version, request):
+    """Keep stable rows local to this browser. Never reuse a departed room's row."""
+    rows = {}
+    next_row = 0
+    next_probe = 0.0
+    loop = asyncio.get_running_loop()
+    while request.get("op") == "list":
+        sample = request.get("sample")
+        if type(sample) is not int or not 0 < sample < 2**53:
+            raise ValueError
+        active = {room for room in rooms if room.version == version and room.available()}
+        rows = {room: row for room, row in rows.items() if room in active}
+        for room in rooms:
+            if room in active and room not in rows:
+                rows[room] = next_row
+                next_row += 1
+        entries = [{"row": row, "name": room.name, "map": room.arena, "mode": room.mode,
+                    "players": len(room.peers)} for room, row in rows.items()]
+        await ws.send(json.dumps({"op": "rooms", "rooms": entries}))
+        probes = []
+        if rows and loop.time() >= next_probe:
+            next_probe = loop.time() + PROBE_TIMEOUT
+            probes = [asyncio.create_task(probe_host(ws, room.peers[1], row, sample))
+                      for room, row in rows.items() if 1 in room.peers]
+        try:
+            # A slow host must never delay a join or block the rest of the directory.
+            request = command(await asyncio.wait_for(ws.recv(), 30))
+        finally:
+            for task in probes:
+                task.cancel()
+            await asyncio.gather(*probes, return_exceptions=True)
+
+    row = request.get("row")
+    if request.get("op") != "join" or type(row) is not int:
+        raise ValueError
+    room = next((room for room, index in rows.items() if index == row), None)
     if room not in rooms:
         return await reject(ws, "not_found")
     if not room.available():
@@ -135,11 +181,11 @@ async def session(ws):
         arena = str(data.get("map", ""))
         if not arena.isascii() or not arena.isidentifier() or len(arena) > 32:
             raise ValueError
-        room = Room(name, arena, version)
+        room = Room(name, arena, version, match_mode(data))
         rooms.append(room)
         peer = 1
     elif op == "list":
-        room = await select_room(ws, version)
+        room = await select_room(ws, version, data)
         if room is None:
             return
         peer = room.next_id
