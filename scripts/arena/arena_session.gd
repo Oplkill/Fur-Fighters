@@ -20,7 +20,7 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 19
+const PROTOCOL := 20
 ## The directory handshake is versioned separately from gameplay and direct ENet.
 const DIRECTORY_VERSION := 3
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
@@ -88,6 +88,8 @@ var _spectator_first := false
 var _spectator_yaw := 0.0
 var _spectator_pitch := 0.0
 var _spectator_local_left := false
+var _fallen_view := false
+var _fallen_seconds := 0.0
 var _spectator_view_model := false
 var _spectator_view_distance := 0.85
 var _spectator_follow_distance := 0.0
@@ -360,6 +362,8 @@ func is_spectator() -> bool:
 
 ## Leave or rejoin the round through the host, keeping the connection alive for spectating.
 func set_spectator(enabled: bool) -> void:
+	if _fallen_view:
+		return # Wave recovery, not manual toggling, restores this retained actor.
 	if (enabled and (is_spectator() or phase != Phase.PLAYING)) or (not enabled and not is_spectator() and not _spectator_local_left):
 		return
 	if is_host():
@@ -463,6 +467,8 @@ func _open_spectator_view() -> void:
 
 ## Restore the local avatar camera and clear follow-view overrides.
 func _close_spectator_view() -> void:
+	_fallen_view = false
+	_fallen_seconds = 0.0
 	_spectator_local_left = false
 	_restore_follow_presentation()
 	if is_instance_valid(_spectator_camera):
@@ -653,13 +659,14 @@ func _publish_roster() -> void:
 	_sync_relay_admission()
 	roster_changed.emit(roster)
 	if not _api.get_peers().is_empty():
-		_receive_roster.rpc(roster, _rules, allow_join_in_progress)
+		_receive_roster.rpc(roster, _rules, allow_join_in_progress, _arena_key)
 
 
 ## Replace the client roster with the authoritative copy from the host.
 @rpc("authority", "call_remote", "reliable", 0)
-func _receive_roster(value: Dictionary, rules: int, allow_live_join: bool) -> void:
+func _receive_roster(value: Dictionary, rules: int, allow_live_join: bool, key: StringName) -> void:
 	_rules = Rules.encode(Rules.mode(rules), rules)
+	_arena_key = key
 	allow_join_in_progress = allow_live_join
 	roster.assign(value)
 	roster_changed.emit(roster)
@@ -900,12 +907,30 @@ func _physics_process(delta: float) -> void:
 				actors[id].apply_arena_pose(_snapshots[id], actors[id] == local_player,
 					1.0 - exp(-15.0 * delta), delta)
 	objectives.present()
+	_update_fallen_view(delta)
 	if _map.logic != null and (is_instance_valid(_spectator_camera) or is_instance_valid(local_player)):
 		var view_camera := _spectator_camera if is_instance_valid(_spectator_camera) else local_player.view
 		_map.logic.advance_visuals(delta, actors, view_camera, not is_host())
 
 
 ## Advance free camera movement or follow the selected participant.
+func _update_fallen_view(delta: float) -> void:
+	if objectives == null or objectives.mode != Rules.Mode.SURVIVAL or not is_instance_valid(local_player):
+		return
+	if local_player.health > 0:
+		if _fallen_view:
+			_close_spectator_view()
+		_fallen_seconds = 0.0
+		return
+	if is_spectator():
+		return
+	_fallen_seconds += delta
+	if _fallen_seconds >= 3.0:
+		_open_spectator_view()
+		_fallen_view = true
+		_cycle_spectator_target()
+
+
 func _advance_spectator(delta: float) -> void:
 	if not is_instance_valid(_spectator_camera):
 		return
@@ -1160,6 +1185,8 @@ func _respawn(id: int, spawn_index: int) -> void:
 	_snapshots.erase(id)
 	roster[id].spawn = spawn_index
 	avatar.enter(_map.spawn_pose(spawn_index))
+	if avatar == local_player and _fallen_view:
+		_close_spectator_view()
 	if is_host() and not (_rules & EquipmentRule.KEEP):
 		avatar.combat.restore_inventory(_spawn_inventory[id])
 	objectives.equip(id, true)
@@ -1261,6 +1288,9 @@ func _check_bot_spawn(id: int, delta: float) -> void:
 		return
 	brain._spawn_check_left = 2.0
 	var actor := actors[id]
+	if not actor.arena_zombie_climb.is_zero_approx() and actor.velocity.y > 0.5:
+		brain._unreachable_time = 0.0
+		return
 	var navigation := _map.bot_navigation
 	if actor.health <= 0 or actor._frozen_units > 0.0 or not is_instance_valid(navigation) \
 			or not navigation.ready_for_paths():
@@ -1348,11 +1378,12 @@ func _death(attacker: Node3D, victim: int) -> void:
 ## One reliable, ordered event per pickup or score. All participants hear the
 ## same cue, including spectators and the host, even if a pose snapshot is lost.
 @rpc("authority", "call_local", "reliable", 0)
-func flag_cue(number: int, scored: bool) -> void:
+func flag_cue(number: int, scored: bool, returned := false) -> void:
 	if number != _round_number or phase != Phase.PLAYING or objectives.mode != Rules.Mode.CTF:
 		return
 	var sound := AudioStreamPlayer.new()
 	sound.stream = FLAG_SCORED_SOUND if scored else FLAG_TAKEN_SOUND
+	sound.pitch_scale = 0.8 if returned else 1.0
 	sound.bus = &"Effects"
 	_map.add_child(sound)
 	sound.finished.connect(sound.queue_free, CONNECT_ONE_SHOT)
@@ -1600,6 +1631,50 @@ func _close_victory_view() -> void:
 	if is_instance_valid(_victory_camera):
 		_victory_camera.queue_free()
 		_victory_camera = null
+
+
+func select_map(key: StringName) -> void:
+	if not is_host() or phase not in [Phase.LOBBY, Phase.RESULTS] or not _map_available(key) or key == _arena_key:
+		return
+	_arena_key = key
+	for id in roster:
+		roster[id].ready = id == 1 or roster[id].get("bot", false)
+	if _peer is RelayPeer and _peer.has_method("publish_map"):
+		_peer.publish_map(key)
+	_publish_roster()
+
+
+func return_room_to_lobby() -> void:
+	if is_host() and phase in [Phase.PLAYING, Phase.VICTORY]:
+		_return_room.rpc()
+
+
+@rpc("authority", "call_local", "reliable", 0)
+func _return_room() -> void:
+	if phase not in [Phase.PLAYING, Phase.VICTORY]:
+		return
+	for id in _spectator_entries:
+		roster[id] = _spectator_entries[id].duplicate(true)
+	for id in roster.keys():
+		if roster[id].get("managed", false):
+			roster.erase(id)
+		else:
+			roster[id].erase("fallen_wave")
+			roster[id].erase("infected")
+			roster[id].ready = id == 1 or roster[id].get("bot", false)
+	phase = Phase.LOBBY
+	_spectator_local_left = false
+	_clear_world()
+	_round = null
+	_victory_scores.clear()
+	_victory_name = ""
+	_victory_was_team = false
+	_menu_suspended = false
+	_sync_relay_admission()
+	roster_changed.emit(roster)
+	phase_changed.emit(phase)
+	round_changed.emit(0, {}, 0)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 ## Send the collected pickup ID and its collector to the remote participants.

@@ -282,9 +282,15 @@ func spawn_choices(team: int, available: Array[int]) -> Array[int]:
 		neutral.append(index)
 		if point.distance_to(_bases[team]) <= enemy_distance:
 			home.append(index)
-	if not home.is_empty():
-		return home
-	return neutral if not neutral.is_empty() else available
+	var choices: Array[int] = home if not home.is_empty() else neutral if not neutral.is_empty() else available
+	choices.sort_custom(func(a: int, b: int) -> bool:
+		return _game._map.spawn_pose(a).origin.distance_squared_to(_bases[team]) \
+			< _game._map.spawn_pose(b).origin.distance_squared_to(_bases[team]))
+	var nearest: Array[int] = []
+	if choices.is_empty():
+		return available
+	nearest.append(choices[0])
+	return nearest
 
 
 ## Leave the flag at the carrier's last position, including out-of-bounds deaths.
@@ -305,8 +311,16 @@ func _flags_step(delta := 0.0) -> void:
 		if _drops.has(team):
 			_return_in[team] -= delta
 			if _return_in[team] <= 0.00001:
-				_drops.erase(team)
-				_return_in.erase(team)
+				_return_flag(team)
+				continue
+			var recovered := false
+			for actor in _game.actors.values():
+				if actor.health > 0 and actor.arena_team == team \
+						and actor.global_position.distance_to(_drops[team]) < FLAG_REACH:
+					_return_flag(team)
+					recovered = true
+					break
+			if recovered:
 				continue
 		var carrier := int(_carriers[team])
 		if carrier != 0:
@@ -332,6 +346,13 @@ func _flags_step(delta := 0.0) -> void:
 				break
 
 
+func _return_flag(team: int) -> void:
+	_drops.erase(team)
+	_return_in.erase(team)
+	_carriers[team] = 0
+	_game.flag_cue.rpc(_game._round_number, false, true)
+
+
 ## Keep the flag attached to the rendered runner between network updates.
 func present() -> void:
 	for team in _flags:
@@ -344,6 +365,8 @@ func bot_goal(id: int) -> Vector3:
 	var bot := _game.actors[id]
 	if mode == Rules.Mode.CTF:
 		var team := bot.arena_team
+		if _drops.has(team):
+			return _drops[team]
 		var thief := _game.actors.get(_carriers[team]) as PortCampaignPlayer
 		if thief != null:
 			return thief.global_position
@@ -361,6 +384,8 @@ func bot_goal(id: int) -> Vector3:
 			for other in candidates:
 				if not navigation.route(bot.global_position, other.global_position).is_empty():
 					return other.global_position
+		if id in infected and not candidates.is_empty():
+			return candidates[0].global_position # May require wall-climbing.
 	return Vector3.INF
 
 

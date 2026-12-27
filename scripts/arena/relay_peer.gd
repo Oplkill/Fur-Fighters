@@ -19,6 +19,7 @@ var _refusing := false
 var _target := 0
 var _channel := 0
 var _mode := MultiplayerPeer.TRANSFER_MODE_RELIABLE
+var _map_updates := false
 var _packets: Array[PackedByteArray] = []
 var _departures: Array[int] = []
 var round_trip_ms := -1.0
@@ -92,6 +93,11 @@ func publish_mode(mode: int) -> void:
 		socket.send_text(JSON.stringify({"op": "mode", "mode": mode}))
 
 
+func publish_map(key: StringName) -> void:
+	if _authority and _map_updates and _status == MultiplayerPeer.CONNECTION_CONNECTED:
+		socket.send_text(JSON.stringify({"op": "map", "map": String(key)}))
+
+
 ## Measure the full route to the player hosting the match, including both relay legs.
 func _send_ping(target: int, timestamp: int) -> void:
 	var frame := PackedByteArray()
@@ -121,6 +127,7 @@ func _control(message: Dictionary) -> void:
 				_fail("invalid")
 				return
 			_id = peer
+			_map_updates = bool(message.get("map_updates", false))
 			_status = MultiplayerPeer.CONNECTION_CONNECTED
 			admitted.emit()
 			if not _authority:

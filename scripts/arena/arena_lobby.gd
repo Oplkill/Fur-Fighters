@@ -59,6 +59,8 @@ var _modifiers := MenuButton.new()
 var _team: OptionButton
 var _bot_team: OptionButton
 var _rebalance: CheckBox
+var _room_map := OptionButton.new()
+var _room_map_row := HBoxContainer.new()
 var _allow_join: CheckBox
 var _live_allow_join: CheckBox
 
@@ -148,7 +150,7 @@ func _ready() -> void:
 	$Overlay/PauseMenu/Content/Settings.pressed.connect(_open_options)
 	$Overlay/PauseMenu/Content/Bots.pressed.connect(_open_bots)
 	$Overlay/PauseMenu/Content/Spectate.pressed.connect(_spectate)
-	$Overlay/PauseMenu/Content/Leave.pressed.connect(func() -> void: return_requested.emit())
+	$Overlay/PauseMenu/Content/Leave.pressed.connect(_leave_match)
 	$Overlay/BotsMenu/Content/Actions/Add.pressed.connect(_add_bot)
 	$Overlay/BotsMenu/Content/Actions/Apply.pressed.connect(_update_bot)
 	$Overlay/BotsMenu/Content/Actions/Remove.pressed.connect(_remove_bot)
@@ -401,6 +403,21 @@ func _build_room_options(saved: Dictionary) -> void:
 	choices.add_theme_constant_override("separation", 10)
 	table.add_child(choices)
 	var label := Label.new()
+	table.add_child(_room_map_row)
+	var map_label := Label.new()
+	map_label.text = "PORT_ARENA_MAP"
+	_room_map_row.add_child(map_label)
+	_room_map_row.add_child(_room_map)
+	_room_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for index in map.item_count:
+		_room_map.add_item(map.get_item_text(index))
+		_room_map.set_item_metadata(index, map.get_item_metadata(index))
+	_room_map_row.hide()
+	_room_map.item_selected.connect(func(index: int) -> void:
+		if arena.is_host():
+			map.select(index)
+			_save_preferences()
+			arena.select_map(_room_map.get_item_metadata(index)))
 	label.text = "PORT_ARENA_MODE"
 	choices.add_child(label)
 	_game_mode = OptionButton.new()
@@ -484,6 +501,11 @@ func _room_rules_changed(_value: Variant) -> void:
 
 ## Refresh the player list and gate the host start button on participant readiness.
 func _update_roster(roster: Dictionary) -> void:
+	_room_map_row.visible = arena._peer != null
+	_room_map.disabled = not arena.is_host() or arena.phase not in [PortArenaSession.Phase.LOBBY, PortArenaSession.Phase.RESULTS]
+	for index in _room_map.item_count:
+		if _room_map.get_item_metadata(index) == arena._arena_key:
+			_room_map.select(index)
 	roster_list.clear()
 	var all_ready := not roster.is_empty()
 	for peer in roster:
@@ -566,6 +588,7 @@ func _performance_context() -> Dictionary:
 
 ## Open the arena menu while leaving the authoritative network session running.
 func _pause() -> void:
+	$Overlay/PauseMenu/Content/Leave.text = "PORT_ARENA_BACK_LOBBY" if arena.is_host() else "PORT_ARENA_LEAVE"
 	$Chat.set_menu_open(true)
 	arena.set_input_suspended(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -585,6 +608,13 @@ func _resume() -> void:
 	pause_shade.hide()
 	arena.set_input_suspended(false)
 	arena._capture_pointer()
+
+
+func _leave_match() -> void:
+	if arena.is_host():
+		arena.return_room_to_lobby()
+	else:
+		return_requested.emit()
 
 
 ## Toggle local spectator view and return to the running round.

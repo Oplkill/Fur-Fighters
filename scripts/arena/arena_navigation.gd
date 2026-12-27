@@ -216,6 +216,20 @@ static func path_length(path: PackedVector3Array) -> float:
 	return distance
 
 
+## Infected actors may deliberately approach the end of a partial walking path,
+## then use real wall collision to climb. Ordinary path goals still reject it.
+func wall_approach(from: Vector3, destination: Vector3) -> PackedVector3Array:
+	if not ready_for_paths() or not from.is_finite() or not destination.is_finite():
+		return PackedVector3Array()
+	var start := NavigationServer3D.map_get_closest_point(_map, from)
+	if from.distance_to(start) > 4.0:
+		return PackedVector3Array()
+	_query.start_position = start
+	_query.target_position = NavigationServer3D.map_get_closest_point(_map, destination)
+	NavigationServer3D.query_path(_query, _result)
+	return _result.get_path()
+
+
 ## Deterministic per-bot sampling; points still need a connectivity check via route().
 func roam_point(random: RandomNumberGenerator) -> Vector3:
 	if _roam_points.is_empty():

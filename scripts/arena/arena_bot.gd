@@ -23,6 +23,10 @@ var _navigation_seen := false
 var _spawn_checked := false
 var _spawn_check_left := 0.0
 var _unreachable_time := 0.0
+var _climb_needed := false
+var _wall_age := 0.0
+var _wall_cooldown := 0.0
+var _crest_left := 0.0
 var _agent: NavigationAgent3D
 var _think_left := 0.0
 var _age := 0.0
@@ -86,6 +90,10 @@ func reset() -> void:
 	_spawn_checked = false
 	_spawn_check_left = 0.0
 	_unreachable_time = 0.0
+	_climb_needed = false
+	_wall_age = 0.0
+	_wall_cooldown = 0.0
+	_crest_left = 0.0
 	_repath_left = 0.0
 	_recover_left = 0.0
 	_progress_position = Vector3.INF
@@ -104,6 +112,7 @@ func advance(delta: float, bot_id: int, actors: Dictionary[int, PortCampaignPlay
 	var avatar := actors.get(bot_id) as PortCampaignPlayer
 	if not is_instance_valid(avatar) or not is_instance_valid(_agent):
 		return
+	avatar.arena_zombie_climb = Vector3.ZERO
 	if avatar.health <= 0:
 		reset()
 		avatar.set_arena_input(Vector2.ZERO, avatar.arena_look().x, avatar.arena_look().y, 0)
@@ -149,6 +158,7 @@ func advance(delta: float, bot_id: int, actors: Dictionary[int, PortCampaignPlay
 		_choose_goal(avatar, enemy, equipment)
 		_yaw_error = _random.randf_range(-AIM_ERROR[skill], AIM_ERROR[skill])
 		_pitch_error = _random.randf_range(-AIM_ERROR[skill], AIM_ERROR[skill])
+	_update_wall_climb(avatar, delta)
 	var target := actors.get(_target_id) as PortCampaignPlayer
 	var visible := _can_see(avatar, target, false)
 	var next := avatar.global_position
@@ -237,9 +247,15 @@ func _choose_goal(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer, equipme
 		return
 	if objective.is_finite():
 		var path := _navigation.route(avatar.global_position, objective)
+		_climb_needed = path.is_empty()
 		if not path.is_empty():
 			_set_goal(State.ENGAGE, path[path.size() - 1], "objective", null)
 			return
+		if avatar.arena_infected:
+			path = _navigation.wall_approach(avatar.global_position, objective)
+			if not path.is_empty():
+				_set_goal(State.ENGAGE, path[path.size() - 1], "wall-approach", null)
+				return
 	for key in _blocked.keys():
 		if _blocked[key] <= _age:
 			_blocked.erase(key)
@@ -318,6 +334,35 @@ func _choose_goal(avatar: PortCampaignPlayer, enemy: PortCampaignPlayer, equipme
 	_goal_key = ""
 	_pickup = null
 	state = State.WAITING
+
+
+## Only infected arena actors gain this ability. Rays require a real, near-vertical
+## wall; CharacterBody collision remains authoritative (no flight/ceiling passage).
+func _update_wall_climb(avatar: PortCampaignPlayer, delta: float) -> void:
+	_wall_cooldown = maxf(0.0, _wall_cooldown - delta)
+	if not avatar.arena_infected or avatar._frozen_units > 0.0 or not objective.is_finite() \
+			or _wall_cooldown > 0.0 or not (_climb_needed or _recover_left > 0.0 or _wall_age > 0.0):
+		return
+	if _wall_age > 1.5 and avatar.velocity.y < 0.2:
+		_wall_age = 0.0
+		_wall_cooldown = 1.5
+		return
+	var direction := (objective - avatar.global_position).slide(Vector3.UP).normalized()
+	if direction.is_zero_approx():
+		return
+	var start := avatar.global_position + Vector3.UP
+	var query := PhysicsRayQueryParameters3D.create(start, start + direction * (avatar._profile.radius + 1.8), 1)
+	var hit := avatar.get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty() and absf(hit.normal.y) < 0.3:
+		direction = -hit.normal
+		_crest_left = 0.6
+	elif _wall_age > 0.0 and _crest_left > 0.0:
+		_crest_left -= delta
+	else:
+		_wall_age = 0.0
+		return
+	_wall_age += delta
+	avatar.arena_zombie_climb = direction * (2.0 if hit.is_empty() else 1.0)
 
 
 func _pickup_benefit(avatar: PortCampaignPlayer, item: PortEquipmentPickup) -> float:

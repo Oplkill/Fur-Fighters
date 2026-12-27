@@ -1,7 +1,7 @@
 extends RefCounted
 ## Optional host-selected PvP tuning. Never modifies the imported campaign catalog.
 ## Damage per projectile/pellet, before character defenses and radial falloff.
-const DAMAGE := [30, 15, 8, 6, 9, 6, 100, 65, 110, 90, 14, 4, 75, 210, 45]
+const DAMAGE := [30, 15, 8, 6, 9, 6, 40, 65, 40, 90, 14, 4, 75, 210, 45]
 
 
 static func damage(packet: PortDamagePacket, source: PortCampaignPlayer) -> int:

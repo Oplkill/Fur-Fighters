@@ -27,19 +27,19 @@ The editable table is **`scripts/arena/weapon_balance.gd::DAMAGE`**, indexed by 
 | Machine gun | 3 | 6 |
 | Shotgun | 1 × 12 pellets | 9 × 12 |
 | Auto shotgun | 2 × 10 pellets | 6 × 10 |
-| Grenade launcher | 80 | 100 |
+| Grenade launcher | 80 | 90 |
 | Cluster launcher | 80 per grenade, 3 grenades | 65 per grenade, 3 grenades |
-| Rocket launcher | 25 | 110 |
+| Rocket launcher | 25 | 95 |
 | Homing launcher | 20 | 90 |
 | Plasma | 9 | 14 |
 | Beam | 2 per tick | 4 per tick |
 | Neutron | 35 per linked target | 75 per linked target |
-| Freeze | 210 simulation units, **not HP** | unchanged: 7 seconds |
+| Freeze | 210 simulation units, **not HP** | 7-second freeze below 20 HP; otherwise 70% slow for 2 seconds |
 | Flamethrower | 40 | 45 |
 
 This is an initial port-side PvP preset, not a claim of recovered original Fluffmatch balance. Fire rates, spread, ammunition, projectile physics/radii and character abilities remain unchanged. Close-range shotguns and rockets are deliberately threatening; automatic guns gain practical sustained damage. Cluster damage is reduced per grenade because the volley has three overlapping blasts.
 
-The receiver scales only weapon packets between rebalance-enabled arena players, before character defenses/shields. Existing radial falloff/self scaling occurs first, so explosive damage is approximate away from the blast center and retains integer rounding. Melee follow-ups retain their relative character effects. Freeze remains a status duration, and hitting a frozen body retains the existing shatter rules. Healing, world hazards, NPCs and ordinary campaign players do not use this preset. Cosmetic replicas still cannot deliver damage.
+The receiver scales only weapon packets between rebalance-enabled arena players, before character defenses/shields. Existing radial falloff/self scaling occurs first, so explosive damage is approximate away from the blast center and retains integer rounding. Melee follow-ups retain their relative character effects. Freeze never deals HP damage: below 20 HP it uses the original full duration; otherwise it applies a non-stacking 70% speed reduction for two seconds after the last hit. The status timer is replicated. Hitting a fully frozen body retains the existing shatter rules. Healing, world hazards, NPCs and ordinary campaign players do not use this preset. Cosmetic replicas still cannot deliver damage.
 
 Changing the runtime table on the host controls actual authoritative health loss. The new room settings are `[arena] rebalance`, `team_mode` and `team` in `settings.cfg`; none are a replacement `settings.txt` weapon parser.
 
@@ -54,7 +54,7 @@ Changing the runtime table on the host controls actual authoritative health loss
 - At completion, the camera orbits a representative of the winning team and shows **“Team Red/Blue wins”**. The same team result remains in the results lobby. Team ties show a draw. The existing five-second Attack lockout and fifteen-second automatic return are unchanged.
 - A host may select the next mode/preset between rounds without changing the previous match's cached result.
 
-All peers need **arena protocol 19**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
+All peers need **arena protocol 20**. These changes are runtime code/UI only: the existing models, textures, samples and `arsenal.json` do not require a new resource archive.
 
 ## Death camera and released rockets
 

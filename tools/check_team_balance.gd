@@ -64,7 +64,8 @@ func _damage_and_death() -> void:
 		target.receive_damage(packet)
 		_expect(1000 - target.health == (0 if id == 13 else Balance.DAMAGE[id]), "Wrong rebalance damage for weapon %d." % id)
 		if id == 13:
-			_expect(target._frozen_units == packet.amount, "Rebalance changed freeze duration into HP damage.")
+			_expect(target._frozen_units == 0 and target._arena_slow_seconds == 2.0,
+				"Rebalance freeze did not slow a healthy player without HP damage.")
 		target._frozen_units = 0
 		target._sync_frozen_visual()
 		target.health = 1000
@@ -83,15 +84,17 @@ func _damage_and_death() -> void:
 	packet.category = 17
 	packet.amount = 210
 	target.health = 100
+	target._arena_slow_seconds = 0.0
 	target.receive_damage(packet)
-	_expect(target.health == 100 and target._frozen_units == 0, "A teammate can freeze another teammate.")
+	_expect(target.health == 100 and target._frozen_units == 0 and target._arena_slow_seconds == 0,
+		"A teammate can freeze/slow another teammate.")
 	packet.weapon_id = 8
 	packet.category = 5
 	packet.kind = PortDamagePacket.Kind.EXPLOSION
 	packet.amount = 25
 	source.health = 1000
 	source.receive_damage(packet)
-	_expect(source.health == 890, "Team rules blocked self damage or scaled a rocket twice.")
+	_expect(source.health == 1000 - Balance.DAMAGE[8], "Team rules blocked self damage or scaled a rocket twice.")
 	_materials(source)
 	await _team_gallery(source, target)
 	Lifetime.retire(target)

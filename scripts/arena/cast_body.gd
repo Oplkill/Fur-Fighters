@@ -62,7 +62,8 @@ func _process(delta: float) -> void:
 		action = Action.DOWN
 	elif _actor.combat.owns_melee_animation():
 		action = Action.STRIKE
-	elif _actor.velocity.slide(Vector3.UP).length_squared() > 0.5:
+	elif _actor.velocity.slide(Vector3.UP).length_squared() > 0.5 \
+			or (_actor.arena_infected and absf(_actor.velocity.y) > 2.0):
 		action = Action.MOVE
 	var clip := int(_clips[action])
 	var name_id := StringName("clip_%02d" % clip)

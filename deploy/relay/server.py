@@ -78,6 +78,11 @@ async def forward(room, source, frame):
             room.locked = bool(request.get("value"))
         elif request.get("op") == "mode":
             room.mode = match_mode(request)
+        elif request.get("op") == "map":
+            arena = request.get("map")
+            if not isinstance(arena, str) or not arena.isascii() or not arena.isidentifier() or len(arena) > 32:
+                raise ValueError
+            room.arena = arena
         elif request.get("op") == "kick":
             peer = request.get("id")
             if type(peer) is int and peer > 1 and peer in room.peers:
@@ -196,7 +201,10 @@ async def session(ws):
     try:
         if peer != 1:
             await room.peers[1].send(json.dumps({"op": "add", "id": peer}))
-        await ws.send(json.dumps({"op": "welcome", "id": peer}))
+        welcome = {"op": "welcome", "id": peer}
+        if peer == 1:
+            welcome["map_updates"] = True
+        await ws.send(json.dumps(welcome))
         async for frame in ws:
             await forward(room, peer, frame)
     finally:

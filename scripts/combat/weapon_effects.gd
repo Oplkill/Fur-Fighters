@@ -95,7 +95,7 @@ func _burst(texture: Texture2D, at: Vector3, radius: float, color: Color, lifeti
 	if _bursts.size() >= LIMIT:
 		var oldest: Dictionary = _bursts.pop_front()
 		if is_instance_valid(oldest.node):
-			oldest.node.queue_free()
+			preload("res://scripts/materials/material_lifetime.gd").retire(oldest.node)
 	var node := sprite(texture, radius, color)
 	if material != null:
 		node.material_override = material
@@ -112,7 +112,7 @@ func _process(delta: float) -> void:
 		burst.age += delta
 		if not is_instance_valid(burst.node) or burst.age >= burst.life:
 			if is_instance_valid(burst.node):
-				burst.node.queue_free()
+				preload("res://scripts/materials/material_lifetime.gd").retire(burst.node)
 			_bursts.remove_at(index)
 			continue
 		var phase: float = burst.age / burst.life

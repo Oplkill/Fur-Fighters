@@ -88,6 +88,7 @@ var _owned := 3
 var arena_weapon := -1
 const INSTAGIB_RELOAD_SECONDS := 2.5
 var instagib_reload := 0.0
+var _pistol_repeat_left := 0.0
 ## Imported arena costumes keep movement and weapon effects without hero vocals.
 var hero_voice_enabled := true
 var _shooter: CollisionObject3D
@@ -279,7 +280,7 @@ func set_character_abilities(abilities: Abilities) -> void:
 	_abilities = abilities if abilities != null else Abilities.new()
 	if is_instance_valid(_melee_prop):
 		_melee_prop.hide()
-		_melee_prop.queue_free()
+		preload("res://scripts/materials/material_lifetime.gd").retire(_melee_prop)
 		_melee_prop = null
 	if _abilities.melee_prop == null:
 		return
@@ -342,6 +343,7 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	# A shot may start between 30 Hz weapon ticks. Measure its own elapsed
 	# simulation time so the first partial tick cannot shorten the reload.
 	instagib_reload = maxf(0.0, instagib_reload - delta)
+	_pistol_repeat_left = maxf(0.0, _pistol_repeat_left - delta)
 	cooldown = maxi(0, cooldown - ticks)
 	neutron_cooldown = maxi(0, neutron_cooldown - ticks)
 	recoil = maxf(0.0, recoil - float(_profile["recoil_decay_per_time_unit"]) * units)
@@ -373,7 +375,8 @@ func step(delta: float, fire_down: bool, aim_origin: Vector3, aim_direction: Vec
 	if not melee and not _melee_active:
 		_update_mount(space, aim_origin, direction, weapon, fire_allowed or show_aim, first_person)
 	_update_reticle(space, show_aim, direction)
-	var attack := press if not melee and selected_weapon == Weapon.Id.PISTOL else fire_down
+	var attack := (press or (fire_down and _pistol_repeat_left <= 0.000001)) \
+		if not melee and selected_weapon == Weapon.Id.PISTOL else fire_down
 	var ready := (neutron_cooldown if not melee and selected_weapon == Weapon.Id.NEUTRON_GUN else cooldown) == 0
 	ready = ready and (melee or selected_weapon != 11 or _last_beam_tick != _native_tick)
 	if arena_weapon == Weapon.Id.BEAM_GUN:
@@ -1019,6 +1022,8 @@ func _present_detonation(_shot: Shot, position: Vector3, radius: float) -> void:
 
 ## Perform the fire step for the combat controller.
 func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
+	if selected_weapon == Weapon.Id.PISTOL:
+		_pistol_repeat_left = 0.25
 	var prior_count := _projectiles.size()
 	var original := muzzle_position
 	var origin := original

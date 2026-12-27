@@ -29,7 +29,7 @@ host's WebSocket and back. The relay returns each measurement separately after
 that host answers. A dash indicates a pending or unavailable measurement.
 The in-game ping also includes the host's game loop, so it can differ.
 
-Internet rooms use arena protocol 19 and support up to 16 participants.
+Internet rooms use arena protocol 20 and support up to 16 participants. Update/restart the relay to advertise in-lobby map changes in the public directory. The welcome capability flag prevents new clients sending unsupported map-control messages to older relays; gameplay map changes still synchronize within those rooms, but their public map label stays stale until the relay is upgraded.
 Hosts can toggle **Allow joining a match in progress** in setup or the pause
 menu. The directory hides full rooms, the victory phase and running matches
 where the host has disabled joining. Desktop **Direct IP** still

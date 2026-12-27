@@ -112,6 +112,9 @@ var _hurt_pose_units := 0.0
 var _terrain_damage_clock := 0.0
 var _terrain_damage_material := 0
 var _frozen_units := 0.0
+var _arena_slow_seconds := 0.0
+## Host-only zombie movement request; positions/velocity/pose use normal snapshots.
+var arena_zombie_climb := Vector3.ZERO
 var _frozen_effect: Node3D
 var _was_gibbed := false
 var _gib_seed := 0
@@ -214,6 +217,7 @@ var combat: PortCombatController
 
 ## Initialize the campaign player after its scene children become available.
 func _ready() -> void:
+	preload("res://scripts/materials/material_lifetime.gd").prepare(get_tree().root)
 	var state := Settings.read()
 	apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
 		state.first_person_fov, state.view_model, state.view_model_distance)
@@ -332,6 +336,8 @@ func enter(start: Transform3D) -> void:
 	_current_push = Vector3.ZERO
 	_quest_units = 0.0
 	_frozen_units = 0.0
+	_arena_slow_seconds = 0.0
+	arena_zombie_climb = Vector3.ZERO
 	_sync_frozen_visual()
 	_previous_buttons = 0
 	view.reset_follow()
@@ -414,7 +420,7 @@ func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
 		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed,
 		combat.instagib_reload if combat != null else 0.0, arena_life,
-		combat.melee_pose() if combat != null else []]
+		combat.melee_pose() if combat != null else [], _arena_slow_seconds]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
@@ -441,6 +447,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		view.reset_follow()
 	var was_frozen := _frozen_units > 0.0
 	_frozen_units = maxf(0.0, float(pose[7])) if pose.size() > 7 and health > 0 else 0.0
+	_arena_slow_seconds = maxf(0.0, float(pose[12])) if pose.size() > 12 and health > 0 else 0.0
 	_sync_frozen_visual()
 	if combat != null:
 		combat.apply_melee_pose(pose[11] if pose.size() > 11 else [], health > 0 and _frozen_units <= 0.0)
@@ -898,6 +905,14 @@ func receive_damage(packet: PortDamagePacket) -> void:
 	if damage < 0:
 		return
 	if packet.category == 0x11 and not lethal:
+		if arena_rebalance and attacker != null and attacker.arena_rebalance and packet.weapon_id == 13 and health >= 20:
+			if _arena_slow_seconds <= 0.0:
+				_dry_velocity *= 0.85
+				velocity.x *= 0.85
+				velocity.z *= 0.85
+			_arena_slow_seconds = 2.0
+			return
+		_arena_slow_seconds = 0.0
 		_frozen_units = float(damage)
 		if _animation != null and _frozen_units > 0.0:
 			_animation.pause()
@@ -1147,6 +1162,7 @@ func _physics_process(delta: float) -> void:
 	var was_recoverable := can_recover()
 	var previous_regeneration := floori(_age_units / 300.0)
 	_age_units += units
+	_arena_slow_seconds = maxf(0.0, _arena_slow_seconds - delta)
 	_jump_audio_units += units
 	if health <= 0:
 		_lift_cabin = null
@@ -1198,6 +1214,19 @@ func _physics_process(delta: float) -> void:
 			_current_clip = &""
 		_sync_frozen_visual()
 	var requested := _remote_motion
+	if arena_infected and _frozen_units <= 0.0 and not arena_zombie_climb.is_zero_approx():
+		var climb_scale := 0.85 if _arena_slow_seconds > 0.0 else 1.0
+		velocity = (Vector3.UP * 8.0 + arena_zombie_climb * 4.0) * climb_scale
+		move_and_slide()
+		presentation.rotation.y = _yaw + PI
+		var clip := _profile.climb_animation if not _profile.climb_animation.is_empty() else &"forward"
+		if _animation != null and _current_clip != clip and _animation.has_animation(clip):
+			_current_clip = clip
+			_animation.play(clip, 0.1)
+		if combat != null:
+			combat.step(delta, false, view.global_position, -view.global_basis.z, false)
+		_update_view(units)
+		return
 	if not _remote_controls:
 		requested = Vector2.ZERO if arena_input_blocked else Input.get_vector(
 			&"move_left", &"move_right", &"move_back", &"move_forward")
@@ -1209,6 +1238,7 @@ func _physics_process(delta: float) -> void:
 	var horizontal_forward := Vector3.FORWARD.rotated(Vector3.UP, _yaw)
 	var horizontal_right := Vector3.RIGHT.rotated(Vector3.UP, _yaw)
 	var speed := maximum_speed * (0.5 if _walking else 1.0)
+	speed *= 0.85 if _arena_slow_seconds > 0.0 else 1.0
 	var movement := (horizontal_forward * _drive.y + horizontal_right * _drive.x) * speed
 	var changing := _changer_timer > 0.0
 	if _authored_guidance and not _guide and _frozen_units <= 0.0:
@@ -1426,6 +1456,7 @@ func _physics_process(delta: float) -> void:
 
 ## Disable and remove this player's temporary underwater audio filters.
 func _exit_tree() -> void:
+	preload("res://scripts/materials/material_lifetime.gd").hold_on_exit(self)
 	for row in _underwater_filters:
 		var slot := _underwater_slot(row)
 		if slot >= 0:

@@ -17,7 +17,7 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(listener.close)
         self.url = f"ws://127.0.0.1:{listener.sockets[0].getsockname()[1]}/relay"
 
-    async def request(self, op, version=18, **fields):
+    async def request(self, op, version=20, **fields):
         ws = await connect(self.url, close_timeout=1)
         self.addAsyncCleanup(ws.close)
         if op == "create":
@@ -59,8 +59,14 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
             if updated[0]["mode"] == 6:
                 break
         self.assertEqual(updated, [dict(rooms[0], mode=6)])
+        await host.send(json.dumps({"op": "map", "map": "homew_dm"}))
+        for sample in range(8, 13):
+            updated = await self.refresh(browser, sample)
+            if updated[0]["map"] == "homew_dm":
+                break
+        self.assertEqual(updated[0]["map"], "homew_dm")
         await host.close()
-        self.assertEqual(await self.refresh(browser, 8), [])
+        self.assertEqual(await self.refresh(browser, 13), [])
 
     async def test_duplicate_rooms(self):
         """An earlier host leaving must not redirect a stale selection to a namesake."""
@@ -83,7 +89,7 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
     async def test_room_lifecycle(self):
         """Check public discovery, sender IDs, match locks and cleanup."""
         host, response = await self.request("create", name="Host", map="final_d2")
-        self.assertEqual(response, {"op": "welcome", "id": 1})
+        self.assertEqual(response, {"op": "welcome", "id": 1, "map_updates": True})
         _, incompatible = await self.request("list", version=16)
         self.assertEqual(incompatible["rooms"], [])
         pending, _ = await self.request("list")
