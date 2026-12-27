@@ -114,6 +114,10 @@ var _terrain_damage_material := 0
 var _frozen_units := 0.0
 var _frozen_effect: Node3D
 var _was_gibbed := false
+var _gib_seed := 0
+var _gib_pose: Dictionary = {}
+## Reliable respawns separate lives from delayed unreliable pose packets.
+var arena_life := 0
 var _bullet_damage_remainder := 0.0
 var _damage_random := RandomNumberGenerator.new()
 var _yaw := 0.0
@@ -296,6 +300,8 @@ func enter(start: Transform3D) -> void:
 	if _was_gibbed:
 		presentation.visible = not first_person
 	_was_gibbed = false
+	_gib_pose.clear()
+	_gib_seed = 0
 	if is_instance_valid(_ice_water_shell):
 		_ice_water_shell.queue_free()
 		_ice_water_shell = null
@@ -407,23 +413,27 @@ func arena_aim_point() -> Vector3:
 func read_arena_pose() -> Array:
 	return [global_position, velocity, _yaw, _pitch, health, _current_clip,
 		combat.inventory_state() if combat != null else {}, _frozen_units, _was_gibbed,
-		combat.instagib_reload if combat != null else 0.0]
+		combat.instagib_reload if combat != null else 0.0, arena_life,
+		combat.melee_pose() if combat != null else []]
 
 
 ## Apply the arena pose. Update yaw, pitch, and Y.
 func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> void:
+	if pose.size() > 10 and int(pose[10]) != arena_life:
+		return
 	var target: Vector3 = pose[0]
 	global_position = target if global_position.distance_squared_to(target) > 100.0 else global_position.lerp(target, blend)
 	velocity = pose[1]
 	var previous_health := health
-	health = int(pose[4])
+	# A reliable gib event may precede an older, still-alive unreliable snapshot.
+	health = 0 if _was_gibbed else int(pose[4])
 	if local and health <= 0:
 		_age_units = 0.0 if previous_health > 0 else _age_units + delta * TIME_UNITS_PER_SECOND
 		first_person = false
 	if previous_health > 0 and health <= 0:
 		_defeat_focus = global_position + Vector3.UP * 1.2
 	if health <= 0:
-		_was_gibbed = bool(pose[8]) if pose.size() > 8 else false
+		_was_gibbed = _was_gibbed or (bool(pose[8]) if pose.size() > 8 else false)
 		presentation.visible = not first_person and not (_was_gibbed and Settings.gibbing)
 	elif previous_health <= 0:
 		_was_gibbed = false
@@ -432,7 +442,9 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 	var was_frozen := _frozen_units > 0.0
 	_frozen_units = maxf(0.0, float(pose[7])) if pose.size() > 7 and health > 0 else 0.0
 	_sync_frozen_visual()
-	if not local:
+	if combat != null:
+		combat.apply_melee_pose(pose[11] if pose.size() > 11 else [], health > 0 and _frozen_units <= 0.0)
+	if not local or health <= 0:
 		_yaw = float(pose[2])
 		_pitch = float(pose[3])
 	presentation.rotation.y = _yaw + PI
@@ -444,13 +456,14 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		]
 	presentation.position.y = 1.5 if submerged else 0.0
 	presentation.rotation.x = -_pitch if submerged else 0.0
-	if _animation != null and clip != _current_clip and _animation.has_animation(clip):
+	var melee_animation := combat != null and combat.owns_melee_animation()
+	if _animation != null and not melee_animation and clip != _current_clip and _animation.has_animation(clip):
 		_current_clip = clip
 		_animation.play(clip, 0.08, Animations.movement_rate(character_index, clip, _profile.run_animation_rate))
 	if _animation != null:
 		if _frozen_units > 0.0:
 			_animation.pause()
-		elif was_frozen:
+		elif was_frozen and not melee_animation:
 			_animation.play()
 	if local:
 		_update_view(delta * TIME_UNITS_PER_SECOND)
@@ -465,7 +478,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		var origin := view.global_position if local else global_position + Vector3.UP * eye_height
 		var direction := -view.global_basis.z if local else Vector3.FORWARD.rotated(
 			Vector3.RIGHT, _pitch).rotated(Vector3.UP, _yaw)
-		combat.step(delta, false, origin, direction, false, first_person, aim)
+		combat.step(delta, false, origin, direction, false, first_person, aim, false, true)
 
 
 ## Specialized full-body clips keep ownership; only ordinary movement receives the ready arm.
@@ -924,11 +937,16 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		defeated.emit(packet.source_actor)
 
 
-func present_gibs(at: Vector3, direction: Vector3, strength: float) -> void:
+func present_gibs(at: Vector3, direction: Vector3, strength: float, seed_value := 0,
+		pose: Dictionary = {}) -> void:
+	const Gib := preload("res://scripts/combat/gib_effect.gd")
 	_defeat_focus = at
 	_was_gibbed = true
+	_gib_seed = seed_value if seed_value != 0 else RandomNumberGenerator.new().randi_range(1, 0x7fffffff)
+	_gib_pose = pose if not pose.is_empty() else Gib.capture_pose(_model, at, combat._mounted if combat != null else null)
 	if Settings.gibbing:
-		preload("res://scripts/combat/gib_effect.gd").present(get_parent(), _model, at, direction, strength)
+		Gib.present(get_parent(), _model, at, direction, strength, _gib_seed, _gib_pose,
+			combat._mounted if combat != null else null)
 		presentation.hide()
 
 

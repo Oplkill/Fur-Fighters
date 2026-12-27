@@ -38,13 +38,17 @@ static func apply(model: Node3D, team: int, weapon: Node3D = null) -> void:
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = SHADER
+	var replaced: Array[Material] = []
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		if weapon != null and (weapon == mesh or weapon.is_ancestor_of(mesh)):
+			continue
+		if mesh.mesh == null:
 			continue
 		for surface in mesh.mesh.get_surface_count():
 			var source := mesh.get_active_material(surface) as StandardMaterial3D
 			if source == null:
 				continue
+			replaced.append(source)
 			source = source.get_meta(&"port_team_base", source) as StandardMaterial3D
 			if team == 0:
 				mesh.set_surface_override_material(surface, source)
@@ -66,3 +70,4 @@ static func apply(model: Node3D, team: int, weapon: Node3D = null) -> void:
 			overlay.set_shader_parameter("one_sided", source.cull_mode != BaseMaterial3D.CULL_DISABLED)
 			tinted.next_pass = overlay
 			mesh.set_surface_override_material(surface, tinted)
+	preload("res://scripts/materials/material_lifetime.gd").retain(model, replaced)

@@ -30,7 +30,9 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 See the [Web build, local preview and HTTPS deployment guide](deploy/README.md).
 
-Use **arena protocol 16** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+Use **arena protocol 18** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
+
+**Allow joining a match in progress** is enabled by default. The host can change it in room setup or the live pause menu; the choice is saved. Late joiners receive current actor poses, lives, health/inventory, scores, remaining time, pickup availability and objective/machinery state without restarting existing players. Full rooms and the victory scene still reject new arrivals.
 
 | Mode | Objective |
 | --- | --- |
@@ -44,9 +46,11 @@ Use **arena protocol 16** on every peer. The host chooses the mode and any combi
 
 **Mutators** include explosion knockback, rocket jumps with immunity to self-damage and fall damage, air strafing with automatic jumps while holding Jump, and half-speed simulation with matching audio playback. Rocket jumps allow ±90° vertical aim and grant a launcher when the mode allows it. Instagib and infected players keep their locked weapons.
 
+The **Modifiers** menu also contains **Ammo ×5**, **Keep weapons/ammo after death** and **5× faster item respawn**, retaining their existing saved settings. **Weapon rebalance** stays a separate checkbox.
+
 In the arena pause menu, select **Camera** to switch between the standard view and a close left or right shoulder view. Each player keeps their own setting between matches. Hold **Shift** to triple free spectator camera speed. **Ctrl** descends and **Space** ascends with the default bindings.
 
-In the character picker, choose a hero for abilities and collision, then select a hero skin, enemy or NPC for appearance. The same models are available in **Esc → Bots**. Characters without a dedicated movement or attack clip use their available idle pose. Enemy and NPC costumes skip the underlying hero’s voice lines.
+In the character picker, choose a hero for abilities and collision, then select a hero skin, enemy or NPC for appearance. The same models are available in **Esc → Bots**. Unmapped costumes hold a still pose while stationary instead of looping a possible walk clip; mapped enemies retain their proper idle animations. Enemy and NPC costumes skip the underlying hero’s voice lines.
 
 **Live and Let Fluff** (`final_d2`) loads at half scale. The arena scales after individual geometry edits have been applied to collision. Upper tiled roofs have additional support for rocket jumps. Characters, weapons and pickup radii retain their normal size. **You Only Fluff Twice** (`final_dm`) has five aquarium volumes shared by fish movement and water queries. Both changes use the existing map files.
 
@@ -87,6 +91,8 @@ godot --headless --path . --script res://tools/sync_level.gd -- undo homew_l1
 The comparison uses the saved import baseline in `tools/level_baselines/`. It merges independent edits from both sources. If there is a conflict, the tool identifies the level, the APOS or SCPT entry, and the property before writing any changes. To resolve a conflict, pass `--resolutions=/tmp/choices.json` with the exact field path from the report and either `editor` or `source` as the value, for example `{"placements/apos_0000/pose":"editor"}`. The `--structure` flag lets you add or remove entries at the end of the source ID sequence after verifying that the IDs correspond. Renumbering entries and changing their types require a manual check. The `undo` command restores the scene and its baseline to their state before the last apply operation and protects subsequent editor changes. Geometry, collision, LPTS, and mechanism subscenes each use their own importers. The `record LEVEL` command records the first import of a level from source data.
 
 Audio, display, controls, and language settings are available from the main and pause menus. Settings are saved in `user://settings.cfg`. UI strings are in `localization/en.po` and `localization/ru.po`. Map dialogue catalogs are in `localization/imported/dialogues/`, and voice recordings are in `generated/audio/`.
+
+Controls has its own **Apply** button, using the same save/apply path as the main settings page. **Back** continues to leave changes in the settings draft without saving.
 
 The FPS limit is a directly editable integer, minimum **5**, default **144** (VSync can impose a lower effective limit). Death-camera orbit is optional and **on by default**. Spectator free/first-person cameras use your first-person FOV; third-person follow uses your third-person FOV.
 

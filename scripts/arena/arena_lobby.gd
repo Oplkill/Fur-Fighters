@@ -26,7 +26,6 @@ signal return_requested
 @onready var character_preview_name: Label = $Overlay/CharacterMenu/Content/Body/Preview/Name
 @onready var duration: SpinBox = $Center/Panel/Content/Options/Duration
 @onready var score_limit: SpinBox = $Center/Panel/Content/Options/ScoreLimit
-@onready var equipment_rules: VBoxContainer = $Center/Panel/Content/EquipmentRules
 @onready var mode: HBoxContainer = $Center/Panel/Content/Connection
 @onready var status: Label = $Center/Panel/Content/Status
 @onready var roster_list: ItemList = $Center/Panel/Content/Roster
@@ -60,6 +59,8 @@ var _modifiers := MenuButton.new()
 var _team: OptionButton
 var _bot_team: OptionButton
 var _rebalance: CheckBox
+var _allow_join: CheckBox
+var _live_allow_join: CheckBox
 
 
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
@@ -111,9 +112,6 @@ func _ready() -> void:
 	port.value = saved.port
 	duration.value = saved.duration
 	score_limit.value = saved.score_limit
-	$Center/Panel/Content/EquipmentRules/Ammo.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.AMMO_X5))
-	$Center/Panel/Content/EquipmentRules/Keep.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.KEEP))
-	$Center/Panel/Content/EquipmentRules/Fast.set_pressed_no_signal(bool(saved.rules & PortArenaSession.EquipmentRule.FAST_RETURN))
 	for index in map.item_count:
 		if map.get_item_metadata(index) == saved.map:
 			map.select(index)
@@ -167,9 +165,6 @@ func _ready() -> void:
 	character.item_selected.connect(_select_character)
 	duration.value_changed.connect(_save_preferences)
 	score_limit.value_changed.connect(_save_preferences)
-	for rule: CheckBox in [$Center/Panel/Content/EquipmentRules/Ammo,
-			$Center/Panel/Content/EquipmentRules/Keep, $Center/Panel/Content/EquipmentRules/Fast]:
-		rule.toggled.connect(_save_preferences)
 
 
 ## Camera choice belongs to this player and survives rematches and spectator re-entry.
@@ -214,7 +209,7 @@ func _host() -> void:
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
 		_selected_skins.get(character.selected, &""), _team.selected,
-		_internet.endpoint())
+		_internet.endpoint(), _allow_join.button_pressed)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
@@ -252,6 +247,7 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"score_limit": int(score_limit.value),
 		"rules": _rules(),
 		"rebalance": _rebalance.button_pressed,
+		"allow_join_in_progress": _allow_join.button_pressed,
 		"team_mode": _game_mode.selected == Rules.Mode.TEAM,
 		"match_mode": _game_mode.selected,
 		"modifiers": _rules() & Rules.MODIFIERS,
@@ -356,7 +352,6 @@ func _enter_room(label: StringName) -> void:
 	_internet.cancel_query()
 	_close_character_menu()
 	options.hide()
-	equipment_rules.hide()
 	mode.hide()
 	status.text = tr(label)
 	roster_list.show()
@@ -367,12 +362,6 @@ func _enter_room(label: StringName) -> void:
 ## Combine the checked equipment rules into the lobby bitmask.
 func _rules() -> int:
 	var flags := 0
-	if $Center/Panel/Content/EquipmentRules/Ammo.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.AMMO_X5
-	if $Center/Panel/Content/EquipmentRules/Keep.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.KEEP
-	if $Center/Panel/Content/EquipmentRules/Fast.button_pressed:
-		flags |= PortArenaSession.EquipmentRule.FAST_RETURN
 	if _rebalance.button_pressed:
 		flags |= PortArenaSession.EquipmentRule.REBALANCE
 	var popup := _modifiers.get_popup()
@@ -435,14 +424,30 @@ func _build_room_options(saved: Dictionary) -> void:
 	_rebalance.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	toggles.add_child(_rebalance)
 	toggles.add_child(_modifiers)
+	_allow_join = CheckBox.new()
+	_allow_join.text = "PORT_ARENA_ALLOW_LIVE_JOIN"
+	_allow_join.set_pressed_no_signal(saved.get("allow_join_in_progress", true))
+	table.add_child(_allow_join)
+	_live_allow_join = CheckBox.new()
+	_live_allow_join.text = "PORT_ARENA_ALLOW_LIVE_JOIN"
+	_live_allow_join.set_pressed_no_signal(_allow_join.button_pressed)
+	var pause_content := $Overlay/PauseMenu/Content
+	pause_content.add_child(_live_allow_join)
+	pause_content.move_child(_live_allow_join, pause_content.get_node("Bots").get_index())
+	_live_allow_join.hide()
+	_allow_join.toggled.connect(_join_policy_changed)
+	_live_allow_join.toggled.connect(_join_policy_changed)
 	var popup := _modifiers.get_popup()
 	popup.hide_on_checkable_item_selection = false
+	popup.add_check_item(tr(&"PORT_ARENA_AMMO_X5"), PortArenaSession.EquipmentRule.AMMO_X5)
+	popup.add_check_item(tr(&"PORT_ARENA_KEEP_EQUIPMENT"), PortArenaSession.EquipmentRule.KEEP)
+	popup.add_check_item(tr(&"PORT_ARENA_FAST_RETURN"), PortArenaSession.EquipmentRule.FAST_RETURN)
 	for key in Rules.Modifier:
 		popup.add_check_item(tr(StringName("PORT_MOD_" + key)), Rules.Modifier[key])
 	popup.index_pressed.connect(func(index: int) -> void:
 		popup.set_item_checked(index, not popup.is_item_checked(index))
 		_room_rules_changed(index))
-	_display_modifiers(saved.modifiers)
+	_display_modifiers(saved.modifiers | saved.rules)
 	label = Label.new()
 	label.text = "PORT_ARENA_TEAM"
 	$Overlay/BotsMenu/Content/Fields.add_child(label)
@@ -460,6 +465,15 @@ func _team_picker() -> OptionButton:
 	for key in ["PORT_ARENA_TEAM_AUTO", "PORT_ARENA_TEAM_RED", "PORT_ARENA_TEAM_BLUE"]:
 		picker.add_item(key)
 	return picker
+
+
+func _join_policy_changed(enabled: bool) -> void:
+	if arena._peer != null and not arena.is_host():
+		return
+	_allow_join.set_pressed_no_signal(enabled)
+	_live_allow_join.set_pressed_no_signal(enabled)
+	_save_preferences()
+	arena.set_allow_join_in_progress(enabled)
 
 
 func _room_rules_changed(_value: Variant) -> void:
@@ -493,7 +507,11 @@ func _update_roster(roster: Dictionary) -> void:
 	var connected := arena._peer != null
 	_game_mode.disabled = connected and not arena.is_host()
 	_rebalance.disabled = _game_mode.disabled
+	_allow_join.disabled = _game_mode.disabled
+	_live_allow_join.visible = arena.is_host()
 	if connected:
+		_allow_join.set_pressed_no_signal(arena.allow_join_in_progress)
+		_live_allow_join.set_pressed_no_signal(arena.allow_join_in_progress)
 		_game_mode.select(Rules.mode(arena._rules))
 		_display_modifiers(arena._rules)
 		for index in _modifiers.get_popup().item_count:
@@ -668,14 +686,14 @@ func _select_bot(index: int) -> void:
 func _add_bot() -> void:
 	var skin: StringName = bot_skin.get_item_metadata(bot_skin.selected) if bot_skin.selected >= 0 else &""
 	var chosen_team := _bot_team.selected
-	var randomize := bot_name.text.strip_edges().is_empty() and skin == PortAddons.DEFAULT_SKIN
+	var random_identity := bot_name.text.strip_edges().is_empty() and skin == PortAddons.DEFAULT_SKIN
 	var id := arena.add_bot(bot_name.text, bot_character.selected, bot_skill.selected, skin, _bot_team.selected)
 	if id != 0:
 		_selected_bot = id
 		_refresh_bots()
 		_bot_team.select(chosen_team)
 		# The generated outfit shown in the roster must not lock the next random Add.
-		if randomize:
+		if random_identity:
 			_refresh_bot_skin_options(bot_character.selected)
 
 
@@ -802,12 +820,14 @@ func _on_disconnected() -> void:
 	ready_box.disabled = true
 	start.disabled = true
 	options.show()
-	equipment_rules.show()
 	mode.show()
 	roster_list.hide()
 	$Center/Panel/Content/Round.hide()
 	_game_mode.disabled = false
 	_rebalance.disabled = false
+	_allow_join.disabled = false
+	_allow_join.set_pressed_no_signal(Settings.read().arena.allow_join_in_progress)
+	_live_allow_join.hide()
 	_internet.disconnected(arena.relay_error)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 

@@ -15,6 +15,7 @@ var _actor: CharacterBody3D
 var _animation: AnimationPlayer
 var _clips := [0, 0, 0, -1]
 var _action := -1
+var _has_idle := false
 
 
 ## Attach after combat has resolved its original bones and animation player.
@@ -28,6 +29,8 @@ func bind(hero: CharacterBody3D, model: Node3D, weapon: Node3D, entry: Dictionar
 		if weapon != null and (part == weapon or weapon.is_ancestor_of(part)):
 			continue
 		part.hide()
+	# Pose records use model-relative paths on independently instantiated peers.
+	name = "ArenaCostume"
 	model.add_child(self)
 	add_child(visual)
 	PortNativeMaterials.apply(visual)
@@ -46,6 +49,7 @@ func bind(hero: CharacterBody3D, model: Node3D, weapon: Node3D, entry: Dictionar
 		for family in CLIPS:
 			if String(entry.key).contains(family):
 				_clips = CLIPS[family]
+				_has_idle = _clips[Action.REST] != _clips[Action.MOVE]
 				break
 
 
@@ -65,6 +69,15 @@ func _process(delta: float) -> void:
 	var available := clip >= 0 and _animation.has_animation(name_id)
 	var tilt := PI * 0.48 if action == Action.DOWN and not available else 0.0
 	rotation.x = move_toward(rotation.x, tilt, delta * 4.5)
+	# Unmapped costumes often have a walk loop as clip_00, not an idle.
+	# Sample a still pose without advancing it; preserve real enemy idle clips.
+	if action == Action.REST and not _has_idle:
+		if _action != action and _animation.has_animation(name_id):
+			_animation.play(name_id)
+			_animation.seek(0.0, true)
+		_animation.pause()
+		_action = action
+		return
 	if action == _action and (_animation.is_playing() or action == Action.DOWN):
 		return
 	_action = action

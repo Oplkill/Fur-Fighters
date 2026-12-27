@@ -174,8 +174,8 @@ func _materials(player: PortCampaignPlayer) -> void:
 			var original := tinted.get_meta(&"port_team_base") as StandardMaterial3D
 			var overlay := tinted.next_pass as ShaderMaterial
 			_expect(original != null and tinted.albedo_texture == original.albedo_texture \
-				and is_equal_approx(overlay.get_shader_parameter("strength"), 0.7),
-				"Team color replaced the skin or lost its 70% overlay.")
+				and is_equal_approx(overlay.get_shader_parameter("strength"), Colors.STRENGTH),
+				"Team color replaced the skin or lost its configured overlay.")
 	player.set_arena_team(2)
 	var first := player._model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var blue := first.get_active_material(0) as StandardMaterial3D
@@ -204,7 +204,9 @@ func _network() -> void:
 	client.join("127.0.0.1", port, "Blue Captain", 4, &"", 2)
 	await _until(func() -> bool: return client.roster.size() == 2, "Team client never joined.")
 	var remote := client._api.get_unique_id()
-	_expect(host.roster[remote].team == 2 and client.team_mode() and client._rules == rules, "Room team/rules not replicated.")
+	_expect(host.roster[remote].team == 2 and client.team_mode() \
+		and client._rules == preload("res://scripts/arena/match_rules.gd").encode(
+			preload("res://scripts/arena/match_rules.gd").Mode.TEAM, rules), "Room team/rules not replicated.")
 	await _capture("--capture-team-lobby=")
 	client.set_team(1)
 	await _until(func() -> bool: return host.roster[remote].team == 1, "Lobby team change was not authorized/replicated.")

@@ -13,31 +13,61 @@ var _parts: Array[Dictionary] = []
 var _audio: AudioStreamPlayer3D
 
 
-static func present(parent: Node, model: Node3D, at: Vector3, direction: Vector3, strength: float) -> Node3D:
+static func present(parent: Node, model: Node3D, at: Vector3, direction: Vector3, strength: float,
+		seed_value := 0, pose: Dictionary = {}, weapon: Node3D = null) -> Node3D:
 	if not Settings.gibbing or _active >= LIMIT or not is_instance_valid(parent) or not is_instance_valid(model):
 		return null
 	var effect := new()
 	parent.add_child(effect)
 	effect.top_level = true
 	effect.global_position = at
-	effect._start(model, direction, clampf(strength, 1.0, 2.0))
+	effect._start(model, direction, clampf(strength, 1.0, 2.0), seed_value, pose, weapon)
 	return effect
 
 
-func _start(model: Node3D, direction: Vector3, strength: float) -> void:
+## Record skin matrices, not Mesh/Material resources. The reliable death event can
+## bake the identical pose even if a replica is still interpolating an older frame.
+static func capture_pose(model: Node3D, at: Vector3, weapon: Node3D = null) -> Dictionary:
+	var result := {}
+	var inverse := Transform3D(Basis.IDENTITY, -at)
+	for instance: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if _body_mesh(instance, model, weapon):
+			result[String(model.get_path_to(instance))] = {
+				"frame": inverse * instance.global_transform, "bones": _skin_poses(instance)}
+	return result
+
+
+## Do not bake guns, top-level attachments or hidden costume/source groups.
+## Ignore visibility outside model: first-person bodies are hidden on purpose.
+static func _body_mesh(instance: MeshInstance3D, model: Node3D, weapon: Node3D) -> bool:
+	if instance.mesh == null or (weapon != null and (weapon == instance or weapon.is_ancestor_of(instance))):
+		return false
+	var node: Node = instance
+	while node != null and node != model:
+		if node is Node3D and (not node.visible or node.is_set_as_top_level()):
+			return false
+		node = node.get_parent()
+	return node == model
+
+
+func _start(model: Node3D, direction: Vector3, strength: float, seed_value: int,
+		pose: Dictionary, weapon: Node3D) -> void:
 	_active += 1
 	var random := RandomNumberGenerator.new()
+	if seed_value != 0:
+		random.seed = seed_value
 	var baked: Array[Dictionary] = []
 	var bounds := AABB()
 	var has_bounds := false
 	var skin: StandardMaterial3D
 	for instance: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-		if not instance.visible or instance.mesh == null:
+		if not _body_mesh(instance, model, weapon):
 			continue
-		var mesh := _bake(instance)
+		var recorded: Dictionary = pose.get(String(model.get_path_to(instance)), {})
+		var mesh := _bake(instance, recorded.get("bones", []))
 		if mesh == null:
 			continue
-		var frame := global_transform.affine_inverse() * instance.global_transform
+		var frame: Transform3D = recorded.get("frame", global_transform.affine_inverse() * instance.global_transform)
 		baked.append({"mesh": mesh, "frame": frame, "source": instance})
 		for surface in mesh.get_surface_count():
 			var material := instance.get_active_material(surface) as StandardMaterial3D
@@ -143,7 +173,7 @@ static func _chunk_mesh(kind: int, size: Vector3, material: Material) -> Mesh:
 
 ## CPU skinning also works on headless servers and models spawned this same frame.
 ## Skin bind indices need not match Skeleton3D bone indices (including addon rigs).
-func _bake(instance: MeshInstance3D) -> ArrayMesh:
+static func _skin_poses(instance: MeshInstance3D) -> Array[Transform3D]:
 	var skeleton := instance.get_node_or_null(instance.skeleton) as Skeleton3D
 	var skin := instance.skin
 	var poses: Array[Transform3D] = []
@@ -156,6 +186,11 @@ func _bake(instance: MeshInstance3D) -> ArrayMesh:
 				bone = skeleton.find_bone(skin.get_bind_name(bind))
 			poses.append(frame * skeleton.get_bone_global_pose(bone) * skin.get_bind_pose(bind) \
 				if bone >= 0 and bone < skeleton.get_bone_count() else Transform3D.IDENTITY)
+	return poses
+
+
+func _bake(instance: MeshInstance3D, recorded: Array = []) -> ArrayMesh:
+	var poses: Array = recorded if not recorded.is_empty() else _skin_poses(instance)
 	var result := ArrayMesh.new()
 	for surface in instance.mesh.get_surface_count():
 		if instance.mesh.surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
@@ -165,6 +200,7 @@ func _bake(instance: MeshInstance3D) -> ArrayMesh:
 		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES] if arrays[Mesh.ARRAY_BONES] != null else PackedInt32Array()
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS] if arrays[Mesh.ARRAY_WEIGHTS] != null else PackedFloat32Array()
 		if not poses.is_empty() and not points.is_empty() and not bones.is_empty():
+			@warning_ignore("integer_division") # Bind slots per vertex.
 			var count := bones.size() / points.size()
 			for vertex in points.size():
 				var point := Vector3.ZERO

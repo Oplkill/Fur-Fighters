@@ -191,6 +191,7 @@ static func _update_shape(body: StaticBody3D, collider: CollisionShape3D, surfac
 		return
 	var shape_from_level := level_from_shape.affine_inverse()
 	var hidden_faces := PackedByteArray()
+	@warning_ignore("integer_division") # One flag per triangle (three vertices).
 	hidden_faces.resize(faces.size() / 3)
 	var local_changes: Dictionary[StringName, Transform3D] = {}
 	var moved := false
@@ -199,6 +200,7 @@ static func _update_shape(body: StaticBody3D, collider: CollisionShape3D, surfac
 		var owner := surfaces.owner_of(level_from_shape * faces[index],
 			level_from_shape * faces[index + 1], level_from_shape * faces[index + 2])
 		if owner in hidden:
+			@warning_ignore("integer_division") # Triangle index, not a fractional vertex.
 			hidden_faces[index / 3] = 1
 			removed = true
 		elif changes.has(owner):

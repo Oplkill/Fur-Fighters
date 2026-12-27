@@ -133,6 +133,23 @@ func bind_replica() -> void:
 	_prepare()
 
 
+## Initial state for late joiners, without replaying pickup/return sounds.
+func active_state() -> Dictionary:
+	var result := {}
+	for item in _items:
+		result[item.source_id] = item.active
+	return result
+
+
+func apply_replica_state(state: Dictionary) -> void:
+	for id in state:
+		if _by_id.has(id):
+			if state[id]:
+				_by_id[id].restore()
+			else:
+				_by_id[id].consume(-1)
+
+
 ## Update definitions and equipment rules.
 func _prepare() -> void:
 	_definitions = _read(DATA + "manifest.json")

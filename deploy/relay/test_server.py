@@ -17,7 +17,7 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(listener.close)
         self.url = f"ws://127.0.0.1:{listener.sockets[0].getsockname()[1]}/relay"
 
-    async def request(self, op, version=16, **fields):
+    async def request(self, op, version=18, **fields):
         ws = await connect(self.url, close_timeout=1)
         self.addAsyncCleanup(ws.close)
         if op == "create":
@@ -84,7 +84,7 @@ class RoomTest(unittest.IsolatedAsyncioTestCase):
         """Check public discovery, sender IDs, match locks and cleanup."""
         host, response = await self.request("create", name="Host", map="final_d2")
         self.assertEqual(response, {"op": "welcome", "id": 1})
-        _, incompatible = await self.request("list", version=15)
+        _, incompatible = await self.request("list", version=16)
         self.assertEqual(incompatible["rooms"], [])
         pending, _ = await self.request("list")
         guest, directory = await self.request("list")
