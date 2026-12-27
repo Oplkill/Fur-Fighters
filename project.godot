@@ -16,6 +16,11 @@ config/use_custom_user_dir=true
 config/custom_user_dir_name="fur-fighters-ge"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
+[audio]
+
+driver/mix_rate.web=44100
+general/default_playback_type.web=0
+
 [display]
 
 window/size/viewport_width=1280

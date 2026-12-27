@@ -21,6 +21,8 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
 const PROTOCOL := 18
+## The directory handshake is versioned separately from gameplay and direct ENet.
+const DIRECTORY_VERSION := 3
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
 const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
@@ -44,7 +46,9 @@ var phase := Phase.LOBBY
 var roster: Dictionary[int, Dictionary] = {}
 var actors: Dictionary[int, PortCampaignPlayer] = {}
 var local_player: PortCampaignPlayer
-var _peer: ENetMultiplayerPeer
+const RelayPeer := preload("res://scripts/arena/relay_peer.gd")
+var relay_error := ""
+var _peer: MultiplayerPeer
 var _api: SceneMultiplayer
 var _map: PortArenaMap
 var _equipment: PortEquipmentPool
@@ -117,18 +121,28 @@ func _ready() -> void:
 	_water_impacts.bind(self)
 
 
-## Create an ENet host, register the local player and publish the initial lobby configuration.
+## Create a direct or relayed host, register the local player and publish the initial lobby configuration.
 func host(key: StringName, port: int, player_name: String, character: int, seconds: int, limit: int,
-		bind_address := "*", rules := 0, skin := &"", team := 0, allow_live_join := true) -> Error:
+		bind_address := "*", rules := 0, skin := &"", team := 0,
+		relay_url := "", allow_live_join := true) -> Error:
 	if _peer != null or not _map_available(key) or not _usable_port(port) or character not in range(6):
 		return ERR_INVALID_PARAMETER
-	var peer := ENetMultiplayerPeer.new()
-	peer.set_bind_ip(bind_address)
-	var result := peer.create_server(port, MAX_PLAYERS - 1, 3)
-	if result != OK:
-		return result
-	_peer = peer
-	_api.multiplayer_peer = peer
+	relay_error = ""
+	if relay_url.is_empty():
+		if OS.has_feature("web"):
+			return ERR_UNAVAILABLE
+		var peer := ENetMultiplayerPeer.new()
+		peer.set_bind_ip(bind_address)
+		var result := peer.create_server(port, MAX_PLAYERS - 1, 3)
+		if result != OK:
+			return result
+		_peer = peer
+		_api.multiplayer_peer = peer
+	else:
+		var result := _open_relay(relay_url, {"op": "create", "name": _name(player_name),
+			"map": key, "mode": int(Rules.mode(rules))})
+		if result != OK:
+			return result
 	_arena_key = key
 	_seconds = clampi(seconds, 0, 3600)
 	_score_limit = clampi(limit, 0, 100)
@@ -142,20 +156,61 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 
 
 ## Open a client connection. The hello message is sent after the multiplayer connection succeeds.
-func join(address: String, port: int, player_name: String, character: int, skin := &"", team := 0) -> Error:
-	if _peer != null or address.strip_edges().is_empty() or not _usable_port(port) or character not in range(6):
+func join(address: String, port: int, player_name: String, character: int, skin := &"", team := 0,
+		directory: WebSocketPeer = null, row := -1) -> Error:
+	if _peer != null or character not in range(6):
 		return ERR_INVALID_PARAMETER
-	var peer := ENetMultiplayerPeer.new()
-	var result := peer.create_client(address.strip_edges(), port, 3)
-	if result != OK:
-		return result
+	if directory == null and (address.strip_edges().is_empty() or not _usable_port(port)):
+		return ERR_INVALID_PARAMETER
+	relay_error = ""
 	_player_name = _name(player_name)
 	_character = character
 	_player_skin = PortAddons.skin_entry(character, skin).id
 	_preferred_team = clampi(team, 0, 2)
+	if directory != null:
+		return _open_relay("", {"op": "join", "row": row}, directory)
+	if OS.has_feature("web"):
+		return ERR_UNAVAILABLE
+	var peer := ENetMultiplayerPeer.new()
+	var result := peer.create_client(address.strip_edges(), port, 3)
+	if result != OK:
+		return result
 	_peer = peer
 	_api.multiplayer_peer = peer
 	return OK
+
+
+## Keep SceneMultiplayer and the original authoritative RPCs on both transports.
+func _open_relay(endpoint: String, request: Dictionary, directory: WebSocketPeer = null) -> Error:
+	var peer := RelayPeer.new()
+	request.version = PROTOCOL
+	request.directory = DIRECTORY_VERSION
+	var result := peer.open(endpoint, request, directory)
+	if result != OK:
+		return result
+	peer.admitted.connect(_room_ready)
+	peer.failed.connect(_relay_failed)
+	_peer = peer
+	_api.multiplayer_peer = peer
+	return OK
+
+
+## Gate the start button until the relay has reserved the host's room.
+func _room_ready() -> void:
+	# Catch changes made while the host was waiting for admission.
+	if is_host():
+		_peer.publish_mode(int(Rules.mode(_rules)))
+		_sync_relay_admission()
+	roster_changed.emit(roster)
+
+
+func _relay_failed(reason: String) -> void:
+	relay_error = reason
+	_connection_closed.call_deferred()
+
+
+func connected() -> bool:
+	return _peer != null and _peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
 
 
 func team_mode() -> bool:
@@ -188,6 +243,8 @@ func configure_room(teams_enabled: bool, rebalance: bool, flags := -1) -> void:
 		(_rules & 7) | (EquipmentRule.REBALANCE if rebalance else 0))
 	if next == _rules:
 		return
+	if _peer is RelayPeer and Rules.mode(next) != Rules.mode(_rules):
+		_peer.publish_mode(int(Rules.mode(next)))
 	_rules = next
 	for id in roster:
 		if team_mode() and int(roster[id].get("team", 0)) == 0:
@@ -267,13 +324,17 @@ func is_host() -> bool:
 	return _peer != null and _api.is_server()
 
 
-## Return the current ENet round-trip time in milliseconds, or -1 while unavailable.
+## Return the current round-trip time in milliseconds, or -1 while unavailable.
 func round_trip_time() -> float:
 	if _peer == null or _peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
 		return -1.0
 	if is_host():
 		return 0.0
-	var host := _peer.get_peer(1)
+	if _peer is RelayPeer:
+		return _peer.round_trip_ms
+	if not _peer is ENetMultiplayerPeer:
+		return -1.0
+	var host := (_peer as ENetMultiplayerPeer).get_peer(1)
 	return host.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME) if host != null else -1.0
 
 
@@ -497,7 +558,7 @@ func set_ready(value: bool) -> void:
 
 ## Start a round only when the host can play and the participants are ready.
 func request_start() -> bool:
-	if not is_host() or phase not in [Phase.LOBBY, Phase.RESULTS] or roster.is_empty():
+	if not is_host() or not connected() or phase not in [Phase.LOBBY, Phase.RESULTS] or roster.is_empty():
 		return false
 	if Rules.mode(_rules) == Rules.Mode.SURVIVAL and roster.size() >= MAX_PLAYERS:
 		return false
@@ -510,6 +571,8 @@ func request_start() -> bool:
 
 ## Send the local player’s lobby identity and requested character to the host.
 func _send_hello() -> void:
+	if is_host():
+		return
 	_join_request.rpc_id(1, PROTOCOL, _player_name, _character, _player_skin, _preferred_team)
 
 
@@ -573,8 +636,20 @@ func _change_ready(peer_id: int, value: bool) -> void:
 		_publish_roster()
 
 
+## The relay cannot see bots, spectators or round state. Mirror the host's admission
+## policy so the public directory only offers rooms that can accept another player.
+func _sync_relay_admission() -> void:
+	if not _peer is RelayPeer or not is_host() or not connected():
+		return
+	var full := roster.size() + _spectator_entries.size() >= MAX_PLAYERS
+	var locked := full or phase == Phase.VICTORY or (phase == Phase.PLAYING and not allow_join_in_progress)
+	if _peer.refuse_new_connections != locked:
+		_peer.refuse_new_connections = locked
+
+
 ## Publish the current roster to the lobby and connected clients.
 func _publish_roster() -> void:
+	_sync_relay_admission()
 	roster_changed.emit(roster)
 	if not _api.get_peers().is_empty():
 		_receive_roster.rpc(roster, _rules, allow_join_in_progress)
@@ -724,6 +799,7 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 		if _map.logic != null:
 			_map.logic.receive_snapshot(live_state.sections)
 	phase = Phase.PLAYING
+	_sync_relay_admission()
 	if _rules & Rules.Modifier.SLOW:
 		if _slow_sessions == 0:
 			_previous_rate = Vector2(Engine.time_scale, AudioServer.playback_speed_scale)
@@ -919,6 +995,9 @@ func _cycle_spectator_target() -> void:
 
 ## Handle free-look and follow-view spectator controls.
 func _unhandled_input(event: InputEvent) -> void:
+	# Browsers grant pointer lock during a user gesture, including a click after Escape.
+	if OS.has_feature("web") and event is InputEventMouseButton and event.pressed:
+		_capture_pointer(true)
 	if phase == Phase.VICTORY:
 		if event.is_action_pressed(&"port_fire") and not event.is_echo():
 			request_results()
@@ -1021,12 +1100,15 @@ func _advance_host(delta: float) -> void:
 			var frame := var_to_bytes([data, sections, remaining, _round.scores,
 				_round.team_scores, objectives.snapshot()])
 			var packet := frame.compress(FileAccess.COMPRESSION_DEFLATE)
-			# SceneMultiplayer can still list a peer whose ENet channels were reset
-			# until the next poll. Broadcasting to that peer emits max channels: 0.
-			for peer_id in _api.get_peers():
-				var transport := _peer.get_peer(peer_id)
-				if transport != null and transport.get_state() == ENetPacketPeer.STATE_CONNECTED:
-					_snapshots_sent.rpc_id(peer_id, _round_number, packet)
+			if _peer is ENetMultiplayerPeer:
+				# An ENet peer can still be listed for one poll after its channels reset.
+				for peer_id in _api.get_peers():
+					var transport := (_peer as ENetMultiplayerPeer).get_peer(peer_id)
+					if transport != null and transport.get_state() == ENetPacketPeer.STATE_CONNECTED:
+						_snapshots_sent.rpc_id(peer_id, _round_number, packet)
+			else:
+				# The relay fans out one snapshot to all connected guests.
+				_snapshots_sent.rpc(_round_number, packet)
 		round_changed.emit(remaining, _round.scores, 0)
 
 
@@ -1254,6 +1336,7 @@ func _show_results(scores: Dictionary, winner: int, final_poses: Dictionary = {}
 	_restore_rate()
 	_close_spectator_view()
 	phase = Phase.VICTORY
+	_sync_relay_admission()
 	_victory_elapsed = 0.0
 	_victory_winner = winner
 	_victory_was_team = team_mode()
@@ -1374,6 +1457,7 @@ func _finish_victory(number: int) -> void:
 		if roster[id].get("managed", false):
 			roster.erase(id)
 	phase = Phase.RESULTS
+	_sync_relay_admission()
 	roster_changed.emit(roster)
 	phase_changed.emit(phase)
 	round_changed.emit(0, _victory_scores, _victory_winner)
@@ -1483,7 +1567,9 @@ func _clear_world() -> void:
 
 
 ## Apply the pointer policy for a live arena round.
-func _capture_pointer() -> void:
+func _capture_pointer(from_click := false) -> void:
+	if OS.has_feature("web") and not from_click:
+		return
 	if not GameplayPointer.capture_disabled and phase == Phase.PLAYING and get_window().has_focus() \
 			and (is_instance_valid(local_player) or is_instance_valid(_spectator_camera)) \
 			and not _menu_suspended and DisplayServer.get_name() != "headless":

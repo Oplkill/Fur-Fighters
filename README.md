@@ -26,6 +26,10 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 ### Multiplayer
 
+**Browser and desktop players can both host and join.** Open **Multiplayer arenas**, choose **Internet** on desktop and enter the site's relay address, for example `wss://play.example.org/relay`. The browser uses the current site automatically. All Internet rooms are public. The directory updates every three seconds and shows the host, arena, game mode, player count and ping to the host through the relay. Select **Host** to create a room. To join, open **Find rooms** and double-click a room, or select it and press **Enter**. Desktop **Direct IP** rooms still use ENet and are separate from Internet rooms.
+
+See the [Web build, local preview and HTTPS deployment guide](deploy/README.md).
+
 Use **arena protocol 18** on every peer. The host chooses the mode and any combination of mutators. Hover over a mode for its rules. Changing the rules in the lobby resets client readiness.
 
 **Allow joining a match in progress** is enabled by default. The host can change it in room setup or the live pause menu; the choice is saved. Late joiners receive current actor poses, lives, health/inventory, scores, remaining time, pickup availability and objective/machinery state without restarting existing players. Full rooms and the victory scene still reject new arrivals.
@@ -138,7 +142,7 @@ Run from the project root.
 ```bash
 ./tools/build_port.sh \
   '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/godot.x11.opt.tools.64' \
-  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/editor_data/export_templates/4.7.2.stable'
+  '/home/oplkill/.steam/debian-installation/steamapps/common/Godot Engine/editor_data/export_templates/4.8.stable'
 ```
 
-The script produces `build/fur-fighters-ge.x86_64` and `build/fur-fighters-ge.exe`. It exports from a clean temporary copy of the project and uses isolated settings directories.
+The script produces `build/fur-fighters-ge.x86_64` and `build/fur-fighters-ge.exe`. Pass a third argument of `web` for `build/web/index.html` and its companion files, or `all` for all three platforms. It exports from a clean temporary copy of the project and uses isolated settings directories.

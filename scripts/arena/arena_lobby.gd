@@ -46,6 +46,7 @@ signal return_requested
 @onready var bot_preview = $Overlay/BotsMenu/Content/Model
 
 var _score_rows := VBoxContainer.new()
+var _internet := preload("res://scripts/arena/internet_rooms.gd").new()
 var _selected_bot := 0
 var _selected_skins: Dictionary = {}
 var _victory_panel: VBoxContainer
@@ -105,7 +106,9 @@ func _ready() -> void:
 	_build_room_options(saved)
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
-	address.text = saved.address
+	add_child(_internet)
+	_internet.setup(address, port, status, saved, $Center/Panel/Content/Connection/Join, map)
+	_internet.join_requested.connect(_join_selected)
 	port.value = saved.port
 	duration.value = saved.duration
 	score_limit.value = saved.score_limit
@@ -200,23 +203,32 @@ func _apply_camera(player: PortCampaignPlayer) -> void:
 
 ## Open a room using the selected arena, player entry and equipment rules.
 func _host() -> void:
-	if map.selected < 0:
+	if map.selected < 0 or not _internet.valid():
 		return
 	_save_preferences()
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
-		_selected_skins.get(character.selected, &""), _team.selected, _allow_join.button_pressed)
+		_selected_skins.get(character.selected, &""), _team.selected,
+		_internet.endpoint(), _allow_join.button_pressed)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
 		status.text = tr(&"PORT_ARENA_HOST_FAILED")
 
 
-## Connect to the address and port entered in the lobby form.
+## Direct players use the address field. Online players choose from the public directory.
 func _join() -> void:
+	if _internet.internet():
+		_internet.browse()
+	else:
+		_join_selected()
+
+
+## Join exactly the row returned on the open directory connection.
+func _join_selected(directory: WebSocketPeer = null, row := -1) -> void:
 	_save_preferences()
 	var result := arena.join(address.text, int(port.value), name_entry.text, character.selected,
-		_selected_skins.get(character.selected, &""), _team.selected)
+		_selected_skins.get(character.selected, &""), _team.selected, directory, row)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_CONNECTING")
 	else:
@@ -228,7 +240,6 @@ func _save_preferences(_changed: Variant = null) -> void:
 	var state := Settings.read()
 	state.arena = {
 		"player_name": name_entry.text,
-		"address": address.text,
 		"port": int(port.value),
 		"map": map.get_item_metadata(map.selected) if map.selected >= 0 else &"",
 		"character": character.selected,
@@ -244,6 +255,7 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"team": _team.selected,
 		"skins": _selected_skins.duplicate(),
 	}
+	_internet.save_into(state.arena)
 	Settings.write(state)
 
 
@@ -337,6 +349,7 @@ func _menu_skin(index: int) -> void:
 
 ## Switch from the connection form to the lobby roster and round controls.
 func _enter_room(label: StringName) -> void:
+	_internet.cancel_query()
 	_close_character_menu()
 	options.hide()
 	mode.hide()
@@ -485,7 +498,7 @@ func _update_roster(roster: Dictionary) -> void:
 			roster_list.set_item_custom_fg_color(row, PortArenaSession.TeamColors.color(team))
 		all_ready = all_ready and bool(item.ready)
 	start.visible = arena.is_host()
-	start.disabled = not all_ready
+	start.disabled = not all_ready or not arena.connected()
 	var allocation := arena.multiplayer.get_unique_id()
 	ready_box.disabled = not roster.has(allocation)
 	if roster.has(allocation):
@@ -806,7 +819,16 @@ func _on_disconnected() -> void:
 	ammo_label.hide()
 	ready_box.disabled = true
 	start.disabled = true
-	status.text = tr(&"PORT_ARENA_DISCONNECTED")
+	options.show()
+	mode.show()
+	roster_list.hide()
+	$Center/Panel/Content/Round.hide()
+	_game_mode.disabled = false
+	_rebalance.disabled = false
+	_allow_join.disabled = false
+	_allow_join.set_pressed_no_signal(Settings.read().arena.allow_join_in_progress)
+	_live_allow_join.hide()
+	_internet.disconnected(arena.relay_error)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
