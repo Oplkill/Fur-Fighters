@@ -26,7 +26,7 @@ Choose **F2 → Travel to a level… → Film sets · free exploration** to walk
 
 ### Multiplayer
 
-**Browser and desktop players can both host and join.** Open **Multiplayer arenas**, choose **Internet** on desktop and enter the site's relay address, for example `wss://play.example.org/relay`. The browser uses the current site automatically. Choose **Host** and share the room code, or select **Find rooms** and **Join**. Add a password before hosting to keep a room out of the public list. Desktop **Direct IP** rooms still use ENet and are separate from Internet rooms.
+**Browser and desktop players can both host and join.** Open **Multiplayer arenas**, choose **Internet** on desktop and enter the site's relay address, for example `wss://play.example.org/relay`. The browser uses the current site automatically. All Internet rooms are public. Select **Host** to create one. To join, open **Find rooms** and double-click a room, or select it and press **Enter**. Desktop **Direct IP** rooms still use ENet and are separate from Internet rooms.
 
 See the [Web build, local preview and HTTPS deployment guide](deploy/README.md).
 

@@ -10,15 +10,18 @@ and maintains a directory of rooms. Players do not need to open inbound ports.
 1. Open **Multiplayer arenas**. The browser selects **Internet** automatically.
    On desktop, select **Internet** and enter the site's WebSocket endpoint, for
    example `wss://play.example.org/relay`.
-2. To host, choose the arena, mode and rules. Leave the code blank. Set a
-   password for a private room or leave it empty to list the room publicly.
-   Select **Host**. Click the room code to copy it.
-3. To join, select **Find rooms** and choose a room, or enter the eight-character
-   code. For a private room also enter the password. Select **Join**, then
-   **Ready**. The host starts the round.
+2. Choose the arena, mode and rules, then select **Host**. All rooms are public.
+3. Open **Find rooms**. Double-click a room or select it and press **Enter**
+   or **Join**. **Refresh** requests a new list. Choose **Ready** after joining.
+   The host starts the round.
 4. Click the game view to capture the pointer in the browser. Keep the hosting
    tab in the foreground. Background tabs can be throttled, slowing the match.
    Closing the host ends the room for everyone.
+
+Deploy the Web client, desktop clients and relay together. Directory version 2
+uses the same socket to list and join rooms. Each selection refers to the
+original listing, even if two hosts use the same name. Refresh after three
+minutes of inactivity or when a host leaves.
 
 Internet rooms use arena protocol 16 and support up to 16 participants. Running
 rounds are closed to new arrivals until results. Desktop **Direct IP** still
@@ -98,8 +101,7 @@ same machine. Keep port 9081 private.
 
 One relay process owns all rooms in memory. Restarting it disconnects matches.
 The relay checks browser origins and accepts native clients without an Origin
-header. Passwords are held in memory for the lifetime of the room and are never
-written to the game settings. Use a separate room password. The operator can
-read relayed traffic. Anyone with access to the service can create rooms, and
-anyone who can load the site can download the game package. Keep a private
-deployment behind access controls if distribution is limited.
+header. The operator can read relayed traffic. Anyone with access to the service
+can create rooms or join any available room. Anyone who can load the site can
+download the game package. Restrict access to the site and relay together if
+distribution is limited.

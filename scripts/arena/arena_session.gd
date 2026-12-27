@@ -21,6 +21,8 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
 const PROTOCOL := 16
+## The directory handshake is versioned separately from gameplay and direct ENet.
+const DIRECTORY_VERSION := 2
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
 const FLAG_SCORED_SOUND := preload("res://generated/audio/samples/furfighters/sample_0103.wav")
 const Rules := preload("res://scripts/arena/match_rules.gd")
@@ -45,7 +47,6 @@ var roster: Dictionary[int, Dictionary] = {}
 var actors: Dictionary[int, PortCampaignPlayer] = {}
 var local_player: PortCampaignPlayer
 const RelayPeer := preload("res://scripts/arena/relay_peer.gd")
-signal room_admitted(code: String)
 var relay_error := ""
 var _peer: MultiplayerPeer
 var _api: SceneMultiplayer
@@ -122,7 +123,7 @@ func _ready() -> void:
 ## Create a direct or relayed host, register the local player and publish the initial lobby configuration.
 func host(key: StringName, port: int, player_name: String, character: int, seconds: int, limit: int,
 		bind_address := "*", rules := 0, skin := &"", team := 0,
-		relay_url := "", password := "") -> Error:
+		relay_url := "") -> Error:
 	if _peer != null or not _map_available(key) or not _usable_port(port) or character not in range(6):
 		return ERR_INVALID_PARAMETER
 	relay_error = ""
@@ -138,7 +139,7 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 		_api.multiplayer_peer = peer
 	else:
 		var result := _open_relay(relay_url, {"op": "create", "name": _name(player_name),
-			"map": key, "password": password})
+			"map": key})
 		if result != OK:
 			return result
 	_arena_key = key
@@ -154,16 +155,18 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 
 ## Open a client connection. The hello message is sent after the multiplayer connection succeeds.
 func join(address: String, port: int, player_name: String, character: int, skin := &"", team := 0,
-		relay_url := "", password := "") -> Error:
-	if _peer != null or address.strip_edges().is_empty() or not _usable_port(port) or character not in range(6):
+		directory: WebSocketPeer = null, row := -1) -> Error:
+	if _peer != null or character not in range(6):
+		return ERR_INVALID_PARAMETER
+	if directory == null and (address.strip_edges().is_empty() or not _usable_port(port)):
 		return ERR_INVALID_PARAMETER
 	relay_error = ""
 	_player_name = _name(player_name)
 	_character = character
 	_player_skin = PortAddons.skin_entry(character, skin).id
 	_preferred_team = clampi(team, 0, 2)
-	if not relay_url.is_empty():
-		return _open_relay(relay_url, {"op": "join", "code": address.strip_edges().to_upper(), "password": password})
+	if directory != null:
+		return _open_relay("", {"op": "join", "row": row}, directory)
 	if OS.has_feature("web"):
 		return ERR_UNAVAILABLE
 	var peer := ENetMultiplayerPeer.new()
@@ -176,10 +179,11 @@ func join(address: String, port: int, player_name: String, character: int, skin 
 
 
 ## Keep SceneMultiplayer and the original authoritative RPCs on both transports.
-func _open_relay(endpoint: String, request: Dictionary) -> Error:
+func _open_relay(endpoint: String, request: Dictionary, directory: WebSocketPeer = null) -> Error:
 	var peer := RelayPeer.new()
 	request.version = PROTOCOL
-	var result := peer.open(endpoint, request)
+	request.directory = DIRECTORY_VERSION
+	var result := peer.open(endpoint, request, directory)
 	if result != OK:
 		return result
 	peer.admitted.connect(_room_ready)
@@ -190,8 +194,7 @@ func _open_relay(endpoint: String, request: Dictionary) -> Error:
 
 
 ## Gate the start button until the relay has reserved the host's room.
-func _room_ready(code: String) -> void:
-	room_admitted.emit(code)
+func _room_ready() -> void:
 	roster_changed.emit(roster)
 
 

@@ -2,15 +2,14 @@ extends MultiplayerPeerExtension
 ## Player-hosted star topology over outbound WebSockets. The relay assigns IDs
 ## and replaces destination IDs with source IDs before forwarding Godot packets.
 
-signal admitted(code: String)
+signal admitted
 signal failed(reason: String)
 
 const HEADER := 6
 const MAX_BYTES := 262144
 const TIMEOUT_MS := 15000
 
-var socket := WebSocketPeer.new()
-var room_code := ""
+var socket: WebSocketPeer
 var _hello: Dictionary
 var _authority := false
 var _id := 0
@@ -27,15 +26,28 @@ var _last_ping := -2000
 const PING_MODE := 3  # Reserved for relay traffic, outside MultiplayerPeer.TransferMode.
 
 
-## Connect as either the player creating the room or an invited guest.
-func open(endpoint: String, request: Dictionary) -> Error:
+## Configure buffers before connecting. A guest keeps this socket from browsing through gameplay.
+static func new_socket() -> WebSocketPeer:
+	var peer := WebSocketPeer.new()
+	peer.inbound_buffer_size = MAX_BYTES * 4
+	peer.outbound_buffer_size = MAX_BYTES * 4
+	peer.max_queued_packets = 512
+	return peer
+
+
+## Open a host connection or take ownership of the guest's directory connection.
+func open(endpoint: String, request: Dictionary, directory: WebSocketPeer = null) -> Error:
 	_authority = request.op == "create"
 	_id = 1 if _authority else 0
 	_hello = request
-	socket.inbound_buffer_size = MAX_BYTES * 4
-	socket.outbound_buffer_size = MAX_BYTES * 4
-	socket.max_queued_packets = 512
-	var result := socket.connect_to_url(endpoint)
+	var result := OK
+	if _authority:
+		socket = new_socket()
+		result = socket.connect_to_url(endpoint)
+	elif directory != null and directory.get_ready_state() == WebSocketPeer.STATE_OPEN:
+		socket = directory
+	else:
+		return ERR_CONNECTION_ERROR
 	if result == OK:
 		_status = MultiplayerPeer.CONNECTION_CONNECTING
 		_deadline = Time.get_ticks_msec() + TIMEOUT_MS
@@ -103,9 +115,8 @@ func _control(message: Dictionary) -> void:
 				_fail("invalid")
 				return
 			_id = peer
-			room_code = message.code
 			_status = MultiplayerPeer.CONNECTION_CONNECTED
-			admitted.emit(room_code)
+			admitted.emit()
 			if not _authority:
 				peer_connected.emit(1)
 		"add":

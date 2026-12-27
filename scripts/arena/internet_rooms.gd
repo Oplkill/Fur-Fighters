@@ -1,17 +1,18 @@
 extends Node
 ## Lobby transport selector. Internet matches use one outbound connection per player.
-## A short-lived second connection fetches the directory before joining a room.
+## The same connection carries the room list, the selected row and subsequent game traffic.
+
+signal join_requested(directory: WebSocketPeer, row: int)
 
 enum Transport { DIRECT, INTERNET }
 
 var picker := OptionButton.new()
-var code := LineEdit.new()
-var password := LineEdit.new()
-var _label := Label.new()
-var _fields := HBoxContainer.new()
-var _browse := Button.new()
-var _rooms := PopupMenu.new()
-var _invite := Button.new()
+var _browse: Button
+var _dialog := ConfirmationDialog.new()
+var _rooms := ItemList.new()
+var _hint := Label.new()
+var _refresh: Button
+var _titles := {}
 var _address: LineEdit
 var _port: SpinBox
 var _status: Label
@@ -33,7 +34,11 @@ static func web_endpoint() -> String:
 
 
 ## Replace two direct connection rows in place to fit the lobby on small screens.
-func setup(address: LineEdit, port: SpinBox, status: Label, saved: Dictionary) -> void:
+func setup(address: LineEdit, port: SpinBox, status: Label, saved: Dictionary,
+		browse_button: Button, maps: OptionButton) -> void:
+	_browse = browse_button
+	for index in maps.item_count:
+		_titles[str(maps.get_item_metadata(index))] = maps.get_item_text(index)
 	_address = address
 	_port = port
 	_status = status
@@ -47,44 +52,39 @@ func setup(address: LineEdit, port: SpinBox, status: Label, saved: Dictionary) -
 	grid.move_child(picker, address.get_index())
 	picker.disabled = OS.has_feature("web")
 	picker.item_selected.connect(_select)
-	_label.text = "PORT_NET_ROOM"
-	grid.add_child(_label)
-	grid.move_child(_label, port.get_index() + 1)
-	grid.add_child(_fields)
-	grid.move_child(_fields, _label.get_index() + 1)
-	code.max_length = 8
-	code.placeholder_text = "PORT_NET_CODE"
-	code.custom_minimum_size.x = 128
-	password.custom_minimum_size.x = 240
-	password.max_length = 64
-	password.secret = true
-	password.placeholder_text = "PORT_NET_PASSWORD"
-	password.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_browse.text = "PORT_NET_BROWSE"
-	_browse.pressed.connect(_list_rooms)
-	_fields.add_child(code)
-	_fields.add_child(password)
-	_fields.add_child(_browse)
-	_fields.add_child(_rooms)
-	_rooms.index_pressed.connect(_choose)
-	var content := grid.get_parent()
-	content.add_child(_invite)
-	content.move_child(_invite, status.get_index())
-	_invite.pressed.connect(func() -> void: DisplayServer.clipboard_set(code.text))
-	_invite.hide()
+	_build_dialog()
 	_select(Transport.INTERNET if picker.disabled or saved.internet else Transport.DIRECT)
 	set_process(false)
 
 
-## Retain both addresses while switching transport. Passwords never enter settings.
+## A single click selects a row. Godot emits item_activated on double-click or Enter.
+func _build_dialog() -> void:
+	_dialog.title = tr(&"PORT_NET_BROWSE")
+	_dialog.ok_button_text = tr(&"PORT_ARENA_JOIN")
+	_dialog.cancel_button_text = tr(&"PORT_ARENA_BACK")
+	_dialog.dialog_hide_on_ok = false
+	_dialog.confirmed.connect(_join_selection)
+	_dialog.canceled.connect(cancel_query)
+	_refresh = _dialog.add_button(tr(&"PORT_NET_REFRESH"), true, "refresh")
+	_dialog.custom_action.connect(func(_action: StringName) -> void: _request_rooms())
+	var content := VBoxContainer.new()
+	_dialog.add_child(content)
+	content.add_child(_hint)
+	content.add_child(_rooms)
+	_rooms.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rooms.item_selected.connect(func(_index: int) -> void: _dialog.get_ok_button().disabled = false)
+	_rooms.item_activated.connect(_activate)
+	add_child(_dialog)
+
+
+## Retain both addresses while switching transport.
 func _select(index: int) -> void:
 	cancel_query()
 	picker.select(index)
 	var online := internet()
 	_port.visible = not online
 	_port.get_parent().get_node("PortLabel").visible = not online
-	_label.visible = online
-	_fields.visible = online
+	_browse.text = "PORT_NET_BROWSE" if online else "PORT_ARENA_JOIN"
 	_address.text = _relay if online else _direct
 	_address.editable = not picker.disabled
 	_address.placeholder_text = "wss://example.org/relay" if online else "127.0.0.1"
@@ -121,77 +121,101 @@ func save_into(settings: Dictionary) -> void:
 	settings.internet = internet()
 
 
-## Keep the assigned code visible independently of status and readiness messages.
-func admitted(value: String) -> void:
-	code.text = value
-	_invite.text = tr(&"PORT_NET_COPY") % value
-	_invite.show()
-
-
+## Let the player reopen the directory after a stale selection or a disconnect.
 func disconnected(error: String) -> void:
-	_invite.hide()
 	match error:
-		"denied": _status.text = tr(&"PORT_NET_DENIED")
+		"not_found": _status.text = tr(&"PORT_NET_NOT_FOUND")
 		"version": _status.text = tr(&"PORT_NET_VERSION")
 		"full": _status.text = tr(&"PORT_NET_FULL")
 		_: _status.text = tr(&"PORT_ARENA_DISCONNECTED")
 
 
-## Browse only compatible public rooms. A protected room requires its code.
-func _list_rooms() -> void:
-	if not valid():
+## Open a modal list so a selection cannot race with a transport change.
+func browse() -> void:
+	if not valid() or _dialog.visible:
 		return
-	_query = WebSocketPeer.new()
-	_query.inbound_buffer_size = 262144
+	_status.text = ""
+	_dialog.popup_centered_clamped(Vector2i(660, 400))
+	_request_rooms()
+
+
+## Refresh replaces the snapshot and clears its selection before connecting again.
+func _request_rooms() -> void:
+	cancel_query()
+	_rooms.clear()
+	_dialog.get_ok_button().disabled = true
+	_refresh.disabled = true
+	_hint.text = tr(&"PORT_ARENA_CONNECTING")
+	_query = PortArenaSession.RelayPeer.new_socket()
 	_sent = false
 	_deadline = Time.get_ticks_msec() + 10000
 	if _query.connect_to_url(_relay) != OK:
 		_query_failed()
 		return
-	_status.text = tr(&"PORT_ARENA_CONNECTING")
-	_browse.disabled = true
 	set_process(true)
 
 
+## Poll even after the list arrives to notice a server restart or an expired selection.
 func _process(_delta: float) -> void:
 	_query.poll()
 	if _query.get_ready_state() == WebSocketPeer.STATE_OPEN and not _sent:
-		_query.send_text(JSON.stringify({"op": "list", "version": PortArenaSession.PROTOCOL}))
+		_query.send_text(JSON.stringify({"op": "list", "version": PortArenaSession.PROTOCOL,
+			"directory": PortArenaSession.DIRECTORY_VERSION}))
 		_sent = true
 	if _query.get_available_packet_count() > 0:
 		var response: Variant = JSON.parse_string(_query.get_packet().get_string_from_utf8())
-		cancel_query()
-		if response is Dictionary and response.get("rooms") is Array:
+		if response is Dictionary and response.get("op") == "rooms" and response.get("rooms") is Array:
 			_show_rooms(response.rooms)
+		elif response is Dictionary and response.get("reason") == "version":
+			_query_failed(&"PORT_NET_VERSION")
 		else:
 			_query_failed()
-	elif _query.get_ready_state() == WebSocketPeer.STATE_CLOSED or Time.get_ticks_msec() >= _deadline:
+	elif _query.get_ready_state() == WebSocketPeer.STATE_CLOSED or (
+			_deadline > 0 and Time.get_ticks_msec() >= _deadline):
 		_query_failed()
 
 
+## Preserve server order. Each row addresses the original room even if another host leaves.
 func _show_rooms(entries: Array) -> void:
-	_rooms.clear()
-	for entry in entries:
-		if entry is Dictionary and entry.get("code") is String:
-			_rooms.add_item("%s  ·  %s  ·  %s  (%d)" % [entry.code, entry.get("name", ""),
-				entry.get("map", ""), int(entry.get("players", 0))])
-			_rooms.set_item_metadata(_rooms.item_count - 1, entry.code)
-	if _rooms.item_count == 0:
-		_status.text = tr(&"PORT_NET_EMPTY")
+	_deadline = 0
+	_refresh.disabled = false
+	if entries.is_empty():
+		_query_failed(&"PORT_NET_EMPTY")
 		return
-	_status.text = ""
-	_rooms.popup_centered(Vector2i(520, mini(420, 45 * _rooms.item_count)))
+	for entry in entries:
+		if not entry is Dictionary or not entry.get("name") is String or not entry.get("map") is String:
+			_query_failed()
+			return
+		var title: String = _titles.get(entry.map, entry.map)
+		_rooms.add_item("%s   ·   %s   ·   %d/%d" % [entry.name, title,
+			int(entry.get("players", 1)), PortArenaSession.MAX_PLAYERS])
+	_hint.text = tr(&"PORT_NET_HINT")
+	_rooms.grab_focus()
 
 
-func _choose(index: int) -> void:
-	code.text = _rooms.get_item_metadata(index)
-	password.clear()
-	code.grab_focus()
+func _join_selection() -> void:
+	var selected := _rooms.get_selected_items()
+	if not selected.is_empty():
+		_activate(selected[0])
 
 
-func _query_failed() -> void:
+## Transfer the connection exactly once. Closing the dialog must not disconnect gameplay.
+func _activate(index: int) -> void:
+	if _query == null or index < 0 or index >= _rooms.item_count:
+		return
+	var directory := _query
+	_query = null
+	set_process(false)
+	_dialog.hide()
+	join_requested.emit(directory, index)
+
+
+func _query_failed(message := &"PORT_ARENA_JOIN_FAILED") -> void:
 	cancel_query()
-	_status.text = tr(&"PORT_ARENA_JOIN_FAILED")
+	_rooms.clear()
+	_dialog.get_ok_button().disabled = true
+	_refresh.disabled = false
+	_hint.text = tr(message)
 
 
 func cancel_query() -> void:
@@ -199,5 +223,7 @@ func cancel_query() -> void:
 	if _query != null:
 		_query.close()
 		_query = null
-		_status.text = ""
-	_browse.disabled = false
+
+
+func _exit_tree() -> void:
+	cancel_query()

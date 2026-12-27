@@ -106,8 +106,8 @@ func _ready() -> void:
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
 	add_child(_internet)
-	_internet.setup(address, port, status, saved)
-	arena.room_admitted.connect(_internet.admitted)
+	_internet.setup(address, port, status, saved, $Center/Panel/Content/Connection/Join, map)
+	_internet.join_requested.connect(_join_selected)
 	port.value = saved.port
 	duration.value = saved.duration
 	score_limit.value = saved.score_limit
@@ -214,26 +214,26 @@ func _host() -> void:
 	var result := arena.host(map.get_item_metadata(map.selected), int(port.value), name_entry.text,
 		character.selected, int(duration.value) * 60, int(score_limit.value), "*", _rules(),
 		_selected_skins.get(character.selected, &""), _team.selected,
-		_internet.endpoint(), _internet.password.text)
+		_internet.endpoint())
 	if result == OK:
 		_enter_room(&"PORT_ARENA_WAITING")
 	else:
 		status.text = tr(&"PORT_ARENA_HOST_FAILED")
 
 
-## Connect to the address and port entered in the lobby form.
+## Direct players use the address field. Online players choose from the public directory.
 func _join() -> void:
-	if not _internet.valid():
-		return
-	if _internet.internet() and _internet.code.text.strip_edges().length() != 8:
-		status.text = tr(&"PORT_NET_NEED_CODE")
-		_internet.code.grab_focus()
-		return
+	if _internet.internet():
+		_internet.browse()
+	else:
+		_join_selected()
+
+
+## Join exactly the row returned on the open directory connection.
+func _join_selected(directory: WebSocketPeer = null, row := -1) -> void:
 	_save_preferences()
-	var destination := _internet.code.text if _internet.internet() else address.text
-	var result := arena.join(destination, int(port.value), name_entry.text, character.selected,
-		_selected_skins.get(character.selected, &""), _team.selected,
-		_internet.endpoint(), _internet.password.text)
+	var result := arena.join(address.text, int(port.value), name_entry.text, character.selected,
+		_selected_skins.get(character.selected, &""), _team.selected, directory, row)
 	if result == OK:
 		_enter_room(&"PORT_ARENA_CONNECTING")
 	else:

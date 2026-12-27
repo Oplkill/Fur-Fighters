@@ -3,9 +3,7 @@
 
 import argparse
 import asyncio
-import hmac
 import json
-import secrets
 import struct
 from dataclasses import dataclass, field
 
@@ -15,15 +13,15 @@ from websockets.legacy.server import serve
 MAX_PEERS = 16
 MAX_ROOMS = 256
 HEADER = struct.Struct("<iBB")  # destination on submission, authenticated sender on delivery
-ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+DIRECTORY_VERSION = 2
 
 
-@dataclass
+@dataclass(eq=False)
 class Room:
+    """Room identity is independent of the host name, arena and current roster."""
     name: str
     arena: str
     version: int
-    password: bytes = field(repr=False)
     peers: dict = field(default_factory=dict)
     next_id: int = 2
     locked: bool = False
@@ -32,7 +30,7 @@ class Room:
         return not self.locked and len(self.peers) < MAX_PEERS
 
 
-rooms = {}
+rooms = []
 
 
 def command(frame):
@@ -99,6 +97,27 @@ async def forward(room, source, frame):
             pass
 
 
+async def select_room(ws, version):
+    """Resolve a row against this connection's snapshot, never a reordered live list."""
+    snapshot = [room for room in rooms if room.available() and room.version == version]
+    entries = [{"name": room.name, "map": room.arena, "players": len(room.peers)}
+               for room in snapshot]
+    await ws.send(json.dumps({"op": "rooms", "rooms": entries}))
+    if not entries:
+        await wait_for_reader(ws)
+        return None
+    selection = command(await asyncio.wait_for(ws.recv(), 180))
+    row = selection.get("row")
+    if selection.get("op") != "join" or type(row) is not int or not 0 <= row < len(snapshot):
+        return await reject(ws, "not_found")
+    room = snapshot[row]
+    if room not in rooms:
+        return await reject(ws, "not_found")
+    if not room.available():
+        return await reject(ws, "full")
+    return room
+
+
 async def session(ws):
     """Allocate sequential IDs inside one room. ID 1 is always Godot's authority."""
     if ws.path != "/relay":
@@ -107,16 +126,8 @@ async def session(ws):
     op, version = data.get("op"), data.get("version")
     if type(version) is not int or not 0 < version < 65536:
         raise ValueError
-    if op == "list":
-        entries = [{"code": code, "name": r.name, "map": r.arena, "players": len(r.peers)}
-                   for code, r in rooms.items()
-                   if r.available() and not r.password and r.version == version]
-        await ws.send(json.dumps({"op": "rooms", "rooms": entries}))
-        await wait_for_reader(ws)
-        return
-    password = data.get("password", "")
-    if not isinstance(password, str) or len(password) > 64:
-        raise ValueError
+    if data.get("directory") != DIRECTORY_VERSION:
+        return await reject(ws, "version")
     if op == "create":
         if len(rooms) >= MAX_ROOMS:
             return await reject(ws, "full")
@@ -124,21 +135,13 @@ async def session(ws):
         arena = str(data.get("map", ""))
         if not arena.isascii() or not arena.isidentifier() or len(arena) > 32:
             raise ValueError
-        while True:
-            code = "".join(secrets.choice(ALPHABET) for _ in range(8))
-            if code not in rooms:
-                break
-        room = rooms[code] = Room(name, arena, version, password.encode())
+        room = Room(name, arena, version)
+        rooms.append(room)
         peer = 1
-    elif op == "join":
-        code = str(data.get("code", "")).upper()
-        room = rooms.get(code)
-        if not room or not hmac.compare_digest(room.password, password.encode()):
-            return await reject(ws, "denied")
-        if version != room.version:
-            return await reject(ws, "version")
-        if not room.available():
-            return await reject(ws, "full")
+    elif op == "list":
+        room = await select_room(ws, version)
+        if room is None:
+            return
         peer = room.next_id
         room.next_id += 1
     else:
@@ -147,13 +150,13 @@ async def session(ws):
     try:
         if peer != 1:
             await room.peers[1].send(json.dumps({"op": "add", "id": peer}))
-        await ws.send(json.dumps({"op": "welcome", "id": peer, "code": code}))
+        await ws.send(json.dumps({"op": "welcome", "id": peer}))
         async for frame in ws:
             await forward(room, peer, frame)
     finally:
         room.peers.pop(peer, None)
         if peer == 1:
-            rooms.pop(code, None)
+            rooms.remove(room)
             await asyncio.gather(*(client.close(1001, "host left") for client in room.peers.values()))
         elif 1 in room.peers:
             await room.peers[1].send(json.dumps({"op": "remove", "id": peer}))
