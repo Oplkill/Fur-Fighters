@@ -227,6 +227,8 @@ func _create_flags() -> void:
 			if span > distance:
 				distance = span
 				_bases = {1: a.global_position, 2: b.global_position}
+	if _game._map.ctf_bases.size() == 2:
+		_bases = {1: _game._map.ctf_bases[0], 2: _game._map.ctf_bases[1]}
 	for team in [1, 2]:
 		var flag := Node3D.new()
 		_game._map.add_child(flag)

@@ -86,13 +86,10 @@ func _ready() -> void:
 	_victory_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_victory_panel.add_child(_victory_hint)
 	_victory_panel.hide()
-	var navigation: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://generated/navigation.json"))
-	if navigation is Dictionary:
-		for key: String in navigation.get("levels", {}):
-			var record: Dictionary = navigation.levels[key]
-			if record.scene_mode == "DMATCH" and ResourceLoader.exists(PortArenaSession.MAPS + key + ".tscn"):
-				map.add_item(str(record.settings.get("title", key)))
-				map.set_item_metadata(map.item_count - 1, StringName(key))
+	PortArenaSession.Catalog.refresh()
+	for entry in PortArenaSession.Catalog.entries():
+		map.add_item(entry.title)
+		map.set_item_metadata(map.item_count - 1, entry.id)
 	for index in 6:
 		character.add_item(tr(StringName("PORT_CHAR_%d" % index)))
 		bot_character.add_item(tr(StringName("PORT_CHAR_%d" % index)))
@@ -511,6 +508,8 @@ func _update_roster(roster: Dictionary) -> void:
 	for peer in roster:
 		var item: Dictionary = roster[peer]
 		var readiness := tr(&"PORT_ARENA_READY") if item.ready else tr(&"PORT_ARENA_WAITING")
+		if not item.get("map_ok", true):
+			readiness = tr(&"PORT_ARENA_ADDON_REQUIRED")
 		var team := int(item.get("team", 0))
 		var title := "%s  ·  %s" % [item.name, readiness]
 		if arena.team_mode():
@@ -518,11 +517,11 @@ func _update_roster(roster: Dictionary) -> void:
 		var row := roster_list.add_item(title)
 		if arena.team_mode():
 			roster_list.set_item_custom_fg_color(row, PortArenaSession.TeamColors.color(team))
-		all_ready = all_ready and bool(item.ready)
+		all_ready = all_ready and bool(item.ready) and bool(item.get("map_ok", true))
 	start.visible = arena.is_host()
 	start.disabled = not all_ready or not arena.connected()
 	var allocation := arena.multiplayer.get_unique_id()
-	ready_box.disabled = not roster.has(allocation)
+	ready_box.disabled = not roster.has(allocation) or not roster.get(allocation, {}).get("map_ok", true)
 	if roster.has(allocation):
 		ready_box.set_pressed_no_signal(roster[allocation].ready)
 		_team.select(int(roster[allocation].get("team", 0)))
@@ -859,6 +858,8 @@ func _on_disconnected() -> void:
 	_allow_join.set_pressed_no_signal(Settings.read().arena.allow_join_in_progress)
 	_live_allow_join.hide()
 	_internet.disconnected(arena.relay_error)
+	if not arena.map_error.is_empty():
+		status.text = tr(&"PORT_ARENA_ADDON_MISMATCH").format({"map": arena.map_error})
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 

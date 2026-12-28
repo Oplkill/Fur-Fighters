@@ -20,7 +20,8 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 20
+const PROTOCOL := 21
+const Catalog := preload("res://scripts/arena/arena_catalog.gd")
 ## The directory handshake is versioned separately from gameplay and direct ENet.
 const DIRECTORY_VERSION := 3
 const FLAG_TAKEN_SOUND := preload("res://generated/audio/samples/furfighters/sample_0092.wav")
@@ -55,6 +56,8 @@ var _equipment: PortEquipmentPool
 var _round: PortArenaRound
 var _round_number := 0
 var _arena_key: StringName
+var map_error: StringName
+var _peer_addons: Dictionary = {}
 var _player_name: String
 var _character: int
 var _seconds := 600
@@ -130,6 +133,7 @@ func host(key: StringName, port: int, player_name: String, character: int, secon
 	if _peer != null or not _map_available(key) or not _usable_port(port) or character not in range(6):
 		return ERR_INVALID_PARAMETER
 	relay_error = ""
+	map_error = &""
 	if relay_url.is_empty():
 		if OS.has_feature("web"):
 			return ERR_UNAVAILABLE
@@ -165,6 +169,7 @@ func join(address: String, port: int, player_name: String, character: int, skin 
 	if directory == null and (address.strip_edges().is_empty() or not _usable_port(port)):
 		return ERR_INVALID_PARAMETER
 	relay_error = ""
+	map_error = &""
 	_player_name = _name(player_name)
 	_character = character
 	_player_skin = PortAddons.skin_entry(character, skin).id
@@ -570,7 +575,7 @@ func request_start() -> bool:
 	if Rules.mode(_rules) == Rules.Mode.SURVIVAL and roster.size() >= MAX_PLAYERS:
 		return false
 	for player in roster.values():
-		if not player.ready:
+		if not player.ready or not player.get("map_ok", true):
 			return false
 	_begin_round.rpc(_round_number + 1, _arena_key, roster, _seconds, _score_limit, _rules, _spawn_random.randi())
 	return true
@@ -580,12 +585,13 @@ func request_start() -> bool:
 func _send_hello() -> void:
 	if is_host():
 		return
-	_join_request.rpc_id(1, PROTOCOL, _player_name, _character, _player_skin, _preferred_team)
+	_join_request.rpc_id(1, PROTOCOL, _player_name, _character, _player_skin, _preferred_team, Catalog.fingerprints())
 
 
 ## Check the peer version and requested character before admitting the sender to the roster.
 @rpc("any_peer", "call_remote", "reliable", 0)
-func _join_request(version: int, player_name: String, character: int, skin: StringName, team: int) -> void:
+func _join_request(version: int, player_name: String, character: int, skin: StringName, team: int,
+		addons: Dictionary = {}) -> void:
 	if not is_host():
 		return
 	var sender := _api.get_remote_sender_id()
@@ -597,13 +603,22 @@ func _join_request(version: int, player_name: String, character: int, skin: Stri
 		_peer.disconnect_peer(sender)
 		return
 	var slots := PackedInt32Array()
+	if addons.size() > 128 or String(addons.get(_arena_key, "")) != Catalog.fingerprint(_arena_key):
+		_map_rejected.rpc_id(sender, _arena_key)
+		# Allow the reliable rejection to reach ENet/relay before closing the peer.
+		var rejected_peer := _peer
+		get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			if _peer == rejected_peer and _peer != null:
+				_peer.disconnect_peer(sender))
+		return
+	_peer_addons[sender] = addons.duplicate()
 	for participant in roster.values() + _spectator_entries.values():
 		slots.append(int(participant.slot))
 	var slot := 0
 	while slot in slots:
 		slot += 1
 	roster[sender] = {"name": _name(player_name), "character": character, "slot": slot, "ready": live,
-		"skin": PortAddons.skin_entry(character, skin).id, "team": _resolve_team(team)}
+		"skin": PortAddons.skin_entry(character, skin).id, "team": _resolve_team(team), "map_ok": true}
 	if live:
 		roster[sender].spawn = _random_spawn_index(sender, int(roster[sender].team))
 		if not _spawn(sender):
@@ -639,6 +654,8 @@ func _request_ready(value: bool) -> void:
 ## Update readiness for a known peer and publish the adjusted roster.
 func _change_ready(peer_id: int, value: bool) -> void:
 	if phase in [Phase.LOBBY, Phase.RESULTS] and roster.has(peer_id):
+		if value and not roster[peer_id].get("map_ok", true):
+			return
 		roster[peer_id]["ready"] = value
 		_publish_roster()
 
@@ -670,6 +687,12 @@ func _receive_roster(value: Dictionary, rules: int, allow_live_join: bool, key: 
 	allow_join_in_progress = allow_live_join
 	roster.assign(value)
 	roster_changed.emit(roster)
+
+
+@rpc("authority", "call_remote", "reliable", 0)
+func _map_rejected(key: StringName) -> void:
+	map_error = key
+	_connection_closed()
 
 
 @rpc("authority", "call_remote", "reliable", 0)
@@ -747,8 +770,7 @@ func _begin_round(number: int, key: StringName, participants: Dictionary, second
 	_clear_world()
 	roster.assign(participants)
 	_arena_key = key
-	var scene := load(MAPS + String(key) + ".tscn") as PackedScene
-	_map = scene.instantiate() as PortArenaMap
+	_map = Catalog.instantiate(key, Rules.mode(rules) != Rules.Mode.INSTAGIB)
 	if _map == null or _map.spawns.is_empty():
 		disconnected.emit()
 		return
@@ -1639,6 +1661,8 @@ func select_map(key: StringName) -> void:
 	_arena_key = key
 	for id in roster:
 		roster[id].ready = id == 1 or roster[id].get("bot", false)
+		roster[id].map_ok = id == 1 or roster[id].get("bot", false) \
+			or String(_peer_addons.get(id, {}).get(key, "")) == Catalog.fingerprint(key)
 	if _peer is RelayPeer and _peer.has_method("publish_map"):
 		_peer.publish_map(key)
 	_publish_roster()
@@ -1712,6 +1736,7 @@ func _play_remote_jump(id: int, grunt: bool) -> void:
 
 ## Remove the player. Release owned nodes.
 func _remove_player(id: int) -> void:
+	_peer_addons.erase(id)
 	if objectives != null:
 		objectives.remove(id)
 	roster.erase(id)
@@ -1785,7 +1810,7 @@ func _capture_pointer(from_click := false) -> void:
 
 ## Report whether the map available condition is satisfied.
 func _map_available(key: StringName) -> bool:
-	return String(key).is_valid_identifier() and ResourceLoader.exists(MAPS + String(key) + ".tscn", "PackedScene")
+	return Catalog.available(key)
 
 
 ## Report whether the usable port condition is satisfied.
@@ -1801,6 +1826,7 @@ func _name(value: String) -> String:
 
 ## Update peer, multiplayer peer, and round.
 func _connection_closed() -> void:
+	_peer_addons.clear()
 	if _peer == null:
 		return
 	_peer.close()

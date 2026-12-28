@@ -15,6 +15,8 @@ const SurfaceFrames := preload("res://scripts/materials/surface_frame_player.gd"
 @export var arena_title: String
 ## Spawns used by this scene, in authored order.
 @export var spawns: Array[Marker3D]
+## Optional explicit bases for addon maps; recovered arenas retain their original selection.
+var ctf_bases := PackedVector3Array()
 
 @onready var logic := get_node_or_null("ArenaLogic") as ArenaLogic
 var _waters: Array[PortWaterArea] = []
