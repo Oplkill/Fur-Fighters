@@ -5,6 +5,8 @@ const Settings := preload("res://scripts/game_settings.gd")
 const OptionsPanel := preload("res://scripts/options_panel.gd")
 const Cast := preload("res://scripts/arena/cast_catalog.gd")
 const Rules := preload("res://scripts/arena/match_rules.gd")
+const StandardHud := preload("res://scripts/interface/campaign_hud.gd")
+const STANDARD_HUD_SCENE := preload("res://scenes/interface/campaign_hud.tscn")
 
 ## Requests return from the owning scene.
 signal return_requested
@@ -63,6 +65,13 @@ var _room_map := OptionButton.new()
 var _room_map_row := HBoxContainer.new()
 var _allow_join: CheckBox
 var _live_allow_join: CheckBox
+var _hud_style := OptionButton.new()
+var _standard_hud: StandardHud
+var _hud_player: PortCampaignPlayer
+var _hud_scale := 100.0
+var _live_team_row := HBoxContainer.new()
+var _live_team_label := Label.new()
+var _live_team := OptionButton.new()
 
 
 ## Initialize the arena lobby after its scene children become available. Connect scene signals and
@@ -102,7 +111,9 @@ func _ready() -> void:
 	var settings := Settings.read()
 	var saved: Dictionary = settings.arena
 	_build_camera_picker(saved.shoulder)
+	_build_hud_picker(saved.standard_hud, settings.hud)
 	_build_room_options(saved)
+	_build_live_team_picker()
 	if not saved.player_name.is_empty():
 		name_entry.text = saved.player_name
 	add_child(_internet)
@@ -200,6 +211,70 @@ func _apply_camera(player: PortCampaignPlayer) -> void:
 	player.view.shoulder = _camera_side()
 
 
+## A local presentation preference, never a room rule or a host-controlled option.
+func _build_hud_picker(standard: bool, hud_scale: float) -> void:
+	_apply_hud_scale(hud_scale)
+	var menu := pause_menu.get_node("Content")
+	menu.add_child(_hud_style)
+	menu.move_child(_hud_style, menu.get_node("Settings").get_index())
+	for key in ["PORT_ARENA_HUD_MINIMAL", "PORT_ARENA_HUD_STANDARD"]:
+		_hud_style.add_item(key)
+	_hud_style.select(1 if standard else 0)
+	_hud_style.item_selected.connect(_choose_hud)
+
+
+## Share the saved HUD percentage while retaining each style's corner alignment.
+func _apply_hud_scale(percent: float) -> void:
+	_hud_scale = clampf(percent, 75.0, 160.0)
+	if _standard_hud != null:
+		_standard_hud.set_hud_size(_hud_scale)
+	var factor := _hud_scale / 100.0
+	for label: Label in [health_label, ammo_label]:
+		label.add_theme_font_size_override("font_size", roundi(28.0 * factor))
+		label.add_theme_constant_override("outline_size", roundi(6.0 * factor))
+		label.offset_top = -72.0 * factor
+		label.offset_bottom = -24.0 * factor
+	health_label.offset_left = 24.0 * factor
+	health_label.offset_right = 250.0 * factor
+	ammo_label.offset_left = -280.0 * factor
+	ammo_label.offset_right = -24.0 * factor
+
+
+func _choose_hud(index: int) -> void:
+	var state := Settings.read()
+	state.arena.standard_hud = index == 1
+	Settings.write(state)
+	_update_player_status()
+
+
+## Instantiate the existing single-player presentation only when actually requested.
+func _ensure_standard_hud() -> void:
+	if _standard_hud != null:
+		return
+	_standard_hud = STANDARD_HUD_SCENE.instantiate() as StandardHud
+	_standard_hud.hide()
+	$Overlay.add_child(_standard_hud)
+	$Overlay.move_child(_standard_hud, 0)
+	_standard_hud.objectives.hide()
+	_standard_hud.show_celebration(false)
+	_standard_hud.set_hud_size(_hud_scale)
+
+
+## Poll the local actor, not camera targets; retired spectator bodies must not send cues.
+func _follow_hud_player(player: PortCampaignPlayer) -> void:
+	if _hud_player == player:
+		return
+	if is_instance_valid(_hud_player) and _hud_player.combat != null:
+		var cue := _standard_hud.cue_pickup
+		if _hud_player.combat.weapon_acquired.is_connected(cue):
+			_hud_player.combat.weapon_acquired.disconnect(cue)
+	_hud_player = player
+	if is_instance_valid(player):
+		_standard_hud.reset_presentation()
+		if player.combat != null:
+			player.combat.weapon_acquired.connect(_standard_hud.cue_pickup)
+
+
 ## Open a room using the selected arena, player entry and equipment rules.
 func _host() -> void:
 	if map.selected < 0 or not _internet.valid():
@@ -251,6 +326,7 @@ func _save_preferences(_changed: Variant = null) -> void:
 		"match_mode": _game_mode.selected,
 		"modifiers": _rules() & Rules.MODIFIERS,
 		"shoulder": _camera_side(),
+		"standard_hud": _hud_style.selected == 1,
 		"team": _team.selected,
 		"skins": _selected_skins.duplicate(),
 	}
@@ -481,6 +557,33 @@ func _team_picker() -> OptionButton:
 	return picker
 
 
+func _build_live_team_picker() -> void:
+	var menu := pause_menu.get_node("Content")
+	menu.add_child(_live_team_row)
+	menu.move_child(_live_team_row, menu.get_node("Spectate").get_index())
+	_live_team_row.add_child(_live_team_label)
+	_live_team_row.add_child(_live_team)
+	_live_team_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_live_team_label.tooltip_text = tr(&"PORT_ARENA_SWITCH_TEAM_HINT")
+	for key in ["PORT_ARENA_TEAM_RED", "PORT_ARENA_TEAM_BLUE"]:
+		_live_team.add_item(key)
+	_live_team.tooltip_text = tr(&"PORT_ARENA_SWITCH_TEAM_HINT")
+	_live_team.item_selected.connect(func(index: int) -> void: arena.set_team(index + 1))
+	_live_team_row.hide()
+
+
+func _update_live_team_picker() -> void:
+	var id := arena.multiplayer.get_unique_id()
+	_live_team_row.visible = arena.can_switch_team(id)
+	if not _live_team_row.visible:
+		return
+	var remaining := ceili(arena.team_switch_remaining(id))
+	_live_team.disabled = remaining > 0 or not arena.connected()
+	_live_team.select(int(arena.roster[id].team) - 1)
+	_live_team_label.text = tr(&"PORT_ARENA_SWITCH_TEAM_WAIT").format({"seconds": remaining}) \
+		if remaining > 0 else tr(&"PORT_ARENA_TEAM")
+
+
 func _join_policy_changed(enabled: bool) -> void:
 	if arena._peer != null and not arena.is_host():
 		return
@@ -547,9 +650,12 @@ func _update_roster(roster: Dictionary) -> void:
 		_refresh_bots()
 
 
-## Keep the minimal numeric HUD current between network score updates.
-func _process(_delta: float) -> void:
+## Both HUD styles follow the local authoritative/replicated health and inventory.
+func _process(delta: float) -> void:
 	_update_player_status()
+	_update_live_team_picker()
+	if _standard_hud != null and _standard_hud.visible:
+		_standard_hud.advance(delta)
 	# Keep the setup form usable at the project's 1280x720 logical resolution.
 	status.visible = not status.text.is_empty()
 	$Center/Panel/Content.add_theme_constant_override("separation", 6 if options.visible else 12)
@@ -565,15 +671,31 @@ func _update_player_status() -> void:
 	var player := arena.local_player
 	var show_status := arena.phase == PortArenaSession.Phase.PLAYING and is_instance_valid(player) \
 		and not arena.is_spectator()
-	health_label.visible = show_status
-	ammo_label.visible = show_status
+	var standard := _hud_style.selected == 1
+	health_label.visible = show_status and not standard
+	ammo_label.visible = show_status and not standard
+	if show_status and standard:
+		_ensure_standard_hud()
+	if _standard_hud != null:
+		_standard_hud.visible = show_status and standard
+		_follow_hud_player(player if show_status and standard else null)
 	if show_status:
-		health_label.text = str(player.health)
 		var combat := player.combat
-		if Rules.mode(arena._rules) == Rules.Mode.INSTAGIB:
-			ammo_label.text = "%.1f" % (ceilf(combat.instagib_reload * 10.0) / 10.0) if combat.instagib_reload > 0.000001 else "∞"
-		else:
+		var instagib := Rules.mode(arena._rules) == Rules.Mode.INSTAGIB and combat != null
+		if standard:
+			_standard_hud.set_combat_available(combat != null)
+			_standard_hud.refresh_player(player)
+		health_label.text = str(player.health)
+		if instagib:
+			var rounds := "%.1f" % (ceilf(combat.instagib_reload * 10.0) / 10.0) if combat.instagib_reload > 0.000001 else "∞"
+			if standard:
+				_standard_hud.rounds_value.text = rounds
+			else:
+				ammo_label.text = rounds
+		elif combat != null:
 			ammo_label.text = str(combat.rounds_for(combat.selected_weapon))
+		else:
+			ammo_label.text = ""
 
 
 ## Supply the current arena key and local player position for performance diagnostics.
@@ -637,6 +759,7 @@ func _close_options() -> void:
 
 ## Apply view changes without replacing the networked player.
 func _apply_saved_options(state: Dictionary) -> void:
+	_apply_hud_scale(state.hud)
 	if is_instance_valid(arena.local_player):
 		arena.local_player.apply_view_settings(state.fov, state.sensitivity, state.controller_sensitivity,
 			state.first_person_fov, state.view_model, state.view_model_distance)
@@ -846,6 +969,9 @@ func _on_disconnected() -> void:
 	$Overlay/Board.hide()
 	health_label.hide()
 	ammo_label.hide()
+	if _standard_hud != null:
+		_standard_hud.hide()
+		_follow_hud_player(null)
 	ready_box.disabled = true
 	start.disabled = true
 	options.show()

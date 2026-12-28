@@ -31,6 +31,7 @@ const Weapon := preload("res://scripts/combat/weapon.gd")
 const ShotMath := preload("res://scripts/combat/shot_math.gd")
 const Shot := preload("res://scripts/combat/projectile.gd")
 const Reticle := preload("res://scripts/interface/aim_reticle.gd")
+const FixedCrosshair := preload("res://scripts/interface/fixed_crosshair.gd")
 const WaterImpacts := preload("res://scripts/environment/rain_impacts.gd")
 const BulletMarks := preload("res://scripts/environment/bullet_marks.gd")
 const WeaponEffects := preload("res://scripts/combat/weapon_effects.gd")
@@ -79,6 +80,7 @@ var view_model_enabled := false
 var view_model_distance := 0.85
 var debug_infinite_ammo := false
 var _reticle: Reticle
+var _fixed_crosshair: FixedCrosshair
 var _catalog: Dictionary = {}
 var _definitions: Array = []
 var _profile: Dictionary = {}
@@ -449,6 +451,8 @@ func rounds_for(weapon_id: int) -> int:
 func hide_reticle() -> void:
 	if _reticle != null:
 		_reticle.hide()
+	if _fixed_crosshair != null:
+		_fixed_crosshair.hide()
 
 
 ## Resolve the aiming ray from the muzzle and keep the reticle visible from the active camera.
@@ -456,6 +460,16 @@ func _update_reticle(space: PhysicsDirectSpaceState3D, enabled: bool, aim_direct
 	if not enabled or selected_weapon == Weapon.Id.MELEE or not is_instance_valid(reticle_camera) or not reticle_camera.current:
 		hide_reticle()
 		return
+	if Settings.fixed_crosshair:
+		if _reticle != null:
+			_reticle.hide()
+		if _fixed_crosshair == null:
+			_fixed_crosshair = FixedCrosshair.new()
+			add_child(_fixed_crosshair)
+		_fixed_crosshair.visible = is_visible_in_tree()
+		return
+	if _fixed_crosshair != null:
+		_fixed_crosshair.hide()
 	var start := _shot_probe()
 	var hit := _trace(space, start, muzzle_position, world_collision_mask, false)
 	var endpoint := muzzle_position

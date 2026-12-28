@@ -20,7 +20,8 @@ enum Phase { LOBBY, PLAYING, RESULTS, VICTORY }
 ## Independent arena lobby settings stored together as a bitmask.
 enum EquipmentRule { AMMO_X5 = 1, KEEP = 2, FAST_RETURN = 4, REBALANCE = 8, TEAM = 16 }
 
-const PROTOCOL := 21
+const PROTOCOL := 22
+const TEAM_SWITCH_COOLDOWN_MS := 5000
 const Catalog := preload("res://scripts/arena/arena_catalog.gd")
 ## The directory handshake is versioned separately from gameplay and direct ENet.
 const DIRECTORY_VERSION := 3
@@ -71,6 +72,7 @@ static var _slow_sessions := 0
 var _slow_active := false
 var _player_skin: StringName
 var _preferred_team := 0
+var _team_switch_until: Dictionary = {}
 var _input_sequence := 0
 var _input_seen: Dictionary[int, int] = {}
 var _input_time: Dictionary[int, int] = {}
@@ -261,7 +263,7 @@ func configure_room(teams_enabled: bool, rebalance: bool, flags := -1) -> void:
 
 
 func set_team(team: int) -> void:
-	if phase not in [Phase.LOBBY, Phase.RESULTS] or team not in range(3) or _peer == null:
+	if phase not in [Phase.LOBBY, Phase.RESULTS, Phase.PLAYING] or team not in range(3) or not connected():
 		return
 	if is_host():
 		_change_team(1, team)
@@ -284,12 +286,49 @@ func _request_team(team: int) -> void:
 
 
 func _change_team(id: int, team: int) -> void:
-	if phase not in [Phase.LOBBY, Phase.RESULTS] or not roster.has(id) or team not in range(3):
+	if not is_host() or not roster.has(id) or team not in range(3):
+		return
+	if phase == Phase.PLAYING:
+		if not can_switch_team(id) or team_switch_remaining(id) > 0.0:
+			return
+		var next_team := _resolve_team(team)
+		if next_team == int(roster[id].get("team", 0)):
+			return
+		# Drop a carried CTF flag at the old location, before changing side/respawning.
+		objectives.remove(id)
+		_live_team_changed.rpc(_round_number, id, next_team)
+		respawn_participant(id)
+		_publish_roster()
+		return
+	if phase not in [Phase.LOBBY, Phase.RESULTS]:
 		return
 	roster[id].team = _resolve_team(team)
 	if id != 1:
 		roster[id].ready = false
 	_publish_roster()
+
+
+## Only normal participants in the two explicitly selectable team modes.
+func can_switch_team(id: int) -> bool:
+	return phase == Phase.PLAYING and Rules.mode(_rules) in [Rules.Mode.TEAM, Rules.Mode.CTF] \
+		and _round != null and not _round.finished and roster.has(id) and actors.has(id) \
+		and not roster[id].get("bot", false)
+
+
+## Monotonic wall time: slow-motion modifiers must not stretch the anti-flood interval.
+func team_switch_remaining(id: int) -> float:
+	return maxf(0.0, float(int(_team_switch_until.get(id, 0)) - Time.get_ticks_msec()) / 1000.0)
+
+
+@rpc("authority", "call_local", "reliable", 0)
+func _live_team_changed(number: int, id: int, team: int) -> void:
+	if number != _round_number or not can_switch_team(id) or team not in [1, 2]:
+		return
+	_team_switch_until[id] = Time.get_ticks_msec() + TEAM_SWITCH_COOLDOWN_MS
+	roster[id].team = team
+	_round.teams[id] = team
+	objectives.equip(id)
+	roster_changed.emit(roster)
 
 
 ## Send a bounded chat message through the host's reliable channel.
@@ -1736,6 +1775,7 @@ func _play_remote_jump(id: int, grunt: bool) -> void:
 
 ## Remove the player. Release owned nodes.
 func _remove_player(id: int) -> void:
+	_team_switch_until.erase(id)
 	_peer_addons.erase(id)
 	if objectives != null:
 		objectives.remove(id)
@@ -1826,6 +1866,7 @@ func _name(value: String) -> String:
 
 ## Update peer, multiplayer peer, and round.
 func _connection_closed() -> void:
+	_team_switch_until.clear()
 	_peer_addons.clear()
 	if _peer == null:
 		return

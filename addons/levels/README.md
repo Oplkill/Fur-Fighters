@@ -24,7 +24,7 @@ bases. Recommended population: 8–12.
 
 All players need the same three JSON files, byte for byte. The lobby prevents
 readiness for a missing/different addon, and new joins are rejected with an
-installation message. This includes live joins. Protocol 21 requires matching
+installation message. This includes live joins. Protocol 22 requires matching
 game builds; maps are not sent over the network.
 
 ## Format v1

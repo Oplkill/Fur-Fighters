@@ -8,6 +8,7 @@ const AUDIO_TOGGLES := {"mute_background": "PORT_SETTINGS_MUTE_BACKGROUND",
 	"mute_equipment_return": "PORT_SETTINGS_MUTE_EQUIPMENT_RETURN",
 	"chat_sounds": "PORT_SETTINGS_CHAT_SOUNDS"}
 const EFFECT_TOGGLES := {"legacy_pistol_effects": "PORT_SETTINGS_LEGACY_PISTOL_EFFECTS",
+	"fixed_crosshair": "PORT_SETTINGS_FIXED_CROSSHAIR",
 	"blood": "PORT_SETTINGS_BLOOD", "gibbing": "PORT_SETTINGS_GIBBING",
 	"death_orbit": "PORT_SETTINGS_DEATH_ORBIT"}
 enum BulletStyle { SOFT, FULL }
@@ -17,6 +18,7 @@ const ACTIONS := [&"move_forward", &"move_back", &"move_left", &"move_right", &"
 
 static var mute_equipment_return := false
 static var legacy_pistol_effects := false
+static var fixed_crosshair := false
 static var blood := false
 static var gibbing := false
 static var death_orbit := true
@@ -50,6 +52,7 @@ static func read() -> Dictionary:
 		"view_model": bool(file.get_value("video", "view_model", false)),
 		"view_model_distance": clampi(int(file.get_value("video", "view_model_distance", 100)), 50, 160),
 		"legacy_pistol_effects": bool(file.get_value("video", "legacy_pistol_effects", false)),
+		"fixed_crosshair": bool(file.get_value("video", "fixed_crosshair", false)),
 		"blood": bool(file.get_value("video", "blood", false)),
 		"gibbing": bool(file.get_value("video", "gibbing", false)),
 		"death_orbit": bool(file.get_value("video", "death_orbit", true)),
@@ -82,6 +85,7 @@ static func read() -> Dictionary:
 			"modifiers": int(file.get_value("arena", "modifiers", 0)) & 0x1e0,
 			"team": clampi(int(file.get_value("arena", "team", 0)), 0, 2),
 			"shoulder": clampi(int(file.get_value("arena", "shoulder", 0)), -1, 1),
+			"standard_hud": bool(file.get_value("arena", "standard_hud", false)),
 			"skins": arena_skins if arena_skins is Dictionary else {},
 		},
 	}
@@ -132,6 +136,7 @@ static func write(state: Dictionary) -> Error:
 		file.set_value("arena", "modifiers", int(arena.get("modifiers", 0)) & 0x1e0)
 		file.set_value("arena", "team", clampi(int(arena.get("team", 0)), 0, 2))
 		file.set_value("arena", "shoulder", clampi(int(arena.get("shoulder", 0)), -1, 1))
+		file.set_value("arena", "standard_hud", bool(arena.get("standard_hud", false)))
 		if file.has_section_key("arena", "weapon_balance"):
 			file.erase_section_key("arena", "weapon_balance")
 		file.set_value("arena", "skins", arena.get("skins", {}))
@@ -149,6 +154,7 @@ static func apply(state: Dictionary) -> void:
 		TranslationServer.set_locale(locale)
 	mute_equipment_return = bool(state.get("mute_equipment_return", false))
 	legacy_pistol_effects = bool(state.get("legacy_pistol_effects", false))
+	fixed_crosshair = bool(state.get("fixed_crosshair", false))
 	blood = bool(state.get("blood", false))
 	gibbing = bool(state.get("gibbing", false))
 	death_orbit = bool(state.get("death_orbit", true))
