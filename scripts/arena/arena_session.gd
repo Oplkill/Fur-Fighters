@@ -333,7 +333,7 @@ func _live_team_changed(number: int, id: int, team: int) -> void:
 
 ## Send a bounded chat message through the host's reliable channel.
 func send_chat(text: String) -> void:
-	var clean := text.strip_edges().left(28)
+	var clean := text.strip_edges().left(56)
 	if clean.is_empty() or _peer == null:
 		return
 	if is_host():
@@ -358,7 +358,7 @@ func _submit_chat(text: String, spectator: bool) -> void:
 ## Publish the message using the roster or saved spectator identity.
 @rpc("authority", "call_local", "reliable", 0)
 func _broadcast_chat(peer: int, text: String, spectator: bool) -> void:
-	var clean := text.strip_edges().left(28)
+	var clean := text.strip_edges().left(56)
 	var entry: Dictionary = roster.get(peer, _spectator_entries.get(peer, {}))
 	if clean.is_empty() or entry.is_empty():
 		return

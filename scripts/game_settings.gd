@@ -40,7 +40,7 @@ static func read() -> Dictionary:
 	var bindings: Variant = file.get_value("controls", "bindings", {})
 	var controller_bindings: Variant = file.get_value("controls", "controller_bindings", {})
 	var arena_skins: Variant = file.get_value("arena", "skins", {})
-	var chat_size: Variant = file.get_value("interface", "chat_size", Vector2(536.0, 180.0))
+	var chat_size: Variant = file.get_value("interface", "chat_size", Vector2(856.0, 250.0))
 	return {
 		"audio": levels,
 		"mute_background": bool(file.get_value("audio", "mute_background", false)),
@@ -59,8 +59,8 @@ static func read() -> Dictionary:
 		"fps_limit": maxi(5, int(file.get_value("video", "fps_limit", 144))),
 		"bullet_style": clampi(int(file.get_value("video", "bullet_style", BulletStyle.FULL)), 0, 1),
 		"hud": clampf(float(file.get_value("interface", "hud_scale", 100.0)), 75.0, 160.0),
-		"chat_size": Vector2(clampf(chat_size.x, 320.0, 900.0), clampf(chat_size.y, 100.0, 500.0)) \
-			if chat_size is Vector2 else Vector2(536.0, 180.0),
+		"chat_size": Vector2(clampf(chat_size.x, 450.0, 1100.0), clampf(chat_size.y, 150.0, 600.0)) \
+			if chat_size is Vector2 else Vector2(800.0, 250.0),
 		"locale": String(file.get_value("interface", "locale", TranslationServer.get_locale())),
 		"sensitivity": clampf(float(file.get_value("controls", "mouse_sensitivity", 100.0)), 25.0, 250.0),
 		"controller_sensitivity": clampf(float(file.get_value("controls", "controller_sensitivity", 100.0)), 25.0, 250.0),
@@ -109,7 +109,7 @@ static func write(state: Dictionary) -> Error:
 	file.set_value("video", "fps_limit", maxi(5, int(state.get("fps_limit", 144))))
 	file.set_value("video", "bullet_style", clampi(int(state.get("bullet_style", BulletStyle.FULL)), 0, 1))
 	file.set_value("interface", "hud_scale", state.hud)
-	file.set_value("interface", "chat_size", state.get("chat_size", Vector2(536.0, 180.0)))
+	file.set_value("interface", "chat_size", state.get("chat_size", Vector2(856.0, 250.0)))
 	var locale: String = state.get("locale", "")
 	if locale in TranslationServer.get_loaded_locales():
 		file.set_value("interface", "locale", locale)

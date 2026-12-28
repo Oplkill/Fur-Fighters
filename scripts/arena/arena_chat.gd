@@ -53,9 +53,9 @@ func _ready() -> void:
 	_entry.anchor_bottom = 1.0
 	_entry.offset_left = 24.0
 	_entry.offset_top = -98.0
-	_entry.offset_right = 560.0
+	_entry.offset_right = 880.0
 	_entry.offset_bottom = -58.0
-	_entry.max_length = 28
+	_entry.max_length = 56
 	_entry.text_changed.connect(_text_changed)
 	_entry.text_submitted.connect(_submit)
 	_root.add_child(_entry)
@@ -65,7 +65,7 @@ func _ready() -> void:
 	_status.anchor_bottom = 1.0
 	_status.offset_left = 24.0
 	_status.offset_top = -52.0
-	_status.offset_right = 560.0
+	_status.offset_right = 880.0
 	_status.offset_bottom = -22.0
 	_status.add_theme_color_override("font_color", Color(1.0, 0.65, 0.3))
 	_root.add_child(_status)
@@ -124,10 +124,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and _resizing:
 		get_viewport().set_input_as_handled()
 		var next: Vector2 = _log_panel.size + event.relative
-		next.x = clampf(next.x, 320.0, 900.0)
-		next.y = clampf(next.y, 100.0, 500.0)
+		next.x = clampf(next.x, 450.0, 1100.0)
+		next.y = clampf(next.y, 150.0, 600.0)
 		_log_panel.offset_right = _log_panel.offset_left + next.x
-		_log_panel.offset_bottom = _log_panel.offset_top + next.y
+		_log_panel.offset_top = _log_panel.offset_bottom - next.y
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and _menu_open and _log_panel.visible:
 			var rect := _log_panel.get_global_rect()
@@ -175,7 +175,7 @@ func _close() -> void:
 
 ## Submit a non-empty message if the local 1.5-second interval has elapsed.
 func _submit(text: String) -> void:
-	var clean := text.strip_edges().left(28)
+	var clean := text.strip_edges().left(56)
 	if clean.is_empty():
 		_close()
 		return
