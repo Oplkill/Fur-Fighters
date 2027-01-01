@@ -26,7 +26,8 @@ const DIAL_POINT := &"apos_0133"
 const BOULDER := &"apos_0022"
 const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
-const EXHIBIT_GUNS := [&"apos_0085", &"apos_0403", &"apos_0404"]
+const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
+const EXHIBIT_GUNS := [&"apos_0085"] + STATUE_GUNS
 const RETIREMENT_LINKS := [
 	&"apos_0406", &"apos_0413", &"apos_0453", &"apos_0456", &"apos_0485", &"apos_0685"
 ]
@@ -133,6 +134,8 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 		var emitter := BulletEmitter.new()
 		if actor == null or not emitter.configure(actor, world.placement_node(actor.parent_id) as CollisionObject3D):
 			return false
+		if id in STATUE_GUNS and player.combat != null:
+			emitter.fired = player.combat.play_enemy_fire
 		_emitters[id] = emitter
 	for id: StringName in RETIREMENT_LINKS:
 		var actor := _actors.get(id) as PortPlacement
