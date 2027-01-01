@@ -102,20 +102,31 @@ func advance(camera: Transform3D, units: float) -> void:
 	var displayed := 0
 	visible_flakes = 0
 	for index in _positions.size():
-		var wind := Vector3(_jitter() * 0.04, _jitter() * 0.04 - 0.015, _jitter() * 0.04)
+		# Advance the three wind samples in source order, even for hidden flakes.
+		var x := (_drift * 0x41c64e6d + 0x3039) & 0xffff
+		var y := (x * 0x41c64e6d + 0x3039) & 0xffff
+		_drift = (y * 0x41c64e6d + 0x3039) & 0xffff
+		var wind := Vector3((x / 32768.0 - 1.0) * 0.04, (y / 32768.0 - 1.0) * 0.04 - 0.015,
+			(_drift / 32768.0 - 1.0) * 0.04)
 		var velocity := _velocities[index] * damping + wind * units
 		var point := _positions[index] + velocity * units
 		var radius := float(_radii[index])
-		point = Vector3(_wrapped(point.x, center.x, radius), _wrapped(point.y, center.y, 30.0),
-			_wrapped(point.z, center.z, radius))
+		# Most flakes stay in the camera volume. Wrap only axes that crossed an edge.
+		if absf(point.x - center.x) > radius:
+			point.x = _wrapped(point.x, center.x, radius)
+		if absf(point.y - center.y) > 30.0:
+			point.y = _wrapped(point.y, center.y, 30.0)
+		if absf(point.z - center.z) > radius:
+			point.z = _wrapped(point.z, center.z, radius)
 		_velocities[index] = velocity
 		_positions[index] = point
-		if not covers(point):
+		if _roof_host == null and not covers(point):
 			continue
 		var previous := displayed
 		for draw in copies:
 			var location: Vector3 = point + COPY_OFFSETS[mini(draw, 2)]
-			if not covers(location) or _under_roof(location):
+			var hidden := _under_roof(location) if _roof_host != null else not covers(location)
+			if hidden:
 				continue
 			_batch.set_instance_transform(displayed, Transform3D(camera.basis, location))
 			displayed += 1
@@ -134,10 +145,11 @@ func covers(point: Vector3) -> bool:
 	# use union semantics, so their iteration order is independent of precedence.
 	for index in range(boxes.size() - 1, -1, -1):
 		var box := boxes[index]
+		if not box.has_point(point):
+			continue
+		# AABB includes its lower faces. Source regions exclude both faces.
 		var low := box.position
-		var high := box.end
-		if low.x < point.x and point.x < high.x and low.y < point.y and point.y < high.y \
-				and low.z < point.z and point.z < high.z:
+		if low.x < point.x and low.y < point.y and low.z < point.z:
 			return _inclusion[index] if _native_visibility else true
 	return _native_visibility and source != null and not bool(source.flags & 1)
 
@@ -177,12 +189,6 @@ func _crt() -> int:
 ## Return a randomized offset within the effect’s configured range.
 func _scatter() -> float:
 	return (_crt() & 511) / 256.0 - 1.0
-
-
-## Sample a random offset for the current effect.
-func _jitter() -> float:
-	_drift = (_drift * 0x41c64e6d + 0x3039) & 0xffff
-	return _drift / 32768.0 - 1.0
 
 
 ## Return the wrapped for the supplied arguments.
