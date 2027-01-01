@@ -3,6 +3,8 @@ extends RefCounted
 
 const SPRITE := "res://generated/effects/scripted/snow1.png"
 const SHADER := preload("res://scripts/materials/particle_additive.gdshader")
+const FIELD_SHADER := preload("res://scripts/materials/snow_field.gdshader")
+const MAX_FIELDS := 24
 const COPY_OFFSETS := [Vector3(3.0, 0.9, 7.2), Vector3(3.6, -2.1, 0.9), Vector3(-4.2, 6.9, -0.6)]
 const ROOF_PROBE_HEIGHT := 32.0
 const ROOF_CELL_SIZE := 2.0
@@ -12,7 +14,8 @@ var source: PortPlacement
 var volume_ids: PackedStringArray
 var boxes: Array[AABB] = []
 var copies := 0
-var visible_flakes := 0
+var _field: ShaderMaterial
+var _elapsed := 0.0
 var _radii: PackedFloat32Array
 var _positions: PackedVector3Array
 var _velocities: PackedVector3Array
@@ -64,16 +67,31 @@ func bind(host: Node3D, placements: Dictionary[StringName, PortPlacement],
 	var count := int(source.parameters[2])
 	copies = int(source.parameters[3]) + 1
 	_positions.resize(count)
-	_velocities.resize(count)
 	_radii.resize(count)
 	var material := ShaderMaterial.new()
-	material.shader = SHADER
+	# Ordered exclusion fields and terrain probes still need the CPU path.
+	if not native_visibility and not cover_outdoors and boxes.size() <= MAX_FIELDS:
+		_field = material
+		_field.shader = FIELD_SHADER
+		var lows := PackedVector3Array()
+		var highs := PackedVector3Array()
+		for box in boxes:
+			lows.append(box.position)
+			highs.append(box.end)
+		_field.set_shader_parameter(&"field_count", boxes.size())
+		_field.set_shader_parameter(&"field_low", lows)
+		_field.set_shader_parameter(&"field_high", highs)
+		_field.set_shader_parameter(&"copy_offsets", PackedVector3Array(COPY_OFFSETS))
+	else:
+		material.shader = SHADER
+		_velocities.resize(count)
 	material.set_shader_parameter(&"sprite", sprite)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(0.3, 0.3)
 	quad.material = material
 	_batch = MultiMesh.new()
 	_batch.transform_format = MultiMesh.TRANSFORM_3D
+	_batch.use_custom_data = _field != null
 	_batch.mesh = quad
 	_batch.instance_count = count * copies
 	_batch.visible_instance_count = 0
@@ -96,11 +114,17 @@ func advance(camera: Transform3D, units: float) -> void:
 		_seed_pool(center)
 	if units <= 0.0:
 		return
+	_batch.custom_aabb = AABB(center - Vector3(100.0, 40.0, 100.0), Vector3(200.0, 80.0, 200.0))
+	if _field != null:
+		# One cycle is 16 vertical wraps. Use simulation time so pausing freezes snow.
+		_elapsed = fmod(_elapsed + units, 10000.0)
+		_field.set_shader_parameter(&"elapsed_units", _elapsed)
+		_field.set_shader_parameter(&"field_center", center)
+		return
 	var damping := pow(0.85, units)
 	if _covered_cells.size() > 8192:
 		_covered_cells.clear()
 	var displayed := 0
-	visible_flakes = 0
 	for index in _positions.size():
 		# Advance the three wind samples in source order, even for hidden flakes.
 		var x := (_drift * 0x41c64e6d + 0x3039) & 0xffff
@@ -122,7 +146,6 @@ func advance(camera: Transform3D, units: float) -> void:
 		_positions[index] = point
 		if _roof_host == null and not covers(point):
 			continue
-		var previous := displayed
 		for draw in copies:
 			var location: Vector3 = point + COPY_OFFSETS[mini(draw, 2)]
 			var hidden := _under_roof(location) if _roof_host != null else not covers(location)
@@ -130,9 +153,7 @@ func advance(camera: Transform3D, units: float) -> void:
 				continue
 			_batch.set_instance_transform(displayed, Transform3D(camera.basis, location))
 			displayed += 1
-		visible_flakes += int(displayed > previous)
 	_batch.visible_instance_count = displayed
-	_batch.custom_aabb = AABB(center - Vector3(100.0, 40.0, 100.0), Vector3(200.0, 80.0, 200.0))
 
 
 ## Return whether the positive snow covers the supplied position.
@@ -177,6 +198,14 @@ func _seed_pool(center: Vector3) -> void:
 		var radius := 90.0 * pow(0.15000000596046448, (_crt() & 255) / 256.0)
 		_radii[index] = radius
 		_positions[index] = center + Vector3(_scatter() * radius, _scatter() * 30.0, _scatter() * radius)
+		if _field != null:
+			for draw in copies:
+				var instance := index * copies + draw
+				_batch.set_instance_transform(instance, Transform3D(Basis.IDENTITY, _positions[index]))
+				# Compatibility packs custom data as half floats. Keep offsets in uniforms.
+				_batch.set_instance_custom_data(instance, Color(mini(draw, 2), radius, 0.0, 0.0))
+	if _field != null:
+		_batch.visible_instance_count = _batch.instance_count
 	_initialized = true
 
 
