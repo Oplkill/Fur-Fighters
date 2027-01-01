@@ -11,6 +11,8 @@ uniform float surface_opacity : hint_range(0.0, 1.0) = 0.75;
 uniform float wave_strength : hint_range(0.0, 0.25) = 0.035;
 // Heights before the latest propagation step.
 uniform sampler2D source_wave_heights : filter_nearest, repeat_disable;
+uniform bool packed_heights = false;
+#include "res://scripts/materials/wave_height.gdshaderinc"
 // Distance between source wave cells. Zero selects the procedural ripple path.
 uniform float source_wave_step = 0.0;
 varying vec2 water_position;
@@ -20,7 +22,8 @@ float wave_height(ivec2 cell, ivec2 size) {
 	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) {
 		return 0.0;
 	}
-	return texelFetch(source_wave_heights, cell, 0).r;
+	vec2 value = texelFetch(source_wave_heights, cell, 0).rg;
+	return packed_heights ? decode_height(value) : value.r;
 }
 
 vec2 wave_gradient(ivec2 cell) {

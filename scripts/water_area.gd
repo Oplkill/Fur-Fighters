@@ -3,6 +3,7 @@ extends Node3D
 ## Scene-owned water area logic for the Godot port.
 
 const Grid := preload("res://scripts/environment/source_water_waves.gd")
+const GpuGrid := preload("res://scripts/environment/gpu_water_waves.gd")
 
 ## Stable placement ID used to bind authored messages and saved progress.
 @export var source_id: StringName
@@ -36,7 +37,7 @@ func bind_vertex_waves(flags: int) -> bool:
 	var original := surface.get_active_material(0) as ShaderMaterial
 	if original == null or original.shader.resource_path != "res://scripts/water_surface.gdshader":
 		return false
-	var grid := Grid.new()
+	var grid: Grid = Grid.new() if DisplayServer.get_name() == "headless" else GpuGrid.new()
 	if not grid.configure(footprint, flags):
 		return false
 	var cells := grid.dimensions - Vector2i.ONE
@@ -50,11 +51,15 @@ func bind_vertex_waves(flags: int) -> bool:
 	plane.subdivide_depth = cells.y - 1
 	surface.mesh = plane
 
-	_wave_image = Image.create_from_data(grid.dimensions.x, grid.dimensions.y, false,
-		Image.FORMAT_RF, grid.history.to_byte_array())
-	_wave_texture = ImageTexture.create_from_image(_wave_image)
 	var material := original.duplicate() as ShaderMaterial
-	material.set_shader_parameter(&"source_wave_heights", _wave_texture)
+	if grid is GpuGrid:
+		material.set_shader_parameter(&"source_wave_heights", grid.bind_surface(self))
+		material.set_shader_parameter(&"packed_heights", true)
+	else:
+		_wave_image = Image.create_from_data(grid.dimensions.x, grid.dimensions.y, false,
+			Image.FORMAT_RF, grid.history.to_byte_array())
+		_wave_texture = ImageTexture.create_from_image(_wave_image)
+		material.set_shader_parameter(&"source_wave_heights", _wave_texture)
 	material.set_shader_parameter(&"source_wave_step", grid.step)
 	surface.material_override = material
 	_notifier = VisibleOnScreenNotifier3D.new()
@@ -74,6 +79,8 @@ func advance_vertex_waves(units: float, force_rendered := false) -> void:
 	if wave_grid == null or units <= 0.0 or (not force_rendered and not _notifier.is_on_screen()):
 		return
 	wave_grid.advance(units)
+	if _wave_texture == null:
+		return
 	# The original normals use heights from before propagation, now in history.
 	_wave_image.set_data(wave_grid.dimensions.x, wave_grid.dimensions.y, false,
 		Image.FORMAT_RF, wave_grid.history.to_byte_array())
