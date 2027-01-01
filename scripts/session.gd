@@ -924,7 +924,7 @@ func _quit() -> void:
 		if allows_return:
 			return_requested.emit()
 		else:
-			get_tree().quit()
+			preload("res://scripts/audio_shutdown.gd").quit(self)
 
 
 ## Update the campaign session once per rendered frame. Update visibility.
