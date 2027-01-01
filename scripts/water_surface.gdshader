@@ -9,18 +9,39 @@ uniform sampler2D surface_texture : source_color, filter_linear_mipmap, repeat_d
 uniform float surface_opacity : hint_range(0.0, 1.0) = 0.75;
 // Amplitude of the procedural normal perturbation.
 uniform float wave_strength : hint_range(0.0, 0.25) = 0.035;
-// Grid of horizontal normal gradients supplied by the level.
-uniform sampler2D source_wave_normals : filter_nearest, repeat_disable;
+// Heights before the latest propagation step.
+uniform sampler2D source_wave_heights : filter_nearest, repeat_disable;
 // Distance between source wave cells. Zero selects the procedural ripple path.
 uniform float source_wave_step = 0.0;
 varying vec2 water_position;
+
+// Outside the source grid the height is zero, even at a nonzero shoreline.
+float wave_height(ivec2 cell, ivec2 size) {
+	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) {
+		return 0.0;
+	}
+	return texelFetch(source_wave_heights, cell, 0).r;
+}
+
+vec2 wave_gradient(ivec2 cell) {
+	ivec2 size = textureSize(source_wave_heights, 0);
+	float left = wave_height(cell + ivec2(-1, 0), size);
+	float right = wave_height(cell + ivec2(1, 0), size);
+	float up = wave_height(cell + ivec2(0, -1), size);
+	float down = wave_height(cell + ivec2(0, 1), size);
+	vec2 diagonals = vec2(-1.0, -1.0) * wave_height(cell + ivec2(-1, -1), size);
+	diagonals += vec2(1.0, -1.0) * wave_height(cell + ivec2(1, -1), size);
+	diagonals += vec2(-1.0, 1.0) * wave_height(cell + ivec2(-1, 1), size);
+	diagonals += vec2(1.0, 1.0) * wave_height(cell + ivec2(1, 1), size);
+	return 2.0 * vec2(right - left, down - up) + diagonals;
+}
 
 // Sample the supplied grid when present and retain the planar position for procedural ripples.
 void vertex() {
 	water_position = VERTEX.xz;
 	if (source_wave_step > 0.0) {
 		ivec2 cell = ivec2(round(VERTEX.xz / source_wave_step));
-		vec2 gradient = texelFetch(source_wave_normals, cell, 0).rg;
+		vec2 gradient = wave_gradient(cell);
 		NORMAL = vec3(gradient.x, 1.0, gradient.y);
 	}
 }

@@ -51,10 +51,10 @@ func bind_vertex_waves(flags: int) -> bool:
 	surface.mesh = plane
 
 	_wave_image = Image.create_from_data(grid.dimensions.x, grid.dimensions.y, false,
-		Image.FORMAT_RGF, grid.gradients.to_byte_array())
+		Image.FORMAT_RF, grid.history.to_byte_array())
 	_wave_texture = ImageTexture.create_from_image(_wave_image)
 	var material := original.duplicate() as ShaderMaterial
-	material.set_shader_parameter(&"source_wave_normals", _wave_texture)
+	material.set_shader_parameter(&"source_wave_heights", _wave_texture)
 	material.set_shader_parameter(&"source_wave_step", grid.step)
 	surface.material_override = material
 	_notifier = VisibleOnScreenNotifier3D.new()
@@ -74,8 +74,9 @@ func advance_vertex_waves(units: float, force_rendered := false) -> void:
 	if wave_grid == null or units <= 0.0 or (not force_rendered and not _notifier.is_on_screen()):
 		return
 	wave_grid.advance(units)
+	# The original normals use heights from before propagation, now in history.
 	_wave_image.set_data(wave_grid.dimensions.x, wave_grid.dimensions.y, false,
-		Image.FORMAT_RGF, wave_grid.gradients.to_byte_array())
+		Image.FORMAT_RF, wave_grid.history.to_byte_array())
 	_wave_texture.update(_wave_image)
 
 

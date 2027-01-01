@@ -1,5 +1,5 @@
 extends RefCounted
-## 00554868 / 00556592. Two float grids produce normals for the flat source water.
+## 00554868 / 00556592. Two height grids advance the flat source water.
 
 var dimensions := Vector2i.ZERO
 var step := 0.0
@@ -7,7 +7,6 @@ var noise_parameter := 0.0
 var impulse_scale := 0.0
 var forward: PackedFloat32Array
 var history: PackedFloat32Array
-var gradients: PackedFloat32Array
 var ticks := 0
 var _seed := 0
 
@@ -26,7 +25,6 @@ func configure(footprint: Vector2, flags: int) -> bool:
 	impulse_scale = 0.0 if flags & 8 else 0.4000000059604645
 	forward.resize(count)
 	history.resize(count)
-	gradients.resize(count * 2)
 	return true
 
 
@@ -50,18 +48,16 @@ func advance(units: float) -> void:
 	for z in height:
 		var has_up := z > 0
 		var has_down := z + 1 < height
+		var row_count := 2 + int(has_up) + int(has_down)
 		for x in width:
+			var i := x + z * width
 			var has_left := x > 0
 			var has_right := x + 1 < width
-			var i := x + z * width
 			var left := forward[i - 1] if has_left else 0.0
 			var right := forward[i + 1] if has_right else 0.0
 			var up := forward[i - width] if has_up else 0.0
 			var down := forward[i + width] if has_down else 0.0
-			var count := int(has_left) + int(has_right) + int(has_up) + int(has_down)
-			var diagonals := _gradients(i, width, has_left, has_right, has_up, has_down)
-			gradients[i * 2] = (right - left + diagonals.x) * 2.0
-			gradients[i * 2 + 1] = (down - up + diagonals.y) * 2.0
+			var count := row_count - int(not has_left) - int(not has_right)
 			var current := forward[i]
 			var previous := history[i]
 			var average := (left + right + up + down) / count
@@ -74,19 +70,3 @@ func advance(units: float) -> void:
 	forward = history
 	history = previous_grid
 	ticks += 1
-
-
-## Return the gradients for the supplied arguments.
-func _gradients(index: int, width: int, left: bool, right: bool, up: bool, down: bool) -> Vector2:
-	var result := Vector2.ZERO
-	if up:
-		if left:
-			result += Vector2(-1.0, -1.0) * forward[index - width - 1]
-		if right:
-			result += Vector2(1.0, -1.0) * forward[index - width + 1]
-	if down:
-		if left:
-			result += Vector2(-1.0, 1.0) * forward[index + width - 1]
-		if right:
-			result += Vector2(1.0, 1.0) * forward[index + width + 1]
-	return result * 0.5
