@@ -134,6 +134,10 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 		var emitter := BulletEmitter.new()
 		if actor == null or not emitter.configure(actor, world.placement_node(actor.parent_id) as CollisionObject3D):
 			return false
+		if id == &"apos_0403":
+			# The authored muzzle sits 0.362 units inside the barrel's collision mesh.
+			emitter.local = emitter.local.translated_local(Vector3.BACK * 0.4)
+			emitter.previous = emitter.parent.global_transform * emitter.local
 		if id in STATUE_GUNS and player.combat != null:
 			emitter.fired = player.combat.play_enemy_fire
 		_emitters[id] = emitter
