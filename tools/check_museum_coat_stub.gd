@@ -47,5 +47,21 @@ func _check() -> void:
 		push_error("Cannot collect the coat stub from the aisle at %s." % landing)
 		quit(1)
 		return
-	print("PASS Museum coat stub landed at ", landing, " and was collected once.")
+	if not session.load_level(LEVEL):
+		quit(1)
+		return
+	for frame in 10:
+		await physics_frame
+	level = session.current_level
+	if level._quests._actors[STUB].visible or level._quests._actors[&"apos_0787"].visible:
+		push_error("The collected coat stub reappeared on return.")
+		quit(1)
+		return
+	for id in [&"apos_0454", &"apos_0701"]:
+		var part := level._world.placement_node(id) as PortSectionMotion
+		if part.visible or part.collision_layer != 0:
+			push_error("The broken display case was restored on return.")
+			quit(1)
+			return
+	print("PASS Museum coat stub landed at ", landing, ", collected once and stayed collected.")
 	quit()
