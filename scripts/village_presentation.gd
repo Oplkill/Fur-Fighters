@@ -16,6 +16,10 @@ const SUBWAY_VOICE := &"apos_0209"
 const GATE_VOICE := &"apos_0250"
 const TOKEN := &"apos_0382"
 const TOKEN_TICKS := 130.0
+const WINDOW := &"Glass_home_glass1_0082_1_0000"
+const GLASS_SOUND := preload("res://generated/audio/samples/furfighters/sample_0070.wav")
+const ColliderEdits := preload("res://scripts/environment/geometry_piece_colliders.gd")
+const ButterflyFlight := preload("res://scripts/environment/butterfly_flight.gd")
 
 @onready var _training: TrainingChildren = $TrainingChildren
 
@@ -30,11 +34,40 @@ var _tick_credit := 0.0
 var _token_elapsed := -1.0
 
 
+## The upstairs window shares static_0082 with a distant sea surface. Keep
+## both editor pieces when the level prepares its static render batches.
+func _enter_tree() -> void:
+	var parts := get_node_or_null(^"../GeometryParts")
+	if parts != null and parts.has_node(NodePath(WINDOW)):
+		parts.detached_pieces[WINDOW] = &"static_0082"
+
+
+## Use the pane's authored pose for the breakable body, including editor edits.
+func _bind_window() -> void:
+	var pane := get_node_or_null(NodePath("../GeometryParts/" + String(WINDOW))) as MeshInstance3D
+	if pane == null:
+		return
+	# Flight surfaces only exist after the level has bound its butterflies.
+	# Remove the original triangles even if the designer hid or moved the pane.
+	ColliderEdits.apply(get_parent(), [pane], {}, [pane.name])
+	if not pane.visible:
+		return
+	var window := PortSectionMotion.new()
+	window.name = "UpstairsWindow"
+	add_child(window)
+	# Replace the original body, camera and butterfly query faces together.
+	window.collision_layer = 1 | 2 | 8 | ButterflyFlight.FLIGHT_LAYER
+	window.set_meta(&"prototype_surface_flags", 0x8008ef08)
+	window.glass_sound = GLASS_SOUND
+	window.bind_static_glass(pane)
+
+
 ## Connect the village presentation to the authored world, the active player, and the supplied
 ## completed. Return false when its required bindings cannot be resolved.
 func bind(world: PortAuthoredWorld, player: PortCampaignPlayer, completed := PackedStringArray()) -> bool:
 	_world = world
 	_player = player
+	_bind_window()
 	var rates: Array = Dialogue.read_object(MEDIA).get("general_rates", [])
 	if rates.size() != 4:
 		return false

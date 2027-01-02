@@ -14,6 +14,10 @@ const HURT_POSE_UNITS := 9.0
 const NO_SUPPORT := -1
 const ICE_MATERIAL := 3
 const SLOW_SURFACE := 4
+const HOT_SURFACE := 5
+const FIRE_DAMAGE_PER_SECOND := 7
+const FIRE_INITIAL_UNITS := int(TIME_UNITS_PER_SECOND) - FIRE_DAMAGE_PER_SECOND
+const FIRE_IGNITION_SECONDS := 2.0
 const DRY_ACCELERATION := 0.072 * TIME_UNITS_PER_SECOND
 const FOLLOW_PITCH_LIMIT := 0.75
 const FIRST_PERSON_PITCH_LIMIT := 1.45
@@ -112,6 +116,11 @@ var _hurt_audio_units := 0.0
 var _hurt_pose_units := 0.0
 var _terrain_damage_clock := 0.0
 var _terrain_damage_material := 0
+## Enable the Village hearth rules without changing other maps' terrain damage.
+var fire_floor_enabled := false
+var _fire_exposure := 0.0
+## Count in thirtieths of a hit point. Start one tick away from the first hit.
+var _fire_damage_units := FIRE_INITIAL_UNITS
 var _frozen_units := 0.0
 var _arena_slow_seconds := 0.0
 ## Host-only zombie movement request; positions/velocity/pose use normal snapshots.
@@ -339,6 +348,8 @@ func enter(start: Transform3D) -> void:
 	_age_units = 0.0
 	_terrain_damage_clock = 0.0
 	_terrain_damage_material = 0
+	_fire_exposure = 0.0
+	_fire_damage_units = FIRE_INITIAL_UNITS
 	_zone_gravity_scale = 1.0
 	_blast_push = Vector3.ZERO
 	# Arena respawns reuse the map's water and fan callbacks.
@@ -589,6 +600,7 @@ func place_authored_pose(native_pose: Transform3D) -> void:
 	velocity = Vector3.ZERO
 	_reset_traction()
 	_terrain_damage_material = 0
+	_fire_exposure = 0.0
 	_authored_guidance = false
 	_authored_talking = false
 	_flight_duration = 0.0
@@ -1052,6 +1064,11 @@ func apply_character(profile: PortCharacterProfile) -> bool:
 	_reset_air_motion()
 	_climb.reset()
 	_climb.lockout = false
+	if fire_floor_enabled and character_index != profile.character_index:
+		_fire_exposure = 0.0
+		_fire_damage_units = FIRE_INITIAL_UNITS
+		_terrain_damage_material = 0
+		MeleeStatus.extinguish_floor_fire(self)
 	character_index = profile.character_index
 	character_variant = profile.variant
 	maximum_speed = profile.maximum_speed
@@ -1153,6 +1170,10 @@ func apply_weapon_command(command: int) -> bool:
 
 ## Run the campaign player update on the physics clock. Check world collisions.
 func _physics_process(delta: float) -> void:
+	# Restore exposure only after confirming floor contact this step. Flight,
+	# climbing and other movement modes that return early break the streak.
+	var previous_exposure := _fire_exposure
+	_fire_exposure = 0.0
 	advance_controller_look(delta)
 	var units := delta * TIME_UNITS_PER_SECOND
 	_hurt_audio_units = maxf(0.0, _hurt_audio_units - units)
@@ -1420,18 +1441,32 @@ func _physics_process(delta: float) -> void:
 			_lift_cabin = null
 	if _lift_cabin != null:
 		_lift_pose = _lift_cabin.global_transform
+	var fire_immune := fire_floor_enabled and character_index == PortCharacterProfile.Character.TWEEK
+	if fire_floor_enabled and _support_material == HOT_SURFACE and not fire_immune \
+			and not debug_invulnerable and health > 0:
+		_fire_exposure = previous_exposure + delta
+		if _fire_exposure + 0.000001 >= FIRE_IGNITION_SECONDS:
+			MeleeStatus.sustain_floor_fire(self)
 	if hazard_tick:
 		var damage_material := _terrain_damage_material
-		if _support_material in [5, 7]:
+		if _support_material in [HOT_SURFACE, 7]:
 			damage_material = maxi(damage_material, _support_material)
 		if swimming and damage_material < 7:
 			damage_material = maxi(damage_material, _terrain_material_at(global_position, up_direction, 0.29))
 		_terrain_damage_material = 0
-		if damage_material != 0:
+		var hearth := fire_floor_enabled and damage_material == HOT_SURFACE
+		var damage := 9999 if damage_material == 7 else 1
+		if hearth:
+			damage = 0
+			if not fire_immune:
+				_fire_damage_units += FIRE_DAMAGE_PER_SECOND
+				damage = floori(_fire_damage_units / TIME_UNITS_PER_SECOND)
+				_fire_damage_units %= int(TIME_UNITS_PER_SECOND)
+		if damage_material != 0 and damage > 0:
 			var terrain_hit := PortDamagePacket.new()
 			terrain_hit.kind = PortDamagePacket.Kind.TERRAIN
-			terrain_hit.amount = 9999 if damage_material == 7 else 1
-			terrain_hit.category = 9
+			terrain_hit.amount = damage
+			terrain_hit.category = 10 if hearth else 9
 			terrain_hit.position = global_position + Vector3.UP * 0.5
 			terrain_hit.direction = up_direction
 			receive_damage(terrain_hit)
@@ -1686,7 +1721,7 @@ func _terrain_material_at(point: Vector3, normal: Vector3, span: float, expected
 	if expected != null and hit.get("collider") != expected:
 		return 0
 	var material := (int(hit.get("flags", 0)) >> 4) & 15
-	return material if material in [5, 7] else 0
+	return material if material in [HOT_SURFACE, 7] else 0
 
 
 ## Reset the air motion. Update air mode, air units, and wall push.

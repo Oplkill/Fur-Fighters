@@ -234,6 +234,8 @@ func bind_player(player: PortCampaignPlayer, collected := PackedStringArray(), l
 	_player = player
 	LevelSky.bind(self, level_key)
 	player.space_character_voice = level_key == &"space_bs"
+	# The Village uses material 5 only on the two hearth faces of static_0217.
+	player.fire_floor_enabled = level_key == &"homew_hb"
 	process_physics_priority = -10
 	_lifetime_tokens = lifetime_tokens
 	_lifetime_babies = lifetime_babies

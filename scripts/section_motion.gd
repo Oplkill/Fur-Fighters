@@ -120,6 +120,7 @@ var _collision_enabled := true
 var _step_phase := 0.0
 var _step_goal := 0.0
 var _glass_health := 0
+var _glass_shard_count := 0
 var _glass_pane: MeshInstance3D
 var _section_health := 0
 var _damage_state := DamageState.INTACT
@@ -158,6 +159,25 @@ static func collision_owner(collider: Object) -> PortSectionMotion:
 	return null
 
 
+## Bind a standalone one-hit pane without requiring a moving section or a script track.
+func bind_static_glass(pane: MeshInstance3D) -> void:
+	motion = Motion.GLASS
+	city_mechanism = true
+	sync_to_physics = false
+	collision_mask = 0
+	global_transform = pane.global_transform
+	_saved_layers[self] = collision_layer
+	_glass_pane = pane
+	_glass_health = 1
+	_glass_shard_count = 50
+	pane.reparent(self)
+	var shape := pane.mesh.create_trimesh_shape()
+	shape.backface_collision = true
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	add_child(collider)
+
+
 ## Capture the authored baseline pose and bind the visual and collision section.
 func bind(placement: PortPlacement, geometry: Node3D) -> void:
 	_baseline = get_parent_node_3d().global_transform.affine_inverse() * placement.global_transform
@@ -192,6 +212,7 @@ func bind(placement: PortPlacement, geometry: Node3D) -> void:
 		_step_goal = _step_phase
 	elif motion == Motion.GLASS:
 		_glass_health = source_motion_parameters[1]
+		_glass_shard_count = source_motion_parameters[2] if source_motion_parameters.size() > 2 else 0
 		_glass_pane = visual as MeshInstance3D
 	elif motion == Motion.SCRIPTED_PUSH:
 		_slide_enabled = not bool(mechanism_flags & 8)
@@ -803,11 +824,11 @@ func _damage_glass(amount: int, impact := Vector3.INF, direction := Vector3.ZERO
 func _break_glass(impact := Vector3.INF, direction := Vector3.ZERO) -> void:
 	if _retired:
 		return
-	if is_instance_valid(_glass_pane) and source_motion_parameters.size() > 2:
+	if is_instance_valid(_glass_pane) and _glass_shard_count > 0:
 		var shards := GlassShards.new()
 		shards.name = "GlassShards"
 		get_parent().add_child(shards)
-		shards.launch(_glass_pane, source_motion_parameters[2],
+		shards.launch(_glass_pane, _glass_shard_count,
 			impact if impact.is_finite() else global_position,
 			direction if not direction.is_zero_approx() else global_basis.z)
 	retire()

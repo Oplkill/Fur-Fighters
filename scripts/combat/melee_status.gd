@@ -1,5 +1,5 @@
 extends Node
-## Short-lived melee effects tick on the recipient and disappear with the level.
+## Short-lived combat effects tick on the recipient and disappear with the level.
 
 const Abilities := preload("res://scripts/combat/character_combat_abilities.gd")
 const Packet := preload("res://scripts/combat/damage_packet.gd")
@@ -45,6 +45,38 @@ func setup(body: CharacterBody3D) -> void:
 	_body = body
 	body.set_meta(STATUS_KEY, self)
 	body.add_child(self)
+
+
+## The hot floor already deals contact damage. Keep the flame visible and
+## postpone its four half-second damage ticks until the player steps off.
+static func sustain_floor_fire(body: CharacterBody3D) -> void:
+	var status: Variant = body.get_meta(STATUS_KEY, false)
+	if not status is Node:
+		status = new()
+		status.setup(body)
+	var effect := status._periodic.get(Abilities.MeleeEffect.FIRE) as Periodic
+	if effect == null or effect.hit.kind != Packet.Kind.TERRAIN:
+		effect = Periodic.new()
+		effect.hit = Packet.new()
+		effect.hit.kind = Packet.Kind.TERRAIN
+		effect.hit.direction = Vector3.UP
+		effect.amount = 2
+		effect.interval = 0.5
+		status._periodic[Abilities.MeleeEffect.FIRE] = effect
+		status._sync_fire()
+		status.set_physics_process(true)
+	effect.wait = effect.interval
+	effect.ticks = 4
+
+
+## A character change must not transfer a terrain burn to the next hero.
+static func extinguish_floor_fire(body: CharacterBody3D) -> void:
+	var status: Variant = body.get_meta(STATUS_KEY, false)
+	if status is Node:
+		var effect := status._periodic.get(Abilities.MeleeEffect.FIRE) as Periodic
+		if effect != null and effect.hit.kind == Packet.Kind.TERRAIN:
+			status._periodic.erase(Abilities.MeleeEffect.FIRE)
+			status._sync_fire()
 
 
 ## Apply the supplied hit for the melee status.
@@ -144,6 +176,8 @@ func _apply_follow_up(original: Packet, amount: int, category: int, at: Vector3)
 	packet.weapon_id = original.weapon_id
 	packet.amount = amount
 	packet.category = category
+	if original.kind == Packet.Kind.TERRAIN:
+		packet.kind = Packet.Kind.TERRAIN
 	packet.direction = original.direction
 	packet.position = at
 	packet.enemy_attack = original.enemy_attack

@@ -6,6 +6,10 @@ extends Node3D
 const Batch := preload("res://scripts/environment/static_render_batch.gd")
 const ColliderEdits := preload("res://scripts/environment/geometry_piece_colliders.gd")
 
+## Keep individual meshes for unbatched sections with runtime destructible parts.
+## The owning level supplies replacement collision for the listed pieces.
+var detached_pieces: Dictionary[StringName, StringName] = {}
+
 
 ## Initialize the editable map geometry after its scene children become available. Release owned
 ## nodes and update visibility.
@@ -24,6 +28,9 @@ func _ready() -> void:
 		if piece == null or not piece.has_meta(&"base_transform"):
 			continue
 		pieces.append(piece)
+		if detached_pieces.has(piece.name):
+			# The level removes the original faces once all query layers exist.
+			continue
 		var baseline: Transform3D = piece.get_meta(&"base_transform")
 		if not piece.visible:
 			hidden.append(piece.name)
@@ -36,8 +43,14 @@ func _ready() -> void:
 		_prepare_editor_view.call_deferred(level, source)
 		return
 	if changes.is_empty() and hidden.is_empty():
+		# Preserve the other surfaces sharing a detached piece's source section.
+		var sections := detached_pieces.values()
+		for section in sections:
+			source.get_node(NodePath(section)).hide()
 		# Custom authored children under this node remain available at runtime.
 		for piece in pieces:
+			if not sections.is_empty() and _shares_section(piece, sections):
+				continue
 			piece.hide()
 			piece.queue_free()
 		return
@@ -48,6 +61,14 @@ func _ready() -> void:
 	if occluder != null:
 		occluder.hide()
 	Batch.bake(self, PackedStringArray())
+
+
+## Keep siblings of a destructible piece visible when replacing its source mesh.
+func _shares_section(piece: MeshInstance3D, sections: Array) -> bool:
+	for section in piece.get_meta(&"source_sections", PackedStringArray()):
+		if StringName(section) in sections:
+			return true
+	return false
 
 
 ## Prepare editor view. Update visibility.
