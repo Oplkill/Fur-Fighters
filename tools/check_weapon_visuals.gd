@@ -283,6 +283,8 @@ func _test_projectiles() -> void:
 	effects._process(1.0)
 	combat._advance_existing(space, 1.0, 1)
 	target.add_to_group(&"prototype_enemy")
+	var blood := Settings.blood
+	Settings.blood = false
 	for victim in [player, target]:
 		var round := combat._submit(combat._definitions[Weapon.Id.MACHINE_GUN], origin, Vector3.FORWARD)
 		round.visual_only = true
@@ -291,14 +293,36 @@ func _test_projectiles() -> void:
 			round.weapon_id = 0
 			round.source = target
 		combat._impact(round, {"position": origin, "normal": Vector3.BACK, "collider": victim}, false)
-		_expect(effects._bursts.size() == 2 and effects._bursts[0].node.texture == Effects._hit_flash,
-			"Character bullet hit lacks its flash and fluff.")
+		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.texture == Effects._hit_flash,
+			"Character bullet hit lacks its flash.")
+		var fluff := effects.get_child(-1) as Effects.Fluff
+		_expect(fluff != null and fluff.multimesh.instance_count == (12 if victim == player else 4),
+			"Wrong character hit particle count.")
 		effects._process(0.15)
-		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.texture == Effects._fluff
-			and effects._bursts[0].node.global_position.y > origin.y, "Fluff should rise after the flash fades.")
+		if fluff != null:
+			fluff._process(0.15)
+			_expect(effects._bursts.is_empty() and fluff._positions[0].z < 0.0,
+				"Fluff should travel along the shot after the flash fades.")
+			fluff._process(3.2)
+			_expect(fluff.is_queued_for_deletion(), "Hit particles outlived 100 ticks.")
 		effects._process(1.0)
 		combat._advance_existing(space, 1.0, 1)
 	target.queue_free()
+	var enemy := Enemy.new()
+	_world.add_child(enemy)
+	enemy.add_to_group(&"prototype_enemy")
+	var packet := PortDamagePacket.new()
+	packet.receiver = enemy
+	packet.amount = 50
+	packet.deliver()
+	_expect(_world.get_child(-1) == enemy, "Nonlethal damage triggered death fluff.")
+	packet.deliver()
+	var death := _world.get_child(-1) as Effects.Fluff
+	_expect(death != null and death.multimesh.instance_count == 50, "Missing death burst.")
+	packet.deliver()
+	_expect(_world.get_child(-1) == death, "Repeated corpse damage emitted more fluff.")
+	enemy.queue_free()
+	Settings.blood = blood
 
 
 func _test_spawn_permutations() -> void:

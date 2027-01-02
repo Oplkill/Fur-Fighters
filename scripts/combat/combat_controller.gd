@@ -1369,7 +1369,7 @@ func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hi
 		_weapon_effects.bullet_contact(position_hint, normal)
 	elif _is_bullet(shot) and is_instance_valid(receiver) \
 			and (receiver is PortCampaignPlayer or receiver.is_in_group(&"prototype_enemy")):
-		_weapon_effects.character_contact(position_hint, normal, direction)
+		_weapon_effects.character_contact(position_hint, normal, direction, receiver is PortCampaignPlayer)
 	elif shot.weapon_id != Weapon.Id.MELEE:
 		_weapon_effects.impact(shot.weapon_id, position_hint, normal)
 	if not shot.visual_only:

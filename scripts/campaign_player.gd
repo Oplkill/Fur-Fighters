@@ -447,6 +447,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		_age_units = 0.0 if previous_health > 0 else _age_units + delta * TIME_UNITS_PER_SECOND
 		first_person = false
 	if previous_health > 0 and health <= 0:
+		preload("res://scripts/combat/fluff_effect.gd").death(get_parent(), global_position + Vector3.UP)
 		_defeat_focus = global_position + Vector3.UP * 1.2
 	if health <= 0:
 		_was_gibbed = _was_gibbed or (bool(pose[8]) if pose.size() > 8 else false)
@@ -948,6 +949,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		if health == 0:
 			combat.play_damage_voice(character_index, true, space_character_voice)
 	if health == 0:
+		preload("res://scripts/combat/fluff_effect.gd").death(get_parent(), global_position + Vector3.UP)
 		_defeat_focus = global_position + Vector3.UP * 1.2
 		_age_units = 0.0
 		first_person = false

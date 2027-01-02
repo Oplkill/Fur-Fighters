@@ -4,7 +4,7 @@ extends Node3D
 const GLOW := preload("res://generated/combat/atlas_112.png")
 const FIRE := preload("res://generated/combat/atlas_105.png")
 const SMOKE := preload("res://generated/effects/scripted/atlas_003.png")
-const FLUFF_PATH := "res://generated/combat/atlas_005.png"
+const Fluff := preload("res://scripts/combat/fluff_effect.gd")
 const HIT_FLASH_PATH := "res://generated/combat/atlas_054.png"
 const ICE := preload("res://generated/combat/atlas_086.png")
 const NEUTRON := preload("res://generated/models/neutglow/neutglow_neutronglow.png")
@@ -19,7 +19,6 @@ static var _materials: Dictionary[Texture2D, StandardMaterial3D] = {}
 static var _muzzle_material: ShaderMaterial
 static var _jet_material: ShaderMaterial
 static var _contact_material: ShaderMaterial
-static var _fluff: Texture2D
 static var _hit_flash: Texture2D
 var _bursts: Array[Dictionary] = []
 
@@ -52,7 +51,6 @@ func _ready() -> void:
 	# Keep older resource archives playable.
 	if _hit_flash == null:
 		_hit_flash = load(HIT_FLASH_PATH) if ResourceLoader.exists(HIT_FLASH_PATH) else FIRE
-		_fluff = load(FLUFF_PATH) if ResourceLoader.exists(FLUFF_PATH) else SMOKE
 	set_process(false)
 
 
@@ -123,13 +121,11 @@ func impact(weapon: int, at: Vector3, normal: Vector3) -> void:
 	_burst(texture, at + normal * 0.06, 0.85 if energy else 0.35, color, 0.18)
 
 
-func character_contact(at: Vector3, normal: Vector3, direction: Vector3) -> void:
+func character_contact(at: Vector3, normal: Vector3, direction: Vector3, player: bool) -> void:
 	var outward := -direction if normal.is_zero_approx() else normal.normalized()
 	var point := at + outward * 0.09
 	_burst(_hit_flash, point, 0.68, Color.WHITE, 0.12)
-	# Slot 5 already contains several tufts. Let them separate from the flash.
-	_burst(_fluff, point, 0.38, Color(1.0, 1.0, 1.0, 0.85), 0.36,
-		null, outward * 1.65 + Vector3.UP * 0.9)
+	Fluff.hit(self, at, direction, player)
 
 
 func bullet_contact(at: Vector3, normal: Vector3) -> void:
