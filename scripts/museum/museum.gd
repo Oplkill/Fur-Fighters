@@ -28,6 +28,8 @@ const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
 const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
 const DIAMOND_GUNS := [&"apos_0085", &"apos_0218", &"apos_0224"]
+const DIAMOND_AIM_JOINTS := [&"apos_0219", &"apos_0220", &"apos_0225", &"apos_0226"]
+const DIAMOND_AMMO_BELTS := [&"apos_0214", &"apos_0507", &"apos_0228"]
 const DIAMOND_HATCHES := [&"apos_0232", &"apos_0233", &"apos_0235"]
 const HATCH_OPEN := preload("res://generated/audio/samples/newyk_l3/sample_0001.wav")
 const HATCH_IMPACT := preload("res://generated/audio/samples/newyk_l3/sample_0002.wav")
@@ -88,18 +90,24 @@ var _boulder_contact: Area3D
 var _boulder_started := false
 
 
-## The import left two turrets' pitch and yaw sections in the static collision scene.
-## Give them the same moving bodies as the first turret before the world binds followers.
+## Restore moving joints and ammo belts before the world binds followers and UV motion.
 func _ready() -> void:
 	var machinery: Node3D = $"../Machinery"
-	for id in [&"apos_0219", &"apos_0220", &"apos_0225", &"apos_0226"]:
+	for id in DIAMOND_AIM_JOINTS + DIAMOND_AMMO_BELTS:
 		if machinery.has_node("Section_%s" % id):
 			continue
 		var source := get_node("../Placements/Placement_%s" % id) as PortPlacement
 		var mesh_name := "dynamic_%04d" % source.parameters[0]
 		var visual := get_node("../Geometry/" + mesh_name) as Node3D
 		var body := get_node("../Collision/UnownedCollision/Unowned_%s_11" % mesh_name) as StaticBody3D
-		var section := SourceSection.new()
+		var section: PortSectionMotion
+		if id in DIAMOND_AMMO_BELTS:
+			# Keep the whole belt aligned with the pitching feed assembly.
+			# The generic tether would pull its lower end toward world down.
+			section = PortSectionMotion.new()
+			section.motion = PortSectionMotion.Motion.FOLLOW
+		else:
+			section = SourceSection.new()
 		section.name = "Section_%s" % id
 		section.placement_id = id
 		section.follow_parent_id = source.parent_id
