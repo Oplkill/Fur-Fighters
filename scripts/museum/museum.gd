@@ -27,7 +27,8 @@ const BOULDER := &"apos_0022"
 const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
 const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
-const EXHIBIT_GUNS := [&"apos_0085"] + STATUE_GUNS
+const DIAMOND_GUNS := [&"apos_0085", &"apos_0218", &"apos_0224"]
+const EXHIBIT_GUNS := DIAMOND_GUNS + STATUE_GUNS
 const RETIREMENT_LINKS := [
 	&"apos_0406", &"apos_0413", &"apos_0453", &"apos_0456", &"apos_0485", &"apos_0685"
 ]
@@ -82,6 +83,33 @@ var _alarm_pending := false
 var _boulder: PortSectionMotion
 var _boulder_contact: Area3D
 var _boulder_started := false
+
+
+## The import left two turrets' pitch and yaw sections in the static collision scene.
+## Give them the same moving bodies as the first turret before the world binds followers.
+func _ready() -> void:
+	var machinery: Node3D = $"../Machinery"
+	for id in [&"apos_0219", &"apos_0220", &"apos_0225", &"apos_0226"]:
+		if machinery.has_node("Section_%s" % id):
+			continue
+		var source := get_node("../Placements/Placement_%s" % id) as PortPlacement
+		var mesh_name := "dynamic_%04d" % source.parameters[0]
+		var visual := get_node("../Geometry/" + mesh_name) as Node3D
+		var body := get_node("../Collision/UnownedCollision/Unowned_%s_11" % mesh_name) as StaticBody3D
+		var section := SourceSection.new()
+		section.name = "Section_%s" % id
+		section.placement_id = id
+		section.follow_parent_id = source.parent_id
+		section.geometry_section = NodePath(mesh_name)
+		section.section_offset = source.global_transform.affine_inverse() * visual.global_transform
+		section.sync_to_physics = false
+		section.collision_layer = body.collision_layer
+		section.collision_mask = body.collision_mask
+		section.set_meta(&"prototype_face_flags", body.get_meta(&"prototype_face_flags"))
+		machinery.add_child(section)
+		section.global_transform = source.global_transform
+		body.get_node("Shape").reparent(section)
+		body.queue_free()
 
 
 ## Connect the Museum level to the authored world, the active player, and the authored script tracks.
