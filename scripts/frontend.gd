@@ -362,4 +362,4 @@ func _close_game() -> void:
 	if is_instance_valid(_active_session) and _active_session.has_method(&"prepare_to_close") \
 			and not _active_session.prepare_to_close():
 		return
-	get_tree().quit()
+	preload("res://scripts/audio_shutdown.gd").quit(self)

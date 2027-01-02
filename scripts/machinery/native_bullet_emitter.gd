@@ -12,6 +12,7 @@ var frozen := false
 var interval := 0
 var cooldown := 0.0
 var fired: Callable
+var muzzle_flash: Sprite3D
 var shell_model: PackedScene
 
 
@@ -50,6 +51,9 @@ func receive(message: int) -> void:
 
 ## Advance the native bullet emitter by the supplied simulation ticks.
 func advance(combat: PortCombatController, units: float, ticks: int) -> void:
+	if muzzle_flash != null:
+		muzzle_flash.modulate.a = maxf(0.0, muzzle_flash.modulate.a - units / 2.0)
+		muzzle_flash.visible = muzzle_flash.modulate.a > 0.0
 	if not frozen or source.flags & 4:
 		var ready := cooldown <= 0.0
 		cooldown = maxf(0.0, cooldown - units)
@@ -58,7 +62,12 @@ func advance(combat: PortCombatController, units: float, ticks: int) -> void:
 			if interval == 0:
 				if combat != null:
 					match source.parameters[0]:
-						0: combat.submit_enemy_shot(owner, previous.origin, previous.basis.z, 10.0, 5, 0)
+						0:
+							var shot := combat.submit_enemy_shot(owner, previous.origin, previous.basis.z,
+								10.0, 5, 0, 0, 21, muzzle_flash == null)
+							if shot != null and muzzle_flash != null:
+								muzzle_flash.modulate.a = 1.0
+								muzzle_flash.show()
 						1: combat.submit_native_grenade(owner, previous.origin, previous.basis.z)
 						8: combat.submit_native_shell(owner, previous.origin, previous.basis.z, shell_model)
 					if fired.is_valid():

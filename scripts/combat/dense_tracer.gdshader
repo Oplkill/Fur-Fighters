@@ -2,11 +2,19 @@ shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 
 void fragment() {
-	float across = abs(UV.y * 2.0 - 1.0);
-	float glow = pow(max(0.0, 1.0 - across), 2.0);
-	float core = pow(max(0.0, 1.0 - across), 14.0);
-	float flecks = pow(max(0.0, sin(UV.x * 95.0 - TIME * 80.0)), 8.0);
-	float ends = smoothstep(0.0, 0.08, UV.x) * (1.0 - smoothstep(0.85, 1.0, UV.x));
-	ALBEDO = mix(vec3(1.0, 0.12, 0.01), vec3(1.0, 0.95, 0.5), core) + vec3(1.0, 0.45, 0.08) * flecks * glow;
-	ALPHA = (glow * 0.7 + flecks * glow * 0.3) * ends;
+	// Undo the extra space around the core added by _draw_tracers.
+	float x = UV.x * 1.4 - 0.2;
+	float y = abs(UV.y * 2.0 - 1.0) * 3.0;
+	// Widen towards the leading end, then round off the nose.
+	float width = 0.07 + 0.73 * x * x;
+	float r = length(vec2(max(x - 0.88, 0.0) / 0.105, y / width));
+	float edge = clamp(fwidth(r), 0.04, 0.65);
+	float body = 1.0 - smoothstep(0.65 - edge, 0.65 + edge, r);
+	float core = 1.0 - smoothstep(0.0, 0.48 + edge, r);
+	float fade = smoothstep(0.0, 0.3, x) * (1.0 - smoothstep(0.965, 1.0, x));
+	vec2 offset = vec2((x - 0.87) * 8.0, y);
+	float halo = exp2(-1.35 * dot(offset, offset));
+	ALBEDO = vec3(0.95, 0.18, 0.025) * halo
+		+ (vec3(1.0, 0.25, 0.01) * body + vec3(1.0, 0.9, 0.38) * core) * fade;
+	ALPHA = 1.0;
 }

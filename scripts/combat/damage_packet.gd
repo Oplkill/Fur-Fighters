@@ -35,5 +35,7 @@ func deliver() -> bool:
 	if enemy and is_instance_valid(receiver) and before is int and amount > 0:
 		var after: Variant = receiver.get("health")
 		if after is int and after < before:
+			if before > 0 and after <= 0:
+				preload("res://scripts/combat/fluff_effect.gd").death(receiver.get_parent(), receiver.global_position)
 			preload("res://scripts/combat/blood_effect.gd").present(receiver.get_parent(), position, direction, before - after)
 	return true

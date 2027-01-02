@@ -26,7 +26,15 @@ const DIAL_POINT := &"apos_0133"
 const BOULDER := &"apos_0022"
 const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
-const EXHIBIT_GUNS := [&"apos_0085", &"apos_0403", &"apos_0404"]
+const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
+const DIAMOND_GUNS := [&"apos_0085", &"apos_0218", &"apos_0224"]
+const WeaponEffects := preload("res://scripts/combat/weapon_effects.gd")
+const DIAMOND_AIM_JOINTS := [&"apos_0219", &"apos_0220", &"apos_0225", &"apos_0226"]
+const DIAMOND_AMMO_BELTS := [&"apos_0214", &"apos_0507", &"apos_0228"]
+const DIAMOND_HATCHES := [&"apos_0232", &"apos_0233", &"apos_0235"]
+const HATCH_OPEN := preload("res://generated/audio/samples/newyk_l3/sample_0001.wav")
+const HATCH_IMPACT := preload("res://generated/audio/samples/newyk_l3/sample_0002.wav")
+const EXHIBIT_GUNS := DIAMOND_GUNS + STATUE_GUNS
 const RETIREMENT_LINKS := [
 	&"apos_0406", &"apos_0413", &"apos_0453", &"apos_0456", &"apos_0485", &"apos_0685"
 ]
@@ -83,6 +91,70 @@ var _boulder_contact: Area3D
 var _boulder_started := false
 
 
+## Follow the feed point and yaw while the belt hangs vertically.
+class HangingBelt extends PortSectionMotion:
+	func _apply_pose(_extra: Transform3D) -> void:
+		var guide := _follow_parent.global_basis * _follow_local.basis.z
+		guide.y = 0.0
+		if not guide.is_zero_approx():
+			global_basis = Basis.looking_at(guide, Vector3.UP, true)
+		global_position = _follow_parent.global_position + Vector3.DOWN * _follow_local.origin.length()
+
+
+## Restore moving joints and ammo belts before the world binds followers and UV motion.
+func _ready() -> void:
+	var machinery: Node3D = $"../Machinery"
+	for id in DIAMOND_AIM_JOINTS + DIAMOND_AMMO_BELTS:
+		if machinery.has_node("Section_%s" % id):
+			continue
+		var source := get_node("../Placements/Placement_%s" % id) as PortPlacement
+		var mesh_name := "dynamic_%04d" % source.parameters[0]
+		var visual := get_node("../Geometry/" + mesh_name) as Node3D
+		var body := get_node("../Collision/UnownedCollision/Unowned_%s_11" % mesh_name) as StaticBody3D
+		var section: PortSectionMotion
+		if id in DIAMOND_AMMO_BELTS:
+			section = HangingBelt.new()
+			section.motion = PortSectionMotion.Motion.FOLLOW
+		else:
+			section = SourceSection.new()
+		section.name = "Section_%s" % id
+		section.placement_id = id
+		section.follow_parent_id = source.parent_id
+		section.geometry_section = NodePath(mesh_name)
+		section.section_offset = source.global_transform.affine_inverse() * visual.global_transform
+		section.sync_to_physics = false
+		section.collision_layer = body.collision_layer
+		section.collision_mask = body.collision_mask
+		section.set_meta(&"prototype_face_flags", body.get_meta(&"prototype_face_flags"))
+		machinery.add_child(section)
+		section.global_transform = source.global_transform
+		body.get_node("Shape").reparent(section)
+		body.queue_free()
+
+
+## Each lid owns one voice so its impact interrupts only its own opening sound.
+func _bind_hatch_audio(hatch: PortSectionMotion) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var voice := AudioStreamPlayer3D.new()
+	voice.name = "HatchAudio"
+	voice.bus = &"Effects"
+	voice.unit_size = 48.0
+	voice.max_distance = 360.0
+	hatch.add_child(voice)
+	hatch.motion_sound.connect(_play_hatch_sound.bind(hatch, voice))
+
+
+func _play_hatch_sound(event: StringName, hatch: PortSectionMotion, voice: AudioStreamPlayer3D) -> void:
+	if event == &"start" and hatch._slide_state == PortSectionMotion.SlideState.OPENING:
+		voice.stream = HATCH_OPEN
+	elif event == &"arrival" and hatch._slide_state == PortSectionMotion.SlideState.OPEN:
+		voice.stream = HATCH_IMPACT
+	else:
+		return
+	voice.play()
+
+
 ## Connect the Museum level to the authored world, the active player, and the authored script tracks.
 ## Return false when its required bindings cannot be resolved.
 func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
@@ -128,11 +200,31 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 		if actor == null or actor.actor_type != 0xd9ac or not detector.bind(actor, tracks, _sensor_position(actor.parent_id)):
 			return false
 		_crossings[id] = detector
+	for id: StringName in DIAMOND_HATCHES:
+		var hatch := world.placement_node(id) as PortSectionMotion
+		if hatch == null:
+			return false
+		_bind_hatch_audio(hatch)
 	for id: StringName in EXHIBIT_GUNS:
 		var actor: PortPlacement = _actors.get(id)
 		var emitter := BulletEmitter.new()
 		if actor == null or not emitter.configure(actor, world.placement_node(actor.parent_id) as CollisionObject3D):
 			return false
+		if id == &"apos_0403" or id in DIAMOND_GUNS:
+			# The statue muzzle sits 0.362 units inside its barrel, the rotating turrets 0.087.
+			var clearance := 0.1 if id in DIAMOND_GUNS else 0.4
+			emitter.local = emitter.local.translated_local(Vector3.BACK * clearance)
+			emitter.previous = emitter.parent.global_transform * emitter.local
+		if id in DIAMOND_GUNS and WeaponEffects.has_muzzle_ray():
+			var flash := WeaponEffects.sprite(WeaponEffects.GLOW, 7.0)
+			WeaponEffects.configure_automatic_flash(flash, 7.0)
+			flash.transform = emitter.local.translated_local(Vector3.BACK * 0.08)
+			flash.modulate.a = 0.0
+			flash.hide()
+			emitter.parent.add_child(flash)
+			emitter.muzzle_flash = flash
+		if player.combat != null:
+			emitter.fired = player.combat.play_enemy_fire.bind(0, 89)
 		_emitters[id] = emitter
 	for id: StringName in RETIREMENT_LINKS:
 		var actor := _actors.get(id) as PortPlacement

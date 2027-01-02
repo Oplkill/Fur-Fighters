@@ -10,6 +10,7 @@ const SPAWN := 0x49ef
 const SEQUENCE := 0xf3b3
 const PERSISTENT_SCRIPT := 0x4bd5
 const MUSEUM_COAT_STUB := &"apos_0449"
+const MUSEUM_FALLEN_CABINET := &"apos_0445"
 
 ## Reports the latest state to observers after an update.
 signal changed(actor: PortQuestActor, count: int, collected: bool, spent: bool)
@@ -394,8 +395,10 @@ func _grounded(pose: Transform3D, bottom: float, top: float) -> Transform3D:
 
 ## Trace the supplied segment against the relevant physics layers. An empty result means the trace
 ## found no contact.
-func _trace(start: Vector3, end: Vector3) -> Dictionary:
+func _trace(start: Vector3, end: Vector3, exclude: CollisionObject3D = null) -> Dictionary:
 	var ray := PhysicsRayQueryParameters3D.create(start, end, 1 | 2 | 8 | 64)
+	if exclude != null:
+		ray.exclude = [exclude.get_rid()]
 	ray.hit_back_faces = true
 	return get_world_3d().direct_space_state.intersect_ray(ray)
 
@@ -410,10 +413,15 @@ func _advance_flight(actor: PortQuestActor, ticks: int) -> void:
 		# Imported faces use different winding. Probe from the grounded root
 		# on ascent so the tip offset below the floor cannot cause a bounce.
 		var from := actor.global_position
+		var exclude: CollisionObject3D
 		if not coat_stub or actor.flight_velocity.y <= 0.0:
 			from.y -= 0.5
+		else:
+			# SCPT60 launches the stub inside the fallen cabinet. Let it clear
+			# the side wall on ascent, then restore normal landing collisions.
+			exclude = _world.placement_node(MUSEUM_FALLEN_CABINET) as CollisionObject3D
 		var target := from + actor.flight_velocity
-		var hit := _trace(from, target)
+		var hit := _trace(from, target, exclude)
 		if hit.is_empty():
 			actor.flight_velocity *= float(_catalog.toss_damping)
 		else:

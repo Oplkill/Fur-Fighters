@@ -1068,7 +1068,7 @@ func _fire(space: PhysicsDirectSpaceState3D, weapon: Dictionary) -> void:
 	if selected_weapon == Weapon.Id.BEAM_GUN:
 		_last_beam_tick = _native_tick
 	total_shots += 1
-	_weapon_effects.muzzle(selected_weapon, _presentation_muzzle(selected_weapon, muzzle_position))
+	_weapon_effects.muzzle(selected_weapon, _presentation_muzzle(selected_weapon, muzzle_position), direction)
 	_play_weapon_sound(str(weapon["sound_file"]), float(240 + _sound_seed.draw() % 32) / SOUND_PITCH)
 	ammo_changed.emit(selected_weapon, _ammo[family])
 	shot_fired.emit(selected_weapon, origin)
@@ -1084,6 +1084,7 @@ func present_replica_fire(weapon_id: int, rounds: Array, target: Node3D = null) 
 	if weapon_id <= Weapon.Id.MELEE or weapon_id >= _definitions.size() or rounds.size() > 64:
 		return
 	var first_origin := Vector3.INF
+	var first_velocity := Vector3.ZERO
 	for record: Variant in rounds:
 		if not record is Array or record.size() != 3 or not record[0] is Vector3 \
 				or not record[1] is Vector3 or not record[2] is float:
@@ -1095,13 +1096,14 @@ func present_replica_fire(weapon_id: int, rounds: Array, target: Node3D = null) 
 		var shot := _submit(_definitions[weapon_id], origin, velocity)
 		if not first_origin.is_finite():
 			first_origin = origin
+			first_velocity = velocity
 		shot.visual_only = true
 		shot.blast_radius = record[2]
 		shot.target = target
 		if weapon_id >= Weapon.Id.GRENADE_LAUNCHER:
 			_advanced._prepare_presentation(shot)
 	if first_origin.is_finite():
-		_weapon_effects.muzzle(weapon_id, _presentation_muzzle(weapon_id, first_origin))
+		_weapon_effects.muzzle(weapon_id, _presentation_muzzle(weapon_id, first_origin), first_velocity)
 		_play_weapon_sound(str(_definitions[weapon_id]["sound_file"]), 1.0)
 
 
@@ -1120,13 +1122,17 @@ func _fire_ordinary(weapon: Dictionary, origin: Vector3, direction: Vector3) -> 
 ## Submit enemy shot. Return [code]null[/code] when [code]not is_instance_valid(source) or _shooter
 ## == null or direction.is_zero_approx()[/code].
 func submit_enemy_shot(source: CollisionObject3D, origin: Vector3, direction: Vector3,
-		speed: float, damage: int, weapon_id: int, category := 0, lifetime := 21) -> Shot:
+		speed: float, damage: int, weapon_id: int, category := 0, lifetime := 21,
+		show_muzzle := true) -> Shot:
 	if not is_instance_valid(source) or _shooter == null or direction.is_zero_approx():
 		return null
 	var definition := {"id": weapon_id, "category": category, "damage": damage, "lifetime": lifetime}
 	var shot := _submit(definition, origin, _seed.normalized(direction) * speed)
 	shot.hostile = true
 	shot.source = source
+	# Level emitters and ordinary enemies also use slot zero for live bullets.
+	if show_muzzle and weapon_id < Weapon.Id.GRENADE_LAUNCHER and category in [0, 1]:
+		_weapon_effects.muzzle(Weapon.Id.PISTOL if weapon_id == 0 else weapon_id, origin, direction)
 	return shot
 
 
@@ -1321,8 +1327,7 @@ func _impact(shot: Shot, hit: Dictionary, world: bool) -> void:
 	var packet := _dispatch_hit(shot, hit, world, shot.amount, shot.category)
 	shot.position = packet.position
 	if world:
-		if _surface_marks != null and shot.category in [0, 1] and shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER \
-				and (shot.weapon_id >= Weapon.Id.PISTOL or shot.hostile):
+		if _surface_marks != null and _is_bullet(shot):
 			_surface_marks.stamp(hit["collider"] as Node3D, packet.position, normal, packet.surface_flags)
 		var material := packet.surface_flags & 15
 		var count := 4 if material == 0 or material == 6 or material >= 13 else (3 if material == 11 else 1)
@@ -1335,11 +1340,16 @@ func _impact(shot: Shot, hit: Dictionary, world: bool) -> void:
 func _dispatch_hit(shot: Shot, hit: Dictionary, world: bool, amount: int, category: int) -> DamagePacket:
 	var flags := _surface_flags(hit["collider"], int(hit.get("face_index", -1))) if world else 0
 	return _packet(shot, _hit_receiver(hit, world), amount, category, hit["position"],
-		_seed.normalized(shot.velocity), hit["normal"], flags)
+		_seed.normalized(shot.velocity), hit["normal"], flags, world)
+
+
+func _is_bullet(shot: Shot) -> bool:
+	return shot.category in [0, 1] and shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER \
+		and (shot.weapon_id >= Weapon.Id.PISTOL or shot.hostile)
 
 
 ## Return the packet for the supplied arguments.
-func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hint: Vector3, direction: Vector3, normal: Vector3, flags: int) -> DamagePacket:
+func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hint: Vector3, direction: Vector3, normal: Vector3, flags: int, world := false) -> DamagePacket:
 	var packet := DamagePacket.new()
 	packet.source_actor = shot.source if is_instance_valid(shot.source) else null
 	packet.receiver = receiver
@@ -1355,7 +1365,12 @@ func _packet(shot: Shot, receiver: Node, amount: int, category: int, position_hi
 		packet.kind = DamagePacket.Kind.EXPLOSION
 	elif shot.weapon_id < Weapon.Id.GRENADE_LAUNCHER and category in [0, 1]:
 		packet.kind = DamagePacket.Kind.BULLET
-	if shot.weapon_id != Weapon.Id.MELEE:
+	if world and _is_bullet(shot):
+		_weapon_effects.bullet_contact(position_hint, normal)
+	elif _is_bullet(shot) and is_instance_valid(receiver) \
+			and (receiver is PortCampaignPlayer or receiver.is_in_group(&"prototype_enemy")):
+		_weapon_effects.character_contact(position_hint, normal, direction, receiver is PortCampaignPlayer)
+	elif shot.weapon_id != Weapon.Id.MELEE:
 		_weapon_effects.impact(shot.weapon_id, position_hint, normal)
 	if not shot.visual_only:
 		packet.deliver()
@@ -1458,11 +1473,24 @@ func _draw_tracers() -> void:
 				continue
 			var b := shot.position
 			var direction := shot.previous.direction_to(b)
-			var a := b - direction * minf(shot.previous.distance_to(b), 3.0)
-			var side := direction.cross(camera.global_position - (a + b) * 0.5).normalized()
+			var dense := Settings.bullet_style == Settings.BulletStyle.FULL
+			var a := b - direction * minf(shot.previous.distance_to(b), 1.8 if dense else 3.0)
+			var view := b.direction_to(camera.global_position)
+			var side := direction.cross(view).normalized()
 			if side.is_zero_approx():
 				side = camera.global_basis.x
-			side *= 0.35 if Settings.bullet_style == Settings.BulletStyle.FULL else 0.12
+			if dense:
+				# Leave room for a round nose even when looking down the flight path.
+				var forward := view.cross(side).normalized()
+				b += forward * 0.13
+				a -= forward * 0.13
+				# Pad the quad for the halo. The droplet still occupies UV 0..1.
+				var padding := (b - a) * 0.2
+				a -= padding
+				b += padding
+				side *= 0.48
+			else:
+				side *= 0.12
 			var points := [a - side, b - side, b + side, a + side]
 			var uv := [Vector2.ZERO, Vector2(1, 0), Vector2.ONE, Vector2(0, 1)]
 			for corner: int in [0, 1, 2, 0, 2, 3]:
@@ -1536,9 +1564,9 @@ func _next_enemy_voice() -> int:
 
 
 ## Play the enemy fire.
-func play_enemy_fire(at: Vector3, pitch_byte := 0) -> void:
+func play_enemy_fire(at: Vector3, pitch_byte := 0, sample := 50) -> void:
 	var pitch := (240 + (_next_enemy_voice() & 31)) if pitch_byte == 0 else pitch_byte
-	_start_voice("res://generated/audio/samples/furfighters/sample_0050.wav",
+	_start_voice(EFFECT_SAMPLE % sample,
 		at, pitch / 256.0, false, 48.0, 360.0, 1.0, &"Gunfire")
 
 

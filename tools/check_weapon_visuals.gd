@@ -265,7 +265,64 @@ func _test_projectiles() -> void:
 	combat.present_replica_fire(Weapon.Id.PLASMA_GUN, [[0], ["invalid", 0, 0]])
 	combat._weapon_effects._process(1.0)
 	_expect(combat._weapon_effects._bursts.is_empty(), "Temporary weapon effects did not expire.")
+	var effects := combat._weapon_effects
+	var bullet := combat.submit_enemy_shot(target, origin, Vector3.FORWARD, 10.0, 5, 0)
+	_expect(effects._bursts.size() == 1, "Slot-zero enemy bullet lacks a muzzle flash.")
+	bullet.visual_only = true
+	combat._impact(bullet, {"position": origin, "normal": Vector3.LEFT, "collider": target}, true)
+	_expect(effects._bursts.size() == 4, "Wall hit lacks the ring, jet or smoke.")
+	if effects._bursts.size() == 4:
+		var contact := effects._bursts[1].node as Sprite3D
+		_expect(contact.global_basis.z.is_equal_approx(Vector3.LEFT), "Impact ring does not follow the wall.")
+		var jet := effects._bursts[2].node as Sprite3D
+		_expect(jet.global_basis.z.is_equal_approx(Vector3.LEFT) and jet.global_position.is_equal_approx(contact.global_position),
+			"Impact jet must start at the ring and point out of the wall.")
+		effects._process(0.25)
+		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.global_position.x < origin.x,
+			"Smoke should drift away from the wall after the flash fades.")
+	effects._process(1.0)
+	combat._advance_existing(space, 1.0, 1)
+	target.add_to_group(&"prototype_enemy")
+	var blood := Settings.blood
+	Settings.blood = false
+	for victim in [player, target]:
+		var round := combat._submit(combat._definitions[Weapon.Id.MACHINE_GUN], origin, Vector3.FORWARD)
+		round.visual_only = true
+		round.hostile = victim == player
+		if round.hostile:
+			round.weapon_id = 0
+			round.source = target
+		combat._impact(round, {"position": origin, "normal": Vector3.BACK, "collider": victim}, false)
+		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.texture == Effects._hit_flash,
+			"Character bullet hit lacks its flash.")
+		var fluff := effects.get_child(-1) as Effects.Fluff
+		_expect(fluff != null and fluff.multimesh.instance_count == (12 if victim == player else 4),
+			"Wrong character hit particle count.")
+		effects._process(0.15)
+		if fluff != null:
+			fluff._process(0.15)
+			_expect(effects._bursts.is_empty() and fluff._positions[0].z < 0.0,
+				"Fluff should travel along the shot after the flash fades.")
+			fluff._process(3.2)
+			_expect(fluff.is_queued_for_deletion(), "Hit particles outlived 100 ticks.")
+		effects._process(1.0)
+		combat._advance_existing(space, 1.0, 1)
 	target.queue_free()
+	var enemy := Enemy.new()
+	_world.add_child(enemy)
+	enemy.add_to_group(&"prototype_enemy")
+	var packet := PortDamagePacket.new()
+	packet.receiver = enemy
+	packet.amount = 50
+	packet.deliver()
+	_expect(_world.get_child(-1) == enemy, "Nonlethal damage triggered death fluff.")
+	packet.deliver()
+	var death := _world.get_child(-1) as Effects.Fluff
+	_expect(death != null and death.multimesh.instance_count == 50, "Missing death burst.")
+	packet.deliver()
+	_expect(_world.get_child(-1) == death, "Repeated corpse damage emitted more fluff.")
+	enemy.queue_free()
+	Settings.blood = blood
 
 
 func _test_spawn_permutations() -> void:

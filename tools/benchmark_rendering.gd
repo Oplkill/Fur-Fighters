@@ -2,6 +2,7 @@ extends SceneTree
 ## Measure the same live scenes in two Godot release packages.
 
 const SESSION := preload("res://scenes/session.tscn")
+const AudioShutdown := preload("res://scripts/audio_shutdown.gd")
 const COMBAT_ROOT := Vector3(-122, 34, -203)
 const WARMUP_MS := 6000
 const MEASURE_US := 4000000
@@ -29,7 +30,7 @@ func _run() -> void:
 	root.add_child(session)
 	if not session._diagnostic or not is_instance_valid(session.player):
 		push_error("Start the rendering benchmark with -- --no-mouse-capture --level newyk_l2.")
-		quit(2)
+		AudioShutdown.quit(session, 2)
 		return
 
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -42,14 +43,14 @@ func _run() -> void:
 		"gpu": RenderingServer.get_video_adapter_name(), "user_dir": OS.get_user_data_dir(),
 	}))
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		quit(2)
+		AudioShutdown.quit(session, 2)
 		return
 
 	for scenario: Dictionary in CASES:
 		var key: StringName = scenario.key
 		if session.current_level.level_key != key and not session.load_level(key, false, false, scenario.get("arena", false)):
 			push_error("Cannot load benchmark scene %s." % key)
-			quit(2)
+			AudioShutdown.quit(session, 2)
 			return
 		var player: PortCampaignPlayer = session.player
 		player.debug_invulnerable = true
@@ -59,7 +60,7 @@ func _run() -> void:
 		if observer != null:
 			camera = observer
 		if scenario.get("combat", false) and not _place_combat(session.current_level, player):
-			quit(2)
+			AudioShutdown.quit(session, 2)
 			return
 		print("WARMING ", key)
 		var deadline := Time.get_ticks_msec() + WARMUP_MS
@@ -75,7 +76,7 @@ func _run() -> void:
 		if observer != null:
 			root.remove_child(observer)
 			observer.queue_free()
-	quit()
+	AudioShutdown.quit(session)
 
 
 ## Place observer. Return [code]null[/code] when [code]not scenario.has("eye")[/code].

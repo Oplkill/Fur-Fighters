@@ -162,7 +162,8 @@ def main():
         parser.error("output must be outside the source project")
     data = generate(source, game, args.generated)
     folder.mkdir(parents=True, exist_ok=True)
-    export_sprites(game, folder)
+    # Character hit fluff, automatic muzzle ray and character hit flash.
+    export_sprites(game, folder, (*SPRITE_SLOTS, 5, 10, 54))
     target = folder / "arsenal.json"
     target.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"{target}: {len(data['weapons'])} weapons, {len(data['characters'])} rig profiles")

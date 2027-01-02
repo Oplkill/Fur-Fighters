@@ -34,6 +34,7 @@ const CYCLE_WEAPON_DOWN := 10
 const ClimbMotion := preload("res://scripts/climb_motion.gd")
 const StairMotion := preload("res://scripts/stair_motion.gd")
 const Settings := preload("res://scripts/game_settings.gd")
+const WATER_SPLASH := "res://generated/audio/samples/furfighters/sample_0087.wav"
 const UNDERWATER_LOOP := "res://generated/audio/samples/furfighters/sample_0124.wav"
 const PlayerPowerups := preload("res://scripts/player_powerups.gd")
 const GameplayPointer := preload("res://scripts/gameplay_pointer.gd")
@@ -201,6 +202,7 @@ var _dry_currents := false
 var _dry_current_axes := Vector3.ONE
 var _current_push := Vector3.ZERO
 var _swim := PortSwimState.new()
+var _water_splash: AudioStreamPlayer
 var _underwater_voice: AudioStreamPlayer
 var _underwater_tint: ColorRect
 var _underwater_filters: Array[Dictionary] = []
@@ -225,7 +227,7 @@ func _ready() -> void:
 		_initialize_underwater()
 
 
-## Create the local submerged tint and looping water audio.
+## Create the local submerged tint, surface splash and looping water audio.
 func _initialize_underwater() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -235,6 +237,11 @@ func _initialize_underwater() -> void:
 	_underwater_tint.color = Color(0.0, 0.06, 0.24, 0.34)
 	_underwater_tint.hide()
 	layer.add_child(_underwater_tint)
+	_water_splash = AudioStreamPlayer.new()
+	_water_splash.stream = load(WATER_SPLASH)
+	_water_splash.bus = &"Effects"
+	_water_splash.max_polyphony = 2
+	add_child(_water_splash)
 	_underwater_voice = AudioStreamPlayer.new()
 	var stream := load(UNDERWATER_LOOP) as AudioStreamWAV
 	if stream != null:
@@ -272,6 +279,9 @@ func _update_underwater() -> void:
 	var active := camera_depth > 0.0
 	if _underwater_tint.visible != active:
 		_underwater_tint.visible = active
+		# PC 0041A85D / 0041A8CE play the same cue on both camera crossings.
+		if _water_query.is_valid() and _water_splash.stream != null:
+			_water_splash.play()
 		for row in _underwater_filters:
 			var slot := _underwater_slot(row)
 			if slot >= 0:
@@ -437,6 +447,7 @@ func apply_arena_pose(pose: Array, local: bool, blend: float, delta: float) -> v
 		_age_units = 0.0 if previous_health > 0 else _age_units + delta * TIME_UNITS_PER_SECOND
 		first_person = false
 	if previous_health > 0 and health <= 0:
+		preload("res://scripts/combat/fluff_effect.gd").death(get_parent(), global_position + Vector3.UP)
 		_defeat_focus = global_position + Vector3.UP * 1.2
 	if health <= 0:
 		_was_gibbed = _was_gibbed or (bool(pose[8]) if pose.size() > 8 else false)
@@ -938,6 +949,7 @@ func receive_damage(packet: PortDamagePacket) -> void:
 		if health == 0:
 			combat.play_damage_voice(character_index, true, space_character_voice)
 	if health == 0:
+		preload("res://scripts/combat/fluff_effect.gd").death(get_parent(), global_position + Vector3.UP)
 		_defeat_focus = global_position + Vector3.UP * 1.2
 		_age_units = 0.0
 		first_person = false
