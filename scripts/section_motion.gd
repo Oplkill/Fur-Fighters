@@ -413,7 +413,7 @@ func receive(message: int, argument: int) -> void:
 		14: _enable_collision(true)
 		17: _slide_enabled = true
 		18: _slide_enabled = false
-	if authored_motion_audio and message in [3, 6, 7]:
+	if message in [3, 6, 7] and motion_sound.has_connections():
 		motion_sound.emit(&"start")
 
 
@@ -612,7 +612,7 @@ func _advance_slide_or_hinge(delta: float) -> void:
 		_apply_pose(Transform3D(Basis(Vector3.UP, -deg_to_rad(phase * hinge_angle_degrees)), Vector3.ZERO))
 	else:
 		_apply_pose(Transform3D(Basis.IDENTITY, Vector3.RIGHT * (phase * slide_distance)))
-	if arrived and authored_motion_audio:
+	if arrived and motion_sound.has_connections():
 		motion_sound.emit(&"arrival")
 	if _hinge_timer >= 0.0:
 		_hinge_timer -= delta * 30.0

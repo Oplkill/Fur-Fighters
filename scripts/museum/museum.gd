@@ -28,6 +28,9 @@ const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
 const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
 const DIAMOND_GUNS := [&"apos_0085", &"apos_0218", &"apos_0224"]
+const DIAMOND_HATCHES := [&"apos_0232", &"apos_0233", &"apos_0235"]
+const HATCH_OPEN := preload("res://generated/audio/samples/newyk_l3/sample_0001.wav")
+const HATCH_IMPACT := preload("res://generated/audio/samples/newyk_l3/sample_0002.wav")
 const EXHIBIT_GUNS := DIAMOND_GUNS + STATUE_GUNS
 const RETIREMENT_LINKS := [
 	&"apos_0406", &"apos_0413", &"apos_0453", &"apos_0456", &"apos_0485", &"apos_0685"
@@ -112,6 +115,29 @@ func _ready() -> void:
 		body.queue_free()
 
 
+## Each lid owns one voice so its impact interrupts only its own opening sound.
+func _bind_hatch_audio(hatch: PortSectionMotion) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var voice := AudioStreamPlayer3D.new()
+	voice.name = "HatchAudio"
+	voice.bus = &"Effects"
+	voice.unit_size = 48.0
+	voice.max_distance = 360.0
+	hatch.add_child(voice)
+	hatch.motion_sound.connect(_play_hatch_sound.bind(hatch, voice))
+
+
+func _play_hatch_sound(event: StringName, hatch: PortSectionMotion, voice: AudioStreamPlayer3D) -> void:
+	if event == &"start" and hatch._slide_state == PortSectionMotion.SlideState.OPENING:
+		voice.stream = HATCH_OPEN
+	elif event == &"arrival" and hatch._slide_state == PortSectionMotion.SlideState.OPEN:
+		voice.stream = HATCH_IMPACT
+	else:
+		return
+	voice.play()
+
+
 ## Connect the Museum level to the authored world, the active player, and the authored script tracks.
 ## Return false when its required bindings cannot be resolved.
 func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
@@ -157,6 +183,11 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 		if actor == null or actor.actor_type != 0xd9ac or not detector.bind(actor, tracks, _sensor_position(actor.parent_id)):
 			return false
 		_crossings[id] = detector
+	for id: StringName in DIAMOND_HATCHES:
+		var hatch := world.placement_node(id) as PortSectionMotion
+		if hatch == null:
+			return false
+		_bind_hatch_audio(hatch)
 	for id: StringName in EXHIBIT_GUNS:
 		var actor: PortPlacement = _actors.get(id)
 		var emitter := BulletEmitter.new()
