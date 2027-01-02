@@ -139,7 +139,7 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 			emitter.local = emitter.local.translated_local(Vector3.BACK * 0.4)
 			emitter.previous = emitter.parent.global_transform * emitter.local
 		if id in STATUE_GUNS and player.combat != null:
-			emitter.fired = player.combat.play_enemy_fire
+			emitter.fired = player.combat.play_enemy_fire.bind(0, 89)
 		_emitters[id] = emitter
 	for id: StringName in RETIREMENT_LINKS:
 		var actor := _actors.get(id) as PortPlacement

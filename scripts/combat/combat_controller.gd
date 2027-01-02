@@ -1536,9 +1536,9 @@ func _next_enemy_voice() -> int:
 
 
 ## Play the enemy fire.
-func play_enemy_fire(at: Vector3, pitch_byte := 0) -> void:
+func play_enemy_fire(at: Vector3, pitch_byte := 0, sample := 50) -> void:
 	var pitch := (240 + (_next_enemy_voice() & 31)) if pitch_byte == 0 else pitch_byte
-	_start_voice("res://generated/audio/samples/furfighters/sample_0050.wav",
+	_start_voice(EFFECT_SAMPLE % sample,
 		at, pitch / 256.0, false, 48.0, 360.0, 1.0, &"Gunfire")
 
 
