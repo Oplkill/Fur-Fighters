@@ -5,7 +5,7 @@ extends Node3D
 signal return_requested
 
 const PLAYER := preload("res://scenes/player.tscn")
-const FIRST_LEVEL := &"homew_l1"
+const FIRST_LEVEL := &"homew_hb"
 const OPENING := &"homew_cs"
 const Settings := preload("res://scripts/game_settings.gd")
 const OptionsPanel := preload("res://scripts/options_panel.gd")
@@ -129,6 +129,12 @@ func _ready() -> void:
 		progress.health = 100
 		progress.character_health.fill(100)
 	if not progress.pending.is_empty():
+		# Older slots saved during the opening still queue the tutorial.
+		# Keep started levels and F2 previews on their original routes.
+		if progress.level.is_empty() and progress.pending.size() == 2 \
+				and progress.pending[0].section == &"intro" and progress.pending[0].get("key") == OPENING \
+				and progress.pending[1].section == &"level" and progress.pending[1].get("key") == &"homew_l1":
+			progress.pending[1].key = FIRST_LEVEL
 		_advance_queue()
 		return
 	if save_error == ERR_FILE_NOT_FOUND:

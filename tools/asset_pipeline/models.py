@@ -238,6 +238,7 @@ def write_players(game, source_project, indexes, database, readers, texture_stor
 
 def write_player_model(game, path, key, profile, units_per_second, database, readers, texture_store, folder,
                        preserve_mesh_groups=False, source_overrides=None, selected_groups=None):
+    """Export a rig and batch its compatible surfaces inside each independently visible mesh."""
     ffdeep, _, _, materials = readers
     raw = path.read_bytes()
     skeleton = ffdeep.read_skl(raw)
@@ -328,10 +329,7 @@ def write_player_model(game, path, key, profile, units_per_second, database, rea
     model_file = folder / f"{key}.glb"
     document.write(model_file)
     source_path = path.relative_to(game)
-    family = tuple(part.casefold() for part in source_path.parts[:2])
-    if family in {("skeletons", "enemies"), ("skeletons", "bosses"), ("skeletons", "creatures"),
-                  ("skeletons", "player")}:
-        compact_enemy_glb(model_file)
+    compact_enemy_glb(model_file)
     record = {
         "format": "prototype.player.v1",
         "key": key,
@@ -533,6 +531,7 @@ def shared_skeleton_textures(game, references, ffdeep, initial=None):
 
 def write_skeletons(game, source_project, references, bindings, database, readers, texture_store, folder,
                     texture_overrides=None):
+    """Export shared rigs once and retain their actor bindings and individual mesh groups."""
     metadata = json.loads((source_project / "reversed-game/reports/player-animation-metadata.json").read_text())
     units = metadata["nominal_time_units_per_second"]
     results = {}

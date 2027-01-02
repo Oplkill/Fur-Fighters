@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch compatible triangles within each exported character skin mesh."""
+"""Batch compatible surfaces within each exported skin, preserving costume boundaries."""
 
 import argparse
 from itertools import groupby
@@ -12,6 +12,21 @@ from gltf import Document, glb_bytes
 
 WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 FORMATS = {5121: "B", 5123: "H", 5125: "I", 5126: "f"}
+
+# Godot 4.8 generates new LODs on larger surfaces and can reorder coplanar
+# details during import. These rigs need smaller runs to match the original
+# renders. The limits apply only to joins, never to a source primitive.
+TRIANGLE_LIMITS = {
+    "head_1": 8,
+    "npc-spaceduck": 8,
+    "npc-vignpcbp": 8,
+    "npc-general": 8,
+    "npc-beetleold": 6,
+}
+
+# Repeated side-view renders of this layered boss shot differed even with
+# short runs. Retain the authored surface boundaries for this rig.
+PRESERVE_SURFACES = {"space_bs-clextsh1"}
 
 
 def _decode_glb(path):
@@ -60,7 +75,9 @@ def _batch_key(data, primitive):
     if "JOINTS_0" not in attributes or "indices" not in primitive or "material" not in primitive:
         return None
     material = primitive["material"]
-    if data["materials"][material].get("alphaMode", "OPAQUE") not in ("OPAQUE", "MASK"):
+    definition = data["materials"][material]
+    if definition.get("alphaMode", "OPAQUE") not in ("OPAQUE", "MASK") \
+            or definition.get("extras", {}).get("native_additive", False):
         return None
     return material, tuple((name, _layout(data, accessor)) for name, accessor in sorted(attributes.items()))
 
@@ -134,19 +151,41 @@ def _repack(data, source):
     return buffer
 
 
+def _batches(data, primitives, limit):
+    """Keep adjacent materials and vertex layouts together without reordering triangles."""
+    for key, run in groupby(primitives, key=lambda row: _batch_key(data, row)):
+        if key is None or limit is None:
+            yield key, list(run)
+            continue
+        batch = []
+        triangles = 0
+        for row in run:
+            count = data["accessors"][row["indices"]]["count"] // 3
+            if batch and triangles + count > limit:
+                yield key, batch
+                batch = []
+                triangles = 0
+            batch.append(row)
+            triangles += count
+        yield key, batch
+
+
 def compact_enemy_glb(path):
+    """Compact a generated GLB in place and return its original and final surface counts."""
     data, source = _decode_glb(path)
+    limit = TRIANGLE_LIMITS.get(path.stem)
     document = Document()
     document.data = data
     document.buffer = bytearray(source)
     skinned_meshes = {node["mesh"] for node in data["nodes"] if "mesh" in node and "skin" in node}
     before = sum(len(mesh["primitives"]) for mesh in data["meshes"])
+    if path.stem in PRESERVE_SURFACES:
+        return before, before
     for index in skinned_meshes:
         mesh = data["meshes"][index]
         merged = []
         # Join runs in order and leave blended surfaces individually addressable.
-        for key, run in groupby(mesh["primitives"], key=lambda row: _batch_key(data, row)):
-            primitives = list(run)
+        for key, primitives in _batches(data, mesh["primitives"], limit):
             if key is None or len(primitives) == 1:
                 merged.extend(primitives)
             else:

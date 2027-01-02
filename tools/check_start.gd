@@ -23,9 +23,17 @@ func _check() -> void:
 		await process_frame
 	var level := session.get("current_level") as PortLevelEntry
 	var player := session.get("player") as PortCampaignPlayer
-	if level == null or level.level_key != &"homew_l1" or player == null:
-		_fail("Startup did not load homew_l1 and its player.")
+	if level == null or level.level_key != &"homew_hb" or player == null \
+			or not progress.homew_intro_seen or not progress.pending.is_empty() \
+			or progress.visited.has(&"homew_l1"):
+		_fail("Skipping the opening did not lead straight to the village.")
 		return
+	# Exercise the optional tutorial and its return portal separately.
+	if not session.load_level(&"homew_l1"):
+		_fail("The optional Undermill level could not be loaded.")
+		return
+	level = session.get("current_level") as PortLevelEntry
+	player = session.get("player") as PortCampaignPlayer
 	var locales := TranslationServer.get_loaded_locales()
 	locales.sort()
 	var selector := session.get("language") as OptionButton
@@ -68,7 +76,7 @@ func _check() -> void:
 	if player.view.global_position.distance_to(player.global_position) < 1.0:
 		_fail("Follow camera appears attached to the player's head.")
 		return
-	print("Port startup: homew_l1 LPTS, 425 APOS, 50 SCPT, player scene, floor, input, follow camera and selected music resource verified.")
+	print("Optional Undermill visit: entry, placements, scripts, player, movement, camera and music verified.")
 	var portal: PortCampaignExit
 	for candidate in level.exits:
 		if candidate.source_id == &"apos_0016":

@@ -7,9 +7,19 @@ Download and unzip asset resources in project folder.
 
 Press F5 to run the game.
 
+New campaigns open with `homew_cs`. Watching or skipping the opening takes you directly to Fur Fighters Village (`homew_hb`). Undermill (`homew_l1`) remains available from the village.
+
 ## Running and Editing
 
 Imported game assets are in `generated/`. To share the assets, run `python3 scripts/pack_game_resources.py`. Rebuild any archives created before the directory structure changed.
+
+The exporter batches compatible surfaces within each mesh of animated characters, cinematics, HUD portraits and power-ups. Keep the supplied `.glb.import` files with the models. They control whether Godot generates lower-detail meshes for distant views.
+
+Use the updated resource archive to get all model and import changes. For older packs that only need the cinematic optimization, close Godot, run the following command from the project root on Linux, then reopen the project. Already optimized models remain unchanged.
+
+```bash
+python3 tools/asset_pipeline/compact_enemy_meshes.py generated/skeletons/*/*.glb
+```
 
 The `--no-mouse-capture` argument keeps the cursor free in the campaign and arenas. The mouse still controls the game while the window has focus. The argument applies until you exit the game.
 

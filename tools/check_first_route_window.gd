@@ -1,5 +1,5 @@
 extends SceneTree
-## Uses the authored exit contact and production queue. The launcher admits the
+## Checks the opening and first playable map through the production queue. The launcher admits the
 ## test only after confirming the test window is fully on the selected screen.
 
 var _output: String
@@ -85,37 +85,16 @@ func _check() -> void:
 		await process_frame
 	var level := session.get("current_level") as Node3D
 	var player := session.get("player") as CharacterBody3D
-	if level == null or player == null or level.get("level_key") != &"homew_l1":
-		_fail("Unexpected first playable scene after the opening.")
+	if level == null or player == null or level.get("level_key") != &"homew_hb" or paused:
+		_fail("The village must be playable immediately after the opening.")
 		return
-	var portal: Node3D
-	for candidate: Node3D in level.get("exits"):
-		if candidate.get("source_id") == &"apos_0016":
-			portal = candidate
-			break
-	if portal == null or portal.get("destination") != &"homew_hb":
-		_fail("The authored APOS 16 exit is unavailable.")
-		return
-	for _frame in 12:
-		await physics_frame
-	player.global_position = portal.to_global(Vector3(0, 0, 1.5)) - Vector3.UP * 0.5
-	print("Entered authored exit volume APOS 16 in homew_l1.")
-
-	deadline = Time.get_ticks_msec() + 18000
-	while session.get("current_level") == level:
-		await process_frame
-		if is_instance_valid(session.get("_cinematic")) or Time.get_ticks_msec() > deadline:
-			_fail("Village did not load directly after the Undermill results.")
-			return
-	var arrival := session.get("current_level") as Node3D
-	var save := ConfigFile.new()
-	if arrival == null or arrival.get("level_key") != &"homew_hb" or save.load("user://campaign.cfg") != OK \
-			or save.get_value("campaign", "level", "") != "homew_hb" \
-			or not save.get_value("campaign", "pending", []).is_empty():
-		_fail("The expected arrival and persisted queue state did not match.")
+	var saved := PortProgress.new()
+	if saved.load_profile() != OK or saved.level != &"homew_hb" or not saved.homew_intro_seen \
+			or not saved.pending.is_empty() or saved.visited.has(&"homew_l1"):
+		_fail("The saved arrival must not include a tutorial visit or a pending transition.")
 		return
 	await _capture("homew_hb.png")
-	print("PASS: homew_cs (natural) -> homew_l1 -> homew_hb; arrival saved and queue empty.")
+	print("PASS: homew_cs (natural) -> homew_hb; arrival saved and queue empty.")
 	quit(0)
 
 
