@@ -167,7 +167,7 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 			var clearance := 0.1 if id in DIAMOND_GUNS else 0.4
 			emitter.local = emitter.local.translated_local(Vector3.BACK * clearance)
 			emitter.previous = emitter.parent.global_transform * emitter.local
-		if id in STATUE_GUNS and player.combat != null:
+		if player.combat != null:
 			emitter.fired = player.combat.play_enemy_fire.bind(0, 89)
 		_emitters[id] = emitter
 	for id: StringName in RETIREMENT_LINKS:
