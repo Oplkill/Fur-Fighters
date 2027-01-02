@@ -28,6 +28,7 @@ const BOULDER_SWITCH := &"apos_0243"
 const LASER_ALARM := &"apos_0081"
 const STATUE_GUNS := [&"apos_0403", &"apos_0404"]
 const DIAMOND_GUNS := [&"apos_0085", &"apos_0218", &"apos_0224"]
+const WeaponEffects := preload("res://scripts/combat/weapon_effects.gd")
 const DIAMOND_AIM_JOINTS := [&"apos_0219", &"apos_0220", &"apos_0225", &"apos_0226"]
 const DIAMOND_AMMO_BELTS := [&"apos_0214", &"apos_0507", &"apos_0228"]
 const DIAMOND_HATCHES := [&"apos_0232", &"apos_0233", &"apos_0235"]
@@ -90,6 +91,16 @@ var _boulder_contact: Area3D
 var _boulder_started := false
 
 
+## Follow the feed point and yaw while the belt hangs vertically.
+class HangingBelt extends PortSectionMotion:
+	func _apply_pose(_extra: Transform3D) -> void:
+		var guide := _follow_parent.global_basis * _follow_local.basis.z
+		guide.y = 0.0
+		if not guide.is_zero_approx():
+			global_basis = Basis.looking_at(guide, Vector3.UP, true)
+		global_position = _follow_parent.global_position + Vector3.DOWN * _follow_local.origin.length()
+
+
 ## Restore moving joints and ammo belts before the world binds followers and UV motion.
 func _ready() -> void:
 	var machinery: Node3D = $"../Machinery"
@@ -102,9 +113,7 @@ func _ready() -> void:
 		var body := get_node("../Collision/UnownedCollision/Unowned_%s_11" % mesh_name) as StaticBody3D
 		var section: PortSectionMotion
 		if id in DIAMOND_AMMO_BELTS:
-			# Keep the whole belt aligned with the pitching feed assembly.
-			# The generic tether would pull its lower end toward world down.
-			section = PortSectionMotion.new()
+			section = HangingBelt.new()
 			section.motion = PortSectionMotion.Motion.FOLLOW
 		else:
 			section = SourceSection.new()
@@ -206,6 +215,14 @@ func bind(world: PortAuthoredWorld, player: PortCampaignPlayer,
 			var clearance := 0.1 if id in DIAMOND_GUNS else 0.4
 			emitter.local = emitter.local.translated_local(Vector3.BACK * clearance)
 			emitter.previous = emitter.parent.global_transform * emitter.local
+		if id in DIAMOND_GUNS and WeaponEffects.has_muzzle_ray():
+			var flash := WeaponEffects.sprite(WeaponEffects.GLOW, 7.0)
+			WeaponEffects.configure_automatic_flash(flash, 7.0)
+			flash.transform = emitter.local.translated_local(Vector3.BACK * 0.08)
+			flash.modulate.a = 0.0
+			flash.hide()
+			emitter.parent.add_child(flash)
+			emitter.muzzle_flash = flash
 		if player.combat != null:
 			emitter.fired = player.combat.play_enemy_fire.bind(0, 89)
 		_emitters[id] = emitter

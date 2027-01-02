@@ -265,6 +265,39 @@ func _test_projectiles() -> void:
 	combat.present_replica_fire(Weapon.Id.PLASMA_GUN, [[0], ["invalid", 0, 0]])
 	combat._weapon_effects._process(1.0)
 	_expect(combat._weapon_effects._bursts.is_empty(), "Temporary weapon effects did not expire.")
+	var effects := combat._weapon_effects
+	var bullet := combat.submit_enemy_shot(target, origin, Vector3.FORWARD, 10.0, 5, 0)
+	_expect(effects._bursts.size() == 1, "Slot-zero enemy bullet lacks a muzzle flash.")
+	bullet.visual_only = true
+	combat._impact(bullet, {"position": origin, "normal": Vector3.LEFT, "collider": target}, true)
+	_expect(effects._bursts.size() == 4, "Wall hit lacks the ring, jet or smoke.")
+	if effects._bursts.size() == 4:
+		var contact := effects._bursts[1].node as Sprite3D
+		_expect(contact.global_basis.z.is_equal_approx(Vector3.LEFT), "Impact ring does not follow the wall.")
+		var jet := effects._bursts[2].node as Sprite3D
+		_expect(jet.global_basis.z.is_equal_approx(Vector3.LEFT) and jet.global_position.is_equal_approx(contact.global_position),
+			"Impact jet must start at the ring and point out of the wall.")
+		effects._process(0.25)
+		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.global_position.x < origin.x,
+			"Smoke should drift away from the wall after the flash fades.")
+	effects._process(1.0)
+	combat._advance_existing(space, 1.0, 1)
+	target.add_to_group(&"prototype_enemy")
+	for victim in [player, target]:
+		var round := combat._submit(combat._definitions[Weapon.Id.MACHINE_GUN], origin, Vector3.FORWARD)
+		round.visual_only = true
+		round.hostile = victim == player
+		if round.hostile:
+			round.weapon_id = 0
+			round.source = target
+		combat._impact(round, {"position": origin, "normal": Vector3.BACK, "collider": victim}, false)
+		_expect(effects._bursts.size() == 2 and effects._bursts[0].node.texture == Effects._hit_flash,
+			"Character bullet hit lacks its flash and fluff.")
+		effects._process(0.15)
+		_expect(effects._bursts.size() == 1 and effects._bursts[0].node.texture == Effects._fluff
+			and effects._bursts[0].node.global_position.y > origin.y, "Fluff should rise after the flash fades.")
+		effects._process(1.0)
+		combat._advance_existing(space, 1.0, 1)
 	target.queue_free()
 
 
